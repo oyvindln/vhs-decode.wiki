@@ -5,8 +5,14 @@ This is the VHS-Decode Wiki maintained by harrypm,
 Inside this wiki and its pages you will find technical guidance and notations.
 
 
-# Index
+## Index
 
-[[VCR reports|VCR reports]]
+[[VCR reports|VCR Reports]]
+
+[[000 Technical VHS Specs and Digital Traslations|VHS Specs]]
 
 [[001 Aqusition of Signal - RF Tapping|RF Tapping]]
+
+[[002 Software Processing|Software Guide]]
+
+[[003 Audio|Audio & Timecode]]
