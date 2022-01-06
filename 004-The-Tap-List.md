@@ -34,7 +34,8 @@ CVBS/S-Video Outputs:
 02. TP4001 Head Switching Pulse
 
 
-# Sony SLV VCR Range should be left side baord or simmler.
+# Samsung VCR Range late 90s and on (including early 2000s+ Sonys which share internals)
+Test points are typically wires with a hole underneath on the left side of the mechanism.
 
 01. TP301 ENV - Video RF
 
@@ -47,3 +48,7 @@ CVBS/S-Video Outputs:
 05. TP601 CTL - Control Track Signals
 
 06. W022 GND - Grounding
+
+# Sony late 90s/early 2000s
+
+Test points on connector with shielding around it behind head drum
