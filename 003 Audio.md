@@ -1,16 +1,31 @@
-# VHS Audio & Types of Audio on VHS
+# VHS Audio
+
+# Types of Audio on VHS
 
 FM HIFI Stereo (1 Signal)
 
 Linear Stereo/Mono (CH1) (1 Signal)
 
-LTC Time Code (CH2) (1 Signal)
+LTC Time Code (CH2) (1 Signal) (Broadcast Decks)
 
-Dolby Stereo (2 Signals) (1980's Prosumer also Brodcast Decks)
+Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
+# Types of Audio on S-VHS
 
-Sadly VHS Decode does not have audio decoding/conversion intergrated but there is
+All of the above but mostly HIFI Stereo.
 
- 1. https://github.com/VideoMem/Superheterodyne-decoding-tools GNU Radio Script.
+# How to capture VHS audio
 
- 2. Using decent 24/32bit 48-192khz audio interfaces and external recorders.
+Sadly VHS Decode does not have integrated audio decoding/conversion integrated but there is solutions:
+
+ 1. https://github.com/VideoMem/Superheterodyne-decoding-tools GNU Radio Script based HIFI decode tool.
+
+ 2. Using decent low self noise 24/32bit 48-192khz audio interface/recorders on the demodulated baseband output on the back of the VCR.
+
+# Mixed Signal Capture?
+
+As this idea has been tried sadly to no avail causing issues so the only option with currently avalible hardware is septate capture.
+
+# ADAT Audio Tapes?
+
+Currently there is no R&D into this segment players are still around at 100-300USD on the market Ebay etc in 2022 as this is more a niche segment but a valuable one no less this is written here as a reminder someone feel free to expand on this.
