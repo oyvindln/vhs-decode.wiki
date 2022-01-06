@@ -4,11 +4,11 @@ The types of RF tapping to understand what your capturing you need to understand
 
 The Signal Range of any usable information across all formats of VHS is approx 250khz-8mhz.
 
-Name of signal for tapping RF-C and RF-Y are both candidates with RF-C being the current go-to default tap as it has full signal in most cases but more in-depth testing on a per-VCR basis is needed.
+Name of signals for tapping RF C and RF Y also called ''ENV'' on test points are candidates with RF C being the current go-to default tap as it has full signal in most cases but more in-depth testing on a per-VCR basis is needed.
 
 1. Post Control/Head Amplifier
 
-As higher-end units normally have their control and amplification unit on a removable board of note the Panasonic K-Deck (FS-200/NV-HS1000/NV-HS950/950B etc) this allows you to either run cables directly from said amp before it sends to the rest of the system with some amplification boards being voltage controlled in theory you could have amplified SMA/SMB/BNC soldered male ports on the amp its self allowing for a very clean and self-contained setup.
+As higher-end units normally have their control and amplification unit on a removable board of note the Panasonic K-Deck (FS-200/NV-HS1000/NV-HS950/950B etc) allowing you to either run cables directly from said amp before it sends to the rest of the system with some amplification boards being voltage controlled in theory you could have amplified SMA/SMB/BNC soldered male ports on the amp its self allowing for a very clean and self-contained setup.
 
 2. Mainboard & Processing Boards
 
@@ -16,7 +16,7 @@ While audio test points are always findable on the main PCB and demodulator boar
 
 3. Direct Head Drum
 
-This method will require either a modified control board or an external amplifier as its the True Raw untouched unamplified signal and is only intended for testing and development easier to do later generation VCRs that expose the solder points with topside control boards allowing for ease of direct solder tap to an 50Ohm SMB or DIN 1.0/2.3 connectors to be run off of said points to amplifiers for capture.
+This method will require either a modified control board or an external amplifier as its the True Raw untouched unamplified signal and is only intended for testing and development easier to do later generation VCRs that expose the solder points with topside control boards allowing for ease of direct solder tap to a 50Ohm SMB or DIN 1.0/2.3 connectors to be run off of said points to amplifiers for capture.
 
 # Tap Point Names
 RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE
