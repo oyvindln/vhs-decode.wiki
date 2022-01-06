@@ -1,6 +1,6 @@
 # RF-Tap Location Types
 
-The types of RF tapping to understand what your capturing you need to understand there are several locations to tap a VCR for video, audio, control & potentially timecode off the audio channels [[004-The-Tap-List|The Tap List]] has all relevant data on the physical points located on current VCR's
+The types of RF tapping to understand what your capturing you need to understand there are several locations to tap a VCR for video, audio, control & potentially timecode off the audio channels [[004-The-Tap-List|004-The-Tap-List]] has all relevant data on the physical points located on current VCR's
 
 The Signal Range of any usable information across all formats of VHS is approx 250khz-8mhz.
 
