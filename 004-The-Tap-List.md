@@ -27,14 +27,16 @@ CVBS/S-Video Outputs:
 08. Test Point TP3021 S-Video Pin-3 & TPCOUT Pin-4 (Back of VCR)
 
 
-# SANYO VHR-VT221A / NZ
+# SANYO VHR-VT221A / NZ (Made by Orion?)
 
 01. TP4002 Video Envelope
 
 02. TP4001 Head Switching Pulse
 
 
-# Samsung VCR Range late 90s and on (including early 2000s+ Sonys which share internals)
+# Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
+[[https://raw.githubusercontent.com/oyvindln/vhs-decode/vhs_decode/images/samsung_SV623F_mech_out.JPG|alt="test points on Samsun SV-6213 with mechanism removed]]
+
 Test points are typically wires with a hole underneath on the left side of the mechanism.
 
 01. TP301 ENV - Video RF
@@ -43,12 +45,22 @@ Test points are typically wires with a hole underneath on the left side of the m
 
 03. TP303 V-Out Compsite Video
 
-04. TP602 HD SW - Head Swiching Signal
+04. TP602 HD SW - Head Switching Signal
 
 05. TP601 CTL - Control Track Signals
 
 06. W022 GND - Grounding
 
 # Sony late 90s/early 2000s
+[[https://raw.githubusercontent.com/oyvindln/vhs-decode/vhs_decode/images/sony_test_point.jpg|alt="SLV SE60 test points"]]
+Test points on connector with shielding around it behind head drum (CN262)
 
-Test points on connector with shielding around it behind head drum
+01. PB RF - video RF
+02. RF SWP - Head switching signal
+03. GND - Ground
+04. CTL - Control track signal
+05. AV ADJ - Pin used to activate head switch point adjustment
+
+Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
+01. GND
+02. HF ADJ - Audio FM (Needs test)
