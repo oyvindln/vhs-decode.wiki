@@ -29,3 +29,7 @@ As this idea has been tried sadly to no avail causing issues so the only option 
 # ADAT Audio Tapes?
 
 Currently there is no R&D into this segment players are still around at 100-300USD on the market Ebay etc in 2022 as this is more a niche segment but a valuable one no less this is written here as a reminder someone feel free to expand on this.
+
+# Processing Recomendations?
+
+The EBU R 128 standard or −23 LUFS normalisation is recommended as its widly used in brodcast/online production.
