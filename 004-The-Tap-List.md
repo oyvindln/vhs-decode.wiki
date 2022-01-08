@@ -1,12 +1,12 @@
 # The Complete List of Confirmed VCR RF Tap Points
 
-This list is a work in progress based of service manuals and direct experience.
+This list is a work in progress based on service manuals and direct experience.
 
 Look for RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE to find your VCR tap points.
 
 # Panasonic NV-HS950B:
 
-Should apply to most K-Deck verient VCR'S AG1980 NV-HS1000 etc, notes that 01/02 might need futher amplificaiton if cable run is not under 30cm etc.
+Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that 01/02 might need further amplification if the cable run is over 30cm etc.
 
 01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working)
 
