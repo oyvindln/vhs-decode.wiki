@@ -16,6 +16,8 @@
 
 * Panasonic NV-SD200 - oyvindln, captured ok with scope probe + ddd from pb fm on main board, but got some slight interference (Probably due to me connecting to ground to far away, should presumably be fine otherwise). 
 
+* Panasonic AG5700 - oyvindln, captured ok with scope probe + ddd from env TP on top board, at back on hinge side (Gives RF C out from head amp + 0.1 uf cap)
+
 * Panasonic NV-HS950B - harrypm, Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021
 
 * Panasonic NV-HD630 - zcooger, cxadc card, ?
