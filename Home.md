@@ -1,5 +1,7 @@
 ![vhs-decode logo](docs/vhs-decode_logo_256px.png)
 
+
+
 # Summary
 
 This is the VHS-Decode Wiki maintained by harrypm,
