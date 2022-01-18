@@ -4,7 +4,7 @@
 
 # Summary
 
-This is the VHS-Decode Wiki maintained by harrypm,
+This is the VHS-Decode Wiki maintained primarily by harrypm,
 Inside this wiki and its pages, you will find technical guidance and notations.
 
 ## Index
@@ -17,6 +17,6 @@ Inside this wiki and its pages, you will find technical guidance and notations.
 
 [[002 Software Processing|Software Guide]]
 
-[[003 Audio|Audio & Timecode]]
+[[003 Audio]]
 
 [[004 The Tap List|List of RF Points to Tap on VCR'S]]
