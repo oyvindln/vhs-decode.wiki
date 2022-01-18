@@ -2,8 +2,8 @@
 
 # Summary
 
-This is the VHS-Decode Wiki maintained primarily by harrypm,
-Inside this wiki and its pages, you will find technical guidance and notations.
+This is the VHS-Decode Wiki maintained primarily by harrypm (harry@opcomedia.com),
+Inside this wiki and its pages, you will find technical guidance and notations for modifying VCR's, capturing of RF, and processing it into video.
 
 ## Index
 
@@ -15,6 +15,6 @@ Inside this wiki and its pages, you will find technical guidance and notations.
 
 [[002 Software Processing|Software Guide]]
 
-[[003 Audio]]
+[[003 Audio|https://github.com/oyvindln/vhs-decode/wiki/003-Audio]]
 
-[[004 The Tap List|List of RF Points to Tap on VCR'S]]
+[[004 The Tap List|https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List]]
