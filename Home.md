@@ -3,7 +3,7 @@
 # Summary
 
 This is the VHS-Decode Wiki maintained by harrypm,
-Inside this wiki and its pages you will find technical guidance and notations.
+Inside this wiki and its pages, you will find technical guidance and notations.
 
 ## Index
 
