@@ -1,4 +1,4 @@
-![vhs-decode logo](docs/vhs-decode_logo_256px.png)
+![vhs-decode logo](https://github.com/oyvindln/vhs-decode/blob/vhs_decode/docs/vhs-decode_logo_256px.png)
 
 
 
