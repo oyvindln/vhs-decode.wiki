@@ -39,6 +39,8 @@ CVBS/S-Video Outputs:
 
 Test points are typically wires with a hole underneath on the left side of the mechanism.
 
+With the Domesday duplicator at least, it seems the test point ground doesn't work very well. So far I got the best result by connecting to the vcr mechanism chassis rather than the test point ground and putting a 0.1 uf film capacitor between the env wire and wire for capturing. May still need some more adjustments to work optimally but not sure.
+
 01. TP301 ENV - Video RF
 
 02. TP302 A-Out Audio RF
