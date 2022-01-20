@@ -28,7 +28,7 @@ CVBS/S-Video Outputs:
 
 # Panasonic AG5700
 
-01. TP3301 ENV Test point on top of main pcb (which is RF C from head amp via 0.01 uf capacitor)
+01. TP3301 ENV Test point on top of main pcb (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
 02. todo: hi-fi 
 
 # SANYO VHR-VT221A / NZ (Made by Orion?)
@@ -57,7 +57,8 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 06. W022 GND - Grounding
 
-## For the PAL side at least, some of these seem a bit prone to bad power supply capacitors causing issues turning on (or in some cases image disturbance on normal playback)
+## Notes
+For the PAL side at least, some of these seem a bit prone to bad power supply capacitors causing issues turning on (or in some cases image disturbance on normal playback)
 
 # Sony late 90s/early 2000s
 [[https://raw.githubusercontent.com/oyvindln/vhs-decode/vhs_decode/images/sony_test_point.jpg|alt="SLV SE60 test points"]]
