@@ -62,7 +62,7 @@ For the PAL side at least, some of these seem a bit prone to bad power supply ca
 
 # Sony late 90s/early 2000s
 
-[images/vhs/Sony_Vcr_Test_Point.jpg|SLV SE60 test points]
+[[images/vhs/Sony_Vcr_Test_Point.jpg|SLV SE60 test points]]
 
 Test points on connector with shielding around it behind head drum (CN262)
 
