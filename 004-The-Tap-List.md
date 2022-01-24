@@ -39,7 +39,7 @@ CVBS/S-Video Outputs:
 
 
 # Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
-[[https://raw.githubusercontent.com/oyvindln/vhs-decode/vhs_decode/images/samsung_SV623F_mech_out.JPG|alt="test points on Samsun SV-6213 with mechanical mechanism removed]]
+[[images\vhs\samsung_SV623F_mech_out.JPG|alt="test points on Samsun SV-6213 with mechanical mechanism removed]]
 
 Test points are typically wires with a hole underneath on the left side of the mechanism.
 
