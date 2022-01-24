@@ -26,6 +26,10 @@ CVBS/S-Video Outputs:
 
 08. Test Point TP3021 S-Video Pin-3 & TPCOUT Pin-4 (Back of VCR)
 
+# Panasonic AG5700
+
+01. TP3301 ENV Test point on top of main pcb (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
+02. todo: hi-fi 
 
 # SANYO VHR-VT221A / NZ (Made by Orion?)
 
@@ -53,6 +57,9 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 06. W022 GND - Grounding
 
+## Notes
+For the PAL side at least, some of these seem a bit prone to bad power supply capacitors causing issues turning on (or in some cases image disturbance on normal playback)
+
 # Sony late 90s/early 2000s
 ![](assets\vhs\Sony_Vcr_Test_Point.jpg)
 SLV SE60 test points
@@ -68,3 +75,5 @@ Test points on connector with shielding around it behind head drum (CN262)
 Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
 01. GND
 02. HF ADJ - Audio FM (Needs test)
+## Notes
+For PAL models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
