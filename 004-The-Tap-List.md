@@ -2,7 +2,7 @@
 
 This list is a work in progress based on service manuals and direct experience.
 
-Look for RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE to find your VCR tap points.
+Look for RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE, PB to find your VCR tap points.
 
 # Panasonic NV-HS950B:
 
@@ -39,7 +39,7 @@ CVBS/S-Video Outputs:
 
 
 # Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
-[[images/vhs/samsung_SV623F_mech_out.JPG|alt="test points on Samsun SV-6213 with mechanical mechanism removed]]
+[[assets/images/vhs/samsung_SV623F_mech_out.JPG|alt="test points on Samsun SV-6213 with mechanical mechanism removed]]
 
 Test points are typically wires with a hole underneath on the left side of the mechanism.
 
@@ -62,7 +62,7 @@ For the PAL side at least, some of these seem a bit prone to bad power supply ca
 
 # Sony late 90s/early 2000s
 
-[[images/vhs/Sony_Vcr_Test_Point.jpg|SLV SE60 test points]]
+[[assets/images/vhs/Sony_Vcr_Test_Point.jpg|SLV SE60 test points]]
 
 Test points on connector with shielding around it behind head drum (CN262)
 
@@ -75,5 +75,6 @@ Test points on connector with shielding around it behind head drum (CN262)
 Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
 01. GND
 02. HF ADJ - Audio FM (Needs test)
+
 ## Notes
 For PAL models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
