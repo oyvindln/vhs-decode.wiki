@@ -1,6 +1,8 @@
-# VHS Audio
+# Processing Recomendations?
 
-# Types of Audio on VHS
+The [EBU R128 Standard](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization) or −23 LUFS normalisation is recommended as its widly used in brodcast/online production.
+
+## Types of Audio on VHS
 
 FM HIFI Stereo (1 Signal)
 
@@ -10,7 +12,7 @@ LTC Time Code (CH2) (1 Signal) (Broadcast Decks)
 
 Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
-# Types of Audio on S-VHS
+## Types of Audio on S-VHS
 
 All of the above but mostly HIFI Stereo.
 
@@ -18,7 +20,7 @@ All of the above but mostly HIFI Stereo.
 
 Sadly VHS Decode does not have integrated audio decoding/conversion integrated but there is solutions:
 
- 1. https://github.com/VideoMem/Superheterodyne-decoding-tools GNU Radio Script based HIFI decode tool.
+ 1. [VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) GNU Radio Script based HIFI decoding tool.
 
  2. Using decent low self noise 24/32bit 48-192khz audio interface/recorders on the demodulated baseband output on the back of the VCR.
 
@@ -29,7 +31,3 @@ As this idea has been tried sadly to no avail causing issues so the only option 
 # ADAT Audio Tapes?
 
 Currently there is no R&D into this segment players are still around at 100-300USD on the market Ebay etc in 2022 as this is more a niche segment but a valuable one no less this is written here as a reminder someone feel free to expand on this.
-
-# Processing Recomendations?
-
-The EBU R 128 standard or −23 LUFS normalisation is recommended as its widly used in brodcast/online production.
