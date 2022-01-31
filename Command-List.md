@@ -1,4 +1,4 @@
-# VHS Decode Command List
+## VHS Decode Command List
 
 `--debug`	Enables Verbose Mode Better Logging Information
 
@@ -10,7 +10,7 @@
 
 `-tf`	Sets tape format ''VHS''  ''SVHS'' ''UMATIC''	Selects tape format default is VHS
 
-### Time & Location Control
+## Time & Location Control
 
 `-s`  Jumps ahead to any given frame in the capture.
 
@@ -20,7 +20,7 @@
 
 `-t` Defines the number of processing threads to use during demodulation.
 
-### Time Base Correction Control
+## Time Base Correction Control
 
 `-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness
 
@@ -46,7 +46,13 @@
 
 `-sclip` 	Enables Sync Clipping
 
-### Advanced Frequency Controls
+`-nodd`	Disable diff demod
+
+`-nld`	Non Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
+
+`-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per  thread so -t 32 would give you 32 GUI windows etc
+
+## Advanced Frequency Controls
 
 `-cafc`	Chroma Automatic Frquency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
@@ -58,7 +64,7 @@
 
 `--notch_q`	define Q factor	Intended primarily for reducing noise from interference however the decoder already compensates based on tape type though!
 
-### TV Colour System Setting
+## TV Colour System Setting
 
 `-n` = NTSC Fully Supported.
 
@@ -68,7 +74,7 @@
 
 `--NTSCJ` = NTSC-J Fully Supported.
 
-### CXADC Sample Rates (Stock)
+## CXADC Sample Rates (Stock)
 
 `--cxadc`    28.6 MHz/8-bit  (8fsc) 	Stock Crystal Native 8xFsc 8bit Unassined Sampling Mode
 
@@ -78,24 +84,16 @@
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
-## Basic Information
-
-`-nodd`	Disable diff demod
-
-`-nld`	Non Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
-
-`-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per  thread so -t 32 would give you 32 GUI windows etc
-
 # Chroma Decoding Command List
 
-`-i` --input Name of the input, without
+`-i`  Sets Name of the input, without
 
 `-v`  Sets videosystem Either pal or ntsc.
 
 `-a`  Sets Optional Audiotrack to mux with video
 
-`-s` Specify the start frame number
+`-s`  Specify the start frame number
 
-`-l` Specify the length in frames
+`-l`  Specify the length in frames
 
-`-f` Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC
+`-f`  Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC
