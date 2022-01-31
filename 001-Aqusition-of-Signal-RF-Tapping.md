@@ -31,7 +31,9 @@ These are all valid points for tap testing and creating amplified or non amplifi
 
 # Types of Cable and Connectors And Length!
 
-The only set standard here is 50Ohm, but RG174/RG316/RG58/LMR-400 is cheap per meter and effective and broadly obtainable in bulk or via off-shelf cables so that's the reference this wiki will be using.
+The only set standard here is 50Ohm cable and connectors.
+
+So for cable the general recommendation is RG174/RG175/RG316/RG58 witch is cheap per meter small enough to be routed internally broadly obtainable in bulk or via off-shelf cables so that's the reference this wiki will be using.
 
 Full-BNC is the best for fixed backports with a locking and reliable connector used in everything from 60's communications gear to current day cine cameras.
 
@@ -39,9 +41,9 @@ Micro-BNC or DIN 1.0/2.3 Is the smallest locking knock safe connector seen on po
 
 SMA is a flat external sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units.
 
-SMB is the lesser-known but its a tighter than TS-9 style non-locking connector
+SMB is the lesser-known but its a tighter than TS-9 style non-locking connector.
 
-# Amplfication
+# Amplification
 
 While there are few benefits for maintaining signal level for weak output VCR's most  benefit is for extended cabling and using 6db set to off and digital gain set to 0 on the CX cards for cleaner RF captures & VCRs with a low signal output from a test point.
 
@@ -49,6 +51,10 @@ Listed below are chips that are available for off-shelf part use and premade boa
 
 1. Analog Devices Dual Channel OPA AD605 (In-testing)
 
-2. Analog Devices Linear Technology LT1252 Low-Cost Video Amplifier (built for applicaiton)
+2. Analog Devices Linear Technology LT1252 Low-Cost Video Amplifier (built for application)
 
 3. Texas Instruments OPA657 (Confirmed on LD players)
+
+4. Texas Instruments OPA690 (Used by the DomesDayDuplicator)
+
+5. Analogue Devices AD8285 An tested amplifier that could be used for future solutions
