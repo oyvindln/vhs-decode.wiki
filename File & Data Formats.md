@@ -45,9 +45,9 @@ It corrects the time base.
 
 The TBC file is created by the RF decoder directly after signal de-modulation.
 
-Decoding takes the 2 channels chrominance and luminance (C & Y) and creates seprate TBC files for each respectivly this allows for very clinical post ajustments and the abbility to remove croma entirely if unstable and or sorce is black and white for example.
+Decoding takes the 2 channels chrominance and luminance (C & Y) and creates separate TBC files for each respectively this allows for very clinical post adjustment's and the ability to remove Croma entirely if unstable and or source is black and white for example.
 
-In in simple terms its 16bit video in a headerless format
+In in simple terms its 16bit video in a headerless format.
 
 The format is a stream of 16-bit unsigned values; each value representing a single grey-scale value.
 
@@ -59,17 +59,17 @@ The 16-bit greyscale values used by the output format are scaled representations
 
 This file then can be used to output an video directly or an .rgb for ease of FFMPEG scripting.
 
-# Gen Coroma Scripts & Chroma-Decoder
+# Gen Croma Scripts & Chroma-Decoder
 
-The gen croma .sh scripts do sevral things, dropout conpensation, combine croma/luma TBC's to create a full colour video stream there is also dropout compensation in this step but can be done seprately in the ld-tools segment allowing for metadata extration and more.
+The gen Croma .sh scripts do several things, dropout compensation, combine Croma & Luma TBC's to create a full colour video stream there is also dropout compensation in this step but can be done separately in the ld-tools segment allowing for metadata extraction and more.
 
-To encode a black and white lumaniance only video use the chroma decoder
+To encode a black and white luminance only video use the chroma decoder
 
 ld-chroma-decoder InputMediaName.tbc.tbc -p y4m OutputName.mov
 
 This gives you an uncompressed YUY 4:2:2 video file.
 
-The NTSC and PAL chroma-decoders 3D/2D (a.k.a. comb filters) accept .tbc files and produces a raw RGB bit-stream with 16 bits per color value.
+The NTSC and PAL chroma-decoders 3D/2D (a.k.a. comb filters) accept .tbc files and produces a raw RGB bit-stream with 16 bits per colour value.
 
 So you get a RGB 16-16-16 48-bits per pixel in .rgb
 
