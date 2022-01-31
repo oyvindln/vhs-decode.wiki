@@ -1,87 +1,101 @@
 # VHS Decode Command List
 
--f 	Frequency Adjust in intergers of hz, mhz, ghz or 8fsc/4fsc etc	Manual setting of capture file input frequency of the RF capture
+`--debug`	Enables Verbose Mode Better Logging Information
 
--t	Threads	Sets Number of CPU threads deafult is 1, there is no limit but decode only levrages around 6 threads (upto 2fps)
+## Data Input & Processing Speed
 
--l 	Set decode length by number of frames
+`-f` 	Frequency Adjust in intergers of hz, mhz, ghz or 8fsc/4fsc etc	Manual setting of capture file input frequency of the RF capture
 
--s	Jump to x frame sets starting frame in file
+`-t`	Threads	Sets Number of CPU threads deafult is 1, there is no limit but decode will only levrage  8 threads upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single core & cache speed biased)
 
---start_fileloc	Jump to x sample	Jumps ahead to any given sample in the capture
+`-tf`	Sets tape format ''VHS''  ''SVHS'' ''UMATIC''	Selects tape format default is VHS
 
---noDOD	Disables Drop Out Detection Defualt is on
+### Time & Location Control
 
---noAGC	Disables ACG	Disables the Automatic Gain Control image brightness/gamma levels use if fluctuating
+`-s`  Jumps ahead to any given frame in the capture.
 
--ct	Enables Chroma Trap	Intended to reduce chroma interference on the main luma signal
+`--start_fileloc` Jumps ahead to any given *sample* in the capture.
 
--sl	Sharpness Level	0-100 Value sets the level of visual sharpness
+`-l` Limits decode length to *n* frames.
 
--nocomb	Disables Croma Combing	Disable's internal chroma comb filter
+`-t` Defines the number of processing threads to use during demodulation.
 
--noclamp	Disable blanking DC offset clamping/compensation
+### Time Base Correction Control
 
--p 	Region set PAL	Fully Supported.
+`-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness
 
--n  	Region set NTSC	Fully Supported.
+`-drh`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of video frame
 
--pm	Region set PAL-M	Experimental.
+`-L`	Multiply top/bottom IRE in json by 1 +/- this value	Black/White video level ajust used to avoid clipping on RGB conversion in chroma decode
 
---NTSCJ	Region set NTSC-J	Fully Supported.
+`--noDOD`	Disables Drop Out Detection Defualt is on
 
---cxadc	28.6 MHz/8-bit 	Stock Crystal Native 8xFsc 8bit Unassined Sampling Mode
+`--noAGC`	Disables ACG	Disables the Automatic Gain Control image brightness/gamma levels use if fluctuating
 
---cxadc3	35.8 MHz/8-bit	Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
+`-ct`	Enables Chroma Trap	Intended to reduce chroma interference on the main luma signal
 
---10cxadc	14.3 MHz/16-bit 	Stock Crystal 1.25x  8xFsc 8bit Unassined Sampling Mode
+`-nocomb`	Disables Croma Combing	Disable's internal chroma comb filter
 
---10cxadc3	17.9 MHz/16-bit	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
+`-noclamp`	Disable blanking DC offset clamping/compensation
 
--nodd	Disable diff demod	?
+`--dod_h`	Dropout detection hysteresis	The RF level needs to go above the dropout threshold multiplied by this for a dropout to end
 
--U	Decode u-matic Tape	Enables Umatic tape decoding
+`--dod_t_abs`	RF Dropout level threshold absolute value	Note that RF levels vary greatly between tapes and recording setups
 
--tf	Sets tape format ''VHS''  ''SVHS'' ''UMATIC''	Selects tape format default is VHS
+`-D`	RF Dropout level fraction	Threshold for dropouts as percentage of average (in decimal)
 
--nld	Non Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
+`-sclip` 	Enables Sync Clipping
 
--cafc	Chroma Automatic Frquency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
+### Advanced Frequency Controls
 
--T	If set to 0 or 1, force use of video track phase.	?
+`-cafc`	Chroma Automatic Frquency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
--L	Multiply top/bottom IRE in json by 1 +/- this value	Black/Video Level Ajust used to avoid clipping on RGB conversion in chroma decode
+`-T`	If set to 0 or 1, force use of video track phase.	?
 
---dod_h	Dropout detection hysteresis	The RF level needs to go above the dropout threshold multiplied by this for a dropout to end
+`--high_boost`	Multiplier for boost to high RF frequencies	Uses default if not specified. Subject to change
 
---dod_t_abs	RF Dropout level threshold absolute value	Note that RF levels vary greatly between tapes and recording setups
+`--notch` define the center frequency	Optional built-in notch "bandpass" filter
 
--D	RF Dropout level fraction 	Threshold for dropouts as percentage of average (in decimal)
+`--notch_q`	define Q factor	Intended primarily for reducing noise from interference however the decoder already compensates based on tape type though!
 
---high_boost	Multiplier for boost to high RF frequencies	Uses default if not specified. Subject to change
+### TV Colour System Setting
 
---notch	define the center frequency	Optional built-in notch (bandpass) filter.
---notch_q	define Q factor	^ Intended primarily for reducing noise from interference decoder already compensates based on tape type though!
+`-n` = NTSC Fully Supported.
 
---debug	Enables Verbose Debugging 	Better Logging Information
+`-p` = PAL Fully Supported.
 
--sclip 	Sets logger verbosity level to debug	Better Logging Information
+`-pm` = PAL-M Experimental.
 
--drh	Horizontal Sync Check	Corrects warping in the horizontal lines and corrects the line start position of video frame
+`--NTSCJ` = NTSC-J Fully Supported.
 
--dp demodblock	Displays Raw Demodulated Video & Frequency Spectrum Debugging video directly makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
+### CXADC Sample Rates (Stock)
 
+`--cxadc`    28.6 MHz/8-bit  (8fsc) 	Stock Crystal Native 8xFsc 8bit Unassined Sampling Mode
 
-# Chroma Decoding Command list
+`--cxadc3`   35.8 MHz/8-bit  (10fsc)	Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
 
--i, --input          Name of the input, without extension. (mandatory)
+`--10cxadc`  14.3 MHz/16-bit (4fsc)	Stock Crystal 1.25x  8xFsc 8bit Unassined Sampling Mode
 
--v, --videosystem    Either pal or ntsc. Default is pal
+`--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
--a, --audio          Optional Audiotrack to mux with generated video
+## Basic Information
 
--s, --start          Specify the start frame number
+`-nodd`	Disable diff demod
 
--l, --length         Specify the length (number of frames to process)
+`-nld`	Non Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
 
--f, --full           Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC
+`-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per  thread so -t 32 would give you 32 GUI windows etc
+
+# Chroma Decoding Command List
+
+`-i` --input Name of the input, without
+
+`-v`  Sets videosystem Either pal or ntsc.
+
+`-a`  Sets Optional Audiotrack to mux with video
+
+`-s` Specify the start frame number
+
+`-l` Specify the length in frames
+
+`-f` Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC
