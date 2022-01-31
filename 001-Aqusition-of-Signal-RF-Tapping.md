@@ -2,17 +2,17 @@
 
 The types of RF tapping to understand what your capturing you need to understand there are several locations to tap a VCR for video, audio, control & potentially timecode off the audio channels [[The Tap List|004-The-Tap-List]] has all relevant data on the physical points located on current VCR's
 
-The Signal Range of any usable information across all formats of VHS is approx 250khz-8mhz.
+The Signal Range of any usable information across all formats of VHS is approx. 250khz-8mhz.
 
 Name of signals for tapping RF C and RF Y also called ''ENV'' on test points are candidates with RF C being the current go-to default tap as it has full signal in most cases but more in-depth testing on a per-VCR basis is needed.
 
-Signal Chain - Head Drum Heads - Board - Ribbion Cable - Board with Control IC Chip - Internal Signal Tracking - RF Outputs - Pushdown or Ribbion - Mainboard or Processing Boards - Demodualtors - TBC & DNR systems - Playback
+Signal Chain - Head Drum Heads - Board - Ribbon Cable - Board with Control IC Chip - Internal Signal Tracking - RF Outputs - Pushdown or Ribbon - Mainboard or Processing Boards - Demodulators - TBC & DNR systems - Playback
 
-We are tapping the signal tracked and pre-amplifed RF signal
+We are tapping the signal tracked and pre-amplified RF signal
 
 1. Post Control/Head Amplifier
 
-As higher-end units normally have their control and amplification unit on a user removable board of note the Panasonic K-Deck (FS-200/NV-HS1000/NV-HS950/950B etc) allowing you to either run cables directly from said amp before it sends to the rest of the system with some amplification boards are easyer to acesess allowing for an direct amplified SMA/SMB soldered male ports on the amp its self allowing for a very clean and self-contained setup.
+As higher-end units normally have their control and amplification unit on a user removable board of note the Panasonic K-Deck (FS-200/NV-HS1000/NV-HS950/950B etc) allowing you to either run cables directly from said amp before it sends to the rest of the system with some amplification boards are easier to access allowing for an direct amplified SMA/SMB soldered male ports on the amp its self allowing for a very clean and self-contained setup.
 
 2. Mainboard & Processing Boards
 
@@ -23,7 +23,7 @@ While audio test points are always findable on the main PCB and demodulator boar
 This method will require either a modified control board or an external amplifier as its the True Raw untouched unamplified signal and is only intended for testing and development easier to do later generation VCRs that expose the solder points with topside control boards allowing for ease of direct solder tap to a 50Ohm SMB or DIN 1.0/2.3 connectors to be run off of said points to amplifiers for capture.
 
 # Tap Point Names
-RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE, PB is also one.
+**RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE, PB** is also one.
 
 Pro Decks: Some have external RF output for duplication use these ports need further testing.
 
@@ -35,13 +35,13 @@ The only set standard here is 50Ohm cable and connectors.
 
 So for cable the general recommendation is RG174/RG175/RG316/RG58 witch is cheap per meter small enough to be routed internally broadly obtainable in bulk or via off-shelf cables so that's the reference this wiki will be using.
 
-Full-BNC is the best for fixed backports with a locking and reliable connector used in everything from 60's communications gear to current day cine cameras.
+**Full-BNC** is the best for fixed backports with a locking and reliable connector used in everything from 60's communications gear to current day cine cameras.
 
-Micro-BNC or DIN 1.0/2.3 Is the smallest locking knock safe connector seen on portable equipment. (Reference Part Number: 45K201-400L5)
+**Micro-BNC** or DIN 1.0/2.3 Is the smallest locking knock safe connector seen on portable equipment. (Reference Part Number: 45K201-400L5)
 
-SMA is a flat external sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units.
+**SMA** is a flat external sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units.
 
-SMB is the lesser-known but its a tighter than TS-9 style non-locking connector.
+**SMB** is the lesser-known but its a tighter than TS-9 style non-locking connector.
 
 # Amplification
 
