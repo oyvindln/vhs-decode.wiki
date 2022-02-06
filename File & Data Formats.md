@@ -10,19 +10,19 @@ DDD   16-bit Signed
 
 # Context of Extension Formats
 
-.lds  - DDD   10-bit Packed or 16-bit Signed
+.lds      - DDD   10-bit Packed or 16-bit Signed
 
 .u8/.r8   - CXADC 08-bit Unsigned
 
 .u16.r16  - CXADC 16-bit Unsigned
 
-.ldf  - FLAC Compressed 16bit
+.ldf      - FLAC Compressed 16bit
 
-.vhs  - FLAC Compressed VHS    8-bit or 16-bit
+.vhs      - FLAC Compressed VHS    8-bit or 16-bit
 
-.svhs - FLAC Compressed S-VHS  8-bit or 16-bit
+.svhs     - FLAC Compressed S-VHS  8-bit or 16-bit
 
-.cvbs - FLAC Compressed Composite Capture
+.cvbs     - FLAC Compressed Composite Capture
 
 .flac/.wav/.raw can also be used but would need file name context.
 
@@ -40,16 +40,16 @@ filename.tbc.log        - Timecode Indexed Command & Action Log
 
 # The TBC Format
 
-TBC = Time Base Corrector - it retimes the signal to make the lines more accurately the same length (as on most cheap VCRs the lines otherwise vary in length across the picture)
-It corrects the time base.
+TBC = Time Base Corrector
+A TBC retimes the signal to make the video lines more accurately the same length correction the time base as such this fixes wobbly or skuied images as observed on lower end VCRs the lines vary in length across the picture however in a stable tape workflow a TBC acts as a buffer and confroms signal output to a broadcast equipment accetable one.
 
-The TBC file is created by the RF decoder directly after signal de-modulation.
+The TBC file is created by the RF decoder directly after the signal de-modulation.
 
-Decoding takes the 2 channels chrominance and luminance (C & Y) and creates separate TBC files for each respectively this allows for very clinical post adjustment's and the ability to remove Croma entirely if unstable and or source is black and white for example.
+Decoding takes the 2 channels chrominance and luminance (C & Y) and creates separate TBC files for each respectively this allows for very clinical post adjustment's and the ability to remove Croma entirely if unstable and or source is black and white media for example.
 
-In in simple terms its 16bit video in a headerless format.
+The format is a stream of 16-bit unsigned values; each value representing a single grey-scale value a headerless data file.
 
-The format is a stream of 16-bit unsigned values; each value representing a single grey-scale value.
+So you end with a "full-frame" digital video file of the video signal.
 
 PAL output is 1135x625 16-bit values.
 
@@ -57,11 +57,9 @@ NTSC output is 910x525 16-bit values.
 
 The 16-bit greyscale values used by the output format are scaled representations of the standard 8-bit digital component values i.e. an 8-bit right shift of the value will provide the standard 8-bit digital component intensity values.
 
-This file then can be used to output an video directly or an .rgb for ease of FFMPEG scripting.
-
 # Gen Croma Scripts & Chroma-Decoder
 
-The gen Croma .sh scripts do several things, dropout compensation, combine Croma & Luma TBC's to create a full colour video stream there is also dropout compensation in this step but can be done separately in the ld-tools segment allowing for metadata extraction and more.
+The gen Croma .sh scripts do several things, dropout compensation, combine Croma & Luma TBC's to create a full colour video stream there is also dropout compensation in this step but can be done separately in the ld-tools segment allowing for multi-stage metadata extraction or even stacking to compensate for normal opration dropouts.
 
 To encode a black and white luminance only video use the chroma decoder
 
