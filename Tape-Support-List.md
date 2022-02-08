@@ -29,6 +29,10 @@ Testing has been unstable
 
 ## BetaMax
 In-development
+(Should be suported by 2023*)
+
+## BetaCam
+In-development
 
 ## PXL-2000
 There is aleady an decoder and Youtube Documentaiton on this.

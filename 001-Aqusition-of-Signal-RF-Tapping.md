@@ -57,4 +57,4 @@ Listed below are chips that are available for off-shelf part use and premade boa
 
 4. Texas Instruments OPA690 (Used by the DomesDayDuplicator)
 
-5. Analogue Devices AD8285 An tested amplifier that could be used for future solutions
+5. Analogue Devices AD8367 An tested amplifier that could be used for future solutions
