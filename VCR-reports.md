@@ -14,11 +14,14 @@
 
 * Nokia VCR3715, Luxor VCR4704 (Sanyo) - oyvindln, captured ok with scope probe + ddd from pb fm on head amp, though the decks had some power supply issues so can't fully test.
 
-* Panasonic NV-SD200 - oyvindln, captured ok with scope probe + ddd from pb fm on main board, but got some slight interference (Probably due to me connecting to ground to far away, should presumably be fine otherwise). 
+* Panasonic NV-SD200 - oyvindln, captured ok with scope probe + ddd from pb fm on main board, but got some slight interference (Probably due to me connecting to ground to far away, should presumably be fine otherwise).
 
 * Panasonic AG5700 - oyvindln, captured ok with scope probe + ddd from env TP on top board, at back on hinge side (Gives RF C out from head amp + 0.1 uf cap)
 
-* Panasonic NV-HS950B - harrypm, Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021
+* Panasonic NV-HS950B - harrypm, Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021.
+
+Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assemably were cracked apon reviewing inital photos this started before unit was modifyed, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints.
+
 
 * Panasonic NV-HD630 - zcooger, cxadc card, ?
 
