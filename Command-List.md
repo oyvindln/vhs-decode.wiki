@@ -4,11 +4,11 @@
 
 ## Data Input & Processing Speed
 
-`-f` 	Frequency Adjust in intergers of hz, mhz, ghz or 8fsc/4fsc etc	Manual setting of capture file input frequency of the RF capture
+`-f` 	Frequency Adjust in intergers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc Manual setting of capture file input frequency of the RF capture, recomended to stick to Mhz or CXADC commands id DomesDayDuplicator is used this can be ignored with a stock unit.
 
-`-t`	Threads	Sets Number of CPU threads deafult is 1, there is no limit but decode will only levrage  8 threads upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single core & cache speed biased)
+`-t`	Threads	Sets Number of CPU threads deafult is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single core & cache speed biased)
 
-`-tf`	Sets tape format ''VHS''  ''SVHS'' ''UMATIC''	Selects tape format default is VHS
+`-tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC''	Selects tape format default is VHS
 
 ## Time & Location Control
 
@@ -24,13 +24,13 @@
 
 `-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness
 
-`-drh`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of video frame
+`-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of video frame, this option Disables use of right side of hsync for lineloc detection (old behaviour)
 
 `-L`	Multiply top/bottom IRE in json by 1 +/- this value	Black/White video level ajust used to avoid clipping on RGB conversion in chroma decode
 
 `--noDOD`	Disables Drop Out Detection Defualt is on
 
-`--noAGC`	Disables ACG	Disables the Automatic Gain Control image brightness/gamma levels use if fluctuating
+`--noAGC`	Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
 `-ct`	Enables Chroma Trap	Intended to reduce chroma interference on the main luma signal
 
@@ -52,7 +52,13 @@
 
 `-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per  thread so -t 32 would give you 32 GUI windows etc
 
+`-dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
+    + plot_options
+    + ".",
+
 ## Advanced Frequency Controls
+
+`--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
 
 `-cafc`	Chroma Automatic Frquency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
@@ -86,6 +92,8 @@
 
 # Chroma Decoding Command List
 
+**Example:** `gen_chroma_vid_pal.sh input.tbc -f output.mov`
+
 `-i`  Sets Name of the input, without
 
 `-v`  Sets videosystem Either pal or ntsc.
@@ -96,4 +104,4 @@
 
 `-l`  Specify the length in frames
 
-`-f`  Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC
+`-f`  Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC (Currently **Experimental**)
