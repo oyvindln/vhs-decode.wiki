@@ -16,7 +16,7 @@ DDD   16-bit Signed
 
 .u16.r16  - CXADC 16-bit Unsigned
 
-.ldf      - FLAC Compressed 16bit
+.ldf      - FLAC Compressed 16-bit
 
 .vhs      - FLAC Compressed VHS    8-bit or 16-bit
 
@@ -30,13 +30,13 @@ The decoder accepts RF capture input in flac compressed, 10-bit packed 8bit raw 
 
 # TBC Data Output Formats
 
-filename.tbc.tbc        - Luminance Data
+filename.tbc        - Luminance Image Data
 
-filename.tbc_chroma.tbc - Chrominance Data
+filename_chroma.tbc - Chrominance Image Data
 
-filename.tbc.tbc.json   - Frame Descriptor Table File
+filename.tbc.json   - Frame Descriptor Table (Resolution/Dropouts/SNR/Frames/VBI Timecode)
 
-filename.tbc.log        - Timecode Indexed Command & Action Log
+filename.log        - Timecode Indexed Action/Output Log
 
 # The TBC Format
 
