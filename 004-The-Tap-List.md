@@ -8,17 +8,21 @@ Look for RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE, PB to fi
 
 Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that 01/02 might need further amplification if the cable run is over 30cm etc.
 
+Head Amplifier Board solder connector joints should be checked & reflowed with flux and 99% alcohol scrubbed.
+
 01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working)
 
 02. Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
 
-03. Test Point TL3001 RF C (Labelled: VIDEO ENVE)
+03. Test Point TL3001 RF C (VIDEO ENVE)
+
+04. Test Point TP2001 RF Head Switching (H.SW)
 
 04. Test Point TL30007 RF Y
 
 05. Test Point TL30008 RF Y+C
 
-06. Test Point TW4S02 HIFI Audio Tap
+06. Test Point TW4S02 HIFI Audio Tap (Left Side)
 
 CVBS/S-Video Outputs:
 
@@ -29,6 +33,7 @@ CVBS/S-Video Outputs:
 # Panasonic AG5700
 
 01. TP3301 ENV Test point on top of main pcb (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
+
 02. todo: hi-fi
 
 # SANYO VHR-VT221A / NZ (Made by Orion?)
@@ -49,7 +54,7 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 02. TP302 A-Out Audio RF
 
-03. TP303 V-Out Compsite Video
+03. TP303 V-Out Composite Video
 
 04. TP602 HD SW - Head Switching Signal
 
@@ -75,6 +80,18 @@ Test points on connector with shielding around it behind head drum (CN262)
 Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
 01. GND
 02. HF ADJ - Audio FM (Needs test)
+
+# Samsung SV-DVD (1E) line (DVD/VHS Combo Decks)
+
+They have a dedicated header of test points called TP01
+
+01. V. Out - Composite Video
+02. A. Out - HIFI RF
+03. V. ENV - Video RF
+04. H' D SW - Head Switching Signals
+05. CTL - Control Signals
+06. GND - Ground Pin
+
 
 ## Notes
 For PAL models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
