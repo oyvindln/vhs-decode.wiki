@@ -1,6 +1,6 @@
 # Processing Recommendations?
 
-The [[assets/Documents/EBU R128 v4 (2020).pdf|EBU R128 Standard]] or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFMPEG](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization)
+The [[https://github.com/oyvindln/vhs-decode/wiki/Documents|EBU R128 Standard]] or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFMPEG](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization)
 
 ## Types of Audio on VHS
 
