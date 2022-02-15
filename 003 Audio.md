@@ -1,6 +1,6 @@
-# Processing Recomendations?
+# Processing Recommendations?
 
-The [EBU R128 Standard](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization) or −23 LUFS normalisation is recommended as its widly used in brodcast/online production.
+The [[assets/images/vhs/assets/Documents/EBU R128 v4 (2020).pdf|EBU R128 Standard]] or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFMPEG](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization)
 
 ## Types of Audio on VHS
 
@@ -26,7 +26,7 @@ Sadly VHS Decode does not have integrated audio decoding/conversion integrated b
 
 # Mixed Signal Capture?
 
-As this idea has been tried sadly to no avail causing issues so the only option with currently avalible hardware is septate capture.
+As this idea has been tried sadly to no avail causing issues so the only option with currently available hardware is septate capture.
 
 # ADAT Audio Tapes?
 
