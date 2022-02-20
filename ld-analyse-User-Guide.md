@@ -4,7 +4,7 @@ ld-analyse is a graphical application designed to assist with the analysis of La
 
 # Note! No colour on VHS-decode on current version.
 
-As Lumnance & Chrominance are separated i.e digital S-Video as it were LD-Analyse was ment for digital composite, so files need to be converted currently, you can do this in Debian/Ubuntu or Debian/Ubuntu under WSL2.
+As Lumnance & Chrominance are separated into seprate .tbc files i.e digital S-Video as it were LD-Analyse was ment for digital composite single .tbc files, so VHS-Decode files need to be converted currently, you can do this in Debian/Ubuntu or Debian/Ubuntu under WSL2.
 
 PAL:
 
@@ -16,7 +16,7 @@ NTSC:
 
 Then just copy the original ‘’tapename.tbc.json’’ file to match the new file.  
 
-This is a very janky and not quality perserving method but its better then nothing for allowing full colour analysis.
+This is a very janky and **not quality perserving** method but its better then nothing for allowing full colour analysis.
 
 # Opening a time-base corrected video file (.tbc)
 
