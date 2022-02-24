@@ -63,9 +63,15 @@ The gen Croma .sh scripts do several things, dropout compensation, combine Croma
 
 To encode a black and white luminance only video use the chroma decoder
 
-ld-chroma-decoder InputMediaName.tbc.tbc -p y4m OutputName.mov
+./ld-chroma-decoder tapename.tbc -p y4m OutputName.mov
 
 This gives you an uncompressed YUY 4:2:2 video file.
+
+./gen_chroma_vid.sh tapename.tbc -f OutputName.mov
+
+Experimental full 1135x625 PAL 910x525 NTSC output currently has issues with frame order and its a few pixels off this will be improved in the future.
+
+This gives you an Losslessly Compressed YUY 4:2:2 FFV1 file in .mkv containers.
 
 The NTSC and PAL chroma-decoders 3D/2D (a.k.a. comb filters) accept .tbc files and produces a raw RGB bit-stream with 16 bits per colour value.
 
