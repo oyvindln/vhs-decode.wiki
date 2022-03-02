@@ -7,7 +7,7 @@ However for now I don't know how to link it properly so here is the link list :)
 
 ### EBU Audio Normalisation Guidelines "R128"
 
-Respectively it just means use -11 Db or LUFS normalization realistically.
+Respectively it just means using -11 Db or LUFS normalization.
 
 [EBU R128 V4 2020](https://tech.ebu.ch/docs/r/r128v4_0.pdf)
 
