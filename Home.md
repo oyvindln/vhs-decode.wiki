@@ -2,12 +2,12 @@
 
 # Summary
 
-This is the VHS-Decode Wiki maintained primarily by harrypm (harry@opcomedia.com),
-Inside this wiki and its pages, you will find technical guidance and notations for modifying VCR's, capturing of RF, and processing it into video.
+This is the VHS-Decode Wiki maintained primarily by [harrypm](https://github.com/harrypm) (harry@opcomedia.com),
+Inside this wiki and its pages, you will find technical guidance and notations for modifying VCR's, capturing original modulated RF signals off of tapes, and processing them into video.
 
 ## Concept of VHS-Decode
 
-This solution offers an affordable way to create an 1:1 copy of the analog signal on tape mediums allwing full "after the fact" brodcast level processing & manipulation with intergrated full frame Time Base Correction
+This solution offers an affordable way to create a 1:1 copy of the analogue signal on tape mediums allowing full "after the fact" broadcast level processing & manipulation with integrated full-frame Time Base Correction
 
 [LaserDisk](https://github.com/happycube/ld-decode) and [CD Decode](https://github.com/happycube/cd-decode) are also a thing!
 
@@ -23,9 +23,9 @@ RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correctio
 
 ## Current State & Future
 
-This project currently relys on the integrated control & signal tracking chip that tracks the signal correctly for demodulation to do that step via software.
+This project currently relies on the integrated control & signal tracking chip that tracks the signal correctly for demodulation to do that step via software.
 
-In the future It would be ideal to capture all head drum signals with a custum amp/capture board for now however you can capture the 2 extra signals "Video Tracking Envelope" and "Head Switching Signal" for R&D and future use.
+In the future It would be ideal to capture all head drum signals with a custom amp/capture board for now however you can capture the 2 extra signals "Video Tracking Envelope" and "Head Switching Signal" for R&D and future use.
 
 ## Index
 
