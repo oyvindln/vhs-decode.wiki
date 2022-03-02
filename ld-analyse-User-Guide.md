@@ -2,9 +2,11 @@
 
 ld-analyse is a graphical application designed to assist with the analysis of LaserDisc images decoded by ld-decode.  The primary file-type is .tbc (time-base corrected) video files containing the raw NTSC or PAL fields.  The application also presents video metadata (supplied by JSON files) that provide additional details about the .tbc file.
 
-# Note! No colour on VHS-decode on current version.
+# Note! No colour on VHS-decode on the current version.
 
-As Lumnance & Chrominance are separated into seprate .tbc files i.e digital S-Video as it were LD-Analyse was ment for digital composite single .tbc files, so VHS-Decode files need to be converted currently, you can do this in Debian/Ubuntu or Debian/Ubuntu under WSL2.
+As Luminance & Chrominance are separated into separate .tbc files i.e digital S-Video as it were however LD-Analyse was meant for single .tbc file composite signals, so VHS-Decode files need to be converted currently, you can do this in Debian/Ubuntu or Debian/Ubuntu under WSL2 on windows 10/11 installs.
+
+### Note! This is a very janky and not a quality preserving method but it's better than nothing for allowing full-colour analysis & demonstration.
 
 PAL:
 
@@ -15,8 +17,6 @@ NTSC:
     sox -m -r 14318181 -b 16 -c 1 -e unsigned -t raw olncolorbars.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars_chroma.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw soxtest.tbc gain 5.75
 
 Then just copy the original ‘’tapename.tbc.json’’ file to match the new file.  
-
-This is a very janky and **not quality perserving** method but its better then nothing for allowing full colour analysis.
 
 # Opening a time-base corrected video file (.tbc)
 
