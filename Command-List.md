@@ -4,9 +4,9 @@
 
 ## Data Input & Processing Speed
 
-`-f` 	Frequency Adjust in intergers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc Manual setting of capture file input frequency of the RF capture, recomended to stick to Mhz or CXADC commands id DomesDayDuplicator is used this can be ignored with a stock unit.
+`-f` 	Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc Manual setting of capture file input frequency of the RF capture, recommended sticking to Mhz or CXADC commands, with the DomesDayDuplicator this can be ignored in stock use 16bit 40mhz is the default decoder setting. 
 
-`-t`	Threads	Sets Number of CPU threads deafult is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single core & cache speed biased)
+`-t`	Threads	Sets Number of CPU threads default is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single-core & cache speed biased)
 
 `-tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC''	Selects tape format default is VHS
 
@@ -24,11 +24,11 @@
 
 `-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness
 
-`-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of video frame, this option Disables use of right side of hsync for lineloc detection (old behaviour)
+`-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
-`-L`	Multiply top/bottom IRE in json by 1 +/- this value	Black/White video level ajust used to avoid clipping on RGB conversion in chroma decode
+`-L`	Multiply top/bottom IRE in JSON by 1 +/- this value	Black/White video level adjust used to avoid clipping on RGB conversion in chroma decode
 
-`--noDOD`	Disables Drop Out Detection Defualt is on
+`--noDOD`	Disables Drop Out Detection Default is on
 
 `--noAGC`	Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
@@ -42,13 +42,13 @@
 
 `--dod_t_abs`	RF Dropout level threshold absolute value	Note that RF levels vary greatly between tapes and recording setups
 
-`-D`	RF Dropout level fraction	Threshold for dropouts as percentage of average (in decimal)
+`-D`	RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
 
 `-sclip` 	Enables Sync Clipping
 
 `-nodd`	Disable diff demod
 
-`-nld`	Non Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
+`-nld`	Non-Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
 
 `-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per  thread so -t 32 would give you 32 GUI windows etc
 
@@ -60,13 +60,13 @@
 
 `--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
 
-`-cafc`	Chroma Automatic Frquency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
+`-cafc`	Chroma Automatic Frequency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
 `-T`	If set to 0 or 1, force use of video track phase.	?
 
 `--high_boost`	Multiplier for boost to high RF frequencies	Uses default if not specified. Subject to change
 
-`--notch` define the center frequency	Optional built-in notch "bandpass" filter
+`--notch` define the centre frequency	Optional built-in notch "bandpass" filter
 
 `--notch_q`	define Q factor	Intended primarily for reducing noise from interference however the decoder already compensates based on tape type though!
 
@@ -90,13 +90,13 @@
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
-# Chroma Decoding Command List
+# Chroma Decoding Command-List
 
 **Example:** `gen_chroma_vid_pal.sh input.tbc -f output.mov`
 
 `-i`  Sets Name of the input, without
 
-`-v`  Sets videosystem Either pal or ntsc.
+`-v`  Sets video system Either PAL or NTSC.
 
 `-a`  Sets Optional Audiotrack to mux with video
 
