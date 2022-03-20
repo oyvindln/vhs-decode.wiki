@@ -4,7 +4,7 @@
 
 * JVC HR-J658 - oyvindln, signal too low for cxadc, doable with ddd, but not sure if the signal was strong enough for good chroma decoding (need to re-test with ddd, may have used probe in 10x mode
 
-* Philips VR900, Hitachi VT-MX730EVPS, VT-MX905EVPS (newer Philips turbo drive decks, not actually Hitachi!)- oyvindln, didn't test, but found that these and related don't have a easily accesible rf test point when servicing (these are made by philips not hitachi I think)
+* Philips VR900, Hitachi VT-MX730EVPS, VT-MX905EVPS (newer Philips turbo drive decks, not actually Hitachi!)- oyvindln, didn't test, but found that these and related don't have an easily accessible rf test point when servicing (these are made by Philips not Hitachi I think)
 
 * Panasonic NV-F77 - oyvindln, captured fine with scope probe + ddd from both rf c and rf y outputs (not sure which is best), cxadc not tested.
 
@@ -20,14 +20,14 @@
 
 * Panasonic NV-HS950B - harrypm, Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021.
 
-Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assemably were cracked apon reviewing inital photos this started before unit was modifyed, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints.
+Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assembly were cracked upon reviewing initial photos this started before the unit was modified, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints also Pin 11 tapping with the DDD did not work.
 
 
 * Panasonic NV-HD630 - zcooger, cxadc card, ?
 
 # NTSC
 
-More information needed.
+More information is needed.
 
 # Of Interest - harrypm
 
