@@ -10,7 +10,7 @@ Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that 01/02
 
 Head Amplifier Board solder connector joints should be checked & reflowed with flux and 99% alcohol scrubbed.
 
-01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working)
+01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working) (Pin 11 does not work)
 
 02. Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
 
