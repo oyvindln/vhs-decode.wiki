@@ -23,7 +23,6 @@ Absolute gain range programmable
 
 One channel has FBK shorted to OUT (-14 to +34) gain range, and the other channel has FBK open (0 to 48db) range, controlled by R5 and R6.
 
-
 ## OPA690 - Used by the DomesDayDuplicator
 https://www.aliexpress.com/item/33008732817.html
 
