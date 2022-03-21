@@ -4,7 +4,7 @@
 
 ## Data Input & Processing Speed
 
-`-f` 	Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc Manual setting of capture file input frequency of the RF capture, recommended sticking to Mhz or CXADC commands, with the DomesDayDuplicator this can be ignored in stock use 16bit 40mhz is the default decoder setting. 
+`-f` 	Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc Manual setting of capture file input frequency of the RF capture, recommended sticking to Mhz or CXADC commands, with the DomesDayDuplicator this can be ignored in stock use 16bit 40mhz is the default decoder setting.
 
 `-t`	Threads	Sets Number of CPU threads default is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single-core & cache speed biased)
 
@@ -26,11 +26,15 @@
 
 `-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
+`--level_detect_divisor` **Experimental** Changes vsync serration code only use every nth sample when determining sync/blank levels. (May lower processing time)
+
 `-L`	Multiply top/bottom IRE in JSON by 1 +/- this value	Black/White video level adjust used to avoid clipping on RGB conversion in chroma decode
 
 `--noDOD`	Disables Drop Out Detection Default is on
 
-`--noAGC`	Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
+`--noAGC`	(deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
+
+`--AGC` Enables Automatic Gain Control
 
 `-ct`	Enables Chroma Trap	Intended to reduce chroma interference on the main luma signal
 
