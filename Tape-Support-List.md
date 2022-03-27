@@ -15,6 +15,8 @@ NTSCJ **Supported**
 
 PAL-M **Experimental**
 
+Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvindln/vhs-decode/blob/695d7d7afff524883c71c5d3ebedd0765fab6de8/tools/ruxpin-decode/readme.pdf)
+
 ## S-VHS
 PAL   **Supported**
 
