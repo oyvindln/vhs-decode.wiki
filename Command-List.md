@@ -26,6 +26,8 @@
 
 `-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
+`-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
+
 `--level_detect_divisor` **Experimental** Changes vsync serration code only use every nth sample when determining sync/blank levels. (May lower processing time)
 
 `-L`	Multiply top/bottom IRE in JSON by 1 +/- this value	Black/White video level adjust used to avoid clipping on RGB conversion in chroma decode
@@ -53,8 +55,6 @@
 `-nodd`	Disable diff demod
 
 `-nld`	Non-Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
-
-`-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per  thread so -t 32 would give you 32 GUI windows etc
 
 `-dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
     + plot_options
@@ -109,3 +109,21 @@
 `-l`  Specify the length in frames
 
 `-f`  Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC (Currently **Experimental**)
+
+# Chroma Decoder Extended
+
+Parmiter List
+
+from ld-chroma-decoder -h:
+
+  `--ffll`,
+  `--first_active_field_line <number>` The first visible line of a field. Range 1-259 for NTSC (default: 20), 2-308 for PAL (default: 22)
+
+  `--lfll`,
+  `--last_active_field_line <number>`   The last visible line of a field. Range 1-259 for NTSC (default:259), 2-308 for PAL (default: 308)
+
+  `--ffrl`,
+  `--first_active_frame_line <number>` The first visible line of a frame. Range 1-525 for NTSC (default: 40), 1-620 for PAL (default: 44)
+
+  `--lfrl`,
+  `--last_active_frame_line <number>` The last visible line of a frame. Range 1-525 for NTSC (default:525), 1-620 for PAL (default: 620)
