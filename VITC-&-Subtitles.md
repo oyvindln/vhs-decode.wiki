@@ -1,4 +1,4 @@
-## VITC - Virtical Interval Time Code
+## VITC - Vertical Interval Time Code
 
 What is **V**ertical **I**nterval **T**ime**C**ode (VITC)
 
@@ -15,26 +15,26 @@ Example of a VITC Readout in HH.MM.SS.FF
      lavfi.readvitc.found=1
      lavfi.readvitc.tc_str=01:03:03:00
 
-At the top of the visable image there is dots and dashes these respresent bits of data that can embed timecode data for absolute position of media on a tape.
+At the top of the visible image there are dots and dashes these represent bits of data that can embed timecode data for the absolute position of media on a tape.
 
-Note: Blackmagic/AJA/Magewell A/D units (ADV-7850) have VITC processing check your refrance captures if using industry standard equipment over SDI you will most likely have SMPTE TC.
+Note: Blackmagic/AJA/Magewell A/D units (ADV-7850) have VITC processing check your reference captures if using industry-standard equipment over SDI you will most likely have SMPTE TC.
 
 ## How do I create VITC?
 
 There is currently [Unai.VITC](https://github.com/unai-d/Unai.VITC)
 
 ## VITC and S-VHS & HI8
-Formats like Hi8 and SVHS when recorded on a higher end device will normally have VITC it looks like this notice the lines at the top above the video frame:
+Formats like Hi8 and SVHS when recorded on a higher-end device will normally have VITC it looks like this notice the lines at the top above the video frame:
 
 ![](assets/images/VITS/CSI-VITC-Example.png)
 
-This is for normal 720x608 archive feeds ware the top VBI data is exposed or full-frame archives
+This is for normal 720x608 archive feeds where the top VBI data is exposed or full-frame archives
 
-To export VITC to readable file:
+To export your TBC to VITC readable media:
 
 `ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 input.tbc`
 
-Exports VITC Timcode to a text file:
+Extracts and exports VITC Timecode to a text file:
 
 Simply replace **datainput.mkv** and **vitc.txt** names acordingly
 
@@ -46,11 +46,11 @@ VITS & Teletext/Closed Captioning
 
 Closed Captioning EIA-608
 
-There is CC or **C**losed **C**aptions in most TV broadcast recordings and some VHS releasess
+There is CC or **C**losed **C**aptions in most TV broadcast recordings and some VHS releases
 
 https://github.com/amiaopensource/sccyou
 
-sccyou is a bash script that allows easy genaration of standard .srt files
+sccyou is a bash script that allows easy generation of standard .srt files
 
 ## PAL Teletext
 
