@@ -23,8 +23,12 @@ Note: Blackmagic/AJA/Magewell A/D units (ADV-7850) have VITC processing check yo
 
 There is currently [Unai.VITC](https://github.com/unai-d/Unai.VITC)
 
-## VITC and S-VHS & HI8
-Formats like Hi8 and SVHS when recorded on a higher-end device will normally have VITC it looks like this notice the lines at the top above the video frame:
+## Video 8 and Hi8
+They use Sony's RCTC (Rewritable Consumer Timecode)
+
+## SMPTE VITC and S-VHS 
+
+Formats like S-VHS, Betacam, 1" Type C all use VITC when recorded on a higher-end device will normally have SMPTE VITC it looks like this notice the lines at the top above the video frame:
 
 ![](assets/images/VITS/CSI-VITC-Example.png)
 
@@ -63,3 +67,6 @@ https://github.com/ali1234/vhs-teletext
 Raspberry Pi based CC generator (Uses Composite, can be used on TRRS 3.5mm jack current pi's or older pi's)
 
 https://github.com/ali1234/raspi-teletext
+
+## SMTPE LTC
+Linear Time Code Normally Stored in audio to be expanded on but this is mostly universally viable as long as audio tracks are not damaged.
