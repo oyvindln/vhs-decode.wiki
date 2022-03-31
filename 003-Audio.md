@@ -8,7 +8,7 @@ FM HIFI Stereo (1 Signal)
 
 Linear Stereo/Mono (CH1) (1 Signal)
 
-LTC Time Code (CH2) (1 Signal) (Broadcast Decks)
+Linear Time Code (CH2) (1 Signal) (Broadcast Decks) (SMPTE 12M LTC)
 
 Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
@@ -16,13 +16,15 @@ Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
 All of the above but mostly HIFI Stereo.
 
-# How to capture VHS audio
+# How to capture & process VHS audio
 
-Sadly VHS Decode does not have integrated audio decoding/conversion integrated but there is solutions:
+Capture as you would for video however 10 MSPS is more than enough compared to 17.9-20msps recommended for video.
 
- 1. [VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) GNU Radio Script based HIFI decoding tool.
+Sadly VHS Decode does not have integrated audio decoding/conversion integrated but there are solutions:
 
- 2. Using decent low self noise 24/32bit 48-192khz audio interface/recorders on the demodulated baseband output on the back of the VCR.
+ 1. [VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) GNU Radio script-based HIFI decoding tool.
+
+ 2. Using decent low self-noise 24/32bit 48-192khz audio interface/recorders on the demodulated baseband output on the back of the VCR.
 
 # Mixed Signal Capture?
 
@@ -30,4 +32,4 @@ As this idea has been tried sadly to no avail causing issues so the only option 
 
 # ADAT Audio Tapes?
 
-Currently there is no R&D into this segment players are still around at 100-300USD on the market Ebay etc in 2022 as this is more a niche segment but a valuable one no less this is written here as a reminder someone feel free to expand on this.
+Currently, there is no R&D in this segment players are still around at 100-300USD on the market on eBay etc in 2022 as this is more a niche segment but a valuable one no less, this is written here as a reminder to anyone feel free to expand on this.
