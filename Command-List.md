@@ -8,7 +8,7 @@
 
 `-t`	Threads	Sets Number of CPU threads default is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single-core & cache speed biased)
 
-`-tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC''	Selects tape format default is VHS
+`-tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' Selects tape format default is VHS
 
 ## Time & Location Control
 
@@ -115,6 +115,8 @@
 Parmiter List
 
 from ld-chroma-decoder -h:
+
+  `ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area.
 
   `--ffll`,
   `--first_active_field_line <number>` The first visible line of a field. Range 1-259 for NTSC (default: 20), 2-308 for PAL (default: 22)
