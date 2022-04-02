@@ -26,7 +26,7 @@ There is currently [Unai.VITC](https://github.com/unai-d/Unai.VITC)
 ## Video 8 and Hi8
 They use Sony's RCTC (Rewritable Consumer Timecode)
 
-## SMPTE VITC and S-VHS 
+## SMPTE VITC and S-VHS
 
 Formats like S-VHS, Betacam, 1" Type C all use VITC when recorded on a higher-end device will normally have SMPTE VITC it looks like this notice the lines at the top above the video frame:
 
@@ -68,5 +68,10 @@ Raspberry Pi based CC generator (Uses Composite, can be used on TRRS 3.5mm jack 
 
 https://github.com/ali1234/raspi-teletext
 
-## SMTPE LTC
-Linear Time Code Normally Stored in audio to be expanded on but this is mostly universally viable as long as audio tracks are not damaged.
+## SMTPE **L**inear **T**ime**c**ode
+
+ltcsmpte Can handle genaration and decoding of said timecdoe.
+
+https://x42.github.io/libltc/
+https://github.com/x42/ltc-tools
+https://github.com/x42/libltc
