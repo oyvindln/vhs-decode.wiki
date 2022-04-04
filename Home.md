@@ -23,7 +23,7 @@ RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correctio
 
 ## Current State & Future
 
-This project currently relies on the integrated control & signal tracking chip that tracks the signal correctly for demodulation to do that step via software.
+This project currently relies on the integrated control & signal tracking chip that tracks the signal correctly for demodulation, however for well-tracked tapes, VHS-Decode's Time Base Corrector far surpasses prosumer level VCR decks such as an AG-1980P/NV-HS950.
 
 In the future It would be ideal to capture all head drum signals with a custom amp/capture board for now however you can capture the 2 extra signals "Video Tracking Envelope" and "Head Switching Signal" for R&D and future use.
 
