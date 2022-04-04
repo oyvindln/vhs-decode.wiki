@@ -33,7 +33,7 @@ In the future It would be ideal to capture all head drum signals with a custom a
 
 [[The VCR Tap List|https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List]]
 
-[[Command List]https://github.com/oyvindln/vhs-decode/wiki/Command-list]
+[[Command List]https://github.com/oyvindln/vhs-decode/wiki/Command-List]
 
 [[Technical VHS Specs and Digital Traslations|VHS Specifications]]
 
