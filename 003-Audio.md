@@ -1,6 +1,6 @@
 # Processing Recommendations?
 
-The [[EBU R128 Standard|https://github.com/oyvindln/vhs-decode/wiki/Documents]] or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFMPEG](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization)
+The [EBU R128 Standard](https://github.com/oyvindln/vhs-decode/wiki/Documents) or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFMPEG](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization)
 
 ## Types of Audio on VHS
 
@@ -8,7 +8,7 @@ FM HIFI Stereo (1 Signal)
 
 Linear Stereo/Mono (CH1) (1 Signal)
 
-Linear Time Code (CH2) (1 Signal) (Broadcast Decks) (SMPTE 12M LTC)
+[Linear Time Code](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles) (CH2) (1 Signal) (Broadcast Decks) (SMPTE 12M LTC)
 
 Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 

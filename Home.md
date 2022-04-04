@@ -7,7 +7,7 @@ Inside this wiki and its pages, you will find technical guidance and notations f
 
 ## Concept of VHS-Decode
 
-This solution offers an affordable way to create a 1:1 copy of the analogue signal on tape mediums allowing full "after the fact" broadcast level processing & manipulation with integrated full-frame Time Base Correction
+This solution currently offers an affordable way to create a 1:1 copy of the tracked analogue signal on tape mediums allowing full "after the fact" broadcast level processing & manipulation with integrated full-frame Time Base Correction
 
 [LaserDisk](https://github.com/happycube/ld-decode) and [CD Decode](https://github.com/happycube/cd-decode) are also a thing!
 
@@ -15,7 +15,7 @@ This solution offers an affordable way to create a 1:1 copy of the analogue sign
 
 ## The Hardware Chain
 
-VCR/VTR Device -> RAW Frequency Modulated Signal -> RF Tap to 50Ohm BNC Fixed -> 50Ohm Cable From VCR/VTR -> RF Capture Hardware -> 10-bit ADC -> 8-bit, 16-bit, 10-bit, Samples -> RF Data File
+VCR/VTR Device -> RAW Frequency Modulated Signal -> RF Tap to 50Ohm BNC Fixed -> 50Ohm Cable From VCR/VTR -> RF Capture Hardware -> 10-bit ADC -> 8-bit, 16-bit, 10-bit, Samples -> RF Data File -> Software Chain.
 
 ## The Software Chain
 
@@ -31,14 +31,22 @@ In the future It would be ideal to capture all head drum signals with a custom a
 
 [[VCR reports|VCR Reports]]
 
-[[000 Technical VHS Specs and Digital Traslations|VHS Specifications]]
+[[The VCR Tap List|https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List]]
 
-[[001 Acquisition of Signal RF Tapping|https://github.com/oyvindln/vhs-decode/wiki/001-Aqusition-of-Signal-RF-Tapping]]
+[[Command List]https://github.com/oyvindln/vhs-decode/wiki/Command-list]
 
-[[002 Software Processing|Software Guide]]
+[[Technical VHS Specs and Digital Traslations|VHS Specifications]]
 
-[[003 Audio|https://github.com/oyvindln/vhs-decode/wiki/003-Audio]]
+[[Acquisition of Signal RF Tapping|https://github.com/oyvindln/vhs-decode/wiki/001-Aqusition-of-Signal-RF-Tapping]]
 
-[[004 The Tap List|https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List]]
+[[Software Processing|Software Guide]]
+
+[[Audio|https://github.com/oyvindln/vhs-decode/wiki/003-Audio]]
+
+[[Timecode & Subtitles|https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles]]
 
 [[Tape Support List|https://github.com/oyvindln/vhs-decode/wiki/Tape-Support-List]]
+
+### R&D Section
+
+[[RF Amplification|https://github.com/oyvindln/vhs-decode/wiki/Amplificaiton-R&D]]
