@@ -26,7 +26,7 @@
 
 `-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
-`-dp demodblock`	Displays Raw Demodulated Video & Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
+`-dp demodblock`	Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
 `--level_detect_divisor` **Experimental** (May lower processing time)
 Currently 1-6 value, 1 every sample, 2 every outher sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels.
