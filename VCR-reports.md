@@ -18,9 +18,9 @@
 
 * Panasonic AG5700 - oyvindln, captured ok with scope probe + ddd from env TP on top board, at back on hinge side (Gives RF C out from head amp + 0.1 uf cap)
 
-* Panasonic NV-HS950B - harrypm, Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021.
+* Panasonic NV-HS950 - harrypm, Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021.
 
-Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assembly were cracked upon reviewing initial photos this started before the unit was modified, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints also Pin 11 tapping with the DDD did not work.
+(Panasonic NV-HS950 Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assembly were cracked upon reviewing initial photos this started before the unit was modified, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints also Pin 11 tapping with the DDD did not work, TBC ENV (TL3001) needs a cap tested with 100uf cap SVHS minimum needs a cap or signal loss occurs)
 
 
 * Panasonic NV-HD630 - zcooger, cxadc card, ?
