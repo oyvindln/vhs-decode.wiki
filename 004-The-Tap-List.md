@@ -8,7 +8,7 @@ Look for RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE, PB to fi
 
 Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that 01/02 might need further amplification if the cable run is over 30cm etc.
 
-Head Amplifier Board solder connector joints should be checked & reflowed with flux and 99% alcohol scrubbed.
+NOTE! Head amplifier board connector solder joints should be checked & reflowed with flux and 99% alcohol scrubbed if cracked!
 
 ![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.04.03-16.17.39-2_Inked.jpg)
 
@@ -18,7 +18,9 @@ Head Amplifier Board solder connector joints should be checked & reflowed with f
 
 ![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
 
-03. Test Point TL3001 RF C (VIDEO ENVE) (Requires 100uf Cap with DomesDayDuplicator)
+Requires 100uf Cap for SVHS RF captures.
+
+03. Test Point TL3001 RF C (VIDEO ENVE)
 
 04. Test Point TP2001 RF Head Switching (H.SW)
 
