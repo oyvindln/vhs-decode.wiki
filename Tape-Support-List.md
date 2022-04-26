@@ -34,15 +34,11 @@ NTSC **Supported**
 
 ## Video8
 
-**Experimental**
-
-Testing required, Samples Required.
+**In development**, Testing required
 
 ## HI8
 
-**Experimental**
-
-More testing required, Samples Required.
+**In development**, Testing required
 
 ## BetaMax
 
