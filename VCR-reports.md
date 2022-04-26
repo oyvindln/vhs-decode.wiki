@@ -24,7 +24,7 @@
 
 * Panasonic NV-HD630 - zcooger, cxadc card, ?
 
-* Bush VCR925NSIL - Harrypm DdD 1x Probe No issues, Test points to 50Ohm RG316 to BNC Bulkhead, Test Points are easy to access and plenty of space for 3 Bulkheads next to A/V connections but requires a 100nf capacitor for stable RF capture. 
+* Bush VCR925NSIL - Harrypm DdD 1x Probe No issues, Test points to 50Ohm RG316 to BNC Bulkhead, Test Points are easy to access and plenty of space for 3 Bulkheads next to A/V connections but required a 100uf electrolitic capacitor for stable RF capture.
 
 # NTSC
 
