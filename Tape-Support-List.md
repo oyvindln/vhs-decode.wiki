@@ -15,7 +15,7 @@ NTSCJ **Supported**
 
 PAL-M **Experimental**
 
-Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvindln/vhs-decode/blob/695d7d7afff524883c71c5d3ebedd0765fab6de8/tools/ruxpin-decode/readme.pdf) [Lost Media Link](https://www.lostmediawiki.com/The_New_World_of_Teddy_Ruxpin_(partially_lost_animatronic_voiceovers_for_VHS_and_TV_content;_1998))
+Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvindln/vhs-decode/blob/695d7d7afff524883c71c5d3ebedd0765fab6de8/tools/ruxpin-decode/readme.pdf) / [Lost Media Link](https://www.lostmediawiki.com/The_New_World_of_Teddy_Ruxpin_(partially_lost_animatronic_voiceovers_for_VHS_and_TV_content;_1998))
 
 ## S-VHS
 PAL   **Supported**
@@ -34,17 +34,15 @@ NTSC **Supported**
 
 ## Video8
 
-**In development**, Testing required
+**In development**, Testing & More Samples required
 
 ## HI8
 
-**In development**, Testing required
+**In development**, Testing & More Samples required
 
 ## BetaMax
 
-**In-development**
-
-(Should be supported by 2023*)
+**In development**, Testing & More Samples required
 
 ## BetaCam
 
