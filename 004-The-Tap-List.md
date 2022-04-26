@@ -10,11 +10,15 @@ Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that 01/02
 
 Head Amplifier Board solder connector joints should be checked & reflowed with flux and 99% alcohol scrubbed.
 
+![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.04.03-16.17.39-2_Inked.jpg)
+
 01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working) (Pin 11 does not work)
 
 02. Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
 
-03. Test Point TL3001 RF C (VIDEO ENVE)
+![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
+
+03. Test Point TL3001 RF C (VIDEO ENVE) (Requires 100uf Cap with DomesDayDuplicator)
 
 04. Test Point TP2001 RF Head Switching (H.SW)
 
