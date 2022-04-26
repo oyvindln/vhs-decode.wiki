@@ -44,7 +44,10 @@ CVBS/S-Video Outputs:
 
 
 # Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
-[[assets/images/vhs/samsung_SV623F_mech_out.JPG|alt="test points on Samsun SV-6213 with mechanical mechanism removed]]
+
+![](assets/images/vhs/samsung_SV623F_mech_out.JPG)
+
+Test points on Samsun SV-6213 with mechanical mechanism removed
 
 Test points are typically wires with a hole underneath on the left side of the mechanism.
 
@@ -67,7 +70,7 @@ For the PAL side at least, some of these seem a bit prone to bad power supply ca
 
 # Sony late 90s/early 2000s
 
-[[assets/images/vhs/Sony_Vcr_Test_Point.jpg|SLV SE60 test points]]
+![](assets/images/vhs/Sony_Vcr_Test_Point.jpg|SLV SE60 test points)
 
 Test points on connector with shielding around it behind head drum (CN262)
 
@@ -91,6 +94,19 @@ They have a dedicated header of test points called TP01
 04. H' D SW - Head Switching Signals
 05. CTL - Control Signals
 06. GND - Ground Pin
+
+# Bush VCR925NSIL
+
+
+Test Point's are Left hand side bar style next to TV pack.
+
+![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
+
+01. HIFI - HIFI RF
+02. H.SW - Head Switching Signals
+03. V. ENV - Video RF
+04. Service (Unknown Need to Check Service Manual)
+
 
 
 ## Notes
