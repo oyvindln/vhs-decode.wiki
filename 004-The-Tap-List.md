@@ -97,7 +97,6 @@ They have a dedicated header of test points called TP01
 
 # Bush VCR925NSIL
 
-
 Test Point's are Left hand side bar style next to TV pack.
 
 ![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
@@ -107,7 +106,11 @@ Test Point's are Left hand side bar style next to TV pack.
 03. V. ENV - Video RF
 04. Service (Unknown Need to Check Service Manual)
 
+![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
 
+Deck With mechnical and Fused IEC14 & BNC Bulkhead Mods
+
+![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
 
 ## Notes
 For PAL models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
