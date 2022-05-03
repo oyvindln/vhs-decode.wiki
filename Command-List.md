@@ -30,7 +30,7 @@
 
 `-dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
-`--level_detect_divisor` **Experimental** (May lower processing time)
+`--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
 Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels.
 
 `-L`	Multiply top/bottom IRE in JSON by 1 +/- this value	Black/White video level adjust used to avoid clipping on RGB conversion in chroma decode
