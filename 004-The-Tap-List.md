@@ -2,7 +2,7 @@
 
 This list is a work in progress based on service manuals and direct experience.
 
-Look for RF Y, RF C, RF Y+C, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE, PB to find your VCR tap points.
+Look for **RF Y, RF C, RF Y+C, PB, V RF, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE** to find your VCR RF tap locations points if your VCR was serviced likely there is pen marker on the board at these locations.
 
 # Panasonic NV-HS950B:
 
@@ -18,9 +18,9 @@ NOTE! Head amplifier board connector solder joints should be checked & reflowed 
 
 ![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
 
-Requires 100uf Cap for SVHS RF captures.
+Requires an capacitor in-line for SVHS RF captures on direct taps.
 
-03. Test Point TL3001 RF C (VIDEO ENVE)
+03. Test Point TL3001 RF C (VIDEO ENVE) Requires 10uf cap.
 
 04. Test Point TP2001 RF Head Switching (H.SW)
 
@@ -109,12 +109,12 @@ Test Point's are Left hand side bar style next to TV pack.
 
 01. HIFI - HIFI RF
 02. H.SW - Head Switching Signals
-03. V. ENV - Video RF
+03. V. ENV - Video RF (Needed an cap used 100uf)
 04. Service (Unknown Need to Check Service Manual)
 
 ![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
 
-Deck With mechnical and Fused IEC14 & BNC Bulkhead Mods
+Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
 ![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
 
