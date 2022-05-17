@@ -16,7 +16,13 @@ Drum With Magnetic Heads -> Connection Board -> Ribbon Cable -> Board with Contr
 
 1. Test Points
 
-**RF Y, RF C, RF Y+C, PB, V RF, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE**
+Video:
+
+**RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE**
+
+HIFI:
+
+**HIFI, A.PB, A-Out, A ENV, HIFI Envolope**
 
 Pro Decks: Some have external RF output for duplication use these ports need further testing.
 

@@ -118,5 +118,10 @@ Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
 ![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
 
+# JVC HR-S9800U
+
+01. A.FM
+02. PB.FM
+
 ## Notes
 For PAL models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
