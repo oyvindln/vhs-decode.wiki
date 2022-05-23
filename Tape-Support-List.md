@@ -46,7 +46,7 @@ NTSC **Supported**
 
 ## BetaCam
 
-In-development
+In development, Testing & More Samples required
 
 ## PXL-2000
 
