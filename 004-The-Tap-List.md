@@ -1,18 +1,18 @@
 # The Complete List of Confirmed VCR RF Tap Points
 
-This list is a work in progress based on service manuals and direct experience.
+This list is a work in progress based on service manuals and direct user experiences.
 
 Look for **RF Y, RF C, RF Y+C, PB, V RF, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE** to find your VCR RF tap locations points if your VCR was serviced likely there is pen marker on the board at these locations.
 
 # Panasonic NV-HS950B:
 
-Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that 01/02 might need further amplification if the cable run is over 30cm etc.
+Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that tap points 01/02 might need further amplification if the cable run is over 30cm etc.
 
-NOTE! Head amplifier board connector solder joints should be checked & reflowed with flux and 99% alcohol scrubbed if cracked!
+**NOTE!** The head amplification board may have cracked solder joints even if serviced shielding should be removed for inspection & properly reflowed with flux and 99% Isopropnal brushing clean the area.
 
 ![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.04.03-16.17.39-2_Inked.jpg)
 
-01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working) (Pin 11 does not work)
+01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working VHS issues with SVHS) (Pin 11 does not work)
 
 02. Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
 
@@ -20,7 +20,7 @@ NOTE! Head amplifier board connector solder joints should be checked & reflowed 
 
 Requires an capacitor in-line for SVHS RF captures on direct taps.
 
-03. Test Point TL3001 RF C (VIDEO ENVE) Requires 10uf cap.
+03. Test Point TL3001 RF C (VIDEO ENVE) Requires 10uf cap. (VHS/SVHS Work)
 
 04. Test Point TP2001 RF Head Switching (H.SW)
 

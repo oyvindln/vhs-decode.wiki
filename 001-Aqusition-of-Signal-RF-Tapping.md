@@ -1,10 +1,10 @@
 # RF-Tap Location Types
 
-Before fully understanding what you need to understand ware, there are several locations to tap a VCR for its raw video, audio, control & potentially timecode off the audio channels [[The Tap List|004-The-Tap-List]] has all relevant data on the physical points located on current VCR's updated as members.
+Before fully understanding what you need to understand ware, there are several locations to tap a VCR for its raw video, audio, control & potentially timecode off the audio channels [[The Tap List|004-The-Tap-List]] has all relevant data on the physical points located on current VCR's updated as members collectivly contribute more information.
 
-We are tapping and capturing the tracked full video signal that's a pre-amplified RF signal.
+We are tapping into and capturing the tracked full video signal that's a pre-amplified RF signal.
 
-The Signal Range of any usable information across all formats of VHS is approx. 250khz-8mhz, this extends into the 9-10mhz range for Beta formats.
+The Signal Range of any usable information across all formats of VHS is approx. 250khz-8mhz, this extends into the 9-10mhz range for Beta tape formats.
 
 Name of signals for tapping is Video Envelope this contains both Y/C Luminance & Chrominance so when looking on a schematic its the RF C line mostly being the current go-to default tap as it has full signal in most cases but more in-depth testing on a per-VCR basis is needed hence test points are your best bet.
 

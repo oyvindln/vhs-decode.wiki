@@ -2,22 +2,6 @@
 
 ld-analyse is a graphical application designed to assist with the analysis of LaserDisc images decoded by ld-decode.  The primary file-type is .tbc (time-base corrected) video files containing the raw NTSC or PAL fields.  The application also presents video metadata (supplied by JSON files) that provide additional details about the .tbc file.
 
-# Note! No colour on VHS-decode on the current version.
-
-As Luminance & Chrominance are separated into separate .tbc files i.e digital S-Video as it were however LD-Analyse was meant for single .tbc file composite signals, so VHS-Decode files need to be converted currently, you can do this in Debian/Ubuntu or Debian/Ubuntu under WSL2 on windows 10/11 installs.
-
-### Note! This is a very janky and not a quality preserving method but it's better than nothing for allowing full-colour analysis & demonstration.
-
-PAL:
-
-    sox -m -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars_chroma.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw soxtest.tbc gain 5.75
-
-NTSC:
-
-    sox -m -r 14318181 -b 16 -c 1 -e unsigned -t raw olncolorbars.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars_chroma.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw soxtest.tbc gain 5.75
-
-Then just copy the original ‘’tapename.tbc.json’’ file to match the new file.  
-
 # Opening a time-base corrected video file (.tbc)
 
 To open a .tbc file for analysis, click on the File menu and select open
@@ -271,3 +255,19 @@ The help menu contains an about option that displays information about the appli
 ## Notes
 
 This is 1:1 with LD-Decode wiki aside from noations on VHS-Decode only use.
+
+**(Legacy Updated as of 2022.05.24 LD-Analyse Supports Seprate Chorma TBC Files Now)**
+
+As Luminance & Chrominance are separated into separate .tbc files i.e digital S-Video as it were however LD-Analyse was meant for single .tbc file composite signals, so VHS-Decode files need to be converted currently, you can do this in Debian/Ubuntu or Debian/Ubuntu under WSL2 on windows 10/11 installs.
+
+### Note! This is a very janky and not a quality preserving method but it's better than nothing for allowing full-colour analysis & demonstration.
+
+PAL:
+
+    sox -m -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars_chroma.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw soxtest.tbc gain 5.75
+
+NTSC:
+
+    sox -m -r 14318181 -b 16 -c 1 -e unsigned -t raw olncolorbars.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars_chroma.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw soxtest.tbc gain 5.75
+
+Then just copy the original ‘’tapename.tbc.json’’ file to match the new file.  
