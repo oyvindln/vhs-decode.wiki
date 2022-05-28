@@ -4,10 +4,10 @@ Frequently Asked Questions & Answers
 
 A: Here's the checklist
 
-00. A Capture Solution
+00. A Capture Solution [CXADC](https://github.com/happycube/cxadc-linux3) or [DomesDayDuplicator](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/edit?usp=sharing)
 01. VCR & Tapes (And its service manual if not visually clear test points)
 02. BNC with 50Ohm Cable (Bulkhead, Pigtails to solder or clamp to signal & ground points)
-03. Storage at least 1GB for every min of expected capture time.s
+03. Storage at least 1-2GB for every min of expected capture time.
 04. Optinally an CRT with underscan or H/V delay (Brodcast PVM or better Trinitrons etc)
 05. Basic Tools, and an modifyed flat head screwdriver tip for tape guide ajustment.
 
@@ -45,15 +45,15 @@ A: Essentially you dont even need a monitor for your VCR, with just a CX card ca
 
 This could be sevral things:
 
-01. Loss of Tracking
+01. **Loss of Tracking**
 
 Solution: Visually adjust tracking and re-capture.
 
-02. Weak RF Signal Output
+02. **Weak RF Signal Output**
 
 Solution: Try increase gain or an 10-100uf 16v electroltic or polymmoer capasitor to the RF tap point.
 
-03. Hard Dropouts
+03. **Hard Dropouts**
 
 Solution: Tape can have magnetic loss, shedding or cloged heads if the latter then cleaning is all you can do alongside stiching captures and or stacking them after the fact.
 
@@ -65,9 +65,9 @@ A: It's pulling too much signal, either add a capacitor 10uf to 100uf 16v in-lin
 
 A: If the signal portion is intact and or correctly recorded, VBI area data is  100% recoverable as decoding outputs the full 1135x625 PAL & 910x525 NTSC frame to work with any standard tools or FFMPEG can handle it (however ld-process-vbi will cover all of this in future updates) [wiki information on this.](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles)
 
-## Q: Why does decode only run at 2-3fps on X86 hardware and 5-7fps on an M1 Max
+## Q: Why does decode only run at 2-3fps on X86 hardware and 5-7fps on an M1 Max?
 
-A: CPU & Cache speed are the main bias in terms of computing to processing speed this means today the more highly integrated systems like Apple's M1 Max, cost a lot but gain a lot but it's worth keeping in mind the software is nowhere near-complete nor extremely optimised.
+A: CPU & Cache speed are the main bias in terms of computing to processing speed this means today the more highly integrated systems like Apple's M1 silicone will currenly be the most effective hardware, but it's worth keeping in mind the software is nowhere near-complete nor extremely optimised.
 
 However, this does not stop you from running multiple decodes and separate points on the RF capture on high core systems for the small extra post handling trade-off.
 
