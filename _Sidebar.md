@@ -1,28 +1,33 @@
 - [Home](Home)
 
 ## Helpful Information
+
 - [Frequently Asked Questions](FAQ)
+- [VCR Reports](VCR-reports)
 
 ## Installation
+
 - [Quick Setup Guide](Quick-Setup-Guide)
+- [Finding RF Locations](RF-Tapping)
 - [Software Installation](https://github.com/oyvindln/vhs-decode#readme)
 - [Domesday Duplicator](Domesday-Duplicator)
 - [CX Cards CXADC](https://github.com/happycube/cxadc-linux3/wiki)
 - [Basic Tools Guide](Harrys-Basic-Tools-Guide-Tape-Decode-Edition)
 
-
 ## Usage
+
 - [Basic Usage](Basic-usage-of-vhs-decode)
 - [Command List](Command-List)
-- [ld-analyse guide](ld-analyse-User-Guide)
-- [ld-decode tools](ld-decode-tools)
-- [ld-decode utilities](ld-decode-utilities)
-- [Working with subtitles](VITC-&-Subtitles)
+- [ld-analyse Guide](ld-analyse-User-Guide)
+- [Audio Processing]()
+- [ld-decode Tools](ld-decode-tools)
+- [ld-decode Utilities](ld-decode-utilities)
+- [Working with Subtitles](VITC-&-Subtitles)
 
 ## Technical
 
 - [Technical Standards Data]()
-- [JSON metadata](JSON-metadata-format)
+- [JSON Metadata](JSON-metadata-format)
 - [File & Data Formats](File-&-Data-Formats)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
 
