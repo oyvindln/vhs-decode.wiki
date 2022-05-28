@@ -4,6 +4,7 @@
 
 - [Frequently Asked Questions](FAQ)
 - [VCR Reports](VCR-reports)
+- [Diagram Breakdown](Diagram-Visuals)
 
 ## Installation
 
