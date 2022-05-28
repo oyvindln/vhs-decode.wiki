@@ -123,5 +123,13 @@ Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 01. A.FM
 02. PB.FM
 
+# Thomson vp-4650
+
+pal/secam/ntscthomson vp-4650
+
+01. PB_YC (PB On Board Lable)
+
+
+
 ## Notes
 For PAL models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.

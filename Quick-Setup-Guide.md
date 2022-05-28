@@ -1,3 +1,64 @@
+## Read the Readme
+
+This may sound all to common but basic full setup of the software side is all on the readme's and related documents it does not take more then an hour to read them all and install them all.
+
+Debien/Mint/Ubuntu all work just fine
+
+# Quick Capture & Process Basics
+
+## DomesDayDuplicator or DdD
+
+GUI is simple for the DdD it tells you how long it runs just make sure its in 10-bit packed mode.
+
+[Linux Application](https://github.com/simoninns/DomesdayDuplicator)
+
+[Windows Application](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/)
+
+## CXADC Requires Linux Install (Stock 28mhz Mode)
+
+Run though the readme and install all everything.
+
+`timeout 10s cat /dev/cxadc0 |pv > output.raw`
+
+Compress Capture Down (replace <capturename> with name of choise)
+
+`flac --best --sample-rate=48000 --sign=unsigned --channels=1 --endian=little --bps=8 % --ogg -f <capturename>.u8 -o <capturename>.vhs`
+
+# Quick WSL2 Use
+
+Stock install location in Windows File Explorer:
+`\\wsl$\Ubuntu-20.04\home\your user name here\vhs-decode`
+
+Move data into directory or capture into directory
+
+Open your WSL2 terminal example Ubuntu 20.04
+
+`cd vhs-decode` (Press Enter)
+
+For DdD Use:
+
+`vhs-decode --debug -t 8 -tf VHS -p --recheck_phase YourTapeName.lds YourTapeName`
+
+Compress the .lds to FLAC with
+
+`ld-compress YourTapeName.lds`
+
+Ouput will be YourTapeName.ldf
+
+For CXADC Use: (Edit based on your capture setup config)
+
+`vhs-decode --debug -t 8 -cxadc -tf VHS -p --recheck_phase YourTapeName6.u8 YourTapeName`
+
+Quickly Export to Video
+
+`gen_chroma_vid.sh YourTapeName`
+
+Resulting output is:
+
+YourTapeName.mkv
+
+# Greater Details
+
 ## Reference Diagrams
 
 Note open image in anouther tab or download it to view full scale incase viewing issues.
@@ -24,11 +85,13 @@ Middle wire is signal and the outer wrapping wire is ground coax is much loved a
 
 On most VCRS you have these points next to each other or by the conventional video outputs if you so wish you only need video but while your there its worth installing a couple more BNC or SMA pigtails to signal points and the common ground point.
 
-Video - Composite
-Video - Video RF
-Audio - Audio RF
-Control - Control Track signals
-Ground - There is normally always a ground point nearby or ground-shield that can be soldered to as a ground.
+Test points normally will be called the following:
+
+`RF Y, RF C, RF Y+C, PB, V RF, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE` - Video RF
+
+`RF-Out, A-RF, HIFI RF` - Audio RF
+
+Dont forget about **Ground** - There is normally always a common ground point nearby or ground-shield that can be soldered to as a ground all RF needs an return path proper grounding matters!
 
 # Storage
 
