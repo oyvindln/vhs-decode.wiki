@@ -105,6 +105,8 @@ These are great mass storage drives, however do not use the included USB caddy a
 
 There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646) community around these drives due to the low cost per gigbyte new 14TB+ units should be server grade drives as some 8TB drives are now lower grade on the WD side
 
+As for soild archvies the M-Disk format at 10-25 GBP/USD per 50/100GB disk is enough for FLAC compressed 45/60/90min (S)VHS-C tapes.
+
 #### Cloud Services That are cost effective per month
 
 [Google Workspace Business Standard](https://workspace.google.com/pricing.html) (*Using Shared Drives Only*) *10USD/m
