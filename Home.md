@@ -7,7 +7,7 @@ Inside this wiki and its pages, you will find technical guidance and notations f
 
 ## Concept of VHS-Decode
 
-This solution currently offers an affordable way to create a 1:1 copy of the tracked analogue signal on tape mediums allowing full "after the fact" broadcast level processing & manipulation with integrated full-frame software based Time Base Correction.
+This solution currently offers an affordable way to create a 1:1 copy of the tracked analogue signal on tape mediums allowing full "after the fact" broadcast level processing & manipulation with integrated full-frame software-based Time Base Correction.
 
 [LaserDisk](https://github.com/happycube/ld-decode) and [CD Decode](https://github.com/happycube/cd-decode) are also a thing!
 
@@ -15,17 +15,21 @@ This solution currently offers an affordable way to create a 1:1 copy of the tra
 
 ## The Hardware Chain
 
-VCR/VTR Device -> RAW Frequency Modulated Signal -> RF Tap to 50Ohm BNC Fixed -> 50Ohm Cable From VCR/VTR -> RF Capture Hardware -> 10-bit ADC -> 8-bit, 16-bit, 10-bit, Samples -> RF Data File -> Software Chain.
+VCR/VTR Device -> RAW Frequency Modulated Signal -> Case Mounted 50Ohm BNC Fixed -> 50Ohm Cable From VCR/VTR -> RF Capture Hardware -> 10-bit ADC -> RF Samples -> RF Data File -> Software Processing.
 
 ## The Software Chain
 
-RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> Dropout Correction -> Metadata Export -> Video Generation -> De-interlacing Yes/No? -> 10-bit 4:2:2 FFV1 100-130mbps digital video file.
+RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> ld-analyse -> Media Inspection.
+
+Final Processing -> Dropout Correction -> Metadata Export -> Video Generation -> De-interlacing Yes/No? -> 10-bit 4:2:2 FFV1 100-130mbps digital video file.
 
 ## Current State & Future
 
-This project currently relies on the integrated control & signal tracking chip's on VCRS that tracks the signal correctly for demodulation, however for well-tracked tapes, VHS-Decode's Time Base Corrector far surpasses prosumer level VCR decks such as an AG-1980P/NV-HS950.
+This project is fully-functional with affordable off shelf hardware and custom open-source solutions. 
 
-In the future It would be ideal to capture all head drum signals with a custom amp/capture board for now however you can capture the 2 extra signals "Video Tracking Envelope" and "Head Switching Signal" for R&D and future use.
+Currently, the only dependence is on the integrated control & signal tracking chips on VCRs that tracks the signal correctly for demodulation, however, for well-tracked tapes, VHS-Decode's Time Base Corrector far surpasses prosumer level VCR decks such as an AG-1980P/NV-HS950.
+
+In the future, It would be ideal to capture all signals from each individual head on a VCR drum with a custom board with modern amplifier ICs providing an even cleaner signal and allowing far greater signal tracking ability.
 
 ## Index
 
