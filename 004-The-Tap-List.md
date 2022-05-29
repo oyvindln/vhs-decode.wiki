@@ -2,7 +2,17 @@
 
 This list is a work in progress based on service manuals and direct user experiences.
 
-Look for **RF Y, RF C, RF Y+C, PB, V RF, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE** to find your VCR RF tap locations points if your VCR was serviced likely there is pen marker on the board at these locations.
+To find your VCR RF tap locations points look for the following test point and signal path names:
+
+Video RF:
+
+**RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE**
+
+HIFI Audio:
+
+**HIFI, A.PB, A-Out, A ENV, HIFI Envolope**
+
+**Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations 
 
 # Panasonic NV-HS950B:
 
