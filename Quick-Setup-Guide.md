@@ -8,13 +8,20 @@ Debien/Mint/Ubuntu all work just fine
 
 ## DomesDayDuplicator or DdD
 
-GUI is simple for the DdD, just make sure you have enough space and it's in 10-bit packed mode and not in test mode.
+Capture GUI is simple for the DdD, just make sure you have enough space and it's in 10-bit packed mode and not in test mode.
+## [Domesday Duplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) (Method 01 - 300-350USD*)
 
 [Linux Application](https://github.com/simoninns/DomesdayDuplicator)
 
-[Windows Application](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/)
+[Windows Application](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/tag/v2.2)
+
+Originally geared towards capturing RF from laserdiscs players, it does however also work perfectly well for digitizing VHS RF data. It consists of a custom analogue to digital board with an amplifier, an off-shelf DE0-NANO FPGA development board, and a Cypress FX3 SuperSpeed Explorer USB 3.0 board.
+
+[More Information](https://www.domesday86.com/?page_id=978) / [How To Aquire?](https://docs.google.com/document/d/1liOpdM6z51AwM5jGLoUak6h9aJ0eY0fQduE5k4TcleU/edit?usp=sharing) / [How to Fabricate & Flash?](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/edit?usp=sharing)
 
 ## [CXADC](https://github.com/happycube/cxadc-linux3) Requires a Linux Install (Stock 28mhz Card, White card recommended)
+
+Links to buy these cards and information about them is directly on the CXADC readme/wiki and updated regularly.
 
 Run through the readme and install all everything.
 
