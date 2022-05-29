@@ -11,6 +11,7 @@
 - [Quick Setup Guide](Quick-Setup-Guide)
 - [WSL2 Setup Guide](WSL2-Setup)
 - [Finding RF Locations](RF-Tapping)
+- [Known RF Locations on VCRs](004-The-Tap-List)
 - [Software Installation](https://github.com/oyvindln/vhs-decode#readme)
 - [Domesday Duplicator](Domesday-Duplicator)
 - [CX Cards CXADC](https://github.com/happycube/cxadc-linux3/wiki)
