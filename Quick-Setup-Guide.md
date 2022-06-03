@@ -1,35 +1,94 @@
 ## Read the Readme
 
-This may sound all to common but basic full setup of the software side is all on the readme's and related documents it does not take more then an hour to read them all and install them all.
+This may sound all too common but the basic full setup of the software side is all on the readme's it does not take more than an hour to read them all and setup the software its fairly copy-paste.
 
-Debien/Mint/Ubuntu all work just fine
+For non-linux users we are now recommending [Linux Mint](https://www.linuxmint.com/download.php) on or with an 500-2TB SSD either SATA or NVME for users fammiller with windows only here is a [simple install guide](https://www.wikihow.com/Install-Linux-Mint) from a usability and documentation perspective is the same as Ubuntu with better stability and its intented as a fluid as possible windows user switch over environment
+
+(If you have an DomesDayDuplicator you don't need to care about Linux past WSL2 or a Virtual Machine and 3-4 commands for the most part)
+
+## Linux/WS2 Basic Oprations Guide
+
+A "directory" is simply a folder in the system.
+
+`cd`  To enter into an directory
+
+`cd ..` To go back an directory
+
+In WSL2 & most linux install use cases open an terminal and paste `cd vhs-decode` is the only non decode software command needed to remmber after setup as this enters into the directory rest is as simple as copy paste edit commands and drag and drop file handling.
 
 # Quick Capture & Process Basics
 
-## DomesDayDuplicator or DdD
+## DomesDayDuplicator "DdD" Setup
 
-GUI is simple for the DdD it tells you how long it runs just make sure its in 10-bit packed mode.
+GUI is simple for the DdD it tells you how long it runs just to make sure it's in 10-bit packed mode.
+
+Capture runtime limit and space/capture time avalible is shown in the GUI application.
 
 [Linux Application](https://github.com/simoninns/DomesdayDuplicator)
 
 [Windows Application](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/)
 
-## CXADC Requires Linux Install (Stock 28mhz Mode)
+[More Information](https://www.domesday86.com/?page_id=978) / [How To Aquire?](https://docs.google.com/document/d/1liOpdM6z51AwM5jGLoUak6h9aJ0eY0fQduE5k4TcleU/edit?usp=sharing) / [How to Fabricate & Flash?](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/edit?usp=sharing)
 
-Run though the readme and install all everything.
+Compressed data output file extension .ldf
+
+Software Control Options:
+
+40 MHz 16-bit Signed Scaled  Output is .raw
+
+40 MHz 10-bit Packed Unsigned
+Output is .lds **(Recommended Mode To Use)**
+
+10 Mhz 10-bit Packed Unsigned (4:1) for CD/HIFI capture Output is .cds
+
+Compress Capture Down (replace <capturename> with name you wish to use with your media capture)
+
+Run `ld-compress <capturename>.lds` in Linux/WSL2 with your .lds file in the vhs-decode directory.
+
+## CXADC (Stock 28mhz Card)
+
+**Note!** Requires a hardware installation of linux on a desktop or laptop with external PCIE abbilitys.
+
+Follow [CXADC](https://github.com/happycube/cxadc-linux3) & the [CXADC Wiki](https://github.com/happycube/cxadc-linux3/wiki) and install driver after physically installing the CX card.
+
+Open terminal inside the CXADC folder, and connect your input.
+
+We recommend [Linux Mint](https://www.linuxmint.com/download.php) on or with an 500-2TB SSD either SATA or NVME for users fammiller with windows only here is a [simple install guide](https://www.wikihow.com/Install-Linux-Mint)
+
+Any standard decent office PC from the last 14 years should be powerful enough to capture, decoding will run on anything.
+
+(Windows driver support will hopefully be implmented after [GUI developmet](https://github.com/tandersn/cx_capture_app) is finished)
+
+Run through the readme and install all everything.
 
 `timeout 10s cat /dev/cxadc0 |pv > output.raw`
 
-Compress Capture Down (replace <capturename> with name of choise)
+Compress Capture Down (replace <capturename> with name you wish to use with your media capture)
 
 `flac --best --sample-rate=48000 --sign=unsigned --channels=1 --endian=little --bps=8 % --ogg -f <capturename>.u8 -o <capturename>.vhs`
+
+`./leveladj` sets the gain level best to start the tape a few seconds in to set the gain then rewind and begin full capture.
+
+In technicality 16-bit unsigned scaled output is recommended over 8-bit as to make the most of the 10-bit ADC chip for initial captures, however for space saving 20msps 8-bit is an treading standard on the CX cards and works just fine in current practice.
+
+17.9 MHz 16-bit - Stock Card
+
+`sudo echo 2 >/sys/module/cxadc/parameters/tenxfsc`
+
+`sudo echo 1 >/sys/module/cxadc/parameters/tenbit`
+
+20 Mhz 8-bit - Stock Card
+
+`sudo echo 20 >/sys/module/cxadc/parameters/tenxfsc`
+
+`sudo echo 0 >/sys/module/cxadc/parameters/tenbit`
 
 # Quick WSL2 Use
 
 Stock install location in Windows File Explorer:
 `\\wsl$\Ubuntu-20.04\home\your user name here\vhs-decode`
 
-Move data into directory or capture into directory
+Move data into directory or capture into the directory
 
 Open your WSL2 terminal example Ubuntu 20.04
 
@@ -57,19 +116,11 @@ Resulting output is:
 
 YourTapeName.mkv
 
-# Greater Details
-
-## Reference Diagrams
-
-Note open image in anouther tab or download it to view full scale incase viewing issues.
-
-![](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/VHS-Decode-Diagram-Set-Basics-2022.05.19.png)
-
 ## Fine Adjustments
 
-With VCR's assuming no major issues you have 2 main controls physical tape guides and digital tracking IC the tracking is normally manipulatable via knob on a pro deck and channel up/down on prosumer deck front's, or via remote if you have the remote, however if its physical guides not aligned you will need to ajust them untill the tape plays within spec.
+With VCR's assuming no major issues you have 2 main controls physical tape guides and digital tracking IC the tracking is normally manipulatable via knob on a pro deck and channel up/down on prosumer deck front's, or via remote if you have the remote, however, if its physical guides not aligned you will need to ajust them untill the tape plays within spec.
 
-An CRT is generally recommended as you can view tapes directly without any need for an time base corrector or digital processing however this is a manual observation method and consumer CRT's that are not manually calibrated, mostly cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and under scan modes are preferable.
+An CRT is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with underscan modes are an recommended minium as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and underscan modes are preferable, but any old later Sony Trinitron for example should work.
 
 ## Reference Captures
 
@@ -77,9 +128,9 @@ An CRT is generally recommended as you can view tapes directly without any need 
 
 Having a conventual capture for reference is very useful to understand the state of a tape and possible errors like tracking, so an one-run capture is better than staring into a CRT/Monitor over and over as well, if you don't have an integrated TBC then you may want to acquire a Panasonic DMR-ES10 or ES15 to act as one on external link passthrough mode (if no remote press eject then external link up/down) you can have a complete setup for around 50USD or less.
 
-When the term ''tap point'' is used think RF output connection, an cable soldered at a test point or signal path point using cable like RG178 or RG316 to an BNC or SMA connector, or simply an BNC hook probe.
+When the term "tap point" is used think signal output connection point, an cable soldered at a test point or signal path point using cable like RG178 or RG316 to an BNC or SMA connector, or simply an BNC hook probe.
 
-Middle wire is signal and the outer wrapping wire is ground coax is much loved as it provides basic RF shielding.
+The **middle wire is signal** and the **outer wrapping wire is ground** coax is much loved as it provides basic RF shielding and is not only cheep but universally avalible world wide.
 
 ## RF Tap points
 
@@ -93,19 +144,19 @@ Test points normally will be called the following:
 
 Dont forget about **Ground** - There is normally always a common ground point nearby or ground-shield that can be soldered to as a ground all RF needs an return path proper grounding matters!
 
-# Storage
+# Storage Solutions!
 
 Allocate 500GB to 2TB of storage 100MB/s Write Speed Safe Minimum.
 
-For affordable local storage
+For affordable local storage:
+
 WD (Western Digital) make EasyStores/Elements lines
+
 Seagate makes Desktop/Backup lines
 
-These are great mass storage drives, however do not use the included USB caddy and you may need simple Molex to sata adapters due to power pinning standards used on the drives, USB is not preferred for mass storage neither is keeping it some ware it can be physically knocked common sense and keeping critical equipment off USB is hand in hand as USB bus data is a shared system ware as sata to sata is direct and unaffected.
+These are great mass storage drives, however do not use the included USB caddy and you may need simple Molex to sata adapter due to power pinning standards used on the drives to use on desktops, USB caddys is not preferred for mass storage neither is keeping it some ware it can be physically knocked common sense and keeping critical equipment off USB is hand in hand as USB bus data is a shared system ware as sata to sata is direct and unaffected, however if using USB dont use the included adapter as that makes the drive crippled in terms of being able to use it in a desktop it after the fact without copying or deleting all the data off.
 
 There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646) community around these drives due to the low cost per gigbyte new 14TB+ units should be server grade drives as some 8TB drives are now lower grade on the WD side
-
-As for soild archvies the M-Disk format at 10-25 GBP/USD per 50/100GB disk is enough for FLAC compressed 45/60/90min (S)VHS-C tapes.
 
 #### Cloud Services That are cost effective per month
 
@@ -115,61 +166,8 @@ As for soild archvies the M-Disk format at 10-25 GBP/USD per 50/100GB disk is en
 
 However for samples & testing's feel free to store them on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing) please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
 
-## CX Card Setup
+# Refrance Diagrams
 
-Follow [CXADC](https://github.com/happycube/cxadc-linux3) & the [CXADC Wiki](https://github.com/happycube/cxadc-linux3/wiki) and install driver after physically installing the CX card.
+Note open image in another tab or download it to view full scale in case of viewing issues.
 
-Open terminal inside the CXADC folder, and connect your input.
-
-`./leveladj` sets the gain level best to start the tape a few seconds in to set the gain then rewind and begin capture.
-
-16-bit unsigned scaled output is recommended over 8-bit as to make the most of the 10-bit ADC chip for initial captures, however for space saving 20msps 8-bit is an treading standard on the CX cards.
-
-The modes you want to use is the following
-
-14.3 MHz 16-bit (4fsc) - Stock Card
-
-`sudo echo 1 >/sys/module/cxadc/parameters/tenxfsc`
-
-`sudo echo 1 >/sys/module/cxadc/parameters/tenbit`
-
-17.9 MHz 16-bit (5fsc) - Stock Card
-
-`sudo echo 2 >/sys/module/cxadc/parameters/tenxfsc`
-
-`sudo echo 1 >/sys/module/cxadc/parameters/tenbit`
-
-20 Mhz 16bit - Modified 40Mhz Crystal Card
-
-`sudo echo 0 >/sys/module/cxadc/parameters/tenxfsc`
-
-`sudo echo 1 >/sys/module/cxadc/parameters/tenbit`
-
-Optional but **not optimal** due to risk of dropped samples with fast enough hardware on the fly flac compressed captures are possible with the following commands, edit rates as required.
-
-16-bit Mode
-
-    sudo sox -r 14318 -b 16 -c 1 -e unsigned -t raw /dev/cxadc0 -t raw - | flac --fast -16 --sample-rate=14318 --sign=unsigned --channels=1 --endian=little --bps=16 --blocksize=65535 --lax -f - -o .flac
-
-8-bit Mode
-
-    sudo sox -r 28636 -b 8 -c 1 -e unsigned -t raw /dev/cxadc0 -t raw - | flac --fast -16 --sample-rate=28636 --sign=unsigned --channels=1 --endian=little --bps=8 --blocksize=65535 --lax -f - -o .flac
-
-
-## DomesDayDuplicator or DdD Setup
-
-Allocate appropriate storage space for
-
-Capture runtime is shown in the GUI application.
-
-Software Control Options:
-
-40 MHz 16-bit Signed Scaled  
-
-40 MHz 10-bit Packed Unsigned
-
-10 Mhz 10-bit Packed Unsigned (4:1) for CD/HIFI capture
-
-Raw data output file extension .lds
-
-Compressed data output file extension .ldf
+![](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/VHS-Decode-Diagram-Set-Basics-2022.05.19.png)
