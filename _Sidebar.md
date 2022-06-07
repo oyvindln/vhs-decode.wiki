@@ -25,7 +25,7 @@
 - [Audio Processing](Audio-Capture-Information)
 - [ld-decode Tools](ld-decode-tools)
 - [ld-decode Utilities](ld-decode-utilities)
-- [Working with Subtitles](VITC-&-Subtitles)
+- [Working with Timecode & Subtitles](VITC-&-Subtitles)
 
 ## Technical
 
