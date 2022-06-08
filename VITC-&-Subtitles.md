@@ -1,6 +1,6 @@
 # What is timecode?
 
-Timecode is simple it can be time of day or time of running for dropout checking this allows easy post sync, exact frame editing or exact record time information on a frame by frame basis.
+Timecode is simple it can be time of day in or even just time of running for dropout checking even this allows easy post sync, exact frame editing or exact record time information on a frame by frame basis.
 
 Hours:Minutes:Seconds:Frames
 
@@ -8,13 +8,13 @@ HH:MM:SS:FF
 
 01:03:03:00
 
-Commannaly it will be refured to as just "**TC**"
+Commonly it will be referred to as just "**TC**"
 
 ## [SMTPE **L**inear **T**ime**c**ode](https://en.wikipedia.org/wiki/Linear_timecode)
 
-This form of timecode is common in modern use in prosumer-brodcast, as it is embedded into an single audio channel.
+This form of timecode is common in modern use in prosumer-broadcast, as it is embedded into a single audio channel.
 
-libltc tools can handle genaration and decoding of said timecode.
+libltc tools can handle the generation and decoding of said timecode.
 
 https://x42.github.io/libltc/
 https://github.com/x42/ltc-tools
@@ -30,7 +30,7 @@ https://en.wikipedia.org/wiki/Vertical_interval_timecode
 
 At the top of the visible image there are dots and dashes these represent bits of data that can embed timecode data for the absolute position of media on a tape.
 
-Note: Blackmagic/AJA/Magewell A/D units (ADV-7850) have VITC processing check your reference captures if using industry-standard equipment over SDI you will most likely have SMPTE TC however blackmagic stock drivers wont capture that timecode stream just use the first frame timecode.
+Note: Blackmagic/AJA/Magewell A/D units (ADV-7850) have VITC processing check your reference captures if using industry-standard equipment over SDI you will most likely have SMPTE TC however Blackmagic stock drivers won't capture that timecode stream just use the first frame timecode.
 
 ## How do I create VITC?
 
@@ -40,15 +40,15 @@ There is currently [Unai.VITC](https://github.com/unai-d/Unai.VITC)
 
 Video8 & Hi8 use Sony's RCTC (Rewritable Consumer Timecode) while there is not currently support for this with decode/tools however that data is embeede inside the RF and can be recovered.
 
-(timecode should be currently extracable with firewire trasfers on a digital8 camcorder? - needs checking)
+(timecode should be currently extractable with firewire transfers on a digital8 camcorder? - needs checking)
 
-Digital8 & DV/DVCam firewire trasfers will give you ATC or Absolute Time Code called in metadata "Subcode Time Code" witch is is easly trasfureable to normal SMTPE or Quicktime TC via trascoding/remuxing if Final Cut Pro is used this will be done automatically, if not the data is still embedded into the .DV or .AVI file.
+Digital8 & DV/DVCam firewire transfers will give you ATC or Absolute Time Code called in metadata "Subcode Time Code" which is easily transferable to normal SMTPE or Quicktime TC via transcoding/remuxing if Final Cut Pro is used this will be done automatically, if not the data is still embedded into the .DV or .AVI file.
 
-**Note!** HDV has SMPTE timecode with full 24 hour support as all HDV camaras had full TC genrators as this was only prosumer/broadcast market.
+**Note!** HDV has SMPTE timecode with full 24-hour support as all HDV cameras had full TC generators as this was only prosumer/broadcast market.
 
 ## SMPTE VITC and Analouge Tapes
 
-Formats like S-VHS, Betacam, 1" Type C all use VITC when recorded on a higher-end device or in production envierments it will normally have SMPTE VITC in every single frame it looks like this notice the lines at the top above the video frame:
+Formats like S-VHS, Betacam, 1" Type C all use VITC when recorded on a higher-end device or in production environments it will normally have SMPTE VITC in every single frame it looks like this notice the lines at the top above the video frame:
 
 ![](assets/images/VITS/CSI-VITC-Example.png)
 
