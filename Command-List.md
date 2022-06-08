@@ -30,7 +30,7 @@
 
 `-dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
-![-dp demodblock](/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
+![-dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
 
 `--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
 Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels.
