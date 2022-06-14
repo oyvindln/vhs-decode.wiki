@@ -1,0 +1,21 @@
+## The TBC (Time Base Corrected) format:
+
+Full 4fsc 1135x625 PAL (17727262 hz)
+
+Full 4fsc 525x910 NTSC (14318181 hz)
+
+## Playing Back to Analouge
+
+Today there is one current method to take that digital file to an composite RF signal using the cheep [FL2000 based adapters](https://osmocom.org/projects/osmo-fl2k/wiki/Osmo-fl2k)
+
+Example Video's [PAL](https://www.youtube.com/watch?v=MPpJ179-ZC4) / [NTSC](https://www.youtube.com/watch?v=4cjxmLpXbyE)
+
+[GNU Script & Instructions](https://github.com/tandersn/GNRC-Flowgraphs/tree/main/tbc_via_fl2k)
+
+## GNU Radio can be oprated in both Linux & Windows.
+
+Currently the only method of doing this is via fl2000 (fl2k) usb3.0 chips witch can easily be used in software like GNU radio to output over the RED signal pin allowing pretty much plug and play with breakout adapters.
+
+USB To VGA Adapter Amazon Links [UK](https://www.amazon.co.uk/BENFEI-Adapter-1080P-Female-Converter/dp/B085KX97QG/) / [USA](https://www.amazon.com/BENFEI-USB-Adapter-Male-Female/dp/B085KX97QG/)
+
+VGA to RCA Breakout Amazon Links [UK](https://www.amazon.co.uk/Ex-Pro%C2%AE-Gold-Phono-Component-Cable/dp/B008AX8U60) / [USA](https://www.amazon.com/Digital-Analog-Adapter-Display-Converter/dp/B082RB74K4/)

@@ -12,7 +12,7 @@ HIFI Audio:
 
 **HIFI, A.PB, A-Out, A ENV, HIFI Envolope**
 
-**Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations 
+**Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
 
 # Panasonic NV-HS950B:
 
@@ -139,7 +139,16 @@ pal/secam/ntscthomson vp-4650
 
 01. PB_YC (PB On Board Lable)
 
+# Video 8 & High8
 
+
+
+# Umatic Decks
+
+# BetaMax Decks
+
+# BetaCam Decks
 
 ## Notes
-For PAL models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
+
+For PAL VCR models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.

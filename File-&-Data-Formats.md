@@ -40,8 +40,9 @@ filename.log        - Timecode Indexed Action/Output Log
 
 # The TBC Format
 
-TBC = Time Base Corrector
-A TBC retimes the signal to make the video lines more accurately the same length correction the time base as such this fixes wobbly or skied images as observed on lower-end VCRs the lines vary in length across the picture however in a stable tape workflow a TBC acts as a buffer and conforms signal output to broadcast equipment acceptable one.
+TBC Acronym, Time Base Corrected .TBC is a lossless digital file format.
+
+A TBC retimes the signal to make the video lines more accurately the same length correction the time base as such this fixes wobbly or skied images as observed on lower-end VCRs the lines vary in length across the picture however in a stable tape workflow a TBC acts as a buffer and conforms signal output to broadcast equipment acceptable one this process can also check the chroma phase so colour is accuractly displayed.
 
 The TBC file is created by the RF decoder directly after the signal de-modulation.
 
@@ -49,13 +50,15 @@ Decoding takes the 2 channels chrominance and luminance (C & Y) and creates sepa
 
 The format is a stream of 16-bit unsigned values; each value representing a single grey-scale value in a headerless data file.
 
-So you end with a "full-frame" digital video file of the video signal.
+So you end with a composite 4fsc "full-frame" digital video file of the video signal.
 
-PAL output is 1135x625 16-bit values.
+PAL Is Full 4fsc 1135x625 (17727262 hz) 16-bit values.
 
-NTSC output is 910x525 16-bit values.
+NTSC Is Full 4fsc 525x910 (14318181 hz) 16-bit values.
 
 The 16-bit greyscale values used by the output format are scaled representations of the standard 8-bit digital component values i.e. an 8-bit right shift of the value will provide the standard 8-bit digital component intensity values.
+
+Sample rate is always 4fsc, it's just stored a little weird in the .tbc for convenience: a 526th empty line in NTSC and a 626th line in PAL that has 4 samples - 2 from each field.
 
 # Gen Croma Scripts & Chroma-Decoder
 
@@ -63,18 +66,12 @@ The gen Croma .sh scripts do several things, dropout compensation, combine Croma
 
 To encode a black and white luminance only video use the chroma decoder
 
-./ld-chroma-decoder tapename.tbc -p y4m OutputName.mov
+`ld-chroma-decoder tapename.tbc -p y4m OutputName.mov`
 
 This gives you an uncompressed YUY 4:2:2 video file.
 
-./gen_chroma_vid.sh tapename.tbc -f OutputName.mov
+`gen_chroma_vid.sh tapename.tbc -f OutputName.mov`
 
-Experimental full 1135x625 PAL 910x525 NTSC output currently has issues with frame order and it's a few pixels off this will be improved in the future.
+This gives you a Losslessly Compressed FFV1 YUY 4:2:2 encocoded file in the .mkv container.
 
-This gives you a Losslessly Compressed YUY 4:2:2 FFV1 file in .mkv containers.
-
-The NTSC and PAL chroma-decoders 3D/2D (a.k.a. comb filters) accept .tbc files and produce a raw RGB bit-stream with 16 bits per colour value.
-
-So you get an RGB 16-16-16 48-bits per pixel in .rgb
-
-This can be processed through FFmpeg by specifying the raw RGB format with a depth of 16 i.e  `-pixel_format yuv444p16le`
+**Note!** the fxperimental full 1135x625 PAL 910x525 NTSC output currently has issues with frame order and it's a few pixels off this will be improved in the future.

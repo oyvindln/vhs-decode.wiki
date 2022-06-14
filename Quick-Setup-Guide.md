@@ -32,7 +32,7 @@ Capture runtime limiting and capture time with storage space available is shown 
 
 Compressed data output file extension .ldf
 
-Software Control Options:
+### Software Control Options:
 
 40 MHz 16-bit Signed Scaled  Output is .raw
 
@@ -41,7 +41,9 @@ Output is .lds **(Recommended Mode To Use)**
 
 10 Mhz 10-bit Packed Unsigned (4:1) for CD/HIFI capture Output is .cds
 
-Compress Capture Down (replace <capturename> with the name you wish to use with your media capture)
+### Compress Capture Down
+
+(replace <capturename> with the name you wish to use with your media capture)
 
 Run `ld-compress <capturename>.lds` in Linux/WSL2 with your .lds file in the vhs-decode directory.
 
@@ -63,7 +65,9 @@ Run through the readme and install all everything.
 
 `timeout 10s cat /dev/cxadc0 |pv > output.raw`
 
-Compress Capture Down (replace <capturename> with name you wish to use with your media capture)
+### Compress Capture Down
+
+(replace <capturename> with name you wish to use with your media capture)
 
 `flac --best --sample-rate=48000 --sign=unsigned --channels=1 --endian=little --bps=8 % --ogg -f <capturename>.u8 -o <capturename>.vhs`
 
