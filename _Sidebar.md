@@ -22,7 +22,7 @@
 - [Basic Usage](Basic-usage-of-vhs-decode)
 - [Command List](Command-List)
 - [ld-analyse Guide](ld-analyse-User-Guide)
-- [Audio Processing](Audio-Capture-Information)
+- [Audio?](003-Audio)
 - [ld-decode Tools](ld-decode-tools)
 - [ld-decode Utilities](ld-decode-utilities)
 - [Working with Timecode & Subtitles](VITC-&-Subtitles)
