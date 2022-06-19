@@ -5,15 +5,15 @@ Frequently Asked Questions & Answers
 A: Here's the checklist
 
 00. A Capture Solution [CXADC](https://github.com/happycube/cxadc-linux3) or [DomesDayDuplicator](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/edit?usp=sharing)
-01. VCR & Tapes (And its service manual if not visually clear test points)
+01. VCR & Tapes (And it's service manual if not visually easy to find test points)
 02. BNC with 50Ohm Cable (Bulkhead, Pigtails to solder or clamp to signal & ground points)
 03. Storage at least 1-2GB for every min of expected capture time.
-04. Optinally an CRT with underscan or H/V delay (Brodcast PVM or better Trinitrons etc)
-05. Basic Tools, and an modifyed flat head screwdriver tip for tape guide ajustment.
+04. Optionally a CRT with underscan or H/V delay (Broadcast PVM or later Trinitrons etc)
+05. Basic Tools, and a modified flat head screwdriver tip for tape guide adjustment.
 
 ## Q: Why does the colour look weird in ld-analyse?
 
-It's a work in progress as currently, it combines the signal to the same effect as SOX commands so consier it **experimental** but good enough for the checking tool it is.
+It's a work in progress as currently, it combines the signal to the same effect as SOX commands so consider it **experimental** but good enough for the checking tool it is.
 
 ## Q: Is this the best way to preserve analogue media?
 
@@ -27,13 +27,13 @@ As always storage costs are relative to the amount of media so 0.5-1GB per minut
 
 ## Q: Is RF capture like normal video capture?
 
-A: No it's a little more advanced & simple, as your copying the whole signal stored as its being played back there is fewer worries if there is tape shedding or handling damage as if the data was fine on one run its stichable in post-editing.
+A: No it's a little more advanced & simple, as your copying the whole signal stored as it's being played back there are fewer worries if there is tape shedding or handling damage if the data was fine on one run this is stitchable in post-editing.
 
 Once you have made a capture setup and your workflow is in the order it's as simple as connecting to a signal, capturing a signal, 1 command decode, use ld-analyse, 1 command export video, simple as copy-paste edit command per tape.
 
 ## Q: Does VHS-Decode produce a better picture than an AG-1980P/FS-200 with TBC on for example?
 
-A: It does everything broadcast TBCs can do and more down to frame or even RF sample-level control as its non-real-time after the fact processing every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` command witch on each frame makes sure the colour is correctly processed in simple terms with a small hit to processing speed.
+A: It does everything broadcast TBCs can do and more down to frame or even RF sample-level control as its non-real-time after-the-fact processing every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` command witch on each frame makes sure the colour is correctly processed in simple terms with a small hit to processing speed.
 
 As it's not just a baked as is a video file you're not stuck with a fixed quality level or fixed processing just the potential of the media format its self and magnetic condition you can re-decode until perfectly adjusted.
 
@@ -43,7 +43,7 @@ A: Essentially you dont even need a monitor for your VCR, with just a CX card ca
 
 ## Q: I have hard white lines in my decodes what are these?
 
-This could be sevral things:
+This could be several things:
 
 01. **Loss of Tracking**
 
@@ -51,13 +51,13 @@ Solution: Visually adjust tracking and re-capture.
 
 02. **Weak RF Signal Output**
 
-Solution: Try increase gain or an 10-100uf 16v electroltic or polymmoer capasitor to the RF tap point.
+Solution: Try increasing the gain or add a 10-100uf 16v electrolytic or polymer capacitor to the RF tap point.
 
-03. **Hard Dropouts**
+03. **Hard Dropouts** (large white lines across the whole frame)
 
-Solution: Tape can have magnetic loss, shedding or cloged heads if the latter then cleaning is all you can do alongside stiching captures and or stacking them after the fact.
+Solution: Tapes can have a magnetic loss, shedding or clogged heads if the latter then cleaning is all you can do alongside stitching captures and or stacking them after the fact.
 
-## Q: I have issues with RF captures with an monitor connected?
+## Q: I have issues with RF captures with a monitor connected?
 
 A: It's pulling too much signal, either add a capacitor 10uf to 100uf 16v in-line with your RF tap point is common practice or just disconnect all but the RF capture hardware.
 
@@ -67,9 +67,9 @@ A: If the signal portion is intact and or correctly recorded, VBI area data is  
 
 ## Q: Why does decode only run at 2-3fps on X86 hardware and 5-7fps on an M1 Max?
 
-A: CPU & Cache speed are the main bias in terms of computing to processing speed this means today the more highly integrated systems like Apple's M1 silicone will currenly be the most effective hardware, but it's worth keeping in mind the software is nowhere near-complete nor extremely optimised.
+A: CPU & Cache speed are the main bias in terms of computing to processing speed this means today the more highly integrated systems like Apple's M1 silicone will currently be the most effective hardware, but it's worth keeping in mind the software is nowhere near-complete nor extremely optimised.
 
-However, this does not stop you from running multiple decodes and separate points on the RF capture on high core systems for the small extra post handling trade-off.
+However, this does not stop you from running multiple decodes and separate points on the RF capture on high core systems for the small extra post-handling trade-off.
 
 ## Q: Why is my expensive JVC Prosumer Deck so low SNR?
 
