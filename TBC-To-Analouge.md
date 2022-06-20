@@ -12,6 +12,10 @@ Example Video's [PAL](https://www.youtube.com/watch?v=MPpJ179-ZC4) / [NTSC](http
 
 [GNU Script & Instructions](https://github.com/tandersn/GNRC-Flowgraphs/tree/main/tbc_via_fl2k)
 
+https://gitlab.hamburg.ccc.de/MarBle/fl2k-liberation
+
+https://osmocom.org/projects/osmo-fl2k/wiki#USB-30-to-HDMI-Dongles
+
 ## GNU Radio can be operated in both Linux & Windows.
 
 Currently, the only method of doing this is via fl2000 (fl2k) usb3.0 chips which can easily be used in software like GNU radio to output over the RED signal pin allowing pretty much plug and play with breakout adapters.

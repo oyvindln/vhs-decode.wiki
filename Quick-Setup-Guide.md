@@ -16,6 +16,10 @@ A "directory" is simply a folder in the system.
 
 In WSL2 & most linux install use cases open an terminal and paste `cd vhs-decode` is the only non decode software command needed to remmber after setup as this enters into the directory rest is as simple as copy paste edit commands and drag and drop file handling.
 
+## Naming Your Captures
+
+Its recommend to use the [standerdised naming guide](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
+
 # Quick Capture & Process Basics
 
 ## DomesDayDuplicator "DdD" Setup
@@ -168,10 +172,18 @@ There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+
 
 [Backblase](https://www.backblaze.com/cloud-backup.html) Personal Backup Plan *7USD/m
 
-However for samples & testing's feel free to store them on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing) please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
+However for testing and example's or issues you encounter feel free to store them on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing) please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
+
+## Creating Archives and Perservation
+
+Currently we only have M-Disk as a soild archive format i.e not affected by humidity/thermals/radaitaion and magnetic forces if stored in a crush proof environment these disks will last like factory stamped non-dye disks decades if not 1000 years as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics.
+
+Practically all modern DVD/BluRay reader/writer & players support this format if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
+
+Amazon US has a constant suppply at reasonable cost [Link](https://www.amazon.com/gp/product/B017H13DFS/) at 10.26USD per 100GB disk.
 
 # Refrance Diagrams
 
 **Note!** open the image in another tab or download it to view full scale in case of viewing issues.
 
-![](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/VHS-Decode-Diagram-Set-Basics-2022.05.19.png)
+![](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/VHS-Decode-Diagram-Set-Basics-2022.05.11.png)
