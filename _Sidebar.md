@@ -20,7 +20,7 @@
 
 ## Usage
 
-- [Basic Usage](Basic-usage-of-vhs-decode)
+- [Basic Usage](https://github.com/oyvindln/vhs-decode#readme)
 - [Command List](Command-List)
 - [ld-analyse Guide](ld-analyse-User-Guide)
 - [Audio?](003-Audio)
