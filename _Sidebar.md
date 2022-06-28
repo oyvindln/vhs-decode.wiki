@@ -5,7 +5,7 @@
 - [Frequently Asked Questions](FAQ)
 - [VCR Reports](VCR-reports)
 - [Diagram Breakdown](Diagram-Visuals)
-- [CVBS Composite Decode](CBVS-Composite-Decode)
+- [CVBS Composite Decode](CVBS-Composite-Decode)
 
 ## Installation
 
