@@ -23,7 +23,7 @@ As the media is decoded to the 4fsc composite standard the resolution potential 
 
 1135x625 For PAL (17727262 hz)
 
-525x910 For NTSC (14318181 hz)
+910x525 For NTSC (14318181 hz)
 
 # Current capture chains today look like the following:
 
