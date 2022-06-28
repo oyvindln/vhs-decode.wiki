@@ -28,7 +28,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 
 Full 4fsc 1135x625 PAL (17727262 hz)
 
-Full 4fsc 525x910 NTSC (14318181 hz)
+Full 4fsc 910x525 NTSC (14318181 hz)
 
 ## CVBS Resolution Standards
 
