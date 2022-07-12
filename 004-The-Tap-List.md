@@ -81,12 +81,9 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 06. W022 GND - Grounding
 
-## Notes
-For the PAL side at least, some of these seem a bit prone to bad power supply capacitors causing issues turning on (or in some cases image disturbance on normal playback)
-
 # Sony late 90s/early 2000s
 
-![](assets/images/vhs/Sony_Vcr_Test_Point.jpg|SLV SE60 test points)
+![](assets/images/vhs/Sony_Vcr_Test_Point.jpg)
 
 Test points on connector with shielding around it behind head drum (CN262)
 
@@ -100,6 +97,10 @@ Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and 
 01. GND
 02. HF ADJ - Audio FM (Needs test)
 
+## Notes
+
+For the PAL variants at least, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
+
 # Samsung SV-DVD (1E) line (DVD/VHS Combo Decks)
 
 They have a dedicated header of test points called TP01
@@ -111,7 +112,7 @@ They have a dedicated header of test points called TP01
 05. CTL - Control Signals
 06. GND - Ground Pin
 
-# Bush VCR925NSIL
+# Bush VCR925NSIL (Orion-made)
 
 Test Point's are Left hand side bar style next to TV pack.
 
@@ -149,6 +150,4 @@ pal/secam/ntscthomson vp-4650
 
 # BetaCam Decks
 
-## Notes
 
-For PAL VCR models, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
