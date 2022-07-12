@@ -28,7 +28,7 @@ GUI is simple for the DdD it tells you how long it runs just to make sure it's i
 
 Capture runtime limiting and capture time with storage space available is shown in the GUI application.
 
-[Linux Application](https://github.com/simoninns/DomesdayDuplicator)
+[Linux Application](https://www.domesday86.com/?page_id=1312)
 
 [Windows Application](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/)
 

@@ -8,7 +8,7 @@ It's recommended to do audio capture with your video RF capture to keep things i
 
 **HiFi Audio is a Modulated format**, which means more information can be encoded at the cost of extra circuits to de-modulate to baseband for playback.
 
-Now HiFi audio is not the same as video it only requires 10msps or 10mhz of bandwidth over the 17.9-20msps recommended for video as such audio takes up less space feel free to capture higher and downsample later.
+Now HiFi audio is not the same as video it only requires 10msps or 4mhz of bandwidth over the 17.9-20msps recommended for video as such audio takes up less space feel free to capture higher and downsample later.
 
 For Linear audio, the only recommendation is keep heads clean and use conventional capture methods, eg conventional SDI equipment, line-in or external audio interfaces and external recorders like current Zoom/Sound Devices 24bit & 32bit these units are ideal due to low self-noise and ease of short cable run use.
 
@@ -20,13 +20,53 @@ Linear Mono (CH1) (1 Signal Baseband)
 
 Linear Stereo (CH1/CH2) (2 Signals Baseband)
 
-[Linear Time Code](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles) (CH2) (1 Signal Baseband) (Broadcast Decks) (SMPTE 12M LTC) 
+[Linear Time Code](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles) (CH2) (1 Signal Baseband) (Broadcast Decks) (SMPTE 12M LTC)
 
 Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
-## How to process VHS audio
+## How to process VHS HiFi RF Into audio
 
-VHS Decode does not currently have integrated HiFi audio decoding/conversion integrated but there are solutions:
+[VideoMem's HiFi Decode Branch](https://github.com/VideoMem/ld-decode/tree/hifi-decode)
+
+Produces Standard 16-bit 192khz Uncompressed PCM audio .wav files.
+
+## Support
+
+FLAC Compressed Captures, RAW Uncompressed Captures
+
+## Required Dependencies To Install:
+
+`sudo pip3 install -I soundfile==0.10.3.post1`
+
+## Usage
+
+Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
+
+## Example Comamnd
+
+./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.wav
+
+## TV System
+
+`n` - NTSC
+
+`p` - PAL
+
+## Sample Rate Commands
+
+`f` Manual Input Hz, Mhz, Ghz.
+
+`-f` 40 For DomesDayDuplicator
+
+`--cxadc`    28.6 MHz/8-bit  (8fsc)
+
+`--cxadc3`   35.8 MHz/8-bit  (10fsc)
+
+`--10cxadc`  14.3 MHz/16-bit (4fsc) (Tehnically 4fsc NTSC)
+
+`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Tehnically 4fsc PAL)
+
+There is also the orignal GNU radio script:
 
 [VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool.
 
@@ -36,14 +76,12 @@ These formats have a modulated audio signal alongside their video/timecode infor
 
 # ADAT Audio Tapes
 
-ADAT tapes are audio instead of video it's just all digital modulated audio, research has begun into this format samples are needed and decks are needed for testing. 
+ADAT tapes are audio instead of video it's just all digital modulated audio, research has begun into this format samples are needed and decks are needed for testing.
 
-# Mixed Signal Capture? (VHS/SVHS) 
+# Mixed Signal Capture? (VHS/SVHS)
 
 As this idea has been tried sadly to no avail causing interference issues so the only option with currently available hardware is septate capture.
 
 # Processing Recommendations?
 
 The [EBU R128 Standard](https://github.com/oyvindln/vhs-decode/wiki/Documents) or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFMPEG](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization) tools.
-
-
