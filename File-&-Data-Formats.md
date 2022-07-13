@@ -74,4 +74,4 @@ This gives you an uncompressed YUY 4:2:2 video file.
 
 This gives you a Losslessly Compressed FFV1 YUY 4:2:2 encocoded file in the .mkv container.
 
-**Note!** the fxperimental full 1135x625 PAL 910x525 NTSC output currently has issues with frame order and it's a few pixels off this will be improved in the future.
+**Note!** the experimental full 1135x625 PAL 910x525 NTSC output currently has issues with frame order and it's a few pixels off this will be improved in the future.
