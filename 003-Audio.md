@@ -8,7 +8,7 @@ It's recommended to do audio capture with your video RF capture to keep things i
 
 **HiFi Audio is a Modulated format**, which means more information can be encoded at the cost of extra circuits to de-modulate to baseband for playback.
 
-Now HiFi audio is not the same as video it only requires 10msps or 4mhz of bandwidth over the 17.9-20msps recommended for video as such audio takes up less space feel free to capture higher and downsample later.
+Now HiFi audio is not the same as video it only requires 10msps or 5mhz of bandwidth over the 17.9-20mhz recommended for video as such audio takes up less space feel free to capture higher and downsample later.
 
 For Linear audio, the only recommendation is keep heads clean and use conventional capture methods, eg conventional SDI equipment, line-in or external audio interfaces and external recorders like current Zoom/Sound Devices 24bit & 32bit these units are ideal due to low self-noise and ease of short cable run use.
 
