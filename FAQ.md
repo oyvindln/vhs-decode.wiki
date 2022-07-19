@@ -43,7 +43,7 @@ A: It does everything broadcast TBCs can do and more down to frame or even RF sa
 
 NV-HS950B with TBC on (Blackmagic Analouge to SDI *ADV7842 Based Unit*)
 
-![Conventional](https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.png)
+![Conventional](https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg)
 
 NV-HS950B Test Point RF tap (VHS-Decode with -ct --recheck_phase)
 
