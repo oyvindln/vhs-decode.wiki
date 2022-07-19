@@ -41,6 +41,14 @@ Once you have made a capture setup and your workflow is in the order it's as sim
 
 A: It does everything broadcast TBCs can do and more down to frame or even RF sample-level control as its non-real-time after-the-fact processing every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` command witch on each frame makes sure the colour is correctly processed in simple terms with a small hit to processing speed.
 
+NV-HS950B with TBC on (Blackmagic Analouge to SDI *ADV7842 Based Unit*)
+
+![Conventional](https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.png)
+
+NV-HS950B Test Point RF tap (VHS-Decode with -ct --recheck_phase)
+
+![VHS-Decode](https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg)
+
 As it's not just a baked as is a video file you're not stuck with a fixed quality level or fixed processing just the potential of the media format its self and magnetic condition you can re-decode until perfectly adjusted.
 
 ## Q: Do I need a normal capture card or a conventional setup at all?
