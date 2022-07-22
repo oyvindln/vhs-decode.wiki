@@ -37,7 +37,6 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `-L`	Multiply top/bottom IRE in JSON by 1 +/- this value	Black/White video level adjust used to avoid clipping on RGB conversion in chroma decode
 
-`--noDOD`	Disables Drop Out Detection Default is on
 
 `--noAGC`	(deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
@@ -49,12 +48,6 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `-noclamp`	Disable blanking DC offset clamping/compensation
 
-`--dod_h`	Dropout detection hysteresis	The RF level needs to go above the dropout threshold multiplied by this for a dropout to end
-
-`--dod_t_abs`	RF Dropout level threshold absolute value	Note that RF levels vary greatly between tapes and recording setups
-
-`-D`	RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
-
 `-sclip` 	Enables Sync Clipping
 
 `-nodd`	Disable diff demod
@@ -64,6 +57,16 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 `-dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
     + plot_options
     + ".",
+
+## Dropout Correction & Compenstation
+
+`-D`	RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
+
+`--noDOD`	Disables Drop Out Detection Default is on
+
+`--dod_h`	Dropout detection hysteresis	The RF level needs to go above the dropout threshold multiplied by this for a dropout to end
+
+`--dod_t_abs`	RF Dropout level threshold absolute value	Note that RF levels vary greatly between tapes and recording setups
 
 ## Advanced Frequency Controls
 
