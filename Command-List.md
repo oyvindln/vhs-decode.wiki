@@ -26,6 +26,8 @@
 
 `-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness
 
+`--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
+
 `-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
 `-dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
@@ -36,7 +38,6 @@
 Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels.
 
 `-L`	Multiply top/bottom IRE in JSON by 1 +/- this value	Black/White video level adjust used to avoid clipping on RGB conversion in chroma decode
-
 
 `--noAGC`	(deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
@@ -69,8 +70,6 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 `--dod_t_abs`	RF Dropout level threshold absolute value	Note that RF levels vary greatly between tapes and recording setups
 
 ## Advanced Frequency Controls
-
-`--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
 
 `-cafc`	Chroma Automatic Frequency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
