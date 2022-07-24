@@ -35,7 +35,7 @@ VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Possibbly an 10-100uf Capasit
 
 Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> De-interlacing Yes/No? -> 10-bit 4:2:2 FFV1 100-130mbps digital video file.
 
-Audio RF Data File -> GNU Radio -> Demodulation -> Standard 16bit 192khz uncompressed WAV audio file.
+Audio RF Data File -> HiFi Decode -> Demodulation -> Standard 16bit 192khz Uncompressed PCM .WAV audio file.
 
 ## [Current State & Future](Current-Development-State)
 
