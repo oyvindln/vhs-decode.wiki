@@ -1,4 +1,4 @@
-# PAL
+# (S)VHS PAL
 
 * Sony SLV-SE60 - oyvindln, used with scope probe, worked well with both cxadc and ddd
 
@@ -24,12 +24,16 @@
 
 * Panasonic NV-HD630 - zcooger, cxadc card, ?
 
-* Bush VCR925NSIL - Harrypm DdD 1x Probe No issues, Test points to 50Ohm RG316 to BNC Bulkhead, Test Points are easy to access and plenty of space for 3 Bulkheads next to A/V connections but required a 100uf electrolitic capacitor for stable RF capture.
+* Bush VCR925NSIL - Harrypm, DdD 1x Probe No issues, Test points to 50Ohm RG316 to BNC Bulkhead, Test Points are easy to access and plenty of space for 3 Bulkheads next to A/V connections but required a 100uf electrolytic capacitor for stable RF capture.
 
-# NTSC
+# (S)VHS NTSC
+
+# BetaMax PAL 
+
+* Sanyo VTC5000 - Harrypm, DdD 1x Probe to ENV test point (first pin to the left of shielded PCB) 2.02 Gain initial tests decoded fine, however dropouts with PVM connected requires capacitor in-line for real-time conventional alongside for audio/reference.  
 
 More information is needed.
 
 # Of Interest - harrypm
 
-World Wide Multi-Region Players, and Panasonic AG-7750.
+World Wide Multi-Region Players
