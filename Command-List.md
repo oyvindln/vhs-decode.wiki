@@ -24,7 +24,7 @@
 
 ## Time Base Correction Control
 
-`-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness
+`-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur (akin to cranking up the sharpness on any regular TV set.)
 
 `--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
 
@@ -43,7 +43,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--AGC` Enables Automatic Gain Control
 
-`-ct`	Enables Chroma Trap	Intended to reduce chroma interference on the main luma signal
+`-ct`	        Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
 
 `-nocomb`	Disables Croma Combing	Disable's internal chroma comb filter
 
@@ -77,9 +77,9 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--high_boost`	Multiplier for boost to high RF frequencies	Uses default if not specified. Subject to change
 
-`--notch` define the centre frequency	Optional built-in notch "bandpass" filter
+`--notch` define the centre frequency for the optional built-in notch "bandpass" filter.
 
-`--notch_q`	define Q factor	Intended primarily for reducing noise from interference however the decoder already compensates based on tape type though!
+`--notch_q` define Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
 ## TV Colour System Setting
 
@@ -90,6 +90,9 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 `-pm` = PAL-M Experimental.
 
 `--NTSCJ` = NTSC-J Fully Supported.
+
+`-MESECAM` = MESECAM Support Added.
+
 
 ## CXADC Sample Rates (Stock)
 
