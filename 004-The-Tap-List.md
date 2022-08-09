@@ -81,9 +81,9 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 06. W022 GND - Grounding
 
-# Sony late 90s/early 2000s
+# Sony late 90s/early 2000s (SLV-SE60) 
 
-![](assets/images/vhs/Sony_Vcr_Test_Point.jpg)
+![SLV-SE60](assets/images/vhs/Sony_Vcr_Test_Point.jpg)
 
 Test points on connector with shielding around it behind head drum (CN262)
 
