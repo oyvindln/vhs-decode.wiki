@@ -88,3 +88,8 @@ However, this does not stop you from running multiple decodes and separate point
 ## Q: Why is my expensive JVC Prosumer Deck so low SNR?
 
 A: This is an interesting thing that needs more per model documentation JVC decks generally seem to have weaker raw RF output compared to Panasonic/Samsung decks.
+
+
+## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
+
+A: As your copying the signal before demodulation **YES**, as long as the deck tracks the signal you can decode it, however, you won't get a clean conventional playback for video but HiFi/Linear audio will still work just fine.
