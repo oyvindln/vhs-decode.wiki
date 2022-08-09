@@ -22,9 +22,11 @@
 
 `-t` Defines the number of processing threads to use during demodulation.
 
-## Time Base Correction Control
+## Decode TBC - Time Base Correction Control
 
 `-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur (akin to cranking up the sharpness on any regular TV set.)
+
+`-L`	Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
 `--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
 
@@ -36,8 +38,6 @@
 
 `--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
 Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels.
-
-`-L`	Multiply top/bottom IRE in JSON by 1 +/- this value	Black/White video level adjust used to avoid clipping on RGB conversion in chroma decode
 
 `--noAGC`	(deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
@@ -59,7 +59,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
     + plot_options
     + ".",
 
-## Dropout Correction & Compenstation
+## Dropout Correction & Compensation
 
 `-D`	RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
 
@@ -71,7 +71,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## Advanced Frequency Controls
 
-`-cafc`	Chroma Automatic Frequency Control	Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
+`-cafc`	Chroma Automatic Frequency Control Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
 `-T`	If set to 0 or 1, force use of video track phase.	?
 
@@ -96,46 +96,132 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## CXADC Sample Rates (Stock)
 
-`--cxadc`    28.6 MHz/8-bit  (8fsc) 	Stock Crystal Native 8xFsc 8bit Unassined Sampling Mode
+`--cxadc`    28.6 MHz/8-bit  (8fsc) 	Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
 
 `--cxadc3`   35.8 MHz/8-bit  (10fsc)	Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
 
-`--10cxadc`  14.3 MHz/16-bit (4fsc)	Stock Crystal 1.25x  8xFsc 8bit Unassined Sampling Mode
+`--10cxadc`  14.3 MHz/16-bit (4fsc)	Stock Crystal 1.25x  8xFsc 8bit Unsigned Sampling Mode
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
-# Chroma Decoding Command-List
+# Gen Chroma Script / Chroma Decoder Combined Command-List
 
-**Example:** `gen_chroma_vid_pal.sh input.tbc -f output.mov`
+**Simple Use Example:** `./gen_chroma_vid.sh input.tbc output`
 
-`-i`  Sets Name of the input, without
+Outputs an FFV1 4:2:2 .mkv video file to the same directory as the TBC file.
 
-`-v`  Sets video system Either PAL or NTSC.
+**Note!** inputs an outputs can be drag and drop added in Ubuntu/Mint GUI envierments.
 
-`-a`  Sets Optional Audiotrack to mux with video
+## Basic Operation
 
-`-s`  Specify the start frame number
+`-i` or `--input`                                 
 
-`-l`  Specify the length in frames
+Name of the input, without extension. This option is mandatory.
 
-`-f`  Sets output to full-frame e.g 1135x625 PAL & 910x525 NTSC (Currently **Experimental**)
+`-v` or `--videosystem`                           
 
-# Chroma Decoder Extended
+Manually sets video system PAL/NTSC etc (This is now automatic based off .json file)
 
-Parmiter List
+`-a` or `--audio`                                 
 
-from ld-chroma-decoder -h:
+Optional Audio track (*.wav, mp3, aac et. al.) to mux with generated video.
 
-  `ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area.
+`-s` or `--start`                                 
 
-  `--ffll`,
-  `--first_active_field_line <number>` The first visible line of a field. Range 1-259 for NTSC (default: 20), 2-308 for PAL (default: 22)
+Specify the start frame number.
 
-  `--lfll`,
-  `--last_active_field_line <number>`   The last visible line of a field. Range 1-259 for NTSC (default:259), 2-308 for PAL (default: 308)
+`-l` or `--length`                                
 
-  `--ffrl`,
-  `--first_active_frame_line <number>` The first visible line of a frame. Range 1-525 for NTSC (default: 40), 1-620 for PAL (default: 44)
+Specify the length (number of frames to process)
 
-  `--lfrl`,
-  `--last_active_frame_line <number>` The last visible line of a frame. Range 1-525 for NTSC (default:525), 1-620 for PAL (default: 620)
+`-f` or `--full`                                  
+
+Sets output to full-frame of video signal 1135x625 PAL & 910x525 NTSC (Currently **Experimental**)
+
+## Post Decode TBC - Time Base Correction Control
+
+`--chroma-gain`  Gain factor applied to chroma components (default 1.5 for PAL, 2.0 for NTSC)
+
+`--chroma-phase` Phase rotation applied to chroma components (degrees; default 0.0)
+
+`-b` or `--blackandwhite` Output video in black and white.
+
+## Image Colour & Frame Size Output Control
+
+`-p` or `--output-format` <output-format>  Output format (ffmpeg output formats; default yuv422p10le "4:2:2 10bit")
+
+Supported pixel formats are currently: `RGB48`, `YUV444P16`, `YUV422P10LE`, `GRAY16`
+
+`--pad` or `--output-padding` <number> Pad the output frame to a multiple of this many pixels on
+
+`--ffll`,
+`--first_active_field_line <number>` The first visible line of a field. Range 1-259 for NTSC (default: 20), 2-308 for PAL (default: 22)
+
+`--lfll`,
+`--last_active_field_line <number>`   The last visible line of a field. Range 1-259 for NTSC (default:259), 2-308 for PAL (default: 308)
+
+`--ffrl`,
+`--first_active_frame_line <number>` The first visible line of a frame. Range 1-525 for NTSC (default: 40), 1-620 for PAL (default: 44)
+
+`--lfrl`,
+`--last_active_frame_line <number>` The last visible line of a frame. Range 1-525 for NTSC (default:525), 1-620 for PAL (default: 620)
+
+Example use case of these commands `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area.
+
+`--input-json` <filename> Specify the input JSON file
+
+## Decoder Control
+
+`-f` or `--decoder` <decoder>  Manually sets chroma decoder to use (default is automatic)
+
+PAL: `pal2d`, `transform2d`, `transform3d`
+
+NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
+
+`-r` or `--reverse`                           
+
+Reverse the field order to second/first (default first/second)
+
+`-t` or `--threads`                           
+
+Specify the number of concurrent CPU processing threads (default number of logical CPUs)
+
+`-q` or `--quiet`                             
+
+Suppress info and warning messages
+
+`-o` or `--oftest`                           
+
+ NTSC: Overlay the adaptive filter map (only used for testing)
+
+`--chroma-nr` <number>                        
+
+NTSC: Chroma noise reduction level in dB (default 0.0)
+
+`--luma-nr` <number>                          
+
+Luma noise reduction level in dB (default 1.0)
+
+`--simple-pal`                                
+
+Transform: Use 1D UV filter (default 2D)
+
+`--transform-mode` <mode>                     
+
+Transform: Filter mode to use (level, threshold; default threshold)"
+
+`--transform-threshold` <number>              
+
+Transform: Uniform similarity threshold in 'threshold' mode (default 0.4)"
+
+`--transform-thresholds` <file>               
+
+Transform: File containing per-bin similarity thresholds in 'threshold' mode"
+
+`--show-ffts`                                 
+
+Transform: Overlay the input and output FFTs (Fast Fourier Transforms)
+
+`--ntsc-phase-comp`                          
+
+ Use NTSC QADM decoder taking burst phase into account (BETA)
