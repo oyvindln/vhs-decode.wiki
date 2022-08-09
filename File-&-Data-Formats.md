@@ -48,7 +48,7 @@ The TBC file is created by the RF decoder directly after the signal de-modulatio
 
 Decoding takes the 2 channels chrominance and luminance (C & Y) and creates separate TBC files for each respectively this allows for very clinical post adjustments and the ability to remove Croma entirely if unstable and or source is black and white media for example.
 
-The format is a stream of 16-bit unsigned values; each value representing a single grey-scale value in a headerless data file.
+The format is a stream of 16-bit unsigned values; each value representing a single grey-scale value in a header-less data file.
 
 So you end with a composite 4fsc "full-frame" digital video file of the video signal.
 
@@ -72,6 +72,6 @@ This gives you an uncompressed YUY 4:2:2 video file.
 
 `gen_chroma_vid.sh tapename.tbc -f OutputName.mov`
 
-This gives you a Losslessly Compressed FFV1 YUY 4:2:2 encocoded file in the .mkv container.
+This gives you a Lossless Compressed FFV1 YUY 4:2:2 encoded file in the .mkv container.
 
 **Note!** the experimental full 1135x625 PAL 910x525 NTSC output currently has issues with frame order and it's a few pixels off this will be improved in the future.

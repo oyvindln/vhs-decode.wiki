@@ -11,34 +11,42 @@ Thanks to the developmental crossover CVBS or [Composite Decode](CVBS-Composite-
 
 ## Concept of VHS-Decode
 
-VHS-Decode is an affordable and relatively simple way to create a real 1:1 copy of analogue tape mediums allowing complete "after the fact" broadcast level processing & manipulation with integrated full-frame software-based Time Base Correction.
+*Bypass all non-essential hardware, process it all in software directly.*
 
-Since the original signal is being captured your tape can be preserved today with all its original contents from visual to VBI area like subtitles and timecode and as this project evolves so can the quality and recovery potential of your media there is no re-capturing VHS-decode has taken the biggest issue out of the archival process the need for real-time processing and use of inflated and today outdated equipment.
+VHS-Decode and it's simple direct digitisation allows for affordable and a relatively simple way to create a true 1:1 copy of analogue tape mediums allowing complete "after the fact" broadcast level processing & manipulation with a full-frame software-based time base corrector, allowing down to RF Sample or Image Frame/Second levels of correction and processing control.
+
+Since the process involves original modulated tape signal being captured & saved to file before decoding, your tape can be preserved today with all its original contents, from visual to vertical blanking area (VBI) information like subtitles and timecode and as this project evolves eventually it will be able to decode practically all analogue tape formats, you just have to capture it!
 
 # [The TBC Format](File-&-Data-Formats#the-tbc-format)
 
-Originally developed for LD-Decode the .tbc format contains the full 4fsc (4x the sampling of source RF signal) video signal in digital component (In 16-bit greyscale values) chroma and luma are separated for tape decoding to allow more post decoding control, these files can be played with ld-analyse or GNU radio even, and easily encoded into standard video formats such as FFV1 for further use or standard archival.
+Originally developed for LD-Decode the .tbc format contains the full 4fsc (4x the sampling of source RF signal basically) video signal in the digital component space (In 16-bit greyscale values) chroma and luma are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files.
 
-As the media is decoded to the 4fsc composite standard the resolution potential including the non-visible area is fully available.
+These TBC files can be played and inspected with ld-analyse (GNU radio too!), and easily 1 command encoded into standard colour or black & white video files in codec formats such as FFV1 for further use or direct archival.
 
-1135x625 For PAL (17727262 hz)
+Since the media is decoded to the [4fsc composite standard](Signal-Sampling) in square pixels, providing full resolving potential of the tape in the composite or S-Video domain one could say, including the normally non-visible vertical blanking area (VBI) is fully available.
 
-910x525 For NTSC (14318181 hz)
+Frame Size & Frequency is the following:
+
+1135x625 For PAL (17727262 hz) (25i)
+
+910x525 For NTSC (14318181 hz) (30i)
 
 # Current capture chains today look like the following:
 
 ## [The Hardware Chain](004-The-Tap-List)
 
-VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Possibbly an 10-100uf Capasitor -> RF Capture Hardware -> 8-bit or 16-bit Samples -> RF Data File -> Software Chain.
+VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Possibly an 10-100uf Capacitor -> 50Ohm RG316 BNC or SMA cable -> RF Capture Hardware (CX Card or DdD) -> 8-bit or 16-bit RF Samples -> RF Data File -> Software Chain.
 
-## The Software Chain
+## [The Software Chain](https://github.com/oyvindln/vhs-decode#readme)
 
-Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> De-interlacing Yes/No? -> 10-bit 4:2:2 FFV1 100-130mbps digital video file.
+Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> De-interlacing Yes/No? -> 10-bit 4:2:2 FFV1 100-130mbps digital video file 928x576 For PAL (25i) 928x480 For NTSC (30i)
 
-Audio RF Data File -> HiFi Decode -> Demodulation -> Standard 16bit 192khz Uncompressed PCM .WAV audio file.
+Audio HiFi RF Data File -> FLAC Compression (Archive) -> HiFi Decode or GNU Radio -> Demodulation -> Standard 16bit 192khz uncompressed WAV audio file.
+
+HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want to run it twice, but for stable HiFi Media capturing the baseband RCA outputs on the back with current gen audio capture equipment is fairly acceptable as one should always try to have a reference capture if possible for A/V alignment and error checking and of course linear non HiFi audio media.
 
 ## [Current State & Future](Current-Development-State)
 
-This project currently relies on the integrated control & signal tracking chips on VCRs that tracks the signal correctly for demodulation, however for well-tracked tapes, VHS-Decode's Time Base Corrector far surpasses prosumer level VCR decks such as an AG-1980P/NV-HS950.
+This project currently relies on signal tracking chips on VCRs that tracks the signal correctly before demodulation, however for well-tracked and stable media tapes, decode far surpasses prosumer level VCR decks internal electronic processing boards such as an Panasonic AG-1980P/NV-HS950 (S)VHS Decks and offers beyond commercial grade equipment in terms of levels of precise control for demodulation and time base correction witch can be hands off operation "copy paste run" or tweaked on a per tape/capture basis.
 
-In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do full tracking and demodulation in software, but for now, refining an already tried and working system and increasing multi-format support is the clear priority.
+In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do tracking in software, but for now, refining an already tried and working system and increasing format support is the clear priority alongside increasing the processing speed.

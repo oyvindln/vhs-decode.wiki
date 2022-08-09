@@ -30,6 +30,10 @@ Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
 Produces Standard 16-bit 192khz Uncompressed PCM audio .wav files.
 
+There is also the original GNU radio script:
+
+[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool.
+
 ## Support
 
 FLAC Compressed Captures, RAW Uncompressed Captures
@@ -65,10 +69,6 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 `--10cxadc`  14.3 MHz/16-bit (4fsc) (Tehnically 4fsc NTSC)
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc) (Tehnically 4fsc PAL)
-
-There is also the orignal GNU radio script:
-
-[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool.
 
 ## Video8 & High8 (8mm)
 
