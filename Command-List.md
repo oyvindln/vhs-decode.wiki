@@ -118,6 +118,10 @@ Outputs an FFV1 4:2:2 .mkv video file to the same directory as the TBC file.
 
 Name of the input, without extension. This option is mandatory.
 
+`--input-json` <filename> 
+
+Specify the input JSON file
+
 `-v` or `--videosystem`                           
 
 Manually sets video system PAL/NTSC etc (This is now automatic based off .json file)
@@ -167,8 +171,6 @@ Supported pixel formats are currently: `RGB48`, `YUV444P16`, `YUV422P10LE`, `GRA
 `--last_active_frame_line <number>` The last visible line of a frame. Range 1-525 for NTSC (default:525), 1-620 for PAL (default: 620)
 
 Example use case of these commands `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area.
-
-`--input-json` <filename> Specify the input JSON file
 
 ## Decoder Control
 
