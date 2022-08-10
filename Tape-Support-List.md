@@ -1,3 +1,5 @@
+[Oln Support List (#20 Issue)](https://github.com/oyvindln/vhs-decode/issues/20) 
+
 ## CVBS Decoder
 The Decoder is currently **Experimental**
 
