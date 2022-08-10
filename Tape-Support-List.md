@@ -30,27 +30,29 @@ PAL-M **Experimental**
 
 ## U-UMATIC
 
-PAL  (625 line) **Supported**
-
-NTSC **Supported**
+625-line and 525-line Low Band, PAL and NTSC.
 
 ## Video8
 
-**In development**, Testing & More Samples required
+**In development**, Filtering Work Required - Luma Only
+
+625-line and 525-line, PAL & NTSC
 
 ## HI8
 
-**In development**, Testing & More Samples required
+**In development**, Filtering Work Required - Luma Only
+
+625-line and 525-line, PAL & NTSC
 
 ## BetaMax
 
 **In development**, Testing & More Samples required
 
-## BetaCam
+Betamax 625-line and 525-line, PAL & NTSC
 
 In development, Testing & More Samples required
 
 ## PXL-2000
 
-There is already a decoder and Youtube Documentation on this.
-https://github.com/sevkeifert/pxl-2000-decoder
+There is already a [decoder](https://github.com/sevkeifert/pxl-2000-decoder
+) and [Youtube Documentation](https://www.youtube.com/watch?v=G4hM5X7m5_k) on this.
