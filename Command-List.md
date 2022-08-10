@@ -10,7 +10,7 @@
 
 `-t`	Threads	Sets Number of CPU threads default is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single-core & cache speed biased)
 
-`-tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' Selects tape format default is VHS
+`-tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
 
 ## Time & Location Control
 
