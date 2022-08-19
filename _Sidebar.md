@@ -6,6 +6,7 @@
 - [VCR Reports](VCR-reports)
 - [Diagram Breakdown](Diagram-Visuals)
 - [CVBS Composite Decode](CVBS-Composite-Decode)
+- [Linux Compatibility List](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
 ## Installation
 
