@@ -144,9 +144,9 @@ Sets output to full-frame of video signal 1135x625 PAL & 910x525 NTSC (Currently
 
 ## Post Decode TBC - Time Base Correction Control
 
-`--chroma-gain`  Gain factor applied to chroma components (default 1.5 for PAL, 2.0 for NTSC)
+`--chroma-gain`  (Saturation) Gain factor applied to chroma components (default 1.5 for PAL, 2.0 for NTSC)
 
-`--chroma-phase` Phase rotation applied to chroma components (degrees; default 0.0)
+`--chroma-phase` (Hue) Phase rotation applied to chroma components (degrees; default 0.0)
 
 `-b` or `--blackandwhite` Output video in black and white.
 
