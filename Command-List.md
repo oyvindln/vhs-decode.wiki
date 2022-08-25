@@ -30,6 +30,8 @@
 
 `--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
 
+![--recheck_phase](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Gifs/Phase-Recheck.gif)
+
 `-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
 `-dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
@@ -118,7 +120,7 @@ Outputs an FFV1 4:2:2 .mkv video file to the same directory as the TBC file.
 
 Name of the input, without extension. This option is mandatory.
 
-`--input-json` <filename> 
+`--input-json` <filename>
 
 Specify the input JSON file
 
