@@ -112,7 +112,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 Outputs an FFV1 4:2:2 .mkv video file to the same directory as the TBC file.
 
-**Note!** inputs an outputs can be drag and drop added in Ubuntu/Mint GUI envierments.
+**Note!** inputs and outputs can be drag and drop added in Ubuntu/Mint GUI environments.
 
 ## Basic Operation
 
@@ -154,25 +154,59 @@ Sets output to full-frame of video signal 1135x625 PAL & 910x525 NTSC (Currently
 
 ## Image Colour & Frame Size Output Control
 
-`-p` or `--output-format` <output-format>  Output format (ffmpeg output formats; default yuv422p10le "4:2:2 10bit")
+Pixel formats (colour encoding) are currently: 
 
-Supported pixel formats are currently: `RGB48`, `YUV444P16`, `YUV422P10LE`, `GRAY16`
+`-p` or `--output-format` <output-format> (FFmpeg output formats; default yuv422p10le "4:2:2 10bit")
 
-`--pad` or `--output-padding` <number> Pad the output frame to a multiple of this many pixels on
+RGB - `RGB48` (RGB 16-16-16)
+
+10Bit 4:2:2 - `YUV422P10LE`
+
+10Bit 4:4:4 - `YUV444P16`
+
+16bit Grey Scale - `GRAY16`
+
+`--pad` or `--output-padding` <number> Pad the output frame to any multiple of 2 (needs testing)
 
 `--ffll`,
-`--first_active_field_line <number>` The first visible line of a field. Range 1-259 for NTSC (default: 20), 2-308 for PAL (default: 22)
+`--first_active_field_line <number>` The first visible line of a field. 
+
+Range's 
+
+1-259 for NTSC (default: 20) 
+
+2-308 for PAL (default: 22)
 
 `--lfll`,
-`--last_active_field_line <number>`   The last visible line of a field. Range 1-259 for NTSC (default:259), 2-308 for PAL (default: 308)
+`--last_active_field_line <number>`   The last visible line of a field. 
+
+Range's 
+
+1-259 for NTSC (default:259) 
+
+2-308 for PAL (default: 308)
 
 `--ffrl`,
-`--first_active_frame_line <number>` The first visible line of a frame. Range 1-525 for NTSC (default: 40), 1-620 for PAL (default: 44)
+`--first_active_frame_line <number>` The first visible line of a frame. 
+
+Range's 
+
+1-525 for NTSC (default: 40) 
+
+1-620 for PAL (default: 44)
 
 `--lfrl`,
-`--last_active_frame_line <number>` The last visible line of a frame. Range 1-525 for NTSC (default:525), 1-620 for PAL (default: 620)
+`--last_active_frame_line <number>` The last visible line of a frame. 
 
-Example use case of these commands `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area.
+Range's 
+
+1-525 for NTSC (default:525)
+
+1-620 for PAL (default: 620)
+
+Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area producing an image like this.
+
+![VITC Frame Export Example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/SVHS-VITC-Example-Harry.png)
 
 ## Decoder Control
 
