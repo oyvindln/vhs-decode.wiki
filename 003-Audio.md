@@ -28,11 +28,11 @@ Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
 [VideoMem's HiFi Decode Branch](https://github.com/VideoMem/ld-decode/tree/hifi-decode)
 
-Produces Standard 16-bit 192khz Uncompressed PCM audio .wav files.
+Produces Standard 24-bit 192khz Uncompressed PCM audio .wav files.
 
 There is also the original GNU radio script:
 
-[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool.
+[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool. (16-bit 192khz)
 
 ## Support
 
