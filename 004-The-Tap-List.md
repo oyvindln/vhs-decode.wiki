@@ -61,7 +61,7 @@ CVBS/S-Video Outputs:
 
 # Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
 
-![](assets/images/vhs/samsung_SV623F_mech_out.JPG)
+![Samsung-SV623F](assets/images/vhs/samsung_SV623F_mech_out.JPG)
 
 Test points on Samsun SV-6213 with mechanical mechanism removed
 
@@ -116,14 +116,14 @@ They have a dedicated header of test points called TP01
 
 Test Point's are Left hand side bar style next to TV pack.
 
-![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
+![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
 
 01. HIFI - HIFI RF
 02. H.SW - Head Switching Signals
 03. V. ENV - Video RF (Needed an cap used 100uf)
 04. Service (Unknown Need to Check Service Manual)
 
-![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
+![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
 
 Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
@@ -140,14 +140,28 @@ pal/secam/ntscthomson vp-4650
 
 01. PB_YC (PB On Board Lable)
 
-# Video 8 & High8
+# Panasonic AG-MD280 
 
+01. Video PB TP6 (Test)
 
+02. HiFi - Currently Unknown
 
-# Umatic Decks
+# Panasonic AG-5260 (Compact K-Mech)
+
+01. ENV TP3501
+
+02. HiFi - Currently Unknown
 
 # BetaMax Decks
 
+# Sanyo VTC5000
+
+Alignment Test Point (3 Pin header) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate 
+
+![BetaMax Sanyo VTC5000](assets/images/beta/Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022.08.26-00.35.48.JPG)
+
+# Video 8 & High8
+
+# Umatic Decks
+
 # BetaCam Decks
-
-
