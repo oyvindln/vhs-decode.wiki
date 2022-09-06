@@ -41,7 +41,7 @@ VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Possibly an 10-100uf Capacito
 
 Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> De-interlacing Yes/No? -> 10-bit 4:2:2 FFV1 100-130mbps digital video file 928x576 For PAL (25i) 928x480 For NTSC (30i)
 
-Audio HiFi RF Data File -> FLAC Compression (Archive) -> HiFi Decode or GNU Radio -> Demodulation -> Standard 16bit 192khz uncompressed WAV audio file.
+Audio HiFi RF Data File -> FLAC Compression (Archive) -> [HiFi Decode](https://github.com/VideoMem/ld-decode/tree/hifi-decode) or [GNU Radio](https://wiki.gnuradio.org/index.php/InstallingGR) -> Demodulation -> Standard 16bit 192khz uncompressed WAV audio file.
 
 HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want to run it twice, but for stable HiFi Media capturing the baseband RCA outputs on the back with current gen audio capture equipment is fairly acceptable as one should always try to have a reference capture if possible for A/V alignment and error checking and of course linear non HiFi audio media.
 
