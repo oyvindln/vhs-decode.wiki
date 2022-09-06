@@ -81,7 +81,7 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 06. W022 GND - Grounding
 
-# Sony late 90s/early 2000s (SLV-SE60) 
+# Sony late 90s/early 2000s (SLV-SE60)
 
 ![SLV-SE60](assets/images/vhs/Sony_Vcr_Test_Point.jpg)
 
@@ -140,7 +140,7 @@ pal/secam/ntscthomson vp-4650
 
 01. PB_YC (PB On Board Lable)
 
-# Panasonic AG-MD280 
+# Panasonic AG-MD280
 
 01. Video PB TP6 (Test)
 
@@ -156,9 +156,9 @@ pal/secam/ntscthomson vp-4650
 
 ## Sanyo VTC5000
 
-Alignment Test Point (3 Pin header) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate 
+Alignment Test Point (3 Pin header) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate
 
-![Beta-Sanyo-VTC5000](https://github.com/oyvindln/vhs-decode/wiki/assets/images/beta/Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022.08.26-00.35.48.JPG)
+![Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022 09 01-20 49 52](https://user-images.githubusercontent.com/56382624/188003164-03b00ffb-9f2b-4203-8f2f-ea76605f49fe.JPG)
 
 # Video 8 & High8
 
