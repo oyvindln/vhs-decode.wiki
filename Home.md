@@ -13,7 +13,7 @@ Thanks to the developmental crossover CVBS or [Composite Decode](CVBS-Composite-
 
 *Bypass all non-essential hardware, process it all in software directly.*
 
-VHS-Decode and it's simple direct digitisation allows for affordable and a relatively simple way to create a true 1:1 copy of analogue tape mediums allowing complete "after the fact" broadcast level processing & manipulation with a full-frame software-based time base corrector, allowing down to RF Sample or Image Frame/Second levels of correction and processing control.
+Thanks to CXADC and the DomesDay Duplicator simple direct digitisation allows for affordable and a relatively simple way to create a true 1:1 copy of analogue tape mediums allowing, via VHS-Decode for complete "after the fact" broadcast level processing & manipulation with a full-frame software-based time base corrector, allowing down to RF Sample or Image Frame/Second levels of correction and processing control.
 
 Since the process involves original modulated tape signal being captured & saved to file before decoding, your tape can be preserved today with all its original contents, from visual to vertical blanking area (VBI) information like subtitles and timecode and as this project evolves eventually it will be able to decode practically all analogue tape formats, you just have to capture it!
 
