@@ -204,9 +204,13 @@ Range's
 
 1-620 for PAL (default: 620)
 
-Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area producing an image like this.
+Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area producing an image like this on SVHS: 
 
 ![VITC Frame Export Example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/SVHS-VITC-Example-Harry.png)
+
+Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 118 --lfrl 548` Will for example set your output to crop the render for 16:9 widescreen modes producing an image like this on VHS: (928x432) 
+
+![Walking-Around-Garden-QTGMC](https://user-images.githubusercontent.com/56382624/189020816-6def66b1-3f27-469c-ba39-b5adb1436986.jpg)
 
 ## Decoder Control
 
