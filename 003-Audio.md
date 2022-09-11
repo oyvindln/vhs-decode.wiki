@@ -24,17 +24,23 @@ Linear Stereo (CH1/CH2) (2 Signals Baseband)
 
 Dolby Stereo (2 Signals) (1980's Prosumer & Broadcast Decks)
 
-## How to process VHS HiFi RF Into audio
+## HiFi Decode (HiFi RF Into audio) installation and usage.
 
 [VideoMem's HiFi Decode Branch](https://github.com/VideoMem/ld-decode/tree/hifi-decode)
 
-Produces Standard 24-bit 192khz Uncompressed PCM audio .wav files.
+`git clone https://github.com/VideoMem/ld-decode.git`
+
+`cd ld-decode`
+
+`git checkout hifi-decode`
+
+Rename the folder to hifi-decode and use `git pull hifi-decode` to update.
 
 There is also the original GNU radio script:
 
 [VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool. (16-bit 192khz)
 
-## Support
+## File Input Support
 
 FLAC Compressed Captures, RAW Uncompressed Captures
 
@@ -46,7 +52,7 @@ FLAC Compressed Captures, RAW Uncompressed Captures
 
 Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
-## Example Comamnd
+## Example Commands
 
 ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.wav
 
