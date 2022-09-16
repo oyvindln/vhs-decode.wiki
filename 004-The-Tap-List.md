@@ -10,7 +10,7 @@ Video RF:
 
 HIFI Audio:
 
-**HIFI, A.PB, A-Out, A ENV, HIFI Envolope**
+**HIFI, A.PB, A-Out, A ENV, HIFI Envelope**
 
 **Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
 
@@ -18,7 +18,7 @@ HIFI Audio:
 
 Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that tap points 01/02 might need further amplification if the cable run is over 30cm etc.
 
-**NOTE!** The head amplification board may have cracked solder joints even if serviced shielding should be removed for inspection & properly reflowed with flux and 99% Isopropnal brushing clean the area.
+**NOTE!** The head amplification board may have cracked solder joints even if serviced shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area.
 
 ![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.04.03-16.17.39-2_Inked.jpg)
 
@@ -148,15 +148,25 @@ pal/secam/ntscthomson vp-4650
 
 # Panasonic AG-5260 (Compact K-Mech)
 
-01. ENV TP3501
+All test points are accessible on the top board or underside of the board, 10uf cap on Video test point clean and stable both RF and conventional.
 
-02. HiFi - Currently Unknown
+HiFi In Testing on this unit.
+
+01. Video ENV TP1 (To the front side of the unit)
+
+02. HiFi ENV TP5 (At the back side of the unit)
+
+![Top Of Unit](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
+
+![Video ENV TP1](assets/images/vhs/Panasonic-AG5620-Sony NEX-3N-2022.09.16-07.29.43.JPG)
+
+![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620-Sony NEX-3N-2022.09.16-07.30.05.JPG)
 
 # BetaMax Decks
 
 ## Sanyo VTC5000
 
-Alignment Test Point (3 Pin header) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate
+Alignment Test Point (3 Pin header) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
 
 ![Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022 09 01-20 49 52](https://user-images.githubusercontent.com/56382624/188003164-03b00ffb-9f2b-4203-8f2f-ea76605f49fe.JPG)
 
