@@ -158,9 +158,9 @@ HiFi In Testing on this unit.
 
 ![Top Of Unit](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
 
-![Video ENV TP1](assets/images/vhs/Panasonic-AG5620-Sony NEX-3N-2022.09.16-07.29.43.JPG)
+![Video ENV TP1](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG)
 
-![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620-Sony NEX-3N-2022.09.16-07.30.05.JPG)
+![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG)
 
 # BetaMax Decks
 
