@@ -22,11 +22,11 @@
 
 (Panasonic NV-HS950 Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assembly were cracked upon reviewing initial photos this started before the unit was modified, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints also Pin 11 tapping with the DDD did not work, TBC ENV (TL3001) needs a cap tested with 100uf cap SVHS minimum needs a 10uf cap or signal loss occurs)
 
-* Panasonic NV-HD630 - zcooger, cxadc card, ?
+* Panasonic NV-HD630 - zcooger, cxadc card, RG68 cabling used, electrolytic caps in-line 4.7uf stable captures obtained.
 
 * Bush VCR925NSIL - Harrypm, DdD 1x Probe No issues, Test points to 50Ohm RG316 to BNC Bulkhead, Test Points are easy to access and plenty of space for 3 Bulkheads next to A/V connections but required a 100uf electrolytic capacitor for stable RF capture.
 
-* Panasonic AG-5260 - Harrypm, ENV Test point (top board) needs 10uf Cap, HiFi RF is just called ENV at the back more testing required, Note very stable transport and tracking and fast-forward playback decodes fine.
+* Panasonic AG-5260 - Harrypm, ENV Test point (top board) needs 10uf Cap, HiFi RF is just called ENV at the back slightly confusing just take note, Note very stable transport and tracking with clean freeze frame and fast-forward playback decodes fine if tracking is adjusted correctly. 
 
 * Panasonic AG-7650 - Harrypm, Testing to be done. (notation)
 
@@ -34,7 +34,7 @@
 
 # BetaMax PAL 
 
-* Sanyo VTC5000 - Harrypm, DdD 1x Probe to ENV test point (first pin to the left of shielded PCB) 2.02 Gain initial tests decoded fine, however dropouts with PVM connected requires capacitor in-line for real-time conventional alongside for audio/reference.  
+* Sanyo VTC5000 - Harrypm, DdD 1x Probe to ENV test point (first pin to the left of shielded PCB) 2.02 Gain initial tests decoded fine, however dropouts with PVM connected requires capacitor in-line for real-time conventional alongside for audio/reference used 100uf without issue.
 
 More information is needed.
 
