@@ -1,42 +1,83 @@
 # (S)VHS PAL
 
-* Sony SLV-SE60 - oyvindln, used with scope probe, worked well with both cxadc and ddd
-
-* JVC HR-J658 - oyvindln, signal too low for cxadc, doable with ddd, but not sure if the signal was strong enough for good chroma decoding (need to re-test with ddd, may have used probe in 10x mode
-
 * Philips VR900, Hitachi VT-MX730EVPS, VT-MX905EVPS (newer Philips turbo drive decks, not actually Hitachi!)- oyvindln, didn't test, but found that these and related don't have an easily accessible rf test point when servicing (these are made by Philips not Hitachi I think)
 
-* Panasonic NV-F77 - oyvindln, captured fine with scope probe + ddd from both rf c and rf y outputs (not sure which is best), cxadc not tested.
+* Nokia VCR3715, Luxor VCR4704 (Sanyo) - oyvindln, captured ok with scope probe + DdD from pb fm on head amp, though the decks had some power supply issues so can't fully test.
 
-* JVC HR-J681 - oyvindln, captured fine with scope probe + ddd from pb fm, though signal seemed a bit weaker than from e.g Sony and F77.
+* [Bush VCR925NSIL](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#bush-vcr925nsil-orion-made) - Harrypm, DdD 1x Probe No issues, Test points to 50Ohm RG316 to BNC Bulkhead, Test Points are easy to access and plenty of space for 3 Bulkheads next to A/V connections but required a 100uf electrolytic capacitor for stable RF capture.
 
-* JVC HR-XVS20 - oyvindln, captured ok with scope probe + ddd from pb fm, though signal seemed even weaker than on 681, maybe a bit too much.
+## Sony Consumer / Prosumer Models 
 
-* Nokia VCR3715, Luxor VCR4704 (Sanyo) - oyvindln, captured ok with scope probe + ddd from pb fm on head amp, though the decks had some power supply issues so can't fully test.
+* [Sony SLV-SE60](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-late-90searly-2000s-slv-se60) - oyvindln, used with scope probe, worked well with both cxadc and DdD.
 
-* Panasonic NV-SD200 - oyvindln, captured ok with scope probe + ddd from pb fm on main board, but got some slight interference (Probably due to me connecting to ground to far away, should presumably be fine otherwise).
+## JVC Consumer / Prosumer Models
 
-* Panasonic AG-5700 - oyvindln, captured ok with scope probe + ddd from env TP on top board, at back on hinge side (Gives RF C out from head amp + 0.1 uf cap)
+* JVC HR-J681 - oyvindln, captured fine with scope probe + DdD from pb fm, though signal seemed a bit weaker than from e.g Sony and F77.
 
-* Panasonic NV-HS950 - harrypm, Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021
+* JVC HR-XVS20 - oyvindln, captured ok with scope probe + DdD from pb fm, though signal seemed even weaker than on 681, maybe a bit too much.
 
-(Panasonic NV-HS950 Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assembly were cracked upon reviewing initial photos this started before the unit was modified, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints also Pin 11 tapping with the DDD did not work, TBC ENV (TL3001) needs a cap tested with 100uf cap SVHS minimum needs a 10uf cap or signal loss occurs)
+* JVC HR-J658 - oyvindln, signal too low for cxadc, doable with ddd, but not sure if the signal was strong enough for good chroma decoding (need to re-test with DdD, may have used probe in 10x mode.
+
+## Panasonic Consumer / Prosumer Models
 
 * Panasonic NV-HD630 - zcooger, cxadc card, RG68 cabling used, electrolytic caps in-line 4.7uf stable captures obtained.
 
-* Bush VCR925NSIL - Harrypm, DdD 1x Probe No issues, Test points to 50Ohm RG316 to BNC Bulkhead, Test Points are easy to access and plenty of space for 3 Bulkheads next to A/V connections but required a 100uf electrolytic capacitor for stable RF capture.
+* Panasonic NV-SD200 - oyvindln, captured ok with scope probe + DdD from pb fm on main board, but got some slight interference (Probably due to me connecting to the ground too far away, should presumably be fine otherwise).
 
-* Panasonic AG-5260 - Harrypm, ENV Test point (top board) needs 10uf Cap, HiFi RF is just called ENV at the back slightly confusing just take note, Note very stable transport and tracking with clean freeze frame and fast-forward playback decodes fine if tracking is adjusted correctly. 
+* Panasonic NV-F77 - oyvindln, captured fine with scope probe + DdD from both rf c and rf y outputs (not sure which is best), cxadc not tested.
+
+* [Panasonic NV-HS950](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hs950b) - harrypm, [Direct head-amplifier board tap](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hs950b) RF-C Pin 10 decoded VHS PAL/NTSC fine, SVHS had dropouts, The standard test point is on the TBC called ENV (TL3001) and requires a 10uf cap, tested well on DdD directly min gain and 1x probe, CX Blue card as well, cracked solder joints inside headlamp board needed re-flowing.
+
+## Panasonic AG (Professional line) 
+
+* Panasonic AG-5700 - oyvindln, captured ok with scope probe + DdD from env TP on top board, at back on hinge side (Gives RF C out from head amp + 0.1 uf cap)
+
+* [Panasonic AG-5260](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-5260-compact-k-mech) - Harrypm, ENV Test point (top board) needs 10uf Cap, HiFi RF is just called ENV at the back slightly confusing just take note, Note very stable transport and tracking with clean freeze frame and fast-forward playback decodes fine if tracking is adjusted correctly during slow advance. 
+
+* Panasonic AG-7150 - Harrypm, Testing to be done. (notation)
+
+* Panasonic AG-7350 - Harrypm, Testing to be done. (notation)
 
 * Panasonic AG-7650 - Harrypm, Testing to be done. (notation)
 
+* Panasonic MD-830 - Harrypm, Testing to be done when serviced. (notation)
+
 # (S)VHS NTSC
+
+## Sony Consumer / Prosumer Models 
+
+* Sony SLV-677HF - drfsupercenter#1337
+PB RF output is fantastic, with CX card the gain is usually somewhere in the middle to max out the signal.  
+It may be possible to easily capture Hi-Fi audio, but I haven't tested.
+Head switch adjustment test point is also easily accessible on the left side of the motherboard; does not remember your adjustments after power loss.
+
+* Sony SLV-685HF - drfsupercenter#1337
+PB RF output is very similar to 677HF.  
+Main difference with this model is that it has an EEPROM for storing the head switch position so you can unplug and it won't reset.  
+The test point to do the adjustment is slightly more annoying to access as it's somewhat buried, but still possible without dismantling. Hi-Fi audio may be tappable but will require soldering; not a jumper pin like the PB RF.
+
+* Sony SLV-N50 - drfsupercenter#1337
+PB RF output is very quiet with CX card the gain had to be almost fully maxed out to get a strong signal.  
+Also, you CAN NOT tap Hi-Fi output on this VCR as it's too new and uses an IC.  
+Would recommend avoiding and going with one of the older models. 
 
 # BetaMax PAL 
 
-* Sanyo VTC5000 - Harrypm, DdD 1x Probe to ENV test point (first pin to the left of shielded PCB) 2.02 Gain initial tests decoded fine, however dropouts with PVM connected requires capacitor in-line for real-time conventional alongside for audio/reference used 100uf without issue.
+* [Sanyo VTC5000](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sanyo-vtc5000) - Harrypm, DdD 1x Probe to ENV test point (first pin to the left of shielded PCB) 2.02 Gain initial tests decoded fine, however dropouts with PVM connected requires capacitor in-line for real-time conventional alongside for audio/reference used 100uf without issue.
 
-More information is needed.
+# BetaMax NTSC
+
+# Video 8 PAL
+
+# Video 8 NTSC
+
+# High 8 (HI8) PAL
+
+# High 8 (HI8) NTSC
+
+## Camcorders
+
+CCD-TRV328 - kaliohelix#5414, Due to the AGC (Automatic Gain Control IC) the signal output level of the Raw RF is very strong no capacitors or resistors are required in line for solid captures to be made on the CX or DdD.
 
 # Of Interest - harrypm
 
