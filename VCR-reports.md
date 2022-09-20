@@ -16,11 +16,11 @@
 
 * JVC HR-XVS20 - oyvindln, captured ok with scope probe + DdD from pb fm, though signal seemed even weaker than on 681, maybe a bit too much.
 
-* JVC HR-J658 - oyvindln, signal too low for cxadc, doable with ddd, but not sure if the signal was strong enough for good chroma decoding (need to re-test with DdD, may have used probe in 10x mode.
+* JVC HR-J658 - oyvindln, signal too low for cxadc, doable with DdD, but not sure if the signal was strong enough for good chroma decoding (need to re-test with DdD, may have used probe in 10x mode.
 
 ## Panasonic Consumer / Prosumer Models
 
-* Panasonic NV-HD630 - zcooger, cxadc card, RG68 cabling used, electrolytic caps in-line 4.7uf stable captures obtained.
+* Panasonic NV-HD630 - zcooger, CX Green card (CX23883-39)(CXADC), RG58 cabling used, electrolytic caps in-line 4.7uf stable captures obtained.
 
 * Panasonic NV-SD200 - oyvindln, captured ok with scope probe + DdD from pb fm on main board, but got some slight interference (Probably due to me connecting to the ground too far away, should presumably be fine otherwise).
 
