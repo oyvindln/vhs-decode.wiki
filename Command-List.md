@@ -311,4 +311,7 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 `--preview` Enables a faster decoder for real-time preview.
 
+`--noise_reduction` Disables automatic noise reduction. (default is on)
+
+`--auto_fine_tune` For fine decoding of mixed standards tapes.
 
