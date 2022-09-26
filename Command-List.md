@@ -267,3 +267,48 @@ Transform: Overlay the input and output FFTs (Fast Fourier Transforms)
 `--ntsc-phase-comp`                          
 
  Use NTSC QADM decoder taking burst phase into account (BETA)
+
+## HiFi Decode
+## Required Dependencies To Install:
+
+`sudo pip3 install -I soundfile==0.10.3.post1`
+
+## Usage
+
+Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
+
+## Example Commands
+
+./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.wav
+
+## TV System
+
+`n` - NTSC
+
+`p` - PAL
+
+## HiFi Decode Sample Rate Commands
+
+`f` Manual Input Hz, Mhz, Ghz.
+
+`-f` 40 For DomesDayDuplicator
+
+`--cxadc`    28.6 MHz/8-bit  (8fsc)
+
+`--cxadc3`   35.8 MHz/8-bit  (10fsc)
+
+`--10cxadc`  14.3 MHz/16-bit (4fsc) (Tehnically 4fsc NTSC)
+
+`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Tehnically 4fsc PAL)
+
+## HiFi Decode Control Options
+
+`--bg` Forces guessing of the carrier bias.
+
+`-t` To set the threads for parallel decoding currently causes speedups.
+
+`--original` To force use of vhs-decodes fm demodualtion.
+
+`--preview` Enables a faster decoder for real-time preview.
+
+
