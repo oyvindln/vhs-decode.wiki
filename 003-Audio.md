@@ -68,14 +68,6 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 `-f` 40 For DomesDayDuplicator
 
-`--bg` Forces guessing of the carrier bias.
-
-`-t` To set the threads for parallel decoding currently causes speedups.
-
-`--original` To force use of vhs-decodes fm demodualtion.
-
-`--preview` Enables a faster decoder for real-time preview.
-
 `--cxadc`    28.6 MHz/8-bit  (8fsc)
 
 `--cxadc3`   35.8 MHz/8-bit  (10fsc)
@@ -83,6 +75,16 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 `--10cxadc`  14.3 MHz/16-bit (4fsc) (Tehnically 4fsc NTSC)
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc) (Tehnically 4fsc PAL)
+
+## HiFi Decode Control Options
+
+`--bg` Forces guessing of the carrier bias.
+
+`-t` To set the threads for parallel decoding currently causes speedups.
+
+`--original` To force use of vhs-decodes fm demodualtion.
+
+`--preview` Enables a faster decoder for real-time preview.
 
 ## Video8 & High8 (8mm)
 
