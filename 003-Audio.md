@@ -68,6 +68,14 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 `-f` 40 For DomesDayDuplicator
 
+`--bg` Forces guessing of the carrier bias.
+
+`-t` To set the threads for parallel decoding currently causes speedups.
+
+`--original` To force use of vhs-decodes fm demodualtion.
+
+`--preview` Enables a faster decoder for real-time preview.
+
 `--cxadc`    28.6 MHz/8-bit  (8fsc)
 
 `--cxadc3`   35.8 MHz/8-bit  (10fsc)
