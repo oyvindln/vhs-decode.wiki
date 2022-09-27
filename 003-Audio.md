@@ -92,6 +92,14 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 ## HiFi Decode Output Format
 
+24-bit 192khz FLAC .FLAC (Defualt)
+
+24-bit 192khz PCM  .WAV (Arguments to be implemented)
+
+16-bit 48k / 96k / 192k FLAC (Arguments to be implemented)
+
+24-bit 48k / 96k / 192k PCM  (Arguments to be implemented)
+
 ## Video8 & High8 (8mm)
 
 These formats have a modulated audio signal alongside their video/timecode information single signal capture. (No current decoder)
