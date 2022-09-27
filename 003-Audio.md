@@ -38,7 +38,7 @@ Rename the folder to hifi-decode and use `git pull hifi-decode` to update.
 
 There is also the original GNU radio script:
 
-[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool. (16-bit 192khz)
+[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HIFI decoding tool. (Ouputs 16-bit 192khz PCM)
 
 ## File Input Support
 
@@ -54,7 +54,7 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 ## Example Commands
 
-./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.wav
+./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.flac (or .wav)
 
 ## TV System
 
@@ -89,6 +89,8 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 `--noise_reduction` Disables automatic noise reduction. (default is on)
 
 `--auto_fine_tune` For fine decoding of mixed standards tapes.
+
+## HiFi Decode Output Format
 
 ## Video8 & High8 (8mm)
 
