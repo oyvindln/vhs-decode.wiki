@@ -102,3 +102,7 @@ A: This is an interesting thing that needs more per model documentation JVC deck
 A: As your copying the signal before demodulation **YES**, as long as the deck tracks the signal you can decode it, however, most higher end and later consumer/prosumer decks have some form of
 
 you won't get a clean conventional playback for video but HiFi/Linear audio will still work just fine but most newer decks will have SQPB same as NTSC/SECAM support in PAL nations.
+
+## Q: Ware is vhs-decode.exe / ld-decode.exe / cvbs-decode.exe ??
+
+A: Currently there is no Windows or MacOS executable versions but there will be soon for now for most users Virtual Machines, and WSL2 is good enough with USB bootable Linux installs also being viable for CXADC use.
