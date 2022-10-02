@@ -90,6 +90,8 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 `--auto_fine_tune` For fine decoding of mixed standards tapes.
 
+`--NR_sidechain_gain` For dynamic range decompressor adjusment, 20 to 100 range, 33 by default, Smaller values makes the decompressor more aggressive.
+
 ## HiFi Decode Output Format
 
 24-bit 192khz FLAC .FLAC (Defualt)
