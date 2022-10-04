@@ -39,6 +39,14 @@
 - [ld-decode Utilities](ld-decode-utilities)
 - [GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
 
+## Full Guides (Comming soon...) 
+
+- [Cleaning & Servicing Guide]()
+- [Meterial Handling Guide]()
+- [Harry's Tool Guide]() 
+- [De-interlacing]()
+- [Archiving Tape Data Properly]()
+
 ## Technical
 
 - [Technical Standards Data]()
