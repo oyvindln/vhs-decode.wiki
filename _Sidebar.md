@@ -5,29 +5,39 @@
 - [Frequently Asked Questions](FAQ)
 - [VCR Reports](VCR-reports)
 - [Diagram Breakdown](Diagram-Visuals)
-- [CVBS Composite Decode](CVBS-Composite-Decode)
 - [Linux Compatibility List](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
+
+## Outher Decoders
+
+- [Composite (CVBS) Decode](CVBS-Composite-Decode)
+- [HiFi Decode](https://github.com/VideoMem/ld-decode/tree/hifi-decode)
+- [LaserDisk Decode](https://github.com/happycube/ld-decode)
+- [CD Decode](https://github.com/happycube/cd-decode)
 
 ## Installation
 
 - [Quick Setup Guide](Quick-Setup-Guide)
-- [WSL2 Setup Guide](WSL2-Setup)
+- [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
 - [Finding RF Locations](RF-Tapping)
 - [Known RF Locations on VCRs](004-The-Tap-List)
 - [Software Installation](https://github.com/oyvindln/vhs-decode#readme)
-- [Domesday Duplicator](Domesday-Duplicator)
 - [CX Cards CXADC](https://github.com/happycube/cxadc-linux3/wiki)
+- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator)
 - [Basic Tools Guide](Harrys-Basic-Tools-Guide-Tape-Decode-Edition)
 
-## Usage
+## Core Usage
 
 - [Basic Usage](https://github.com/oyvindln/vhs-decode#readme)
 - [Command List](Command-List)
 - [ld-analyse Guide](ld-analyse-User-Guide)
 - [Audio & HiFi Decoding](003-Audio)
+- [Working with Timecode & Subtitles](VITC-&-Subtitles)
+
+## Tools & Scripts
+
 - [ld-decode Tools](ld-decode-tools)
 - [ld-decode Utilities](ld-decode-utilities)
-- [Working with Timecode & Subtitles](VITC-&-Subtitles)
+- [GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
 
 ## Technical
 
@@ -38,7 +48,7 @@
 
 ## Misc
 
-- [Ware To Download & Contribute Test Samples?](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
+- [Ware You Can Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
 - [Vapoursynth Median Stacking Guide](TBC-median-stacking-guide)
 - [Legacy IRC #domesday86](https://web.libera.chat/)
 
