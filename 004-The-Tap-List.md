@@ -172,7 +172,7 @@ HiFi In Testing on this unit.
 
 ## Panasonic HD630B
 
-Z-Mech, Easily acsessable test points without mech removal needed.
+Z-Mech, Easily accessible test points without mech removal needed, 10uf caps recommended and tested.
 
 ![Test Points Marked](assets/images/vhs/Panasonic-HD630B-Test-Points-Marked-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg)
 
