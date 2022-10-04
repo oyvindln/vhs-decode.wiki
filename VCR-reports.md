@@ -22,7 +22,7 @@
 
 * Panasonic NV-HD630 - zcooger, CX Green card (CX23883-39)(CXADC), RG58 cabling used, electrolytic caps in-line 4.7uf stable captures obtained.
 
-* [Panasonic NV-HD630]((https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-hd630b) - harrypm, DdD Min Gain, TW26 CVBS Out, TW3 CVBS Input, TW 501 HiFi FM Mix Out, TW 502 Video ENVE out, RG316 to BNC's 10uf caps used on HiFi/Video test points and direct CVBS BNC added, clean captures achived for VHS RF, HiFi Testing started.
+* [Panasonic NV-HD630](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-hd630b) - harrypm, DdD Min Gain, TW26 CVBS Out, TW3 CVBS Input, TW 501 HiFi FM Mix Out, TW 502 Video ENVE out, RG316 to BNC's 10uf caps used on HiFi/Video test points and direct CVBS BNC added, clean captures achived for VHS RF, HiFi Testing started.
 
 * Panasonic NV-SD200 - oyvindln, captured ok with scope probe + DdD from pb fm on main board, but got some slight interference (Probably due to me connecting to the ground too far away, should presumably be fine otherwise).
 
