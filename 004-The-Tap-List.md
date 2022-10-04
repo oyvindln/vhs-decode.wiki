@@ -14,7 +14,9 @@ HIFI Audio:
 
 **Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
 
-# Panasonic NV-HS950B:
+# (S)VHS PAL 
+
+## Panasonic NV-HS950B:
 
 Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that tap points 01/02 might need further amplification if the cable run is over 30cm etc.
 
@@ -52,20 +54,20 @@ CVBS/S-Video Outputs:
 
 08. Test Point TP3021 S-Video Pin-3 & TPCOUT Pin-4 (Back of VCR)
 
-# Panasonic AG5700
+## Panasonic AG5700
 
 01. TP3301 ENV Test point on top of main pcb (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
 
 02. todo: hi-fi
 
-# SANYO VHR-VT221A / NZ (Made by Orion?)
+## SANYO VHR-VT221A / NZ (Made by Orion?)
 
 01. TP4002 Video Envelope
 
 02. TP4001 Head Switching Pulse
 
 
-# Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
+## Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
 
 ![Samsung-SV623F](assets/images/vhs/samsung_SV623F_mech_out.JPG)
 
@@ -87,7 +89,7 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 06. W022 GND - Grounding
 
-# Sony late 90s/early 2000s (SLV-SE60)
+## Sony late 90s/early 2000s (SLV-SE60)
 
 ![SLV-SE60](assets/images/vhs/Sony_Vcr_Test_Point.jpg)
 
@@ -118,7 +120,7 @@ They have a dedicated header of test points called TP01
 05. CTL - Control Signals
 06. GND - Ground Pin
 
-# Bush VCR925NSIL (Orion-made)
+## Bush VCR925NSIL (Orion-made)
 
 Test Point's are Left hand side bar style next to TV pack.
 
@@ -135,7 +137,7 @@ Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
 ![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
 
-# JVC HR-S9800U
+## JVC HR-S9800U
 
 01. A.FM
 02. PB.FM
@@ -146,7 +148,7 @@ pal/secam/ntscthomson vp-4650
 
 01. PB_YC (PB On Board Lable)
 
-# Panasonic AG-MD280
+## Panasonic AG-MD280
 
 01. Video PB TP6 (Test)
 
@@ -167,6 +169,28 @@ HiFi In Testing on this unit.
 ![Video ENV TP1](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG)
 
 ![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG)
+
+## Panasonic HD630B
+
+Z-Mech, Easily acsessable test points without mech removal needed.
+
+![Test Points Marked](assets/images/vhs/Panasonic-HD630B-Test-Points-Marked-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg)
+
+Marked in order 
+
+01. TW26 CVBS Out - Composite Input
+
+02. TW3 CVBS Input - Composite Output
+
+03. TW 501 FM Mix Out - HiFi RF
+
+04. TW 502 ENVE - Video RF
+
+![RF-Taps](assets/images/vhs/Panasonic-HD630B-HiFi-ENVE-Tap-Sony-ILCE-7RM3-2022.10.01-18.58.54.JPG)
+
+![Composite-Tap](assets/images/vhs/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG)
+
+![Back-Ports](assets/images/vhs/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG)
 
 # BetaMax Decks
 
