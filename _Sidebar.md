@@ -19,7 +19,7 @@
 - [Quick Setup Guide](Quick-Setup-Guide)
 - [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
 - [Finding RF Locations](RF-Tapping)
-- [Hardware Setup & Examples of VCR's](004-The-Tap-List)
+- [Hardware Setup & Example VCR's](004-The-Tap-List)
 - [Software Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
 - [CX Cards CXADC](https://github.com/happycube/cxadc-linux3/wiki)
 - [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator)
