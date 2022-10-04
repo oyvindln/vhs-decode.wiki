@@ -2,15 +2,15 @@
 
 ## Helpful Information
 
-- [Frequently Asked Questions](FAQ)
+- [FAQ - Frequently Asked Questions](FAQ)
 - [VCR Reports](VCR-reports)
 - [Diagram Breakdown](Diagram-Visuals)
-- [Linux Compatibility List](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
+- [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
 ## Outher Decoders
 
 - [Composite (CVBS) Decode](CVBS-Composite-Decode)
-- [HiFi Decode](https://github.com/VideoMem/ld-decode/tree/hifi-decode)
+- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
 - [LaserDisk Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 
