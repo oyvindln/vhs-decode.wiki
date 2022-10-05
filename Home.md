@@ -19,7 +19,7 @@ Since the process involves original modulated tape signal being captured & saved
 
 # [The TBC Format](File-&-Data-Formats#the-tbc-format)
 
-Originally developed for LD-Decode the .tbc format contains the full time base corrected 4fsc (4x the sampling of source RF signal basically) video signal in the digital component space (In 16-bit greyscale values) chroma and luma are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files.
+Originally developed for LD-Decode, the .tbc format contains the full time base corrected 4fsc (4x the sampling of source RF signal basically) video signal in the digital component space using 16-bit greyscale values the chroma (colour data) and luma (B/W image data) are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files.
 
 These TBC files can be played and inspected with ld-analyse (GNU radio too!), and easily 1 command encoded into standard colour or black & white video files in codec formats such as FFV1 for further use or direct archival.
 
@@ -35,20 +35,22 @@ Frame Size & Frequency is the following:
 
 ## [The Hardware Chain](004-The-Tap-List)
 
-VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Possibly an 10-100uf Capacitor -> 50Ohm RG316 BNC or SMA cable -> RF Capture Hardware (CX Card or DdD) -> 8-bit or 16-bit RF Samples -> RF Data File -> Software Chain.
+VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Normally a 10uf Capacitor -> 50Ohm RG316 BNC or SMA cable -> RF Capture Hardware (CX Card or DdD) -> 8-bit or 16-bit RF Samples -> RF Data File -> Software Chain.
 
 ## [The Software Chain](https://github.com/oyvindln/vhs-decode#readme)
 
-Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> 10-bit 4:2:2 FFV1 80~100mbps interlaced digital video file 928x576 For PAL (25i) 928x480 For NTSC (30i)
+Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> 10-bit 4:2:2 FFV1 70~100mbps interlaced digital video file 928x576 For PAL (25i) 928x480 For NTSC (30i)
 
 This file can then be de-interlaced with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif), [w3fdif](https://ffmpeg.org/ffmpeg-filters.html#toc-w3fdif) but most use [QTGMC](http://avisynth.nl/index.php/QTGMC) via Avisynth witch can be done inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) with a few clicks. 
 
 Audio HiFi RF Data File -> FLAC Compression (Archive) -> [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio) -> Demodulation & Noise Reduction -> FLAC or PCM 24-bit 192khz audio file (.flac / .wav)
 
-HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want to run it twice, but for stable HiFi Media capturing the baseband RCA outputs on the back with current gen audio capture equipment is fairly acceptable as one should always try to have a reference capture if possible for A/V alignment and error checking and of course linear non HiFi audio media.
+HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want to run it twice, but for stable HiFi Media capturing the baseband RCA outputs on the back with current gen audio capture equipment is fairly acceptable as one should always try to have a reference capture if possible for A/V alignment and error checking and is of course required for Linear only audio media.
 
 ## [Current State & Future](Current-Development-State)
 
-This project currently relies on signal tracking chips on VCRs that tracks the signal correctly before demodulation, however for well-tracked and stable media tapes, decode far surpasses prosumer level VCR decks Time Base Correction boards such as an Panasonic AG-1980P/NV-HS950 (S)VHS Decks beating the TBC-3000 and FA-310P in terms of error handling and offers beyond commercial grade equipment in terms of levels of precise control for demodulation and time base correction witch can be hands off operation "copy paste run" or tweaked on a per tape/capture basis.
+This project currently has one hard limitation, your VCR needs to be mechnically stable somewhat and able to track the tape this means decks that are out of spec will have to be adjusted thats about it tracking should be adjusted per segment with channel up/down or knobs on pro decks.
+
+For both stable and especially unstable media, decode beats out Panasonics prosumer and professional internal TBC cards such as the NV-HS950B, AG-1980P, AG-7650, and external TBC's like the Data Video TBC-1000/TBC-1000 and the FA-310P 
 
 In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do tracking in software, but for now, refining an already tried and working system and increasing format support is the clear priority alongside increasing the processing speed.
