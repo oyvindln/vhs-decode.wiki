@@ -51,6 +51,6 @@ HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want 
 
 This project currently has one hard limitation, your VCR needs to be mechnically stable somewhat and able to track the tape this means decks that are out of spec will have to be adjusted thats about it tracking should be adjusted per segment with channel up/down or knobs on pro decks.
 
-For both stable and especially unstable media, decode beats out Panasonics prosumer and professional internal TBC cards such as the NV-HS950B, AG-1980P, AG-7650, and external TBC's like the Data Video TBC-1000/TBC-1000 and the FA-310P. 
+For both stable and especially unstable media, decode beats out Panasonics prosumer and professional internal TBC cards such as the NV-HS950B, AG-1980P, AG-7650, and external TBC's like the Data Video TBC-1000/TBC-3000 and the FORA FA-310P. 
 
 In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do tracking in software, but for now, refining an already tried and working system and increasing format support is the clear priority alongside increasing the processing speed.
