@@ -19,7 +19,7 @@ Since the process involves original modulated tape signal being captured & saved
 
 # [The TBC Format](File-&-Data-Formats#the-tbc-format)
 
-Originally developed for LD-Decode, the .tbc format contains the full time base corrected 4fsc (4x the sampling of source RF signal basically) video signal in the digital component space using 16-bit greyscale values the chroma (colour data) and luma (B/W image data) are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files.
+Originally developed for LD-Decode, the .tbc format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit greyscale values, however the chroma (colour data) and luma (B/W image data) are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files can be combined in real time.
 
 These TBC files can be played and inspected with ld-analyse (GNU radio too!), and easily 1 command encoded into standard colour or black & white video files in codec formats such as FFV1 for further use or direct archival.
 
@@ -51,6 +51,6 @@ HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want 
 
 This project currently has one hard limitation, your VCR needs to be mechnically stable somewhat and able to track the tape this means decks that are out of spec will have to be adjusted thats about it tracking should be adjusted per segment with channel up/down or knobs on pro decks.
 
-For both stable and especially unstable media, decode beats out Panasonics prosumer and professional internal TBC cards such as the NV-HS950B, AG-1980P, AG-7650, and external TBC's like the Data Video TBC-1000/TBC-1000 and the FA-310P 
+For both stable and especially unstable media, decode beats out Panasonics prosumer and professional internal TBC cards such as the NV-HS950B, AG-1980P, AG-7650, and external TBC's like the Data Video TBC-1000/TBC-1000 and the FA-310P. 
 
 In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do tracking in software, but for now, refining an already tried and working system and increasing format support is the clear priority alongside increasing the processing speed.
