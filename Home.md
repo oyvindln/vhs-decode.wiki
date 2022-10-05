@@ -3,27 +3,27 @@
 # Summary
 
 This is the VHS-Decode Wiki maintained primarily by [harrypm](https://github.com/harrypm) (harry@opcomedia.com),
-Inside this wiki and its pages, you will find technical guidance and notations for getting a signal out of VCRs, capturing original modulated RF signals off of tapes, and processing them into video.
+Inside this wiki and its pages, you will find easy to understand technical guidance and notations for getting a signal out of VCRs, capturing original modulated RF signals off of tapes, and processing them into video.
 
-Thanks to the developmental crossover CVBS or [Composite Decode](CVBS-Composite-Decode) exists.
+Thanks to the developmental crossover [Composite (CVBS) Decode](CVBS-Composite-Decode) exists.
 
-[LaserDisk](https://github.com/happycube/ld-decode) and [CD Decode](https://github.com/happycube/cd-decode) are also a thing!
+[HiFi](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage), [LaserDisk](https://github.com/happycube/ld-decode) and [CD Decode](https://github.com/happycube/cd-decode) are also a thing!
 
 ## Concept of VHS-Decode
 
 *Bypass all non-essential hardware, process it all in software directly.*
 
-Thanks to CXADC and the DomesDay Duplicator simple direct digitisation allows for affordable and a relatively simple way to create a true 1:1 copy of analogue tape mediums allowing, via VHS-Decode for complete "after the fact" broadcast level processing & manipulation with a full-frame software-based time base corrector, allowing down to RF Sample or Image Frame/Second levels of correction and processing control.
+Thanks to CXADC and the DomesDay Duplicator simple direct digitisation allows for an affordable and simple way to create a true 1:1 copy of analogue tape mediums allowing, via VHS-Decode for complete "after the fact" broadcast level processing & manipulation with a full-frame software-based time base corrector, allowing down to RF Sample level of correction control.
 
 Since the process involves original modulated tape signal being captured & saved to file before decoding, your tape can be preserved today with all its original contents, from visual to vertical blanking area (VBI) information like subtitles and timecode and as this project evolves eventually it will be able to decode practically all analogue tape formats, you just have to capture it!
 
 # [The TBC Format](File-&-Data-Formats#the-tbc-format)
 
-Originally developed for LD-Decode the .tbc format contains the full 4fsc (4x the sampling of source RF signal basically) video signal in the digital component space (In 16-bit greyscale values) chroma and luma are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files.
+Originally developed for LD-Decode the .tbc format contains the full time base corrected 4fsc (4x the sampling of source RF signal basically) video signal in the digital component space (In 16-bit greyscale values) chroma and luma are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files.
 
 These TBC files can be played and inspected with ld-analyse (GNU radio too!), and easily 1 command encoded into standard colour or black & white video files in codec formats such as FFV1 for further use or direct archival.
 
-Since the media is decoded to the [4fsc composite standard](Signal-Sampling) in square pixels, providing full resolving potential of the tape in the composite or S-Video domain one could say, including the normally non-visible vertical blanking area (VBI) is fully available.
+Since the media is decoded to the [4fsc composite standard](Signal-Sampling) in square pixels, providing full resolving potential of the tape in the composite or S-Video domain one could say, including the normally non-visible vertical blanking area (VBI) is fully available for post use.
 
 Frame Size & Frequency is the following:
 
@@ -49,6 +49,6 @@ HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want 
 
 ## [Current State & Future](Current-Development-State)
 
-This project currently relies on signal tracking chips on VCRs that tracks the signal correctly before demodulation, however for well-tracked and stable media tapes, decode far surpasses prosumer level VCR decks internal electronic processing boards such as an Panasonic AG-1980P/NV-HS950 (S)VHS Decks and offers beyond commercial grade equipment in terms of levels of precise control for demodulation and time base correction witch can be hands off operation "copy paste run" or tweaked on a per tape/capture basis.
+This project currently relies on signal tracking chips on VCRs that tracks the signal correctly before demodulation, however for well-tracked and stable media tapes, decode far surpasses prosumer level VCR decks Time Base Correction boards such as an Panasonic AG-1980P/NV-HS950 (S)VHS Decks beating the TBC-3000 and FA-310P in terms of error handling and offers beyond commercial grade equipment in terms of levels of precise control for demodulation and time base correction witch can be hands off operation "copy paste run" or tweaked on a per tape/capture basis.
 
 In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do tracking in software, but for now, refining an already tried and working system and increasing format support is the clear priority alongside increasing the processing speed.
