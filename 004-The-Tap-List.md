@@ -114,7 +114,7 @@ For the PAL variants at least, it seems these often have some capacitors in the 
 They have a dedicated header of test points called TP01
 
 01. V. Out - Composite Video
-02. A. Out - HIFI RF
+02. A. Out - Baseband Audio Out (HiFi Point unknown)
 03. V. ENV - Video RF
 04. H' D SW - Head Switching Signals
 05. CTL - Control Signals
