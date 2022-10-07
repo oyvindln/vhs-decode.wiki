@@ -4,7 +4,7 @@ RF Tap is what we call an added RF output to an VCR i.e its been tapped for RF.
 
 This list is a work in progress based on service manuals and direct user experiences.
 
-To install an fixed RF tap point (Mounted BNC/SMA) first find your video rf and or HiHi test points:
+To install an fixed RF tap point (Mounted BNC/SMA) first find your video RF and or HiFi test points:
 
 Video RF:
 
