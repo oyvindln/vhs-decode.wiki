@@ -1,16 +1,20 @@
-# The Complete List of Confirmed VCR RF Tap Points
+# The Complete List of Confirmed Known VCR RF Points
+
+RF Tap is what we call an added RF output to an VCR i.e its been tapped for RF.
 
 This list is a work in progress based on service manuals and direct user experiences.
 
-To find your VCR RF tap locations points look for the following test point and signal path names:
+To install an fixed RF tap point (Mounted BNC/SMA) first find your video rf and or HiHi test points:
 
 Video RF:
 
 **RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE**
 
-HIFI Audio:
+HiFi Audio:
 
 **HIFI, A.PB, A-Out, A ENV, HIFI Envelope**
+
+**Note!:** Most decks will also have an composite test point this can be useful for adding an composite output on SCART only decks.
 
 **Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
 
@@ -95,7 +99,7 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 Test points on connector with shielding around it behind head drum (CN262)
 
-01. PB RF - video RF
+01. PB RF - Video RF
 02. RF SWP - Head switching signal
 03. GND - Ground
 04. CTL - Control track signal
@@ -126,7 +130,7 @@ Test Point's are Left hand side bar style next to TV pack.
 
 ![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
 
-01. HIFI - HIFI RF
+01. HiFi - HiFi RF
 02. H.SW - Head Switching Signals
 03. V. ENV - Video RF (Needed an cap used 100uf)
 04. Service (Unknown Need to Check Service Manual)
