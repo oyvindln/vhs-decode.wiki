@@ -182,13 +182,13 @@ Z-Mech, Easily accessible test points without mech removal needed, 10uf caps rec
 
 Marked in order 
 
-01. TW26 CVBS Out - Composite Input
+01. TW26 CVBS Out - Composite Ouput (No caps required, full spec signal)
 
-02. TW3 CVBS Input - Composite Output
+02. TW3 CVBS Input - Composite Input
 
-03. TW 501 FM Mix Out - HiFi RF
+03. TW501 FM Mix Out - HiFi RF
 
-04. TW 502 ENVE - Video RF
+04. TW502 ENVE - Video RF
 
 ![RF-Taps](assets/images/vhs/Panasonic-HD630B-HiFi-ENVE-Tap-Sony-ILCE-7RM3-2022.10.01-18.58.54.JPG)
 
