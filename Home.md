@@ -39,13 +39,13 @@ VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Normally a 10uf Capacitor -> 
 
 ## [The Software Chain](https://github.com/oyvindln/vhs-decode#readme)
 
-Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> 10-bit 4:2:2 FFV1 70~100mbps interlaced digital video file 928x576 For PAL (25i) 928x480 For NTSC (30i)
+Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> 10-bit 4:2:2 FFV1 [.MKV](https://www.matroska.org/what_is_matroska.html) 70~100mbps [interlaced](https://en.wikipedia.org/wiki/Interlaced_video) digital video file 928x576 For PAL (25i) 928x480 For NTSC (30i)
 
 This file can then be de-interlaced with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif), [w3fdif](https://ffmpeg.org/ffmpeg-filters.html#toc-w3fdif) but most use [QTGMC](http://avisynth.nl/index.php/QTGMC) via Avisynth witch can be done inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) with a few clicks. 
 
-Audio HiFi RF Data File -> FLAC Compression (Archive) -> [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio) -> Demodulation & Noise Reduction -> FLAC or PCM 24-bit 192khz audio file (.flac / .wav)
+Audio HiFi RF Data File -> [FLAC Compression](https://en.wikipedia.org/wiki/FLAC) (Archive) -> [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio) -> Demodulation & Noise Reduction -> FLAC or PCM 24-bit 192khz audio file (.flac / .wav)
 
-HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want to run it twice, but for stable HiFi Media capturing the baseband RCA outputs on the back with current gen audio capture equipment is fairly acceptable as one should always try to have a reference capture if possible for A/V alignment and error checking and is of course required for Linear only audio media.
+HiFi Audio tapes without an duel capture solution i.e 2 CX Cards one might want to run it twice, but for stable HiFi Media capturing the baseband RCA outputs on the back with current gen audio capture equipment is fairly acceptable as one should always try to have a reference capture if possible for A/V alignment and error checking and is of course required for Linear only audio media. (Video8/High8 have a combined signal)
 
 ## [Current State & Future](Current-Development-State)
 
