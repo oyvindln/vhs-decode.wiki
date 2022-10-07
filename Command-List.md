@@ -305,14 +305,18 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 `--bg` Forces guessing of the carrier bias.
 
-`-t` To set the threads for parallel decoding currently causes speedups.
+`-t` To set the threads for parallel decoding.
 
 `--original` To force use of vhs-decodes fm demodualtion.
 
-`--preview` Enables a faster decoder for real-time preview.
+`--preview` Enables a faster decoder for real-time preview. (faster and noisier)
 
-`--noise_reduction` Disables automatic noise reduction. (default is on)
+`--noise_reduction NOISE_REDUCTION` Set noise reduction on/off (default is on)
+                                        
+`--auto_fine_tune AUTO_FINE_TUNE` Set auto tuning of the analog front end on/off (useful for mixed standards tapes)
 
-`--auto_fine_tune` For fine decoding of mixed standards tapes.
+`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjusment smaller = more aggressive)
 
-`--NR_sidechain_gain` For dynamic range decompressor adjusment, 20 to 100 range, 33 by default, Smaller values makes the decompressor more aggressive.
+`--h8` Video8 & High8 HiFi tape format
+
+`--gnuradio` Opens ZMQ REP pipe to gnuradio at port 5555, the samplerate for gnuradio is 8388608 Hz
