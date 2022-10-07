@@ -18,6 +18,28 @@ HiFi Audio:
 
 **Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
 
+# Required items for making an permanent RF Tap 
+
+You will need the following items:
+
+* Phlips & Flathead Standard Screwdrivers 
+
+[BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?) Probes Can be used solderless hookup, but may not have as reliable signal or be as user convenient.
+
+* A Soldering Iron We recommend the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron)
+* Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip) 
+* Lead-Free or 60/40 Leaded Solder
+* [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341) & Generic Solder Wicking
+* Heatshrink (Assortment box / Electrical Tape & or Hot-Glue) 
+* A 50 ohm BNC connector normally a bulkhead, or [thread mounted](https://www.aliexpress.com/item/4000639816847.html?).
+* 50-100cm of RG316 or RG178 50 ohm coaxial cable
+* Generic Flush Side Cutters
+* 10-100uf Capacitor standard or audio grade (Generic assortment boxes are cheeep)
+
+**Plastic back units** can be marked and then poke/rimmed melted via soldering iron at 340°C be careful not to over do it, and cut the exsess off with cutters for a flush mounting of your connector.
+
+**Metal Units** may require an 1/2inch drillbit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module pannels for external deck control.
+
 # (S)VHS PAL 
 
 ## Panasonic NV-HS950B:
