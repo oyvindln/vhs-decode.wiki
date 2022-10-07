@@ -17,11 +17,19 @@ Usage: dddconv [options]
 Domesday Duplicator file conversion utility
 
 Options:
+
   -h, --help           Displays help on commandline options.
+
   --help-all           Displays help including Qt specific options.
+
   -v, --version        Displays version information.
+
   -d, --debug          Show debug
+
   -i, --input <file>   Specify input video file (default is stdin)
+
   -o, --output <file>  Specify output video file (default is stdout)
+
   -u, --unpack         Unpack 10-bit data into 16-bit (default)
+
   -p, --pack           Pack 16-bit data into 10-bit
