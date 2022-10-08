@@ -2,7 +2,7 @@
 
 This may sound all too common but the basic full setup of the software side is all on the readme's it does not take more than an hour to read them all and setup the software its fairly copy-paste.
 
-For non-linux users we are now recommending [Linux Mint](https://www.linuxmint.com/download.php) on or with an 500-2TB SSD either SATA or NVME for users fammiller with windows only here is a [simple install guide](https://www.wikihow.com/Install-Linux-Mint) from a usability and documentation perspective is the same as Ubuntu with better stability and its intented as a fluid as possible windows user switch over environment
+For non-linux users we are now recommending [Linux Mint Mate Edition](https://www.linuxmint.com/download.php) on or with an 500-2TB SSD either SATA or NVME for users fammiller with windows only here is a [simple install guide](https://www.wikihow.com/Install-Linux-Mint) from a usability and documentation perspective is the same as Ubuntu with better stability and its intented as a fluid as possible windows user switch over environment
 
 (If you have an DomesDayDuplicator you don't need to care about Linux past WSL2 or a Virtual Machine and 3-4 commands for the most part)
 
@@ -38,10 +38,9 @@ Compressed data output file extension .ldf
 
 ### Software Control Options:
 
-40 MHz 16-bit Signed Scaled  Output is .raw
+40 MHz 16-bit Signed Scaled  Output is .raw **(Recommended Mode To Use For HiFI Currently)**
 
-40 MHz 10-bit Packed Unsigned
-Output is .lds **(Recommended Mode To Use)**
+40 MHz 10-bit Packed Unsigned Output is .lds **(Recommended Mode To Use)**
 
 10 Mhz 10-bit Packed Unsigned (4:1) for CD/HIFI capture Output is .cds
 
@@ -164,7 +163,7 @@ Seagate makes Desktop/Backup lines
 
 These are great mass storage drives, however, do not use the included USB caddy and you may need a simple Molex to SATA power adapter due to power pinning standards used on the drives to use on desktops, USB caddies is not preferred for mass storage nor is keeping it some ware it can be physically knocked common sense and keeping critical equipment off USB is hand in hand as USB bus data is a shared system ware as SATA to SATA is direct and unaffected, however, if using USB dont use the included adapter as that makes the drive crippled in terms of being able to use it in a desktop it after the fact without copying or deleting all the data off.
 
-There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646) community around these drives due to the low cost per gigabyte new 14TB+ units should be server-grade drives as some 8TB drives are now lower grade on the WD side
+There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646) community around these drives due to the low cost per gigabyte new 14TB+ units should be server-grade drives as some 8TB drives are now lower grade on the WD side.
 
 #### Cloud Services That are cost-effective per month
 
@@ -176,9 +175,9 @@ However for testing and example's or issues you encounter feel free to store the
 
 ## Creating Archives and Perservation
 
-Currently we only have M-Disk as a soild archive format i.e not affected by humidity/thermals/radaitaion and magnetic forces if stored in a crush proof environment these disks will last like factory stamped non-dye disks decades if not 1000 years as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics.
+Currently we only have M-Disk as a soild archive format usinng the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks and are not affected by humidity/thermals/radaitaion and magnetic forces if stored in a crush proof environment these disks will last better then factory stamped non-dye disks decades if not ''a 1000 years'' as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics.
 
-Practically all modern DVD/BluRay reader/writer & players support this format if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
+Once written all modern DVD/BluRay reader/writer & players support this format witch is just a slightly higher power mode to burn, if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
 
 Amazon US has a constant suppply at reasonable cost [Link](https://www.amazon.com/gp/product/B017H13DFS/) at 10.26USD per 100GB disk.
 
