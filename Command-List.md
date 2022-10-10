@@ -10,7 +10,7 @@
 
 `-t`	Threads	Sets Number of CPU threads default is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single-core & cache speed biased)
 
-`-tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
+`--tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
 
 ## Time & Location Control
 
@@ -24,7 +24,7 @@
 
 ## Decode TBC - Time Base Correction Control
 
-`-sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur (akin to cranking up the sharpness on any regular TV set.)
+`--sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur (akin to cranking up the sharpness on any regular TV set.)
 
 `-L`	Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
@@ -32,11 +32,11 @@
 
 ![--recheck_phase](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Gifs/Phase-Recheck.gif)
 
-`-drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
+`--drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
-`-dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
+`--dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
-![-dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
+![--dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
 
 `--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
 Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels.
@@ -45,19 +45,19 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--AGC` Enables Automatic Gain Control
 
-`-ct`	        Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
+`--ct`	        Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
 
-`-nocomb`	Disables Croma Combing	Disable's internal chroma comb filter
+`--nocomb`	Disables Croma Combing	Disable's internal chroma comb filter
 
-`-noclamp`	Disable blanking DC offset clamping/compensation
+`--noclamp`	Disable blanking DC offset clamping/compensation
 
-`-sclip` 	Enables Sync Clipping
+`--sclip` 	Enables Sync Clipping
 
-`-nodd`	Disable diff demod
+`--nodd`	Disable diff demod
 
-`-nld`	Non-Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
+`--nld`	Non-Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
 
-`-dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
+`--dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
     + plot_options
     + ".",
 
@@ -73,7 +73,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## Advanced Frequency Controls
 
-`-cafc`	Chroma Automatic Frequency Control Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
+`--cafc`	Chroma Automatic Frequency Control Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
 `-T`	If set to 0 or 1, force use of video track phase.	?
 
@@ -93,7 +93,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--NTSCJ` = NTSC-J Fully Supported.
 
-`-MESECAM` = MESECAM Support Added.
+`--MESECAM` = MESECAM Support Added.
 
 
 ## CXADC Sample Rates (Stock)
