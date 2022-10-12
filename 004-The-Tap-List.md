@@ -2,7 +2,7 @@
 
 RF Tap is what we call an added RF output to an VCR i.e its been tapped for RF.
 
-This list is a work in progress based on service manuals and direct user experiences.
+This list is a work in progress based on service manuals and direct user experiences, and try's to include images for clear examples of working setups.
 
 To install an fixed RF tap point (Mounted BNC/SMA) first find your video RF and or HiFi test points:
 
@@ -18,67 +18,65 @@ HiFi Audio:
 
 **Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
 
-# Required items for making an permanent RF Tap 
+# Required items for making an permanent RF Tap
 
 You will need the following items:
 
-* Phlips & Flathead Standard Screwdrivers 
+* Philip's & Flathead Standard Screwdrivers & ESD/Ceramic Tweezers.
 
-[BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?) Probes Can be used solderless hookup, but may not have as reliable signal or be as user convenient.
+[BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?) Probes Can be used solderless hook-up, but may not have as reliable signal or be as user convenient.
 
 * A Soldering Iron We recommend the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron)
-* Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip) 
+* Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip)
 * Lead-Free or 60/40 Leaded Solder
 * [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341) & Generic Solder Wicking
-* Heatshrink (Assortment box / Electrical Tape & or Hot-Glue) 
+* Heat shrink (Assortment box / Electrical Tape & or Hot-Glue)
 * A 50 ohm BNC connector normally a bulkhead, or [thread mounted](https://www.aliexpress.com/item/4000639816847.html?).
 * 50-100cm of RG316 or RG178 50 ohm coaxial cable
 * Generic Flush Side Cutters
-* 10-100uf Capacitor standard or audio grade (Generic assortment boxes are cheeep)
+* 10-100uf Capacitor standard or audio grade (Generic assortment boxes are cheep)
 
-**Plastic back units** can be marked and then poke/rimmed melted via soldering iron at 340°C be careful not to over do it, and cut the exsess off with cutters for a flush mounting of your connector.
+**Plastic back units** can be marked and then poke/rimmed melted via soldering iron at 340°C be careful not to over do it, and cut the excess off with cutters for a flush mounting of your connector.
 
-**Metal Units** may require an 1/2inch drillbit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module pannels for external deck control.
+**Metal Units** may require an 1/2inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
 
-# (S)VHS PAL 
+# (S)VHS PAL
 
 ## Panasonic NV-HS950B:
 
-Should apply to most K-Deck variant VCR'S AG1980 NV-HS1000 etc, notes that tap points 01/02 might need further amplification if the cable run is over 30cm etc.
+Should apply to most K-Deck variant VCR'S, AG1980, NV-HS1000 etc
 
-**NOTE!** The head amplification board may have cracked solder joints even if serviced shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area.
+**NOTE!** The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in images.
 
-(Notes copied over from VCR reports:
+**NOTE!** this is a direct tap testing deck you do not need to directly tap the head amplifier but you can if you want.
 
-Initial capture tests seem to be okay with direct head amp board RF-C tap to BNC to 100cm 50ohm RG174 cable required higher gain on CX Blue type card, new testing will be done with the AD605 amp and on other RF-C tap points available. - December 2021
+4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers via sliding them across the edge.
 
-Panasonic NV-HS950 Update 2022 after inspecting the amp unit the solder joints on the white connector to the head assembly were cracked upon reviewing initial photos this started before the unit was modified, this was fixed via tap solder-reflow this should be a point of checking for bad or broken solder joints also Pin 11 tapping with the DDD did not work, TBC ENV (TL3001) needs a cap tested with 100uf cap SVHS minimum needs a 10uf cap or signal loss occurs)
+![NV-HS950B-Overview](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.49.36.JPG)
 
-![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.04.03-16.17.39-2_Inked.jpg)
+![NV-HS950B-ENV-Full](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
+
+![NV-HS950B-ENVE-Macro](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG)
+
+![NV-HS950B-Back-Ports](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG)
+
+Standard test point tap, can fit an 25v 10uf cap nicely inside the removable TBC module easy access to solder-able surface for grounding, then thread RG178 cable though the plastic mounting gap to a BNC.
+
+### Direct Head Amp Tapping
+
+![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
 
 01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working VHS issues with SVHS) (Pin 11 does not work)
 
 02. Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
 
-![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
-
-Requires an capacitor in-line for SVHS RF captures on direct taps.
+Requires an 10uf capacitor in-line for SVHS RF captures on direct taps the signal is just too low otherwise.
 
 03. Test Point TL3001 RF C (VIDEO ENVE) Requires 10uf cap. (VHS/SVHS Work)
 
 04. Test Point TP2001 RF Head Switching (H.SW)
 
-04. Test Point TL30007 RF Y
-
-05. Test Point TL30008 RF Y+C
-
-06. Test Point TW4S02 HIFI Audio Tap (Left Side)
-
-CVBS/S-Video Outputs:
-
-07. Test Point TP3002 Composite JK4 Output (Back of VCR)
-
-08. Test Point TP3021 S-Video Pin-3 & TPCOUT Pin-4 (Back of VCR)
+05. Test Point TW4S02 HIFI Audio Tap (Left Side)
 
 ## Panasonic AG5700
 
@@ -202,7 +200,7 @@ Z-Mech, Easily accessible test points without mech removal needed, 10uf caps rec
 
 ![Test Points Marked](assets/images/vhs/Panasonic-HD630B-Test-Points-Marked-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg)
 
-Marked in order 
+Marked in order
 
 01. TW26 CVBS Out - Composite Ouput (No caps required, full spec signal)
 
