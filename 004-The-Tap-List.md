@@ -168,15 +168,31 @@ Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
 # Thomson vp-4650
 
-pal/secam/ntscthomson vp-4650
+pal/secam/ntsc Thomson vp-4650
 
-01. PB_YC (PB On Board Lable)
+01. PB_YC (PB On Board Label)
 
 ## Panasonic AG-MD280
+
+![Overview Of Unit](assets/images/vhs/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG)
 
 01. Video PB TP6 (Test)
 
 02. HiFi - Currently Unknown
+
+Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
+
+# Panasonic AG-7150 (Professional 3U Rackmount Player)
+
+![Overview Of Unit](assets/images/vhs/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG)
+
+01. Video board 1, TP4 ENV - Video RF
+
+02. HiFi - Currently Unknown
+
+![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
+
+![RF Tapp Overview](assets/images/vhs/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
 
 # Panasonic AG-5260 (Compact K-Mech)
 
@@ -202,7 +218,7 @@ Z-Mech, Easily accessible test points without mech removal needed, 10uf caps rec
 
 Marked in order
 
-01. TW26 CVBS Out - Composite Ouput (No caps required, full spec signal)
+01. TW26 CVBS Out - Composite Output (No caps required, full spec signal)
 
 02. TW3 CVBS Input - Composite Input
 
