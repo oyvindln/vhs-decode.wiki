@@ -2,7 +2,6 @@ This guide is from the dedicated VCR perspective an guide on tapping and modifyi
 
 First please look at the [tap list (Example VCR's)](004-The-Tap-List) and see if your VCR has been added to the list or just want visual examples.
 
-
 # Tooling & Equipment
 
 You will need the following items:
@@ -74,9 +73,9 @@ Here is a £1 Coin & an AA Battery for size reference.
 
 BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
-![Parts](assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
+![Parts](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
 
-![Tools-1](assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
+![Tools-1](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
 
 **Plastic back units** can be marked and then poked though and slowly rimmed into a round hole via soldering iron at 340°C be careful not to over do it, and cut the excess off with cutters for a flush mounting of your connector.
 
@@ -106,19 +105,19 @@ Prosumer & Professional decks normally have hook-to and poll style easy accesses
 
 Flat Bar Style
 
-![Flat-Bar-Style](assets/images/Hardware-Guide/Flat-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.03-16.16.16.JPG)
+![Flat-Bar-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Flat-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.03-16.16.16.JPG)
 
 Floating Bar Style
 
-![Floating-Bar-Style](assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG)
+![Floating-Bar-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG)
 
 Poll Style
 
-![Poll-Style](assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG)
+![Poll-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG)
 
 Loop Style
 
-![Loop-Style](assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
+![Loop-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
 
 # Step 02: Adding an simple signal buffer to your test points
 
@@ -136,7 +135,7 @@ Lay your capacitor next to for bar style or wrap half around for poll style
 
 There is 2 standardised cable types.
 
-![Cables](assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
+![Cables](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
 
 **Top** - RG316 cable this is used on most 50ohm pre-made cables.
 
@@ -164,11 +163,11 @@ If making your own cables from the ground up.
 
 Measure up your BNC to your wire.
 
-![Cable-Fitting](assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
+![Cable-Fitting](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
 
 
 06. Either quickly flow solder into the middle pin, or add a small blob of flux into the middle pin hole.
 
 (Note will append a video later)
 
-![Cable-Soldering-BNC](assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
+![Cable-Soldering-BNC](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
