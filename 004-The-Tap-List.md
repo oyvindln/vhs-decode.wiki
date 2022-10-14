@@ -126,6 +126,7 @@ Test points on connector with shielding around it behind head drum (CN262)
 05. AV ADJ - Pin used to activate head switch point adjustment
 
 Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
+
 01. GND
 02. HF ADJ - Audio FM (Needs test)
 
