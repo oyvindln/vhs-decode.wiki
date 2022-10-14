@@ -1,0 +1,31 @@
+This document contains advanced modify-able options inside of ld-decode, vhs-decode, hifi-decode.
+
+These are called advanced parameters but are more accurately, just tinkering with core components of the decoders.
+
+**Note!** tweaks are on a per recording and per VCR basis and results can vary.
+
+# VHS-Decode (Tape Decoding)
+
+Current State as of 12.10.2022 (DD.MM.YYYY)
+
+## PAL
+
+Itewreed#2179's adjustments for Teletext with [VHS-Teletext](https://github.com/ali1234/vhs-teletext)
+
+rfparams["deemph_mid"] = 210000
+RFParams_PAL_VHS["video_bpf_low"] = 1400000
+RFParams_PAL_VHS["video_hpf_extra"] = 1120000
+RFParams_PAL_VHS["video_lpf_freq"] = 4500000
+
+"It might be, that this is a good setting for my VCR I use for RF capture. So the settings could be different for other VCRs hardware and could give different results."
+
+https://discord.com/channels/665557267189334046/665834485975351307/1030118081038655560
+
+## NTSC
+
+Titan91#1526's adjustments for NTSC video.
+
+1. Set RFParams_NTSC_VHS["video_bpf_low"] = 1500000 in vhs.py
+2. Set rfparams["deemph_gain"] = 12 in vhs.py
+3. Set rfparams["deemph_mid"] = 280000 in vhs.py (I have not confirmed this)
+4. Disable double band pass filtering to improve sharpness slightly by commenting out lines 1554 and 1558 of process.py
