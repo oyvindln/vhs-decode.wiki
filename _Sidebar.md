@@ -7,6 +7,8 @@
 - [Diagram Breakdown](Diagram-Visuals)
 - [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
+- [Playing TBC Back to Analouge](TBC-To-Analouge)
+
 ## Outher Decoders
 
 - [Composite (CVBS) Decode](CVBS-Composite-Decode)
@@ -14,16 +16,21 @@
 - [LaserDisk Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 
-## Installation
+## Installation Software
 
 - [Quick Setup Guide](Quick-Setup-Guide)
+- [Linux Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
 - [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
+- [Windows](compiling-in-windows)
+- [MacOS](compiling-in-macos)
+
+## Hardware Installation
+
+- [Basic Tools Guide](Harrys-Basic-Tools-Guide-Tape-Decode-Edition)
 - [Finding RF Locations](RF-Tapping)
 - [Hardware Setup & Example VCR's](004-The-Tap-List)
-- [Software Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
 - [CX Cards CXADC](https://github.com/happycube/cxadc-linux3/wiki)
 - [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator)
-- [Basic Tools Guide](Harrys-Basic-Tools-Guide-Tape-Decode-Edition)
 
 ## Core Usage
 
