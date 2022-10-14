@@ -16,7 +16,7 @@ Optionally But very helpful:
 
 Can be used solderless hook-up, but may not have as reliable signal or be as user convenient as they are more suited for testing but better then nothing if soldering is not physically possible.
 
-* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both cheep and effective.
+* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both cheep and effective. (and have accurate temp control)
 * Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip)
 * Lead-Free or 60/40 Leaded Solder
 * [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341)
