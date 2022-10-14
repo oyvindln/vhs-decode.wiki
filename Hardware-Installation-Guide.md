@@ -155,6 +155,8 @@ Measure with 5-10cm of slack your cable run from your test point to ware you wou
 
 The inner insulator is easier pressure the cable with the tip your iron ageist a surface like ceramic in a pulling motion and you will easily strip the insulation off.
 
+![Soldering-Insualtion-Stripping](https://user-images.githubusercontent.com/56382624/195954353-a5af48fc-8ac2-4b32-bb6f-17895b54f28b.gif)
+
 05. Twist wish the inner wire strands and tap the end with a bit of solder this stops the wire form fraying.
 
 If premade bulkhead this is when you solder your wire to an capacitor or test point, you can solder first to a cap then solder the cap to the board if that helps.
@@ -164,7 +166,6 @@ If making your own cables from the ground up.
 Measure up your BNC to your wire.
 
 ![Cable-Fitting](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
-
 
 06. Either quickly flow solder into the middle pin, or add a small blob of flux into the middle pin hole.
 
