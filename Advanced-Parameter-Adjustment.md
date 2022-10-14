@@ -12,6 +12,10 @@ Current State as of 12.10.2022 (DD.MM.YYYY)
 
 Itewreed#2179's adjustments for Teletext with [VHS-Teletext](https://github.com/ali1234/vhs-teletext)
 
+Hardware Used for refrance:
+
+CX Card is a WinTV-Nova S, a 33µF electrolytic cap is between tap and the rg174 wire. From there it goes to the amp that originally is for digital CCTV with a bw of 8MHz and then into the CX card.
+
 rfparams["deemph_mid"] = 210000
 RFParams_PAL_VHS["video_bpf_low"] = 1400000
 RFParams_PAL_VHS["video_hpf_extra"] = 1120000
