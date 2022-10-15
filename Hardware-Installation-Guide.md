@@ -14,6 +14,8 @@ Optionally But very helpful:
 
 [BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
 
+For decks with pin-header test points (Sony/Sanyo) You can also use [Dupont to Female BNC](https://www.amazon.com/dp/B09VB9TS89/) & [Dupont Male BNC](https://www.amazon.com/dp/B09VBC7611/) adapters.
+
 Can be used solderless hook-up, but may not have as reliable signal or be as user convenient as they are more suited for testing but better then nothing if soldering is not physically possible.
 
 * A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both cheep and effective. (and have accurate temp control)
