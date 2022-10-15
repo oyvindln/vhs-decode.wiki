@@ -36,13 +36,13 @@
 
 * [Panasonic AG-5260](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-5260-compact-k-mech) - Harrypm, ENV Test point (top board) needs 10uf Cap, HiFi RF is just called ENV at the back slightly confusing just take note, Note very stable transport and tracking with clean freeze frame and fast-forward playback decodes fine if tracking is adjusted correctly during slow advance. 
 
-* Panasonic AG-7150 - Harrypm, First board V1, TP4 ENV Video with TP Ground next to it under plastic cover tests fine without any caps needed in-line with VHS, to do SVHS via DdD and 1x probe, hifi still unshure?
+* [Panasonic AG-7150](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-7150-professional-3u-rackmount-player) - Harrypm, First board V1, TP4 ENV Video with TP Ground next to it under plastic cover tests fine without any caps needed in-line with VHS, to do SVHS via DdD and 1x probe, hifi still unshure?
 
 * Panasonic AG-7350 - Harrypm, First board V1, TP4 ENV Video with TP Ground next to it under plastic cover tests fine without any caps needed in-line with VHS, to do SVHS via DdD and 1x probe, hifi still unshure?
 
 * Panasonic AG-7650 - Harrypm, Testing to be done. (notation)
 
-* Panasonic MD-830 - Harrypm, Testing to be done when serviced. (notation)
+* [Panasonic MD-830](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-md280) - Harrypm, Testing to be done when serviced. (notation)
 
 # (S)VHS NTSC
 
