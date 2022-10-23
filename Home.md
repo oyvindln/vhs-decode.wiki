@@ -27,9 +27,9 @@ Since the media is decoded to the [4fsc composite standard](Signal-Sampling) in 
 
 Frame Size & Frequency is the following:
 
-1135x625 For PAL (17727262 hz) (25i)
+1135x625 For PAL (17727262 hz) (25i) (4.2GB/min)
 
-910x525 For NTSC (14318181 hz) (30i)
+910x525 For NTSC (14318181 hz) (30i) (3.4GB/min)
 
 # Current capture chains today look like the following:
 
