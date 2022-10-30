@@ -1,6 +1,6 @@
 This guide is from the dedicated VCR perspective an guide on tapping and modifying camcorders for Video8/High8 will be added later.
 
-First please look at the [tap list (Example VCR's)](004-The-Tap-List) and see if your VCR has been added to the list or just want visual examples.
+First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real world visual examples as ware and how your RF output is placed on your own VCR is up to you we just set the best practices and document it.
 
 # Tooling & Equipment
 
