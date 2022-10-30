@@ -6,10 +6,9 @@
 - [VCR Reports](VCR-reports)
 - [Diagram Breakdown](Diagram-Visuals)
 - [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
+- [Playing TBC Back to Analogue](TBC-To-Analouge)
 
-- [Playing TBC Back to Analouge](TBC-To-Analouge)
-
-## Outher Decoders
+## Other Decoders
 
 - [Composite (CVBS) Decode](CVBS-Composite-Decode)
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
@@ -24,13 +23,16 @@
 - [Windows](compiling-in-windows)
 - [MacOS](compiling-in-macos)
 
-## Hardware Installation
+## RF Hardware Installation (VCR Modification) 
 
-- [Basic Tools Guide](Harrys-Basic-Tools-Guide-Tape-Decode-Edition)
+- [Basic Hardware Installation Guide](Hardware-Installation-Guide)
 - [Finding RF Locations](RF-Tapping)
-- [Hardware Setup & Example VCR's](004-The-Tap-List)
+- [The Tap List Example VCR's](004-The-Tap-List)
+
+## Capture Hardware Setup
+
 - [CX Cards CXADC](https://github.com/happycube/cxadc-linux3/wiki)
-- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator)
+- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator) 
 
 ## Core Usage
 
@@ -42,7 +44,7 @@
 
 ## Tools & Scripts
 
-- [DomesDay Duplicator Utilitys](DomesDayDuplicator-Utils)
+- [DomesDay Duplicator Utilities](DomesDayDuplicator-Utils)
 - [ld-decode Tools](ld-decode-tools)
 - [ld-decode Utilities](ld-decode-utilities)
 - [GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
@@ -50,7 +52,7 @@
 ## Full Guides (Comming soon...) 
 
 - [Cleaning & Servicing Guide]()
-- [Meterial Handling Guide]()
+- [Materials Handling Guide]()
 - [Harry's Tool Guide]() 
 - [De-interlacing]()
 - [Archiving Tape Data Properly]()
