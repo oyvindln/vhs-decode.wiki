@@ -69,27 +69,3 @@ Example frame of VITC readout from FFMPEG:
      frame:0    pts:7920    pts_time:0.088
      timecode=00:00:06:10
      lavfi.readvitc.tc_str=01:03:02:24
-
-# VITS - Teletext & Closed Captioning
-
-## NTSC Closed Captioning
-
-Closed Captioning EIA-608
-
-There is CC or **C**losed **C**aptions in most TV broadcast recordings and some VHS releases
-
-https://github.com/amiaopensource/sccyou
-
-sccyou is a bash script that allows easy generation of standard .srt files
-
-## PAL Teletext
-
-Thanks to Ali1234 for the R&D into this.
-
-VHS-Teltext Traslator
-
-https://github.com/ali1234/vhs-teletext
-
-Raspberry Pi based CC generator (Uses Composite, can be used on TRRS 3.5mm jack current pi's with breakout cables or older pi's with dedicated composite)
-
-https://github.com/ali1234/raspi-teletext
