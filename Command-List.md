@@ -73,6 +73,8 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## Advanced Frequency Controls
 
+`--fallback_vsync` Enable vsync detect fallback. (Will be enabled by default after further testing)
+
 `--cafc`	Chroma Automatic Frequency Control Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
 
 `-T`	If set to 0 or 1, force use of video track phase.	?
