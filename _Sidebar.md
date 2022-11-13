@@ -40,7 +40,6 @@
 - [Command List](Command-List)
 - [ld-analyse Guide](ld-analyse-User-Guide)
 - [Audio & HiFi Decoding](003-Audio)
-- [Working with Timecode & Subtitles](VITC-&-Subtitles)
 
 ## VBI VITS Data Extraction 
 
