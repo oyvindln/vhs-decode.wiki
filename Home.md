@@ -19,7 +19,7 @@ Since the process involves original modulated tape signal being captured & saved
 
 # [The TBC Format](File-&-Data-Formats#the-tbc-format)
 
-Originally developed for LD-Decode, the .tbc format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit greyscale values, however the chroma (colour data) and luma (B/W image data) are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files can be combined in real time.
+Originally developed for LD-Decode, the .tbc format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values, however the chroma (colour data) and luma (B/W image data) are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files can be combined in real time.
 
 These TBC files can be played and inspected with ld-analyse (GNU radio too!), and easily 1 command encoded into standard colour or black & white video files in codec formats such as FFV1 for further use or direct archival.
 
@@ -27,9 +27,9 @@ Since the media is decoded to the [4fsc composite standard](Signal-Sampling) in 
 
 Frame Size & Frequency is the following:
 
-1135x625 For PAL (17727262 hz) (25i) (4.2GB/min)
+1135x625 For PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)
 
-910x525 For NTSC (14318181 hz) (30i) (3.4GB/min)
+910x525 For NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 
 # Current capture chains today look like the following:
 
@@ -39,7 +39,7 @@ VCR/VTR Device -> Video/HiFi RAW RF Test Points -> Normally a 10uf Capacitor -> 
 
 ## [The Software Chain](https://github.com/oyvindln/vhs-decode#readme)
 
-Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> 10-bit 4:2:2 FFV1 [.MKV](https://www.matroska.org/what_is_matroska.html) 70~100mbps [interlaced](https://en.wikipedia.org/wiki/Interlaced_video) digital video file 928x576 For PAL (25i) 928x480 For NTSC (30i)
+Video RF Data File -> FLAC Compression (Archive) -> Demodulation & Time Base Correction -> TBC File -> Dropout Correction -> Metadata Export -> Video Generation -> 10-bit 4:2:2 FFV1 [.MKV](https://www.matroska.org/what_is_matroska.html) 70~100mbps [interlaced](https://en.wikipedia.org/wiki/Interlaced_video) digital video file 928x576 For PAL (25i) 928x480 For NTSC (29.97i)
 
 This file can then be de-interlaced with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif), [w3fdif](https://ffmpeg.org/ffmpeg-filters.html#toc-w3fdif) but most use [QTGMC](http://avisynth.nl/index.php/QTGMC) via Avisynth witch can be done inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) with a few clicks. 
 
