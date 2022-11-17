@@ -14,19 +14,30 @@ Currently, this decoder will work just fine with stable signals and live media.
 
 # Capturing RAW CVBS
 
-Capturing however is another issue
-
 The DomesDayDuplicator's input filtering is not suited for said signal range, C401 Ideally needs to be replaced with an 0805 3.3uf capacitor.
 
-CX Cards can try to switch back into standard mode causing wavy & jiggling frames if the card is in 16-bit modes and in a low gain state however it is possible to get a clean stable capture. 
+CX Cards can try to switch back into standard mode causing wavy & jiggling frames if the card is in 16-bit modes and in a fixed low gain state it is possible to get a clean stable capture. 
 
-Currently, the only proven effective way to capture composite is to use a T adaptor and feed a secondary signal via waveform generator to keep CX Cards in raw output mode, then in post to low pass filter it and then process the signal with CVBS decode.
+There is also using a T adaptor to feed a secondary signal via waveform generator to keep CX Cards in raw output mode, then in post to low pass filter it and then process the signal with CVBS decode.
 
 # Usage
 
+
 Example Usage Command:
 
-    ./cvbs-decode -p -A composite-test.u16 composite-test
+    ./cvbs-decode -p -A --10cxadc3 composite-test.u16 composite-test
+
+## Set Input Frequency 
+ 
+`-f` Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc
+
+`--cxadc` 28.6 MHz/8-bit (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
+
+`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
+
+`--10cxadc` 14.3 MHz/16-bit (4fsc) Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode
+
+`--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit Filtered Vertical Blanking Interval Data
 
 ## Set TV System
 
