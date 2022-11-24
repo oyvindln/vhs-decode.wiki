@@ -1,6 +1,6 @@
 ## VHS Decode Command List
 
-`--debug`	Enables Verbose Mode Better Logging Information
+`--debug`	Enables Verbose Mode Better Logging Information.
 
 ## Data Input & Processing Speed
 
@@ -8,7 +8,7 @@
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows lower sample rates i.e 14-20mhz to de-code natively and should allow faster decoding.
 
-`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utlise 6~8 threads at upto 4fps observed on x86 and upto 7~8fps on Apple M1 Max Silicon.
+`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utlise 6-8 threads at upto 4fps observed on x86 and upto 7-8fps on Apple M1 Max Silicon.
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
