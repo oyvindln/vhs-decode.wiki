@@ -56,35 +56,35 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--ct`	        Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
 
-`--nocomb`	Disables Croma Combing	Disable's internal chroma comb filter
+`--nocomb` Disables Croma Combing, Disable's internal chroma comb filter.
 
 `--sclip` `--sync_clip`	Enables Sync Clipping
 
-`--nodd`	Disable diff demod
+`--nodd` Disable diff demod
 
 `--nld`, `--non_linear_deemphasis` Can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
 
 ## Dropout Correction & Compensation (DOC)
 
-`-D``--dod_t`, `--dod_threshold_p` RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
+`-D`, `--dod_t`, `--dod_threshold_p` RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
 
-`--noDOD`	Disables Drop Out Detection <u> Default is on. </u> (But processed after the fact with ld-dropout-correct/gen_chroma_vid scripts)
+`--noDOD` Disables Drop Out Detection <u> Default is on. </u> (But processed after the fact with ld-dropout-correct/gen_chroma_vid scripts)
 
 `--dod_h`, `--dod_hysteresis`	The RF level needs to go above the dropout threshold multiplied by this for a dropout to end.
 
-`--dod_t_abs` ` --dod_threshold_abs` RF Dropout level threshold absolute value.
+`--dod_t_abs`, `--dod_threshold_abs` RF Dropout level threshold absolute value.
 
 **Note:** that RF levels vary greatly between tapes and recording setups.
 
 ## Advanced Frequency Controls
 
-`--clamp` Enable blanking DC offset clamping/compensation, disabled by defualt can improve if white level is extreamly high
+`--clamp` Enable blanking DC offset clamping/compensation, disabled by default can improve if white level is extremely high.
 
 `--noclamp`	Disables blanking DC offset clamping/compensation.
 
 `--fallback_vsync` Enable vsync detect fallback. (Will be enabled by default after further testing)
 
-`--cafc`	Chroma Automatic Frequency Control (AFC) Enables, downconverted chroma carrier AFC, implies `--recheck_phase`
+`--cafc`	Chroma Automatic Frequency Control (AFC) Enables, down-converted chroma carrier AFC, implies `--recheck_phase`
 
 `-T`	If set to 0 or 1, force use of video track phase.
 
@@ -220,7 +220,7 @@ PAL: `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620`
 
 NTSC: `--ffll 2 --lfll 308 --ffrl 2 --lfrl 525`
 
-Will for example set your output to give you full vertical image frame inclding the VBI area producing an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
+Will for example set your output to give you full vertical image frame including the VBI area producing an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
 
 ![VITC Frame Export Example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/SVHS-VITC-Example-Harry.png)
 
@@ -268,7 +268,7 @@ NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
 ## Usage
 
-Infile **RF Data**, TV System, outfile **Audio Data** must have .wav extention at the end can be renamed to .flac afterwards if desired for 8mm formats the `--h8` flag is needed.
+In-file **RF Data**, TV System, out-file **Audio Data** must have .wav extension at the end can be renamed to .flac afterwards if desired for 8mm formats the `--h8` flag is needed.
 
 Example:
 
@@ -282,7 +282,7 @@ Example:
 
 ## HiFi Decode Sample Rate Commands
 
-`f` Manual Input Hz, Mhz, Ghz.
+`f` Manual Input Hz, MHz, GHz.
 
 `-f` 40 For DomesDayDuplicator
 
@@ -300,16 +300,16 @@ Example:
 
 `-t` To set the threads for parallel decoding.
 
-`--original` To force use of vhs-decodes fm demodualtion.
+`--original` To force use of vhs-decodes FM demodulation.
 
 `--preview` Enables a faster decoder for real-time preview. (faster and noisier)
 
 `--noise_reduction NOISE_REDUCTION` Set noise reduction on/off (default is on)
 
-`--auto_fine_tune AUTO_FINE_TUNE` Set auto tuning of the analog front end on/off (useful for mixed standards tapes)
+`--auto_fine_tune AUTO_FINE_TUNE` Set auto tuning of the analogue front end on/off (useful for mixed standards tapes)
 
-`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjusment smaller = more aggressive)
+`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 
 `--h8` Video8 & High8 HiFi tape format.
 
-`--gnuradio` Opens ZMQ REP pipe to gnuradio at port 5555, the samplerate for gnuradio is 8388608 Hz.
+`--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
