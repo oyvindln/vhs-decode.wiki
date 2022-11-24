@@ -36,6 +36,8 @@ Note: Blackmagic/AJA/Magewell A/D units (ADV-7850) have VITC processing check yo
 
 There is currently [Unai.VITC](https://github.com/unai-d/Unai.VITC)
 
+And hardware genarators are stil avalible on sites like Ebay.
+
 ## Video8 & Hi8 / Digital8 & MiniDV
 
 Video8 & Hi8 use Sony's RCTC (Rewritable Consumer Timecode) while there is not currently support for this with decode/tools however that data is embeede inside the RF and can be recovered.
