@@ -16,19 +16,18 @@ Currently, this decoder will work just fine with stable signals and live media.
 
 The DomesDayDuplicator's input filtering is not suited for said signal range, C401 Ideally needs to be replaced with an 0805 3.3uf capacitor.
 
-CX Cards can try to switch back into standard mode causing wavy & jiggling frames if the card is in 16-bit modes and in a fixed low gain state it is possible to get a clean stable capture. 
+CX Cards can try to switch back into standard mode causing wavy & jiggling frames if the card is in 16-bit modes and in a fixed low gain state it is possible to get a clean stable capture.
 
 There is also using a T adaptor to feed a secondary signal via waveform generator to keep CX Cards in raw output mode, then in post to low pass filter it and then process the signal with CVBS decode.
 
 # Usage
 
-
 Example Usage Command:
 
     ./cvbs-decode -p -A --10cxadc3 composite-test.u16 composite-test
 
-## Set Input Frequency 
- 
+## Set Input Frequency
+
 `-f` Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc
 
 `--cxadc` 28.6 MHz/8-bit (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
@@ -53,7 +52,7 @@ Example Usage Command:
 
 ## Output in .TBC
 
-The TBC format will store a lossless digital version of the entire baseband composite signal like a D2/D3 video tape. 
+The TBC format will store a lossless digital version of the entire baseband composite signal like a D2/D3 video tape.
 
 Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)
 
