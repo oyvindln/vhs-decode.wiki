@@ -8,9 +8,27 @@
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows lower sample rates i.e 14-20mhz to de-code natively and should allow faster decoding.
 
-`-t`	Threads	Sets Number of CPU threads default is 1, there is no limit but decoding will only use around 8 threads at upto 2fps observed on x86 and upto 5fps on Apple M1 Silicon (single-core & cache speed biased)
+`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utlise 6~8 threads at upto 4fps observed on x86 and upto 7~8fps on Apple M1 Max Silicon.
+
+(**Note:** Decoding is primarily single-core & cache speed biased)
 
 `--tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
+
+## Debug & Statistics Data Output
+
+`--debug` Outputs full debug loging with timestamps, helpful for damaged tapes or keeping track of decode time, costs a small but reltivly negligible amount of extra processing time.
+
+`--dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
+    + plot_options
+    + ".",
+
+`--dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
+
+![--dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
+
+`--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
+
+Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy.
 
 ## Time & Location Control
 
@@ -20,26 +38,17 @@
 
 `-l` Limits decode length to *n* frames.
 
-`-t` Defines the number of processing threads to use during demodulation.
-
 ## Decode TBC - Time Base Correction Control
 
 `--sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur (akin to cranking up the sharpness on any regular TV set.)
 
-`-L`	Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
+`-L`,`--level_adjust`	Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
-`--recheck_phase` Re-check chroma phase on every field. (No effect on U-matic)
+`--recheck_phase` Re-check chroma phase on every field, useful for multible recordings on one single VHS tape for example. (No effect on U-matic)
 
 ![--recheck_phase](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Gifs/Phase-Recheck.gif)
 
 `--drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
-
-`--dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
-
-![--dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
-
-`--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
-Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels.
 
 `--noAGC`	(deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
@@ -49,35 +58,35 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--nocomb`	Disables Croma Combing	Disable's internal chroma comb filter
 
-`--noclamp`	Disable blanking DC offset clamping/compensation
-
-`--sclip` 	Enables Sync Clipping
+`--sclip` `--sync_clip`	Enables Sync Clipping
 
 `--nodd`	Disable diff demod
 
-`--nld`	Non-Linear Deemphasis	Enables, can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
+`--nld`, `--non_linear_deemphasis` Can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
 
-`--dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
-    + plot_options
-    + ".",
+## Dropout Correction & Compensation (DOC)
 
-## Dropout Correction & Compensation
+`-D``--dod_t`, `--dod_threshold_p` RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
 
-`-D`	RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
+`--noDOD`	Disables Drop Out Detection <u> Default is on. </u> (But processed after the fact with ld-dropout-correct/gen_chroma_vid scripts)
 
-`--noDOD`	Disables Drop Out Detection Default is on
+`--dod_h`, `--dod_hysteresis`	The RF level needs to go above the dropout threshold multiplied by this for a dropout to end.
 
-`--dod_h`	Dropout detection hysteresis	The RF level needs to go above the dropout threshold multiplied by this for a dropout to end
+`--dod_t_abs` ` --dod_threshold_abs` RF Dropout level threshold absolute value.
 
-`--dod_t_abs`	RF Dropout level threshold absolute value	Note that RF levels vary greatly between tapes and recording setups
+**Note:** that RF levels vary greatly between tapes and recording setups.
 
 ## Advanced Frequency Controls
 
+`--clamp` Enable blanking DC offset clamping/compensation, disabled by defualt can improve if white level is extreamly high
+
+`--noclamp`	Disables blanking DC offset clamping/compensation.
+
 `--fallback_vsync` Enable vsync detect fallback. (Will be enabled by default after further testing)
 
-`--cafc`	Chroma Automatic Frequency Control Enables, downconverted chroma carrier AFC (Automatic freq. control), implies --recheck_phase
+`--cafc`	Chroma Automatic Frequency Control (AFC) Enables, downconverted chroma carrier AFC, implies `--recheck_phase`
 
-`-T`	If set to 0 or 1, force use of video track phase.	?
+`-T`	If set to 0 or 1, force use of video track phase.
 
 `--high_boost`	Multiplier for boost to high RF frequencies	Uses default if not specified. Subject to change
 
@@ -96,7 +105,6 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 `--NTSCJ` = NTSC-J Fully Supported.
 
 `--MESECAM` = MESECAM Support Added.
-
 
 ## CXADC Sample Rates (Stock)
 
@@ -156,7 +164,7 @@ Sets output to full-frame of video signal 1135x625 PAL & 910x525 NTSC (Currently
 
 ## Image Colour & Frame Size Output Control
 
-Pixel formats (colour encoding) are currently: 
+Pixel formats (colour encoding) are currently:
 
 `-p` or `--output-format` <output-format> (FFmpeg output formats; default yuv422p10le "4:2:2 10bit")
 
@@ -171,117 +179,100 @@ RGB - `RGB48` (RGB 16-16-16)
 `--pad` or `--output-padding` <number> Pad the output frame to any multiple of 2 (needs testing)
 
 `--ffll`,
-`--first_active_field_line <number>` The first visible line of a field. 
+`--first_active_field_line <number>` The first visible line of a field.
 
-Range's 
+Range's
 
-1-259 for NTSC (default: 20) 
+1-259 for NTSC (default: 20)
 
 2-308 for PAL (default: 22)
 
 `--lfll`,
-`--last_active_field_line <number>`   The last visible line of a field. 
+`--last_active_field_line <number>`   The last visible line of a field.
 
-Range's 
+Range's
 
-1-259 for NTSC (default:259) 
+1-259 for NTSC (default:259)
 
 2-308 for PAL (default: 308)
 
 `--ffrl`,
-`--first_active_frame_line <number>` The first visible line of a frame. 
+`--first_active_frame_line <number>` The first visible line of a frame.
 
-Range's 
+Range's
 
-1-525 for NTSC (default: 40) 
+1-525 for NTSC (default: 40)
 
 1-620 for PAL (default: 44)
 
 `--lfrl`,
-`--last_active_frame_line <number>` The last visible line of a frame. 
+`--last_active_frame_line <number>` The last visible line of a frame.
 
-Range's 
+Range's
 
 1-525 for NTSC (default:525)
 
 1-620 for PAL (default: 620)
 
-Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620` Will for example set your output to give you the top VBI area producing an image like this on SVHS: 
+Example use case of these commands:
+
+PAL: `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620`
+
+NTSC: `--ffll 2 --lfll 308 --ffrl 2 --lfrl 525`
+
+Will for example set your output to give you full vertical image frame inclding the VBI area producing an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
 
 ![VITC Frame Export Example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/SVHS-VITC-Example-Harry.png)
 
-Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 118 --lfrl 548` Will for example set your output to crop the render for 16:9 widescreen modes producing an image like this on VHS: (928x432) 
+Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 118 --lfrl 548` Will for example set your output to crop the render for 16:9 widescreen modes producing an image like this on VHS: (928x432)
 
 ![Walking-Around-Garden-QTGMC](https://user-images.githubusercontent.com/56382624/189020816-6def66b1-3f27-469c-ba39-b5adb1436986.jpg)
 
 ## Decoder Control
 
-`-f` or `--decoder` <decoder>  Manually sets chroma decoder to use (default is automatic)
+`--decoder` <decoder>  Manually sets chroma decoder to use (default is automatic)
 
 PAL: `pal2d`, `transform2d`, `transform3d`
 
 NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
-`-r` or `--reverse`                           
+`-r` or `--reverse` Reverse the field order to second/first (default first/second)
 
-Reverse the field order to second/first (default first/second)
+`-t` or `--threads` Specify the number of concurrent CPU processing threads (default number of logical CPUs)
 
-`-t` or `--threads`                           
+`-q` or `--quiet` Suppress info and warning messages
 
-Specify the number of concurrent CPU processing threads (default number of logical CPUs)
+`-o` or `--oftest` NTSC: Overlay the adaptive filter map (only used for testing)
 
-`-q` or `--quiet`                             
+`--chroma-nr <number>` NTSC: Chroma noise reduction level in dB (default 0.0)
 
-Suppress info and warning messages
+`--luma-nr <number>` Luma noise reduction level in dB (default 1.0)
 
-`-o` or `--oftest`                           
+`--simple-pal` Transform: Use 1D UV filter (default 2D)
 
- NTSC: Overlay the adaptive filter map (only used for testing)
+`--transform-mode <mode>` Filter mode to use (level, threshold; default threshold)"
 
-`--chroma-nr` <number>                        
+`--transform-threshold <number>` Uniform similarity threshold in 'threshold' mode (default 0.4)"
 
-NTSC: Chroma noise reduction level in dB (default 0.0)
+`--transform-thresholds <file>` File containing per-bin similarity thresholds in 'threshold' mode"
 
-`--luma-nr` <number>                          
+`--show-ffts` Overlay the input and output FFTs (Fast Fourier Transforms)
 
-Luma noise reduction level in dB (default 1.0)
+`--ntsc-phase-comp` Use NTSC QADM decoder taking burst phase into account (BETA)
 
-`--simple-pal`                                
+# HiFi Decode
 
-Transform: Use 1D UV filter (default 2D)
-
-`--transform-mode` <mode>                     
-
-Transform: Filter mode to use (level, threshold; default threshold)"
-
-`--transform-threshold` <number>              
-
-Transform: Uniform similarity threshold in 'threshold' mode (default 0.4)"
-
-`--transform-thresholds` <file>               
-
-Transform: File containing per-bin similarity thresholds in 'threshold' mode"
-
-`--show-ffts`                                 
-
-Transform: Overlay the input and output FFTs (Fast Fourier Transforms)
-
-`--ntsc-phase-comp`                          
-
- Use NTSC QADM decoder taking burst phase into account (BETA)
-
-## HiFi Decode
 ## Required Dependencies To Install:
 
 `sudo pip3 install -I soundfile==0.10.3.post1`
 
 ## Usage
 
-Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
+Infile **RF Data**, TV System, outfile **Audio Data** must have .wav extention at the end can be renamed to .flac afterwards if desired for 8mm formats the `--h8` flag is needed.
 
-## Example Commands
+Example:
 
-./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.wav
+    ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.wav
 
 ## TV System
 
@@ -299,9 +290,9 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 
 `--cxadc3`   35.8 MHz/8-bit  (10fsc)
 
-`--10cxadc`  14.3 MHz/16-bit (4fsc) (Tehnically 4fsc NTSC)
+`--10cxadc`  14.3 MHz/16-bit (4fsc) (Technically 4fsc NTSC)
 
-`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Tehnically 4fsc PAL)
+`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Technically 4fsc PAL)
 
 ## HiFi Decode Control Options
 
@@ -314,11 +305,11 @@ Infile **RF Data**, outfile **Audio Data** must have .wav extention at the end.
 `--preview` Enables a faster decoder for real-time preview. (faster and noisier)
 
 `--noise_reduction NOISE_REDUCTION` Set noise reduction on/off (default is on)
-                                        
+
 `--auto_fine_tune AUTO_FINE_TUNE` Set auto tuning of the analog front end on/off (useful for mixed standards tapes)
 
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjusment smaller = more aggressive)
 
-`--h8` Video8 & High8 HiFi tape format
+`--h8` Video8 & High8 HiFi tape format.
 
-`--gnuradio` Opens ZMQ REP pipe to gnuradio at port 5555, the samplerate for gnuradio is 8388608 Hz
+`--gnuradio` Opens ZMQ REP pipe to gnuradio at port 5555, the samplerate for gnuradio is 8388608 Hz.
