@@ -31,7 +31,7 @@
 
 ## Capture Hardware Setup
 
-- [CX Cards CXADC](https://github.com/happycube/cxadc-linux3/wiki)
+- [CX Cards & CXADC](https://github.com/happycube/cxadc-linux3/wiki)
 - [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator) 
 
 ## Core Usage
