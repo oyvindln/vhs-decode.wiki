@@ -41,10 +41,11 @@
 - [ld-analyse Guide](ld-analyse-User-Guide)
 - [Audio & HiFi Decoding](003-Audio)
 
-## VBI VITS Data Extraction 
+## VBI Data Extraction 
 
 - [WSS Signals](Wide-Screen-Signalling)
 - [VITC Timecode](VITC-SMPTE-Timecode)
+- [VITS Signals](https://github.com/happycube/ld-decode/wiki/ld-process-vits) 
 - [NTSC Closed Captioning](NTSC-Closed-Captioning)
 - [PAL Teletext](PAL-Teltext-Subtitles) 
 
