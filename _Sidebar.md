@@ -7,6 +7,7 @@
 - [Diagram Breakdown](Diagram-Visuals)
 - [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 - [Playing TBC Back to Analogue](TBC-To-Analouge)
+- [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
 
 ## Other Decoders
 
@@ -55,6 +56,7 @@
 - [ld-decode Tools](ld-decode-tools)
 - [ld-decode Utilities](ld-decode-utilities)
 - [GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
+- [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 
 ## Full Guides (Comming soon...) 
 
@@ -71,15 +73,11 @@
 - [File & Data Formats](File-&-Data-Formats)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
 
-## Misc
-
-- [Ware You Can Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
-- [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
-- [Legacy IRC #domesday86](https://web.libera.chat/)
-
 ## Support
 
 - [Discord](https://discord.gg/pVVrrxd)
+
+- [Legacy IRC #domesday86](https://web.libera.chat/)
 
 - [Google Doc Documentation](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit?usp=sharing)
 
