@@ -36,7 +36,7 @@ Note: Blackmagic/AJA/Magewell A/D units (ADV-7850) have VITC processing check yo
 
 There is currently [Unai.VITC](https://github.com/unai-d/Unai.VITC)
 
-And hardware genarators are stil avalible on sites like Ebay.
+And hardware generators are still available on sites like eBay.
 
 ## Video8 & Hi8 / Digital8 & MiniDV
 
@@ -48,7 +48,7 @@ Digital8 & DV/DVCam firewire transfers will give you ATC or Absolute Time Code c
 
 **Note!** HDV has SMPTE timecode with full 24-hour support as all HDV cameras had full TC generators as this was only prosumer/broadcast market.
 
-## SMPTE VITC and Analouge Tapes
+## SMPTE VITC and Analogue Tapes
 
 Formats like S-VHS, Betacam, 1" Type C all use VITC when recorded on a higher-end device or in production environments it will normally have SMPTE VITC in every single frame it looks like this notice the lines at the top above the video frame:
 
