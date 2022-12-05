@@ -16,7 +16,7 @@
 - [LaserDisk Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 
-## Installation Software
+## Software Installation
 
 - [Quick Setup Guide](Quick-Setup-Guide)
 - [Linux Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
@@ -24,13 +24,13 @@
 - [Windows](compiling-in-windows)
 - [MacOS](compiling-in-macos)
 
-## RF Hardware Installation
+## Hardware Installation
 
-- [Basic Hardware Installation Guide](Hardware-Installation-Guide)
+- [Hardware Installation Guide](Hardware-Installation-Guide)
 - [Finding RF Locations](RF-Tapping)
 - [The Tap List Example VCR's](004-The-Tap-List)
 
-## Capture Hardware Setup
+## Capture Hardware Setup 
 
 - [CX Cards & CXADC](https://github.com/happycube/cxadc-linux3/wiki)
 - [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator) 
