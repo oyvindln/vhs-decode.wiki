@@ -9,13 +9,6 @@
 - [Playing TBC Back to Analogue](TBC-To-Analouge)
 - [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
 
-## Other Decoders
-
-- [Composite (CVBS) Decode](CVBS-Composite-Decode)
-- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
-- [LaserDisk Decode](https://github.com/happycube/ld-decode)
-- [CD Decode](https://github.com/happycube/cd-decode)
-
 ## Software Installation
 
 - [Quick Setup Guide](Quick-Setup-Guide)
@@ -48,7 +41,7 @@
 - [VITC Timecode](VITC-SMPTE-Timecode)
 - [VITS Signals](https://github.com/happycube/ld-decode/wiki/ld-process-vits) 
 - [NTSC Closed Captioning](NTSC-Closed-Captioning)
-- [PAL Teletext](PAL-Teltext-Subtitles) 
+- [PAL Teletext](PAL-Teletext-Subtitles) 
 
 ## Tools & Scripts
 
@@ -73,6 +66,13 @@
 - [JSON Metadata](JSON-metadata-format)
 - [File & Data Formats](File-&-Data-Formats)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
+
+## Other Decoders
+
+- [Composite (CVBS) Decode](CVBS-Composite-Decode)
+- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
+- [LaserDisk Decode](https://github.com/happycube/ld-decode)
+- [CD Decode](https://github.com/happycube/cd-decode)
 
 ## Support
 
