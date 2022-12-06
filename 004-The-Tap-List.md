@@ -1,50 +1,12 @@
 # The Complete List of Confirmed Known VCR RF Points
 
-RF Tap is what we call an added RF output to an VCR i.e its been tapped for RF.
-
-This list is a work in progress based on service manuals and direct user experiences, and try's to include images for clear examples of working setups.
-
-To install an fixed RF tap point (Mounted BNC/SMA) first find your video RF and or HiFi test points:
-
-Video RF:
-
-**RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE**
-
-HiFi Audio:
-
-**HIFI, A.PB, A-Out, A ENV, HIFI Envelope**
-
-**Note!:** Most decks will also have an composite test point this can be useful for adding an composite output on SCART only decks.
-
-**Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
-
-# Required items for making an permanent RF Tap
-
-You will need the following items:
-
-* Philip's & Flathead Standard Screwdrivers & ESD/Ceramic Tweezers.
-
-[BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?) Probes Can be used solderless hook-up, but may not have as reliable signal or be as user convenient.
-
-* A Soldering Iron We recommend the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron)
-* Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip)
-* Lead-Free or 60/40 Leaded Solder
-* [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341) & Generic Solder Wicking
-* Heat shrink (Assortment box / Electrical Tape & or Hot-Glue)
-* A 50 ohm BNC connector normally a bulkhead, or [thread mounted](https://www.aliexpress.com/item/4000639816847.html?).
-* 50-100cm of RG316 or RG178 50 ohm coaxial cable
-* Generic Flush Side Cutters
-* 10-100uf Capacitor standard or audio grade (Generic assortment boxes are cheep)
-
-**Plastic back units** can be marked and then poke/rimmed melted via soldering iron at 340°C be careful not to over do it, and cut the excess off with cutters for a flush mounting of your connector.
-
-**Metal Units** may require an 1/2inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
+## Please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) for step by step instructions.
 
 # (S)VHS PAL
 
 ## Panasonic NV-HS950B:
 
-Should apply to most K-Deck variant VCR'S, AG1980, NV-HS1000 etc
+K-Deck HiFi VCR
 
 **NOTE!** The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in images.
 
@@ -89,7 +51,6 @@ Requires an 10uf capacitor in-line for SVHS RF captures on direct taps the signa
 01. TP4002 Video Envelope
 
 02. TP4001 Head Switching Pulse
-
 
 ## Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
 
@@ -233,6 +194,28 @@ Marked in order
 
 ![Back-Ports](assets/images/vhs/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG)
 
+## Panasonic NV-HS1000
+
+K-Mech, easiest test points are direct head amplifier, removal of mainboard is ideal to add back BNCs for RF taps.
+
+![Head Amplifier Pin Tap 1](assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_2.jpg)
+
+![Head Amplifier Pin Tap 1](assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_0.jpg)
+
+From left to right:
+
+01. Pin 4 is HiFi Audio RF
+
+02. Pin 13 is Video RF
+
+The pin tap method wedges the capacitors negative leg between the ribbon cable and the board connector, 3.3uf electrolytic tested and working well.
+
+## Panasonic NV-J30 HQ
+
+01. TP-3001 - Video RF
+
+**Note:** No HiFi on this deck.
+
 # BetaMax Decks
 
 ## Sanyo VTC5000
@@ -240,6 +223,18 @@ Marked in order
 Alignment Test Point (3 Pin header) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
 
 ![Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022 09 01-20 49 52](https://user-images.githubusercontent.com/56382624/188003164-03b00ffb-9f2b-4203-8f2f-ea76605f49fe.JPG)
+
+## Sony SL-C40 ES
+
+![Sony-SL-C40-ES](assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-External-Example.jpg)
+
+Test points on the left side of the main board, there is a 3 pin header and a 5 pin header.
+
+![Sony-SL-C40-ES-Test-Points](assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-Test-Points-IMG_20221204_000609.jpg)
+
+01. Pin 5 - Video RF
+
+02. Pin 2 - Ground
 
 # Video 8 & High8
 
