@@ -22,6 +22,8 @@
     + plot_options
     + ".",
 
+`--dp deemphasis` Shows the deemphasis curve (note it's not very detailed atm and think it might just show 0-Nyquist rather than properly labeled)
+
 `--dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
 ![--dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
@@ -44,7 +46,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `-L`,`--level_adjust`	Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
-`--recheck_phase` Re-check chroma phase on every field, useful for multible recordings on one single VHS tape for example. (No effect on U-matic)
+`--recheck_phase` Re-check chroma phase on every field, useful for multiple recordings on one single VHS tape for example. (No effect on U-matic)
 
 ![--recheck_phase](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Gifs/Phase-Recheck.gif)
 
