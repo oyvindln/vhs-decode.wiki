@@ -230,7 +230,7 @@ Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 118 --lfrl 548` 
 
 ![Walking-Around-Garden-QTGMC](https://user-images.githubusercontent.com/56382624/189020816-6def66b1-3f27-469c-ba39-b5adb1436986.jpg)
 
-## Decoder Control
+## Gen Chroma Script - Chroma Decoder Control
 
 `--decoder` <decoder>  Manually sets chroma decoder to use (default is automatic)
 
