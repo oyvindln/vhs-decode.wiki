@@ -315,3 +315,85 @@ Example:
 `--h8` Video8 & High8 HiFi tape format.
 
 `--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
+
+# LD-Decode
+
+`-h`, `--help`            show this help message and exit
+
+## Input/Output Arguments 
+
+`-t threads`, `--threads threads` number of CPU threads to use 
+
+`-f FREQ`, `--frequency` FREQ RF sampling frequency in source file (default is 40MHz) FREQ can be a bare number in MHz, or a number with one of the case-insensitive suffixes Hz, kHz, MHz, GHz, fSC (meaning NTSC) or fSCPAL.
+
+`--analog_audio_frequency` AFREQ RF sampling frequency in source file (default is 44100hz)
+
+`infile`                source file
+
+`outfile`               base name for destination files
+
+## Positional arguments:
+
+`--start file-location`, `-s file-location` rough jump to frame n of capture (default is 0)
+  
+`--length frames`, `-l frames` limit length to x number of frames
+
+`--seek frame`, `-S frame` seek to frame n of capture
+
+`--start_fileloc start_fileloc` jump to precise sample # in the file
+
+## TV System
+
+`--PAL`, `-p`, `--pal`     Source is in PAL format
+
+`--NTSC`, `-n`, `--ntsc`   Source is in NTSC format
+
+`--NTSCJ`, `-j`            Source is in NTSC-J (IRE 0 black) format
+
+`-m mtf`, `--MTF mtf`     Mtf compensation multiplier 
+
+`--MTF_offset mtf_offset` Mtf compensation offset
+
+`--noAGC`               Disable AGC
+
+`--noDOD`               Disable dropout detector
+
+`--noEFM`               Disable EFM front end
+
+`--preEFM`              Write filtered but otherwise pre-processed EFM data
+
+## Audio Decoding
+
+`--disable_analog_audio`, `--disable_analogue_audio`, `--daa`  Disable analog(ue) audio decoding
+
+`--AC3`                 Enable AC3 audio decoding (NTSC only)
+
+`--audio_filterwidth`   FREQ Analog audio filter width
+
+## Decoder Control
+                      
+`--ignoreleadout`       Continue decoding after lead-out seen
+
+## TBC Control 
+
+`--RF_TBC`              Create a .tbc.ldf file with TBC'd RF
+
+`--verboseVITS`         Enable additional JSON fields
+
+`--lowband`             Use more restricted RF settings for noisier disks
+
+`--NTSC_color_notch_filter`, `-N`    Mitigate interference from analog audio in reds in NTSC captures
+
+`--V4300D_notch_filter`, `-V`       LD-V4300D PAL/digital audio captures: remove spurious ~8.5mhz signal
+
+`-d deemp_adjust`, `--deemp_adjust` Deemphasis level multiplier
+
+`--deemp_low deemp_low`   Deemphasis low coefficient
+
+`--deemp_high deemp_high` Deemphasis high coefficient
+
+`--video_bpf_high FREQ` Video BPF high end frequency
+
+`--video_lpf FREQ`      Video low-pass filter frequency
+
+`--video_lpf_order`     VLPF_ORDER Video low-pass filter order
