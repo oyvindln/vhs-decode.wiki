@@ -120,6 +120,8 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 # Gen Chroma Script / Chroma Decoder Combined Command-List
 
+
+
 **Simple Use Example:** `./gen_chroma_vid.sh input.tbc output`
 
 Outputs an FFV1 4:2:2 .mkv video file to the same directory as the TBC file.
@@ -230,6 +232,57 @@ Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 118 --lfrl 548` 
 
 ![Walking-Around-Garden-QTGMC](https://user-images.githubusercontent.com/56382624/189020816-6def66b1-3f27-469c-ba39-b5adb1436986.jpg)
 
+# Exporting VITC to file
+
+Thanks to FFMPEG we have a useful filter to read this data in software, although it is technically human readable.
+
+Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output.mkv" / "vitc.txt" with your input files and desired output name.
+
+# ld-chroma-decoder direct luma export:
+
+## PAL Extract .TBC to Luma only
+
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 input.tbc
+
+## NTSC Extract .TBC to Luma only
+
+   ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 input.tbc
+
+# Gen Chroma Script Export Video with full top VBI Area.
+
+## PAL:
+
+    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+
+## NTSC:
+
+    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+
+## Extract VITC from video file with a VBI area.
+
+    ffmpeg -i datainput.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+
+# Extract VITC from .TBC (Luma) to .TXT
+
+## PAL:
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+
+## NTSC:
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+
+# FFMPEG Quick Export Luma B/W FFV1 .MKV
+
+## PAL:
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 939:626 -r 50 "output.mkv"
+
+## NTSC:
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 760:526 -r 60000/1001 "output.mkv"
+
+
 ## Gen Chroma Script - Chroma Decoder Control
 
 `--decoder` <decoder>  Manually sets chroma decoder to use (default is automatic)
@@ -320,9 +373,9 @@ Example:
 
 `-h`, `--help`            show this help message and exit
 
-## Input/Output Arguments 
+## Input/Output Arguments
 
-`-t threads`, `--threads threads` number of CPU threads to use 
+`-t threads`, `--threads threads` number of CPU threads to use
 
 `-f FREQ`, `--frequency` FREQ RF sampling frequency in source file (default is 40MHz) FREQ can be a bare number in MHz, or a number with one of the case-insensitive suffixes Hz, kHz, MHz, GHz, fSC (meaning NTSC) or fSCPAL.
 
@@ -335,7 +388,7 @@ Example:
 ## Positional arguments:
 
 `--start file-location`, `-s file-location` rough jump to frame n of capture (default is 0)
-  
+
 `--length frames`, `-l frames` limit length to x number of frames
 
 `--seek frame`, `-S frame` seek to frame n of capture
@@ -350,7 +403,7 @@ Example:
 
 `--NTSCJ`, `-j`            Source is in NTSC-J (IRE 0 black) format
 
-`-m mtf`, `--MTF mtf`     Mtf compensation multiplier 
+`-m mtf`, `--MTF mtf`     Mtf compensation multiplier
 
 `--MTF_offset mtf_offset` Mtf compensation offset
 
@@ -371,10 +424,10 @@ Example:
 `--audio_filterwidth`   FREQ Analog audio filter width
 
 ## Decoder Control
-                      
+
 `--ignoreleadout`       Continue decoding after lead-out seen
 
-## TBC Control 
+## TBC Control
 
 `--RF_TBC`              Create a .tbc.ldf file with TBC'd RF
 

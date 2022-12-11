@@ -2,13 +2,19 @@ The NTSC format in brodcast and release media tyipyically contained Closed Capti
 
 It should be noted that only NTSC media will have Closed Caption data PAL uses [Teltext](PAL-Teltext-Subtitles)
 
-## Generating the Closed Caption data
+## Genarating Closed Caption Signals
 
-The ld-decode tool does not generate the Closed Caption data as the data is encoded into the visible frame area of the picture.  Due to this it is necessary to run ld-process-vbi on the resulting TBC file in order to generate the NTSC CC fields in the JSON metadata.
+[Ali1234's Raspberry Pi Teltext/Closed Captions genarator](https://github.com/ali1234/raspi-teletext) can genarate an live composite signal with complient cea608 CC signals.
 
-Simply use a command line such as:
+## Reading Closed Caption Data
+
+ld-process-vbi can read the Closed Caption data that is encoded into the visible frame area of the picture.
+
+Simply run the command on your .tbc file:
 
     ld-process-vbi my_ntsc_source.tbc
+
+This will generate the NTSC Closed Caption fields data in the JSON metadata file.
 
 ## Generating a SCC file
 
