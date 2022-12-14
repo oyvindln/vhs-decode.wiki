@@ -17,7 +17,7 @@ Thanks to CXADC and the DomesDay Duplicator direct digitisation allows for an af
 
 Since the process involves the original modulated tape signal being captured & saved to file before decoding, your tape can be preserved today with all its original contents, from visual to vertical blanking area (VBI) information like subtitles and timecode and as this project evolves eventually it will be able to decode practically all analogue tape formats, you just have to capture it!
 
-# [The TBC Format](File-&-Data-Formats#the-tbc-format)
+# [The TBC Format](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats)
 
 Originally developed for LD-Decode, the .tbc format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values, however the chroma (colour data) and luma (B/W image data) are separated for tape decoding to allow more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the 2 said TBC files can be combined in real-time.
 
