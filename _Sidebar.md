@@ -25,7 +25,7 @@
 
 ## Capture Hardware Setup 
 
-- [CX Cards & CXADC](https://github.com/happycube/cxadc-linux3/wiki)
+- [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
 - [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator) 
 
 ## Core Usage
@@ -58,7 +58,7 @@
 - [Materials Handling Guide]()
 - [Harry's Tool Guide]() 
 - [De-interlacing]()
-- [Archiving Tape Data Properly]()
+- [Archiving RF Data Properly]()
 
 ## Technical
 
