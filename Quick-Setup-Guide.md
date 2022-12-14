@@ -1,10 +1,10 @@
 ## Read the Readme
 
-This may sound all too common but the basic full setup of the software side is all on the readme's it does not take more than an hour to read them all and setup the software its fairly copy-paste.
+This may sound all too common but the basic full setup of the software side is all on the readme's it does not take more than an hour to go over the readme as all and setup the software its fairly copy-paste read copy-paste.
 
 For non-linux users we are now recommending [Linux Mint Mate Edition](https://www.linuxmint.com/download.php) on or with an 500-2TB SSD either SATA or NVME for users fammiller with windows only here is a [simple install guide](https://www.wikihow.com/Install-Linux-Mint) from a usability and documentation perspective is the same as Ubuntu with better stability and its intented as a fluid as possible windows user switch over environment
 
-(If you have an DomesDayDuplicator you don't need to care about Linux past WSL2 or a Virtual Machine and 3-4 commands for the most part)
+(If you have an DomesDayDuplicator you don't need to care about Linux past WSL2 or a Virtual Machine and 3-4 commands for the most part, if you have 2 duplicators you can do 100% plug & play vitural machine based workflow for Video RF and HiFi RF)
 
 ## Linux/WS2 Basic Oprations Guide
 
@@ -14,7 +14,7 @@ A "directory" is simply a folder in the system.
 
 `cd ..` To go back an directory
 
-In WSL2 & most linux install use cases open an terminal and paste `cd vhs-decode` is the only non decode software command needed to remmber after setup as this enters into the directory rest is as simple as copy paste edit commands and drag and drop file handling.
+In WSL2 & most linux install use cases open an terminal and paste `cd vhs-decode` is the only non decode software command needed to remmber after setup as this enters into the directory rest is as simple as copy paste edit commands and drag and drop file handling you just need a text editor to edit your comamnds for copy paste.
 
 ## Naming Your Captures
 
@@ -28,7 +28,7 @@ GUI is simple for the DdD it tells you how long it runs just to make sure it's i
 
 Capture runtime limiting and capture time with storage space available is shown in the GUI application.
 
-[Linux Application](https://www.domesday86.com/?page_id=1312)
+[Linux Application](https://github.com/harrypm/DomesdayDuplicator)
 
 [Windows Application](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/)
 
@@ -70,25 +70,25 @@ Run through the readme and install all everything.
 
 ### Compress Capture Down
 
-(replace <capturename> with name you wish to use with your media capture)
+## [FLAC Compression Command List](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
 
-`flac --best --sample-rate=48000 --sign=unsigned --channels=1 --endian=little --bps=8 % --ogg -f <capturename>.u8 -o <capturename>.vhs`
+This has a full list of commands for each sample rate note do not use 35mhz 8-bit as its just upsampling.
 
 `./leveladj` sets the gain level best to start the tape a few seconds in to set the gain then rewind and begin full capture.
 
-In technicality, 16-bit unsigned scaled output is recommended over 8-bit as to make the most of the 10-bit ADC chip for initial captures, however for space-saving 20msps 8-bit is a treading standard on the CX cards and works just fine in current practice.
-
-17.9 MHz 16-bit - Stock Card
-
-`sudo echo 2 >/sys/module/cxadc/parameters/tenxfsc`
-
-`sudo echo 1 >/sys/module/cxadc/parameters/tenbit`
+In technicality, 16-bit unsigned scaled output is recommended over 8-bit as to make the most of the 10-bit ADC chip for initial captures, however for space-saving 20msps 8-bit is a treading standard on the CX cards and works just fine in current practice for standard VHS/BetaMax and even less is needed for HiFi signals.
 
 20 Mhz 8-bit - Stock Card
 
 `sudo echo 20 >/sys/module/cxadc/parameters/tenxfsc`
 
 `sudo echo 0 >/sys/module/cxadc/parameters/tenbit`
+
+17.9 MHz 16-bit - Stock Card
+
+`sudo echo 2 >/sys/module/cxadc/parameters/tenxfsc`
+
+`sudo echo 1 >/sys/module/cxadc/parameters/tenbit`
 
 # Quick WSL2 Use
 
@@ -129,19 +129,19 @@ With VCRs assuming no major issues you have 2 main controls physical tape guides
 
 A CRT is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with underscan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and underscan modes are preferable, but any old later Sony Trinitron, for example, should work.
 
-## Reference Captures
+## RF & Reference Capture Setup
 
 **Note!:** With a 10-100uf capacitor in-line you should be able to capture RF and conventional normal baseband i.e CVBS output at the same time.
 
 Having a conventual capture for reference is very useful to understand the state of a tape and possible errors like tracking, so a one-run capture is better than staring into a CRT/Monitor over and over as well, if you don't have an integrated TBC then you may want to acquire a Panasonic DMR-ES10 or ES15 to act as one on external link passthrough mode (if no remote press eject then external link up/down) you can have a complete setup for around 50USD or less.
 
-When the term "tap point" is used think signal output connection point, a cable soldered at a test point or signal path point using a cable like RG178 or RG316 to a BNC or SMA connector, or simply a BNC hook probe.
+When the term "tap point" is used think signal output connection point, a cable soldered at a test point or signal path point using a cable like RG316 or RG178 to a BNC or SMA connector, or simply a BNC hook probe.
 
 The **middle wire is signal** and the **outer wrapping wire is ground** coax is much loved as it provides basic RF shielding and is not only cheep but universally available worldwide.
 
 ## RF Tap points
 
-On most VCRs you have these points next to each other or by the conventional video outputs if you so wish you only need video, but if you're going to modify your consumer/prosumer VCR its worth installing a couple more BNC or SMA pigtails to signal points and the common ground point.
+On most VCRs you have test points next to each other or by the conventional video outputs, if you're going to modify your consumer/prosumer VCR its worth installing a couple more BNC or SMA pigtails to signal points and the common ground point, for SCART only decks this is a oppitunity to add CVBS in/out etc.
 
 Test points normally will be called the following:
 
@@ -175,9 +175,9 @@ However for testing and example's or issues you encounter feel free to store the
 
 ## Creating Archives and Perservation
 
-Currently we only have M-Disk as a soild archive format usinng the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks and are not affected by humidity/thermals/radaitaion and magnetic forces if stored in a crush proof environment these disks will last better then factory stamped non-dye disks decades if not ''a 1000 years'' as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics.
+Currently we only have M-Disk as a soild archive format usinng the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks and are not affected by humidity/thermals/radaitaion and magnetic forces if stored in a crush proof environment these disks will last better then factory stamped non-dye disks decades if not ''a 1000 years'' as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics the meterials used could last 10,000 years but the polycarbynote plastics only are rated for 1000 years give or take.
 
-Once written all modern DVD/BluRay reader/writer & players support this format witch is just a slightly higher power mode to burn, if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
+Once written all modern DVD/BluRay reader/writer & players support this format witch is just a slightly higher power mode to burn (2x mode only), if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
 
 Amazon US has a constant suppply at reasonable cost [Link](https://www.amazon.com/gp/product/B017H13DFS/) at 10.26USD per 100GB disk.
 
