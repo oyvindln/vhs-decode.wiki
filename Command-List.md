@@ -220,15 +220,21 @@ Range's
 
 Example use case of these commands:
 
-PAL: `--ffll 2 --lfll 308 --ffrl 2 --lfrl 620`
+PAL: 
 
-NTSC: `--ffll 2 --lfll 308 --ffrl 2 --lfrl 525`
+    --ffll 2 --lfll 308 --ffrl 2 --lfrl 620
 
-Will for example set your output to give you full vertical image frame including the VBI area producing an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
+NTSC: 
+
+    --ffll 1 --lfll 259 --ffrl 2 --lfrl 525`
+
+Will for example set your output to give you a full vertical image frame including the VBI area producing an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
 
 ![VITC Frame Export Example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/SVHS-VITC-Example-Harry.png)
 
-Example: use case of these commands `--ffll 2 --lfll 308 --ffrl 118 --lfrl 548` Will for example set your output to crop the render for 16:9 widescreen modes producing an image like this on VHS: (928x432)
+Ware as this for example will set your output for a 16:9 widescreen crop (in-camera crop) producing an image like this on VHS: (928x432)
+
+    --ffll 2 --lfll 308 --ffrl 118 --lfrl 548 
 
 ![Walking-Around-Garden-QTGMC](https://user-images.githubusercontent.com/56382624/189020816-6def66b1-3f27-469c-ba39-b5adb1436986.jpg)
 
@@ -246,7 +252,7 @@ Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output
 
 ## NTSC Extract .TBC to Luma only
 
-   ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 input.tbc
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 input.tbc
 
 # Gen Chroma Script Export Video with full top VBI Area.
 
@@ -281,7 +287,6 @@ Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output
 ## NTSC:
 
     ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 760:526 -r 60000/1001 "output.mkv"
-
 
 ## Gen Chroma Script - Chroma Decoder Control
 
@@ -429,7 +434,7 @@ Example:
 
 ## TBC Control
 
-`--RF_TBC`              Create a .tbc.ldf file with TBC'd RF
+`--RF_TBC`              Create a .tbc.ldf file without decoding, only time base corrects the signal.
 
 `--verboseVITS`         Enable additional JSON fields
 
