@@ -258,13 +258,13 @@ Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output
 
 ## PAL:
 
-    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <tbc-name>
 
 ## NTSC:
 
-    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+    ./gen_chroma_vid.sh --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 <tbc-name>
 
-## Extract VITC from video file with a VBI area.
+## Extract VITC from a video file with a VBI area.
 
     ffmpeg -i datainput.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
 
@@ -324,7 +324,7 @@ NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
 ## Required Dependencies To Install:
 
-`sudo pip3 install -I soundfile==0.10.3.post1`
+    sudo pip3 install -I soundfile==0.10.3.post1
 
 ## Usage
 
