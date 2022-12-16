@@ -14,11 +14,27 @@ Four times the frequency of SC (sub-carrier).
 
 The digital sampling rate of a composite video signal with respect to the sub-carrier frequency of an NTSC or PAL analogue video signal.
 
-The 4fsc frequency sample rate is typically:
+The 4fsc frequency sample rate is defined based off full spec composite
 
-14.3 MHz (28.6 MSPS) in NTSC.
+## NTSC (SMPTE 244M)
 
-17.7 MHz (35.4 MSPS) in PAL.
+FPS: 29.97
+
+14.31818182 MHz (4x 3.579545455 Mhz)
+
+Full Signal Frame: 910x525
+
+Avtive Picture Area: 720x480
+
+## PAL (EBU 3280)
+
+FPS: 25
+
+17.734475 MHz (4x 4.43361875 Mhz)
+
+Full Signal Frame: 1135x625
+
+Active Picture Area: 720x576
 
 # Sub-Carrier
 
