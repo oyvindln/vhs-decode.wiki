@@ -2,9 +2,9 @@ Frequently Asked Questions & Answers
 
 ## Q: Does xyz deck matter?
 
-Its universal in terms of the hardware side VHS/SVHS/Beta/BetaCam/Umatic/Video8/High8/LaserDisc decks etc it's practically all the same and the capture methods used are hardware agnostic.
+It's universal in terms of the hardware side VHS/SVHS/Beta/BetaCam/Umatic/Video8/High8/LaserDisc decks etc it's practical all the same and the capture methods used are hardware agnostic.
 
-Whether its an NTSC/PAL/SECAM/MUSECAM deck this does not matter as long as the deck runs and picks up the signal.
+Whether it's an NTSC/PAL/SECAM/MUSECAM deck this does not matter as long as the deck runs and picks up the signal.
 
 For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as the later 90's units support SECAM/NTSC (Thanks Linus...)
 
@@ -64,9 +64,9 @@ It combines the signal to the same effect as SOX commands so consider it **exper
 
 A: Yes, aside from building some new deck from the absolute ground up its as good as it will ever possibly get.
 
-Capture today decode forever, the RF capture process involves capturing an exact copy of the **original modulated signal content** then using FLAC compression this data is then preserved in a generic format you are digitising an unprocessed signal vs capturing a processed one i.e S-Video or Composite & possibly HiFi audio which is always going to be limited to the processing abilities of both the VCR and the capture hardware used and video codec used to save that video file and so on.
+Capture today decode forever! The RF capture process involves capturing an exact copy of the **original modulated signal content** and then using FLAC compression this data is then preserved in a generic format you are digitising an unprocessed signal vs capturing a processed one i.e S-Video or Composite & possibly HiFi audio which is always going to be limited to the processing abilities of both the VCR and the capture hardware used and video codec used to save that video file and so on.
 
-Due to this process there are fewer worries if there is tape shedding or handling damage happens afterwards if the data was fine on the first run it can be combined later so keeping original media is always recommended.
+Due to this process, there are fewer worries if there is tape shedding or handling damage happens afterwards if the data was fine on the first run it can be combined later so keeping original media is always recommended.
 
 ## Q: Do I need a normal capture card or a conventional setup at all?
 
@@ -94,7 +94,7 @@ This is less of an issue for one combined signal format like Video8 & High8 whic
 
 A: It costs 60-300USD* depending on your level of setup you wish to invest in and what hardware you already have available, The [white PCIe 1x CX Cards](https://www.aliexpress.com/item/1005003461248897.html) are 20-35USD per card and basic tools/cabling is under 50USD depending on how budget restrictive you need to be or if you preferer to make cables from the ground up etc.
 
-Fully assembled DomesDayDuplicator (DdD) units can cost around 300USD each ware as China has 1000's of CX cards available so if you already have a VCR/Desktop your just 2 steps away.
+Fully assembled DomesDayDuplicator (DdD) units can cost around 300USD each ware as China has 1000's of CX cards available so if you already have a VCR/Desktop you are just 2 steps away.
 
 ## Q: Does VHS-Decode produce a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
 
@@ -158,7 +158,7 @@ The software is nowhere near-complete nor extremely optimised for multi-threadin
 
 ## Q: Why is my expensive JVC Prosumer Deck so low signal?
 
-A: This is an interesting thing that needs more per model documentation JVC decks generally seem to have weaker raw RF output compared to Panasonic/Samsung decks on there test points meaning they may be fancy for covenantal but in reality they are terrible for archival and proper digitisation as they are quite inflated as well.
+A: This is an interesting thing that needs more per model documentation JVC decks generally seem to have weaker raw RF output compared to Panasonic/Samsung decks on their test points meaning they may be fancy for covenantal but in reality, they are terrible for archival and proper digitisation as they are quite inflated as well.
 
 ## Q: Ware is vhs-decode.exe / ld-decode.exe / cvbs-decode.exe ??
 
@@ -190,7 +190,7 @@ If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME capture drive 
 
 Now saving the RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so your are better off archiving the compressed RF to M-Discs or if your rich GlassMasterDiscs one lasts they both have a real-world archive life of 100+ years in a 20-30c environment.
 
-At 16msps 8-bit with FLAC compression for VHS/SVHS/BetaMax:
+At 16msps 8-bit with FLAC compression for VHS/BetaMax:
 
 * 45min tape - 15GB
 * 60min tape - 19.44GB
