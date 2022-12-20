@@ -64,7 +64,7 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 01. TP301 ENV - Video RF
 
-02. TP302 A-Out Audio RF
+02. TP302 A-Out Audio Baseband
 
 03. TP303 V-Out Composite Video
 
@@ -73,6 +73,8 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 05. TP601 CTL - Control Track Signals
 
 06. W022 GND - Grounding
+
+HiFi RF Capture is not possible, due to the modern IC used.
 
 ## Sony late 90s/early 2000s (SLV-SE60)
 
@@ -100,21 +102,23 @@ For the PAL variants at least, it seems these often have some capacitors in the 
 They have a dedicated header of test points called TP01
 
 01. V. Out - Composite Video
-02. A. Out - Baseband Audio Out (HiFi Point unknown)
+02. A. Out - Baseband Audio Out
 03. V. ENV - Video RF
 04. H' D SW - Head Switching Signals
 05. CTL - Control Signals
 06. GND - Ground Pin
 
+HiFi RF Capture is not possible, due to the modern IC used.
+
 ## Bush VCR925NSIL (Orion-made)
 
-Test Point's are Left hand side bar style next to TV pack.
+Test Points are left-hand side of the mainboard, using floating bar style next to the TV pack.
 
 ![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
 
 01. HiFi - HiFi RF
 02. H.SW - Head Switching Signals
-03. V. ENV - Video RF (Needed an cap used 100uf)
+03. V. ENV - Video RF (Requires cap 10uf & 100uf tested)
 04. Service (Unknown Need to Check Service Manual)
 
 ![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
@@ -196,7 +200,7 @@ Marked in order
 
 ## Panasonic NV-HS1000
 
-K-Mech, easiest test points are direct head amplifier, removal of mainboard is ideal to add back BNCs for RF taps.
+K-Mech, the easiest tap point is the head amplifier, removal of the mainboard is ideal for adding BNCs for RF taps, but is quite a tight case.
 
 ![Head Amplifier Pin Tap 1](assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_2.jpg)
 
@@ -208,7 +212,7 @@ From left to right:
 
 02. Pin 13 is Video RF
 
-The pin tap method wedges the capacitors negative leg between the ribbon cable and the board connector, 3.3uf electrolytic tested and working well.
+The pin tap method wedges the capacitor negative leg between the ribbon cable and the board connector, 3.3uf electrolytic tested and working well.
 
 ## Panasonic NV-J30 HQ
 
