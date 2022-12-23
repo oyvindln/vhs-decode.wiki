@@ -2,7 +2,9 @@
 
 A PCI-based chip, today commonly used with a PCIe bridge chip (Asmedia or ITE) in the 1x card form factor.
 
-![CX White](https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-Low-Res-2022.04.27-16.50.54.jpg)
+![CX White](https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png)
+
+CX White (CX23883-39) S-Video/RCA inputs.
 
 # Why PCIe 1x Cards and not any old PCI card?
 
