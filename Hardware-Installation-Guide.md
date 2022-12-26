@@ -1,14 +1,48 @@
-This guide is from the dedicated VCR perspective an guide on tapping and modifying camcorders for Video8/High8 will be added later.
+This guide is from the dedicated VCR perspective a guide on tapping and modifying camcorders for Video8/High8 will be added later.
 
-First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real world visual examples as ware and how your RF output is placed on your own VCR is up to you we just set the best practices and document it.
+First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples as ware and how your RF output is placed on your own VCR is up to you we just set the best practices and document it.
+
+## Helpful Videos for Absolute Beginners
+
+[The NASA Standard of Soldering](https://www.youtube.com/watch?v=_RXugDd0xik)
+
+[Beginner's Guide to Soldering Electronics](https://www.youtube.com/watch?v=M2Jf8cebwCs)
+
+[Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
+
+How to use a Digital Multi Meater (DMM):
+
+[Voltage Measurement & Basic Usage](https://www.youtube.com/watch?v=ZBbgiBU96mM)
+
+[Current Measurement](https://www.youtube.com/watch?v=EVFkKBFJsZg)
+
+[Resistance & Continuity](https://www.youtube.com/watch?v=InJhgwmj2So)
 
 # Tooling & Equipment
 
 You will need the following items:
 
-* Philips & Flathead Standard Screwdrivers
+* Philips & Flathead Standard Screwdrivers 
 
-Optionally But very helpful:  
+* Automatic Wire Strippers ([STANLEY FATMAX](https://www.amazon.co.uk/dp/B00CD24EAK/) or equivalent quality)
+* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both are cheep and effective with accurate digital temperature control.
+* 60/40 Leaded Solder (Lead-free can work too)
+* [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341) (MG Chemicals 8341 Is recommended)
+* Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip)
+* Generic Solder Wicking (Its just braided copper) 
+* Heat Shrink / Electrical Tape / Hot-Glue (These are for insulating cables and connections) 
+* A 50ohm BNC connector, normally a [premade bulkhead](), or [thread mounted](https://www.aliexpress.com/item/4000639816847.html?).
+* 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html?) or [RG178](https://www.aliexpress.com/item/32879341402.html?) 50 ohm coaxial cable
+* Generic Flush Side Cutters
+* 10uf Capacitor standard or audio grade (Generic assortment boxes are cheap)
+
+**Note** Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
+
+**Note** The RHAEGON iron genreally comes in a kit with basic flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder, ware as the PINCEL can run off USB-C PD or DC power and tips can be hot swapped on the fly.
+
+**Note** The In-line capasitor method is genareally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standerdised as its widly avalible and has worked perfectly with sevreal VHS/SVHS/Betamax decks.
+
+## Optional but very helpful:  
 
 [BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
 
@@ -16,24 +50,11 @@ Optionally But very helpful:
 
 For decks with pin-header test points (Sony/Sanyo) You can also use [Dupont to Female BNC](https://www.amazon.com/dp/B09VB9TS89/) & [Dupont Male BNC](https://www.amazon.com/dp/B09VBC7611/) adapters.
 
-Can be used solderless hook-up, but may not have as reliable signal or be as user convenient as they are more suited for testing but better then nothing if soldering is not physically possible.
-
-* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both cheep and effective. (and have accurate temp control)
-* Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip)
-* Lead-Free or 60/40 Leaded Solder
-* [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341) (MG Chemicals 8341 Is recommended)
-* Generic Solder Wicking
-* Heat shrink (Assortment box / Electrical Tape / Hot-Glue)
-* A 50ohm BNC connector normally a premade bulkhead, or [thread mounted](https://www.aliexpress.com/item/4000639816847.html?).
-* 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html?) or [RG178](https://www.aliexpress.com/item/32879341402.html?) 50 ohm coaxial cable
-* Generic Flush Side Cutters
-* 10-100uf Capacitor standard or audio grade (Generic assortment boxes are cheep)
-
-**Note** Having an 3rd arm with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
+BNC probes can be used for a solderless hook-up, but may not have as a reliable signal or be as user convenient as they are more suited for testing but better than nothing if soldering is not physically possible.
 
 ## Cleaning supply's
 
-* 99.9% IPA Rubbing alcohol or Isopropanol
+* 99.9% IPA (Isopropanol/Rubbing alcohol)
 
 * Paper & Lint free nail wipes
 
@@ -49,23 +70,27 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * Wet Wipes & Paper Towels
 
-* White Lithium Grease (Metal Tracks Only)
+* Nail Whipes (Dry) & Printer Paper (VCR head/track & soldering cleaning)
 
-* WD40 Multipurpose Oil
+* White Lithium Grease (Metal Track Guides Only)
+
+* WD40 Multipurpose Oil (Pinch Roller, Metal barings) 
+
+* Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Belts, Cogs)
 
 This is all you need for cleaning the head drum & VCR tracks boards and plastics.
 
-**Note!** for Betamax players using only alcohol wetted paper is recommended for head cleaning as they will catch easily on anything else.
+**Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
-# Step 00: Check Model & Open the lid/top panel.
+# Step 00: Check the Model & Open the lid/top panel.
 
-First off inspecting your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck if not already serviced.
+First, inspect your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck if not already serviced.
 
-Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything an once over with some IPA and cotton buds/pads
+Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything a once over with some IPA and cotton buds/pads
 
-Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally these have metal shielding and are isolated off to one side.
+Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side.
 
-Note here modifying an [IEC C14](https://www.aliexpress.com/item/32706948395.html?) fused socket into your deck (examples in the wiki) this also allows you to add an proper ground to 2-pin decks and a removable power cord.
+Note here modifying an [IEC C14](https://www.aliexpress.com/item/32706948395.html?) fused socket into your deck [example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#bush-vcr925nsil-orion-made) this also allows you to add a proper ground to 2-pin decks and a removable power cord, this can be helpful for removing interference or adding a layer of safety to equipment.
 
 Components that are involved:
 
@@ -79,9 +104,9 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 ![Tools-1](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
 
-**Plastic back units** can be marked and then poked though and slowly rimmed into a round hole via soldering iron at 340°C be careful not to over do it, and cut the excess off with cutters for a flush mounting of your connector.
+**Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector.
 
-**Metal Units** may require an 1/2inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
+**Metal Units** may require an 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
 
 # Step 01: First find your video RF and or HiFi test points:
 
@@ -95,15 +120,15 @@ HiFi RF:
 
 **HIFI, A.PB, A FM, Audio FM, A-Out, A ENV, HIFI Envelope**
 
-**Note!:** Most decks will also have a composite test point this can be useful for adding an composite output on SCART only decks.
+**Note!:** Most decks will also have a composite test point which can be useful for adding a composite output on SCART-only decks.
 
-**Note!:** If your VCR was serviced likely there is some pen marks on the board at these locations
+**Note!:** If your VCR was serviced likely there are some pen marks on the board at these locations
 
 Test points vary in type generally all are through-hole.
 
-Consumer Decks will have bar style and floating bar style test points with floating being easy to probe but bar generally needs fine tip probes.
+Consumer Decks will have bar style and floating bar style test points with floating being easy to probe but bar style generally needs fine tip probes.
 
-Prosumer & Professional decks normally have hook-to and poll style easy accesses test points
+Prosumer & Professional decks typically have hook-to and poll style easy test points easily user accessible.
 
 Flat Bar Style
 
@@ -121,13 +146,15 @@ Loop Style
 
 ![Loop-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
 
-# Step 02: Adding an simple signal buffer to your test points
+# Step 02: Adding a simple signal buffer to your test points
 
-You can test your test points directly with a 10 sec capture at this point via probes or skip directly to a full installation.
+**NOTE!** The Negative leg is always the shorter of the two witch makes it easy to visually identify.
+
+You can test your test points directly with a 10-sec capture at this point via probes or skip straight to a full installation.
 
 Once your test points have been located depending on your available space you will most likely want to line up your 10-100uf range capacitor to the test point holding it down with tweezers or via tape/hot glue.
 
-For polymer and ceramic capacitors these are not polarised so witch of the 2 legs that are used does not matter, for electrolytic capacitors the negative labelled leg goes into the test point and the outer into your cable negative is always the shorter leg easy to visually identify.
+For polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the negative leg goes into the test point and the positive to your cable.
 
 Take your soldering iron that's heated to 280-340°C
 
@@ -135,7 +162,7 @@ Lay your capacitor next to for bar style or wrap half around for poll style
 
 # Step 03: Preparing your cable
 
-There is 2 standardised cable types.
+There are 2 standardised cable types.
 
 ![Cables](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
 
@@ -147,21 +174,21 @@ There is 2 standardised cable types.
 
 Measure with 5-10cm of slack your cable run from your test point to ware you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
 
-01. Prepare your iron at 340°C keep tinned until ready for use then clean off solder.
+01. Prepare your iron at 340°C keep it tinned until ready for use then clean off the solder.
 
 02. Measure about 3cm of length and mark it with a pen or your iron.
 
-03. Stripping your wire, at 340°C the outer insulation layer will melt rim around the outer cable then carefully pull off with tweezers or fingers.
+03. Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull off with tweezers or fingers.
 
-04. Pull back the strained wire and twist together.
+04. Pull back the strained outer wire and twist it together.
 
-The inner insulator is easier pressure the cable with the tip your iron ageist a surface like ceramic in a pulling motion and you will easily strip the insulation off.
+The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off.
 
 ![Soldering-Insualtion-Stripping](https://user-images.githubusercontent.com/56382624/195954353-a5af48fc-8ac2-4b32-bb6f-17895b54f28b.gif)
 
-05. Twist wish the inner wire strands and tap the end with a bit of solder this stops the wire form fraying.
+05. Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
 
-If premade bulkhead this is when you solder your wire to an capacitor or test point, you can solder first to a cap then solder the cap to the board if that helps.
+If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board witch can be helpful as you can hold the capacitor with tweesers or a finger.
 
 If making your own cables from the ground up.
 
