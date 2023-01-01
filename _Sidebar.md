@@ -1,21 +1,20 @@
+## Home 
+
 - [Home](Home)
 
-## Helpful Information
+## Start Here!
 
 - [FAQ - Frequently Asked Questions](FAQ)
 - [VCR Reports](VCR-reports)
 - [Diagram Breakdown](Diagram-Visuals)
-- [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
-- [Playing TBC Back to Analogue](TBC-To-Analouge)
+- [Setup Guide](Quick-Setup-Guide)
 - [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
+- [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
 ## Software Installation
 
-- [Quick Setup Guide](Quick-Setup-Guide)
 - [Linux Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
 - [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
-- [Windows](compiling-in-windows)
-- [MacOS](compiling-in-macos)
 
 ## Hardware Installation
 
@@ -73,8 +72,12 @@
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
 - [LaserDisk Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
+- [Playing TBC Back to Analogue](TBC-To-Analouge)
+
 
 ## Support
+
+- [For Press & Media](Press-&-Media)
 
 - [Discord](https://discord.gg/pVVrrxd)
 
