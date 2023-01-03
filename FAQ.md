@@ -2,7 +2,7 @@ Frequently Asked Questions & Answers
 
 ## Q: Does xyz deck matter?
 
-It's universal in terms of the hardware side VHS/SVHS/Beta/BetaCam/Umatic/Video8/High8/LaserDisc decks etc it's practical all the same and the capture methods used are hardware agnostic.
+It's universal in terms of the hardware side VHS/SVHS/Beta/BetaCam/Umatic/Video8/High8/LaserDisc decks etc practically it's all the same and the capture methods used are hardware agnostic.
 
 Whether it's an NTSC/PAL/SECAM/MUSECAM deck this does not matter as long as the deck runs and picks up the signal.
 
@@ -10,7 +10,7 @@ For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as t
 
 ## Q: Is RF capture like normal video capture?
 
-A: No it's a little more advanced & simple, instead of using the standard video outputs such as Composite or S-Video (Though CVBS-Decode exists!) you are directly tapping into the Video/HiFi RF test points which provides the raw unprocessed modulated signal off tapes, these test points are universal for recording & playback adjustment on all video tape decks regardless of the format/region of the medium.
+A: No it's a little more advanced & simple, instead of using the standard video outputs such as Composite or S-Video (Though CVBS-Decode exists!) you are directly tapping into the Video/HiFi RF test points which provides the raw unprocessed FM modulated signal off tapes, these test points are universal for recording & playback adjustment on all video tape decks regardless of the format/region of the medium.
 
 ### [The Tap List (Examples of VCRs with RF taps)](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List)
 
@@ -138,11 +138,9 @@ A: It's pulling too much signal, either add a capacitor 10uf to 100uf 16v in-lin
 
 ## Q: What about VITC Timecode & Subtitles like Closed-Captions/Teletext?
 
-A: If the signal portion is intact and correctly recorded, the data in the VBI scan area can be extracted as decoding outputs the full 1135x625 PAL & 910x525 NTSC composite signal frame to work with any standard tools or FFMPEG can handle it after your video .mkv file is created or even directly.
+A: If the signal portion is intact and correctly recorded, the data in the VBI scan area can be extracted as decoding outputs the full 1135x625 PAL & 910x525 NTSC composite signal frame to work with so ld-process-vbi can handle it after TBC generation or FFMPEG can handle it after your video .mkv file is created.
 
-[There is a wiki for this!](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles)
-
-(Eventually, decoding of all this will be rolled into ld-process-vbi in future updates, as it currently only handles VITS signals and NTSC Closed-Captions)
+[There are wiki pages for this subject](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles)
 
 ## Q: Why does decode only run at 2-5fps on X86 hardware and 7-8fps on an M1 / M1 Max?
 
@@ -154,7 +152,7 @@ However, this does not stop you from running multiple decodes at separate points
 
 With Ryzen 7000 and DDR5 tape, decoding is now around 5fps on x86, M2 Apple silicone requires testing.
 
-The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at current development pace and state the decoder with 5-10 years newer hardware will be able to do real-time if not faster if GPU support is implemented then beyond faster then real-time is more then possible.
+The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do real-time if not faster if GPU support is implemented then beyond faster then real-time is more then possible.
 
 ## Q: Why is my expensive JVC Prosumer Deck so low signal?
 
@@ -170,34 +168,36 @@ A: Yes using an ADC (Analogue to digital converter)
 
 Using the FL2K VGA adapters and breakout cables we have achieved this for more information read [TBC-Analouge](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analouge)
 
+You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded data and make a single Composite or S-Video separated file.
+
 ## Q: What's the catch?
 
 Welcome to the digital era.
 
-The final and ongoing cost will be storage, which is relative to the amount of media, so if you know how long your media runs for you can get a comprehensive cost calculation + 10-20% for overhead, with current standards expect around:
+The final and ongoing cost will be data storage, which is relative to the amount of media, so if you know how long your media runs for you can get a comprehensive cost calculation + 10-20% for overhead, with current standards expect around:
 
 * RF 1.5-4.5GB per minute of real-time capture space.
 
-* FLAC Compressed RF 325MB-450MB per minute of permanent space.
+* FLAC Compressed RF 325MB-600MB per minute of permanent space.
 
-* .TBC PAL being 4.2GB/min (2.1GB each for chroma/luma data) (252GB/h ish)
+* .TBC PAL being 4.2GB/min (2.1GB each for chroma/luma data) (252GB/hour ish)
 
-* .TBC NTSC being 3.4GB/min (1.7GB each for chroma/luma data) (204GB/h ish)
+* .TBC NTSC being 3.4GB/min (1.7GB each for chroma/luma data) (204GB/hour ish)
 
 * .mkv FFV1 video files are around 70-80mbps or just under 1GB per minute.
 
 If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME capture drive and an 8TB (WD/Seagate Sucked Drives are cheep) working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD.
 
-Now saving the RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so your are better off archiving the compressed RF to M-Discs or if your rich GlassMasterDiscs one lasts they both have a real-world archive life of 100+ years in a 20-30c environment.
+Now saving the RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard and have a real-world archive life of 100+ years in a 15-20c environment slightly less if 30-40c etc.
 
-At 16msps 8-bit with FLAC compression for VHS/BetaMax:
+## 16msps 8-bit with FLAC compression for VHS/BetaMax:
 
 * 45min tape - 15GB
 * 60min tape - 19.44GB
 * 75min tape - 24.30GB (25GB M-Disk/GlassMasterDisc)
 * 90min tape - 29.16GB (S-VHS/VHS-C tape max)
 * 120min tape - 38.88GB
-* 150min tape - 48.6GB (50GB M-Disk) (GlassMasterDisc Max)
+* 150min tape - 48.6GB (50GB M-Disk) (50GB GlassMasterDisc Max)
 * 3-hour tape -  58.32GB (VHS SP Max)
 * 240min tape - 77.76GB
 * 5-hour tape - 97.2GB (100GB M-Disk Max)
@@ -205,6 +205,6 @@ At 16msps 8-bit with FLAC compression for VHS/BetaMax:
 
 A standard BD-R 25GB M-Disk for example costs around 5USD cost (25USD per 5 pack) 25-30USD for a 100GB single disc and 80-100USD for a 5 pack of 100GB discs.
 
-8TB 3.5inch drives costing only 90-130USD a unit for server-grade drives. (SAS drives can be had even cheaper)
+8TB 3.5inch drives costing only 90-130USD a unit for server-grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers)
 
 BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Disk Blu-Ray)
