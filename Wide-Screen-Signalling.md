@@ -14,16 +14,38 @@ On broadcast camcorders with Composite/S-Video output you will see this signalli
 
 # Examples of Wide Screen Signalling
 
-# Technical Detail
+## Technical 
 
-[](Rec. ITU-R BT.1119-2.pdf)
+Line 23 is its standard position typically observed.
 
-https://en.wikipedia.org/wiki/Widescreen_signaling
+[EN 300 294 V1.3.2 (1998-04)](https://drive.google.com/file/d/1NxInDRUjqwMWRO-bPhlvjoDdAMTcWkCK/view?usp=sharing)
 
-[Wide Screen Signalling (1999) PDF](https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Wide-Screen-Signalling-(WSS)-(1999.04)-en_300294v010302p.pdf)
+[Rec. ITU-R BT.1119-2 (1994-1995-1998)](https://drive.google.com/file/d/1rNbw4W7QkFQqij7EgMFXB2w5mJzJ_n5f/view?usp=share_link)
+
+[Wikipedia Page](https://en.wikipedia.org/wiki/Widescreen_signaling)
 
 The common use today is 16:9 mode to trigger on detection of the pattern.
 
 Example of how this is used take last generation Sony Camcorders with composite/s-video outputs these will have WSS for 16:9 display triggering even if recorded to an analogue source like VHS.
 
 (Note on older digital TV's it will automatically switch to 16:9)
+
+## WSS Basic Flags
+
+* full format 4:3
+
+* full format 16:9 (anamorphic)
+
+* letterbox
+
+* pillar-box
+
+* zoomed letterbox
+
+## WSS Full Flags 
+
+![image](https://user-images.githubusercontent.com/56382624/210447622-2fba3afd-44e2-4463-88f1-1c5d90d441d4.png)
+
+## Raster Example 
+
+![Wide-Screen-Signalling-WSS-White-Lines-Raster](https://user-images.githubusercontent.com/56382624/210447722-d81c716c-2363-4834-8d9e-780ab7eeb53e.jpg)
