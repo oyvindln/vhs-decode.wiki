@@ -4,7 +4,7 @@ ld-decode-tools is a suite of applications for processing the .tbc output from t
 
 The tools enable various processing of time base corrected analogue video signals including VBI such as but not limited to
 
-VITS, Closed Captioning, SMPTE VITC TimeCode, 40-bit FM code, White-Flag, Dropout Detection/Correction and Comb Filtering. 
+VITS Vertical Interval Test Signals, Closed Captioning, SMPTE VITC Vertical Interval TimeCode, 40-bit FM code, White-Flag, Dropout Detection/Correction and Comb Filtering. 
 
 The ld-decode-tools use a JSON based metadata file to store and communicate information about the .tbc. 
 
@@ -388,19 +388,24 @@ Arguments:
                             output)
 ```
 ## ld-chroma-encoder
-This application does the opposite of ld-chroma-**de**coder.  It reads a stream of RGB48 or YUV444P16 frames, encodes them into a PAL or NTSC Composite S-Video signal, and writes a single or dual TBC file as output.  
 
-It's primarily useful for testing and development purposes.  For example, you can use it to generate TBC files from standard test videos and then look at the effects of decoding them with different options in ld-analyse or ld-chroma-decoder.
+This application does the opposite of ld-chroma-**de**coder.  
+
+It reads a stream of RGB48 or YUV444P16 frames, encodes them into a PAL or NTSC Composite signal, and writes a single or TBC file as output for S-Video it can write two TBC files.
+
+It's primarily useful for testing and development purposes.  For example, you can use it to generate TBC files from standard test videos and then look at the effects of decoding them with different options in `ld-analyse` or `ld-chroma-decoder`.
 
 The input is assumed to be either 922x576 for PAL (top field first) or 758x486 for NTSC (bottom field first).
-                               
+
 Syntax:
 
 ld-chroma-encoder \<options> \<input file name> \<output TBC file name> [\<output chroma TBC file name>]
 
 Specify the input filename as `-` to read from standard input.
 
-If you specify a chroma TBC filename, then output is split in the same way vhs-decode does.  Syncs and luma are written to the main TBC and chroma is written to the chroma TBC.  This is particularly useful for calibrating chroma filters (e.g. Transform PAL) since it gives you the "ideal" output from the filter to compare against.
+If you specify a chroma TBC filename syncs and luma are written to the main TBC and chroma is written to the chroma TBC. (same as vhs-decode output)
+
+This is particularly useful for calibrating chroma filters (e.g. Transform PAL) since it gives you the "ideal" output from the filter to compare against.
 
 ```
 Options:
