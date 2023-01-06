@@ -8,11 +8,17 @@
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows lower sample rates i.e 14-20mhz to de-code natively and should allow faster decoding.
 
-`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utlise 6-8 threads at upto 4fps observed on x86 and upto 7-8fps on Apple M1 Max Silicon.
+`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 4fps observed on x86 and upto 7-8fps on Apple M1 Max Silicon.
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
 `--tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
+
+`--use_saved_levels` **Experimental** Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
+
+`--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
+
+Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy.
 
 ## Debug & Statistics Data Output
 
@@ -27,10 +33,6 @@
 `--dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
 ![--dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
-
-`--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
-
-Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy.
 
 ## Time & Location Control
 
