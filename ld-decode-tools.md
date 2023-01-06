@@ -14,17 +14,22 @@ Details of the JSON format can be found on the [JSON Metadata format](https://gi
 # Installation
 
 ## cmake (2023 and newer versions)
-
-    mkdir build
-    cd build
-    cmake ..
+```
+    mkdir build2
+    cd build2
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=5 
     make -j4
-    sudo make install
+    sudo make install # to install (optional, can also be ran without installing)
+```
+
+Note: ```-DUSE_QT_VERSION=5 ```is needed if both qt5 and qt6 are installed but qwt is only available for qt5. This is the case on e.g ubuntu and debian as of early 2023. If wanting to use qt6 and qt6 version of qwt is available but both are installed change to 6.
+
+Note: If updating from an older release that used qmake to one that used cmake you may have to start with a fresh checkout as remnants of the qmake build can cause issues for a new cmake build.
 
 ## qmake (2022 and older versions)
-
+```
     cd vhs-decode && make -j8 && sudo make install && make clean
-
+```
 Use `sudo make uninstall` to remove.
 
 From the tools directory (of the ld-decode repo) type 'qmake' followed by 'make all'.  Once all of the applications are compiled use 'sudo make install' to install and 
