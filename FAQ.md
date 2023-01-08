@@ -150,13 +150,13 @@ However, this does not stop you from running multiple decodes at separate points
 
 ## Q: Will VHS-Decode ever be real-time?
 
-With Ryzen 7000 and DDR5 tape, decoding is now around 5fps on x86, M2 Apple silicone requires testing.
+With Ryzen 7000 and DDR5 Ram, tape decoding now is around 5fps on x86, M2 Apple silicone requires testing.
 
-The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do real-time if not faster if GPU support is implemented then beyond faster then real-time is more then possible.
+The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do real-time if not faster if GPU support is implemented than beyond faster then real-time is more then possible.
 
 ## Q: Why is my expensive JVC Prosumer Deck so low signal?
 
-A: This is an interesting thing that needs more per model documentation JVC decks generally seem to have weaker raw RF output compared to Panasonic/Samsung decks on their test points meaning they may be fancy for covenantal but in reality, they are terrible for archival and proper digitisation as they are quite inflated as well.
+A: This is an interesting thing that needs more per-model documentation JVC decks generally seem to have weaker raw RF output compared to Panasonic/Samsung decks on their test points meaning they may be fancy for covenantal but in reality, they are terrible for archival and proper digitisation as they are quite inflated as well.
 
 ## Q: Ware is vhs-decode.exe / ld-decode.exe / cvbs-decode.exe ??
 

@@ -32,6 +32,7 @@
 - [Basic Usage](https://github.com/oyvindln/vhs-decode#readme)
 - [Command List](Command-List)
 - [ld-analyse Guide](ld-analyse-User-Guide)
+- [LD Tools Suite](ld-decode-tools)
 - [Audio & HiFi Decoding](003-Audio)
 
 ## VBI Data Extraction 
@@ -46,7 +47,6 @@
 
 - [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
 - [DomesDay Duplicator Utilities](DomesDayDuplicator-Utils)
-- [ld-decode Tools](ld-decode-tools)
 - [ld-decode Utilities](ld-decode-utilities)
 - [GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
 - [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
