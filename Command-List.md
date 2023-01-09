@@ -156,10 +156,6 @@ Specify the start frame number.
 
 Specify the length (number of frames to process)
 
-`-f` or `--full`                                  
-
-Sets output to full-frame of video signal 1135x625 PAL & 910x525 NTSC (Currently **Experimental**)
-
 ## Post Decode TBC - Time Base Correction Control
 
 `--chroma-gain`  (Saturation) Gain factor applied to chroma components (default 1.5 for PAL, 2.0 for NTSC)
@@ -183,6 +179,12 @@ RGB - `RGB48` (RGB 16-16-16)
 16bit Grey Scale - `GRAY16`
 
 `--pad` or `--output-padding` <number> Pad the output frame to any multiple of 2 (needs testing)
+
+`-f` or `--full`                                  
+
+Sets output to full-frame of composite video signal 1135x625 PAL & 910x525 NTSC **Experimental**
+
+![Ebay-NV-S7-VHS-SP-PAL-Full-Frame-Video-Levels](https://user-images.githubusercontent.com/56382624/211372520-071d2b38-0fd5-421a-a8dd-caa33ab72d52.png)
 
 `--ffll`,
 `--first_active_field_line <number>` The first visible line of a field.
