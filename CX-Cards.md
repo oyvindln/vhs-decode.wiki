@@ -50,4 +50,4 @@ Crystal ABRACON ABLS2-40.000MHZ-D4YF-T [Digikey](https://www.digikey.co.uk/en/pr
 
 Due to the limited abilities and additional noise from the internal digital gain amplifier on the CX chips, using an external RMS amplifier is an affordable way to negate the issue.
 
-Analouge Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) [AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+Analouge Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) [AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
