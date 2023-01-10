@@ -10,7 +10,7 @@ First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if y
 
 [Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
 
-How to use a Digital Multi Meater (DMM):
+How to use a Digital Multi Meter (DMM):
 
 [Voltage Measurement & Basic Usage](https://www.youtube.com/watch?v=ZBbgiBU96mM)
 
@@ -25,7 +25,7 @@ You will need the following items:
 * Philips & Flathead Standard Screwdrivers 
 
 * Automatic Wire Strippers ([STANLEY FATMAX](https://www.amazon.co.uk/dp/B00CD24EAK/) or equivalent quality)
-* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both are cheep and effective with accurate digital temperature control.
+* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both are cheap and effective with accurate digital temperature control.
 * 60/40 Leaded Solder (Lead-free can work too)
 * [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341) (MG Chemicals 8341 Is recommended)
 * Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip)
@@ -34,13 +34,13 @@ You will need the following items:
 * A 50ohm BNC connector, normally a [premade bulkhead](), or [thread mounted](https://www.aliexpress.com/item/4000639816847.html?).
 * 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html?) or [RG178](https://www.aliexpress.com/item/32879341402.html?) 50 ohm coaxial cable
 * Generic Flush Side Cutters
-* 10uf Capacitor standard or audio grade (Generic assortment boxes are cheap)
+* 10uf Capacitor [standard assorment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade.
 
 **Note** Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
 
-**Note** The RHAEGON iron genreally comes in a kit with basic flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder, ware as the PINCEL can run off USB-C PD or DC power and tips can be hot swapped on the fly.
+**Note** The RHAEGON iron generally comes in a kit with basic flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead-free solder, ware as the PINCEL can run off USB-C PD or DC power and tips can be hot swapped on the fly.
 
-**Note** The In-line capasitor method is genareally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standerdised as its widly avalible and has worked perfectly with sevreal VHS/SVHS/Betamax decks.
+**Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax decks.
 
 ## Optional but very helpful:  
 
@@ -52,7 +52,7 @@ For decks with pin-header test points (Sony/Sanyo) You can also use [Dupont to F
 
 BNC probes can be used for a solderless hook-up, but may not have as a reliable signal or be as user convenient as they are more suited for testing but better than nothing if soldering is not physically possible.
 
-## Cleaning supply's
+## Cleaning Supplies
 
 * 99.9% IPA (Isopropanol/Rubbing alcohol)
 
@@ -70,11 +70,11 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * Wet Wipes & Paper Towels
 
-* Nail Whipes (Dry) & Printer Paper (VCR head/track & soldering cleaning)
+* Nail Wipes (Dry) & Printer Paper (VCR head/track & soldering cleaning)
 
 * White Lithium Grease (Metal Track Guides Only)
 
-* WD40 Multipurpose Oil (Pinch Roller, Metal barings) 
+* WD40 Multipurpose Oil (Pinch Roller, Metal bearings) 
 
 * Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Belts, Cogs)
 
@@ -106,7 +106,7 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 **Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector.
 
-**Metal Units** may require an 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
+**Metal Units** may require a 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
 
 # Step 01: First find your video RF and or HiFi test points:
 
@@ -172,13 +172,13 @@ There are 2 standardised cable types.
 
 **Both** have practically the same performance in terms of RF signal at 50cm.
 
-Measure with 5-10cm of slack your cable run from your test point to ware you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
+Measure with 5-10cm of slack your cable run from your test point to where you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
 
 01. Prepare your iron at 340°C keep it tinned until ready for use then clean off the solder.
 
 02. Measure about 3cm of length and mark it with a pen or your iron.
 
-03. Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull off with tweezers or fingers.
+03. Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull it off with tweezers or fingers.
 
 04. Pull back the strained outer wire and twist it together.
 
@@ -188,7 +188,7 @@ The inner insulator is easier to pressure the cable with the tip of your iron ag
 
 05. Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
 
-If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board witch can be helpful as you can hold the capacitor with tweesers or a finger.
+If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board witch can be helpful as you can hold the capacitor with tweezers or a finger.
 
 If making your own cables from the ground up.
 
