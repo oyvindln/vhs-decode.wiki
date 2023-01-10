@@ -10,7 +10,7 @@ First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if y
 
 [Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
 
-How to use a Digital Multi Meter (DMM):
+How to use a Digital Multi Meater (DMM):
 
 [Voltage Measurement & Basic Usage](https://www.youtube.com/watch?v=ZBbgiBU96mM)
 
@@ -20,25 +20,57 @@ How to use a Digital Multi Meter (DMM):
 
 # Tooling & Equipment
 
-You will need the following items:
+You will need the following items
+
+## Essentials 
 
 * Philips & Flathead Standard Screwdrivers 
 
-* Automatic Wire Strippers ([STANLEY FATMAX](https://www.amazon.co.uk/dp/B00CD24EAK/) or equivalent quality)
-* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) both are cheap and effective with accurate digital temperature control.
-* 60/40 Leaded Solder (Lead-free can work too)
-* [Flux](https://www.google.co.uk/search?q=MG+Chemicals+8341) (MG Chemicals 8341 Is recommended)
-* Metal Soldering Iron Tip Cleaner (A clean & tinned tip is a happy long lasting tip)
-* Generic Solder Wicking (Its just braided copper) 
+* Side Cutters / Sharp Scissors
+
+* A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) are great options with accurate temperature control.
 * Heat Shrink / Electrical Tape / Hot-Glue (These are for insulating cables and connections) 
-* A 50ohm BNC connector, normally a [premade bulkhead](), or [thread mounted](https://www.aliexpress.com/item/4000639816847.html?).
-* 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html?) or [RG178](https://www.aliexpress.com/item/32879341402.html?) 50 ohm coaxial cable
-* Generic Flush Side Cutters
-* 10uf Capacitor [standard assorment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade.
+
+Note the RHAEGON comes in a kit with basic Solder/Flux/Tweezers/Cleaning Spouge
+
+Optinal but worth it for anything related to electronics work
+
+* Automatic Wire Strippers ([Stanley Fatmax](https://www.amazon.co.uk/dp/B00CD24EAK/) or equivalent quality)
+* A Basic True RMS Digital Multi Meater (DMM)
+
+Modern Combo DMM's like the [OWON HDS2102S](https://www.aliexpress.com/item/1005003764438360.html) can do Ossiliscope &  Waveform/Tone Genarator in one unit.
+## Building a Soldering Kit 
+
+* 60/40 Leaded Solder (Lead-free works too)
+* Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
+* [Metal Soldering Wireball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
+* [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
+* [More TS100 Type Tips](https://www.aliexpress.com/item/1005004444193347.html) - PINCEL
+* [More 900M Type Tips](https://www.aliexpress.com/item/1005003707336091.html) - RHAEGON
+
+## Parts for RF Tap
+
+[What tools do I need?](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide)
+
+* 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solderable thread mounted](https://www.aliexpress.com/item/4000639816847.html).
+* 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50 ohm coaxial cable.
+* 10uf Capacitors [standard assorment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade like Nichicon if you like.
+
+Connection Cables
+
+* [Direct BNC to BNC](https://www.aliexpress.com/item/32530974771.html?)
+* [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
+* [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
+
+On CX White Cards you use the S-Video Luma pin for the RF input, but a BNC can be easily added.
+
+## Notes
 
 **Note** Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
 
-**Note** The RHAEGON iron generally comes in a kit with basic flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead-free solder, ware as the PINCEL can run off USB-C PD or DC power and tips can be hot swapped on the fly.
+**Note** The RHAEGON iron generally comes in a kit with basic flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder, ware as the PINCEL can run off USB-C PD or DC power and tips can be hot swapped on the fly.
+
+**Note** A clean & tinned soldering tip is a happy long lasting tip. 
 
 **Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax decks.
 
@@ -52,7 +84,7 @@ For decks with pin-header test points (Sony/Sanyo) You can also use [Dupont to F
 
 BNC probes can be used for a solderless hook-up, but may not have as a reliable signal or be as user convenient as they are more suited for testing but better than nothing if soldering is not physically possible.
 
-## Cleaning Supplies
+## Cleaning supply's
 
 * 99.9% IPA (Isopropanol/Rubbing alcohol)
 
@@ -70,11 +102,11 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * Wet Wipes & Paper Towels
 
-* Nail Wipes (Dry) & Printer Paper (VCR head/track & soldering cleaning)
+* Nail Whipes (Dry) & Printer Paper (VCR head/track & soldering cleaning)
 
 * White Lithium Grease (Metal Track Guides Only)
 
-* WD40 Multipurpose Oil (Pinch Roller, Metal bearings) 
+* WD40 Multipurpose Oil (Pinch Roller, Metal barings) 
 
 * Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Belts, Cogs)
 
@@ -86,9 +118,9 @@ This is all you need for cleaning the head drum & VCR tracks boards and plastics
 
 First, inspect your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck if not already serviced.
 
-Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything a once over with some IPA and cotton buds/pads
+Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything a once over with some IPA and cotton buds/pads.
 
-Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side.
+Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR.
 
 Note here modifying an [IEC C14](https://www.aliexpress.com/item/32706948395.html?) fused socket into your deck [example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#bush-vcr925nsil-orion-made) this also allows you to add a proper ground to 2-pin decks and a removable power cord, this can be helpful for removing interference or adding a layer of safety to equipment.
 
@@ -100,29 +132,34 @@ Here is a £1 Coin & an AA Battery for size reference.
 
 BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
-![Parts](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
+![Parts](/assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
 
-![Tools-1](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
+![Tools-1](/assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
+
+![Tools-2](/assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg)
 
 **Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector.
 
-**Metal Units** may require a 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
+**Metal Units** may require an 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
 
 # Step 01: First find your video RF and or HiFi test points:
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's.
 
-Video RF:
-
-**RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE**
-
-HiFi RF:
-
-**HIFI, A.PB, A FM, Audio FM, A-Out, A ENV, HIFI Envelope**
-
 **Note!:** Most decks will also have a composite test point which can be useful for adding a composite output on SCART-only decks.
 
 **Note!:** If your VCR was serviced likely there are some pen marks on the board at these locations
+
+## Test Point Names
+
+**Video FM RF Signal:**
+
+RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE
+
+**HiFi Audio FM Signal:**
+
+HIFI, A.PB, A FM, Audio FM, A-Out, A ENV, HIFI Envelope
+## Types of Test Points 
 
 Test points vary in type generally all are through-hole.
 
@@ -132,19 +169,19 @@ Prosumer & Professional decks typically have hook-to and poll style easy test po
 
 Flat Bar Style
 
-![Flat-Bar-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Flat-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.03-16.16.16.JPG)
+![Flat-Bar-Style](/assets/images/Hardware-Guide/Flat-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.03-16.16.16.JPG)
 
 Floating Bar Style
 
-![Floating-Bar-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG)
+![Floating-Bar-Style](/assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG)
 
 Poll Style
 
-![Poll-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG)
+![Poll-Style](/assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG)
 
 Loop Style
 
-![Loop-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
+![Loop-Style](/assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
 
 # Step 02: Adding a simple signal buffer to your test points
 
@@ -164,7 +201,7 @@ Lay your capacitor next to for bar style or wrap half around for poll style
 
 There are 2 standardised cable types.
 
-![Cables](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
+![Cables](/assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
 
 **Top** - RG316 cable this is used on most 50ohm pre-made cables.
 
@@ -172,32 +209,53 @@ There are 2 standardised cable types.
 
 **Both** have practically the same performance in terms of RF signal at 50cm.
 
-Measure with 5-10cm of slack your cable run from your test point to where you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
+Measure with 5-10cm of slack your cable run from your test point to ware you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
 
-01. Prepare your iron at 340°C keep it tinned until ready for use then clean off the solder.
+1.  Prepare your iron at 300°C keep it tinned until ready for use then clean off the solder.
 
-02. Measure about 3cm of length and mark it with a pen or your iron.
+2.  Measure about 3cm of length and mark it with a pen or your iron.
 
-03. Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull it off with tweezers or fingers.
+3.  Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull off with tweezers or fingers.
 
-04. Pull back the strained outer wire and twist it together.
+4.  Pull back the strained outer wire and twist it together.
 
-The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off.
+The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off, though 
 
-![Soldering-Insualtion-Stripping](https://user-images.githubusercontent.com/56382624/195954353-a5af48fc-8ac2-4b32-bb6f-17895b54f28b.gif)
+**NOTE!** without flux you may have insualtion residue, automatic wire-strippers are more suited for this task.
 
-05. Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
+![Soldering-Insualtion-Stripping](/assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
 
-If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board witch can be helpful as you can hold the capacitor with tweezers or a finger.
+
+1.  Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
+
+If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board witch can be helpful as you can hold the capacitor with tweesers or a finger.
 
 If making your own cables from the ground up.
 
-Measure up your BNC to your wire.
+## Properly Stripped Cable 
 
-![Cable-Fitting](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
+![RG178-Stripped](/assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg)
 
-06. Either quickly flow solder into the middle pin, or add a small blob of flux into the middle pin hole.
+## Then measure up your wrire to the BNC connector:
+
+![Cable-Fitting](/assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
+
+1.  Clean and flow some fresh solder onto your Iron. 
+
+2.  To flow solder into the middle pin, add a small dab of flux into the middle pin hole.
+
+3. Dubble back your cable if using RG178, holding the connector insurt the cable, then add some more solder to your Iron and gently press into the open end of the connector this will in 1-2 sec flow solder correctly. 
+
+4. Wipe excess flux off and insulate with hot glue and or heat shrink.
 
 (Note will append a video later)
 
-![Cable-Soldering-BNC](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
+![Cable-Soldering-BNC](/assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
+
+## VCR Routing Example Panasonic NV-HS950
+
+![VCR Example 1](/assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
+
+## VCR Routing Example Panasonic AG-7150
+
+![VCR Example 2](/assets/images/vhs/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
