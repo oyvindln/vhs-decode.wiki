@@ -201,7 +201,7 @@ Lay your capacitor next to for bar style or wrap half around for poll style
 
 There are 2 standardised cable types.
 
-![Cables](/assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
+![Cables](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
 
 **Top** - RG316 cable this is used on most 50ohm pre-made cables.
 
