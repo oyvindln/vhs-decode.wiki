@@ -33,3 +33,12 @@ Titan91#1526's adjustments for NTSC video.
 2. Set rfparams["deemph_gain"] = 12 in vhs.py
 3. Set rfparams["deemph_mid"] = 280000 in vhs.py (I have not confirmed this)
 4. Disable double band pass filtering to improve sharpness slightly by commenting out lines 1554 and 1558 of process.py
+
+[Discord Note](https://discordapp.com/channels/665557267189334046/665834485975351307/1062172561582063717)
+
+if self.options.double_lpf:
+            # Double up the lpf to possibly closer emulate
+            # lpf in vcr. May add to other formats too later or
+            # make more configurable.
+            self.Filters["FVideo"] *= filter_video_lpf
+
