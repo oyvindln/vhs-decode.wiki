@@ -29,7 +29,7 @@
 
 ## Core Usage
 
-- [Basic Usage](https://github.com/oyvindln/vhs-decode#readme)
+- [Basic Usage](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
 - [Command List](Command-List)
 - [ld-analyse Guide](ld-analyse-User-Guide)
 - [LD Tools Suite](ld-decode-tools)
