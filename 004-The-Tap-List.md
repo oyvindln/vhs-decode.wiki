@@ -1,6 +1,12 @@
-# The Complete List of Confirmed Known VCR RF Points
-
 ## Please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) for step by step instructions.
+
+There are 3 types of RF taps you will observe
+
+* Test Point + Capasitor on a Bar/Floating-Bar/Poll/Hook Type Points 
+
+* 2.54mm Header to Dupont Connector used on some Sony VCRs.
+
+* Head Amplifyer Tap see Panasonic NV-HS950B & NV-HS1000 for examples for this.
 
 # (S)VHS PAL
 
@@ -14,19 +20,19 @@ K-Deck HiFi VCR
 
 4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers via sliding them across the edge.
 
-![NV-HS950B-Overview](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.49.36.JPG)
+![NV-HS950B-Overview](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.49.36.JPG)
 
-![NV-HS950B-ENV-Full](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
+![NV-HS950B-ENV-Full](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
 
-![NV-HS950B-ENVE-Macro](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG)
+![NV-HS950B-ENVE-Macro](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG)
 
-![NV-HS950B-Back-Ports](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG)
+![NV-HS950B-Back-Ports](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG)
 
 Standard test point tap, can fit an 25v 10uf cap nicely inside the removable TBC module easy access to solder-able surface for grounding, then thread RG178 cable though the plastic mounting gap to a BNC.
 
 ### Direct Head Amp Tapping
 
-![](assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
+![](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
 
 01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working VHS issues with SVHS) (Pin 11 does not work)
 
@@ -97,6 +103,17 @@ Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and 
 
 For the PAL variants at least, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
 
+# Sony SLV-677HF
+
+![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Papapishu#3230.jpg)
+
+Dupont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
+
+01. REC CUR (Current)
+02. PB RF - Video RF
+03. RF SWP - Head switching signal
+04. GND - Ground
+
 # Samsung SV-DVD (1E) line (DVD/VHS Combo Decks)
 
 They have a dedicated header of test points called TP01
@@ -114,18 +131,18 @@ HiFi RF Capture is not possible, due to the modern IC used.
 
 Test Points are left-hand side of the mainboard, using floating bar style next to the TV pack.
 
-![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
+![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
 
 01. HiFi - HiFi RF
 02. H.SW - Head Switching Signals
 03. V. ENV - Video RF (Requires cap 10uf & 100uf tested)
 04. Service (Unknown Need to Check Service Manual)
 
-![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
+![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
 
 Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
-![](assets/images/vhs/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
+![](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
 
 ## JVC HR-S9800U
 
@@ -140,7 +157,7 @@ pal/secam/ntsc Thomson vp-4650
 
 ## Panasonic AG-MD280
 
-![Overview Of Unit](assets/images/vhs/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG)
+![Overview Of Unit](assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG)
 
 01. Video PB TP6 (Test)
 
@@ -150,15 +167,15 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
 # Panasonic AG-7150 (Professional 3U Rackmount Player)
 
-![Overview Of Unit](assets/images/vhs/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG)
+![Overview Of Unit](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG)
 
 01. Video board 1, TP4 ENV - Video RF
 
 02. HiFi - Currently Unknown
 
-![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
+![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
 
-![RF Tapp Overview](assets/images/vhs/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
+![RF Tapp Overview](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
 
 # Panasonic AG-5260 (Compact K-Mech)
 
@@ -170,11 +187,11 @@ HiFi In Testing on this unit.
 
 02. HiFi ENV TP5 (At the back side of the unit)
 
-![Top Of Unit](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
+![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
 
-![Video ENV TP1](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG)
+![Video ENV TP1](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG)
 
-![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG)
+![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG)
 
 ## Panasonic HD630B
 
@@ -192,11 +209,11 @@ Marked in order
 
 04. TW502 ENVE - Video RF
 
-![RF-Taps](assets/images/vhs/Panasonic-HD630B-HiFi-ENVE-Tap-Sony-ILCE-7RM3-2022.10.01-18.58.54.JPG)
+![RF-Taps](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-HiFi-ENVE-Tap-Sony-ILCE-7RM3-2022.10.01-18.58.54.JPG)
 
-![Composite-Tap](assets/images/vhs/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG)
+![Composite-Tap](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG)
 
-![Back-Ports](assets/images/vhs/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG)
+![Back-Ports](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG)
 
 ## Panasonic NV-HS1000
 
