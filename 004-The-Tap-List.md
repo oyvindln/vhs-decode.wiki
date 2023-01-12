@@ -105,7 +105,7 @@ For the PAL variants at least, it seems these often have some capacitors in the 
 
 # Sony SLV-677HF
 
-![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Papapishu#3230.jpg)
+![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Papapishu3230.jpg)
 
 Dupont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
 
