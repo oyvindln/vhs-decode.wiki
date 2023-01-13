@@ -39,7 +39,7 @@
 
 - [WSS Signals](Wide-Screen-Signalling)
 - [VITC Timecode](VITC-SMPTE-Timecode)
-- [VITS Signals](https://github.com/happycube/ld-decode/wiki/ld-process-vits) 
+- [VITS Signals](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) 
 - [NTSC Closed Captioning](NTSC-Closed-Captioning)
 - [PAL Teletext](PAL-Teletext-Subtitles) 
 
