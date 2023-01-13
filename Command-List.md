@@ -12,7 +12,7 @@
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
-`--tf`	& `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
+`--tf`, `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
 
 `--use_saved_levels` **Experimental** Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
 
@@ -44,7 +44,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## Decode TBC - Time Base Correction Control
 
-`--sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur (akin to cranking up the sharpness on any regular TV set.)
+`--sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
 
 `-L`,`--level_adjust`	Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
@@ -52,7 +52,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ![--recheck_phase](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Gifs/Phase-Recheck.gif)
 
-`--drh` `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
+`--drh`, `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
 `--noAGC`	(deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
@@ -120,9 +120,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
-# Gen Chroma Script / Chroma Decoder Combined Command-List
-
-
+## Gen Chroma Script / Chroma Decoder Combined Command-List
 
 **Simple Use Example:** `./gen_chroma_vid.sh input.tbc output`
 
@@ -164,7 +162,7 @@ Specify the length (number of frames to process)
 
 `-b` or `--blackandwhite` Output video in black and white.
 
-## Image Colour & Frame Size Output Control
+# Image Colour & Frame Size Output Control
 
 Pixel formats (colour encoding) are currently:
 
@@ -180,11 +178,17 @@ RGB - `RGB48` (RGB 16-16-16)
 
 `--pad` or `--output-padding` <number> Pad the output frame to any multiple of 2 (needs testing)
 
+## Full Frame Output
+
 `-f` or `--full`                                  
 
 Sets output to full-frame of composite video signal 1135x625 PAL & 910x525 NTSC **Experimental**
 
 ![Ebay-NV-S7-VHS-SP-PAL-Full-Frame-Video-Levels](https://user-images.githubusercontent.com/56382624/211372520-071d2b38-0fd5-421a-a8dd-caa33ab72d52.png)
+
+## Vertical Framing Adjustment
+
+The Following commands adjust the image output in the vertical plane, horizontal adjustment is yet to be implemented. 
 
 `--ffll`,
 `--first_active_field_line <number>` The first visible line of a field.
@@ -230,15 +234,23 @@ PAL:
 
 NTSC: 
 
-    --ffll 1 --lfll 259 --ffrl 2 --lfrl 525`
+    --ffll 1 --lfll 259 --ffrl 2 --lfrl 525
 
-Will for example set your output to give you a full vertical image frame including the VBI area producing an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
+These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x524 NTSC`
+
+This produces an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
 
 ![VITC Frame Export Example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/SVHS-VITC-Example-Harry.png)
 
-Ware as this for example will set your output for a 16:9 widescreen crop (in-camera crop) producing an image like this on VHS: (928x432)
+PAL:
 
-    --ffll 2 --lfll 308 --ffrl 118 --lfrl 548 
+    --ffll 2 --lfll 308 --ffrl 118 --lfrl 548 <tbc-name>
+
+NTSC:
+
+    --ffll 2 --lfll 308 --ffrl 118 --lfrl 453 <tbc-name>
+
+These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a `928x432 PAL` & `760x432 NTSC`Image ideal for scaling/de-interlacing to 720p 50/60p for Blu-Ray mastering.
 
 ![Walking-Around-Garden-QTGMC](https://user-images.githubusercontent.com/56382624/189020816-6def66b1-3f27-469c-ba39-b5adb1436986.jpg)
 
@@ -248,29 +260,29 @@ Thanks to FFMPEG we have a useful filter to read this data in software, although
 
 Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output.mkv" / "vitc.txt" with your input files and desired output name.
 
+## Decode VITC Data to .JSON
+
+    ld-process-vbi
+
+You will see the `HH:MM:SS:FF` counter at the bottom of `ld-analyse` when viewing the TBC files.
+
+![image](https://user-images.githubusercontent.com/56382624/212208412-2e84a14a-7fda-4590-943f-a703bc5f509b.png)
+
+## Extract VITC from a video file with a VBI area.
+
+    ffmpeg -i input.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+
+This will make a human-readable .txt file if the filter correctly detects the data.
+
 # ld-chroma-decoder direct luma export:
 
 ## PAL Extract .TBC to Luma only
 
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 input.tbc
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <tbc-name>
 
 ## NTSC Extract .TBC to Luma only
 
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 input.tbc
-
-# Gen Chroma Script Export Video with full top VBI Area.
-
-## PAL:
-
-    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <tbc-name>
-
-## NTSC:
-
-    ./gen_chroma_vid.sh --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 <tbc-name>
-
-## Extract VITC from a video file with a VBI area.
-
-    ffmpeg -i datainput.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 <tbc-name>
 
 # Extract VITC from .TBC (Luma) to .TXT
 
