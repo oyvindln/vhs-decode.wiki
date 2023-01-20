@@ -30,7 +30,7 @@ Example Video's [PAL](https://www.youtube.com/watch?v=MPpJ179-ZC4) / [NTSC](http
 
 [GNU Script & Instructions](https://github.com/tandersn/GNRC-Flowgraphs/tree/main/tbc_via_fl2k)
 
-## FL2K to TBC player (FL2K to S-Video/Composite)
+## TBC to FL2K player (FL2K to S-Video/Composite)
 
 By [vrunk11](https://github.com/vrunk11/) - (vrunk11 on DD86 Discord [DD86 Discord](https://discord.com/invite/pVVrrxd)) 
 
