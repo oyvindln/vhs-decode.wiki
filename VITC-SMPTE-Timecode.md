@@ -12,21 +12,23 @@ Commonly it will be referred to as just "**TC**"
 
 ## What is SMPTE **V**ertical **I**nterval **T**ime**C**ode?
 
-SMPTE = Society of Motion Picture and Television Engineers, the standardisation body that created the standard.
+SMPTE = Society of Motion Picture and Television Engineers, the standardisation body that created the standerd.
 
-VITC timecode is in simple terms a method of visually embedding data into a video signal specifically time data, using 2 redundant rows of white lines that make square data when sliced
+VITC timecode is in simple terms a method of visually embedding timecode data into a video signal, using 2 redundant rows of white lines that make square data blocks when extracted this example below is from QCTools via FFMPEGs filter, however we now this data with `ld-process-vbi`.
 
 ![QCTools_VITC](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/QCTools_VITC.gif)
 
-It will typically be time of day or running time typically in ''free running'' mode in consumer usage.
+It will typically be time of day or running time of that tape segment typically in ''free running'' mode in consumer usage.
 
 There are 2 versions non-drop frame & drop frame this can tell you if there is frame loss or not.
 
 For consumers, VITC was used for exact frame editing or exact record time information on a frame-by-frame basis.
 
-**25 FPS**
+**25 FPS VITC Digitally Rendered** 
 
 ![VITC 25 FPS example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/readvitc-pal.png)
+
+VITC Timecode on a SVHS camcorder:
 
 ![VITC TimeCode SVHS](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/VITC-TimeCode-SVHS.gif)
 
@@ -44,11 +46,11 @@ This will scan the VBI area for data and add VITC timecode fields to the .JSON w
 
     ld-export-metadata input.json
 
-Will have options later to export this data externally.
+Will have options later to export this data externally, so save your .JSON files!
 
 # How do I create VITC?
 
-There is currently [Unai.VITC](https://github.com/unai-d/Unai.VITC) which allows you to create VITC embeddable into files. 
+There is currently [Unai VITC](https://github.com/unai-d/Unai.VITC) which allows you to create video streams with VITC timecode for embedding into files. 
 
 And hardware generators are still available on sites like eBay which can use VITC/LTC cross-translation.
 
@@ -56,9 +58,9 @@ And hardware generators are still available on sites like eBay which can use VIT
 
 Formats like S-VHS, Betacam, 1 Inch Type C all use VITC when recorded on a higher-end device or in production or broadcast environments it will normally have SMPTE VITC in every single frame it looks like this notice the lines at the top above the video frame.
 
-This is what normal PAL 720x608 / NTSC 720x508 SD archive feeds will look like where just the top VBI data is exposed.
+This is what normal digital PAL 720x608 / NTSC 720x508 SD archive feeds will look like where just the top VBI data is exposed.
 
-![](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITS/CSI-VITC-Example.png)
+![](assets/images/VITC/CSI-VITC-Example.png)
 
 Modern usage of VITC will look very sharp from digital Betacam tapes etc
 
@@ -71,9 +73,9 @@ have VBI Data slicers which means they have Teletext/Closed Captions & VITC proc
 
 **Note**: Blackmagic's stock capture application won't use the full real-time timecode stream just use the first frame timecode, external SDI recorders or using [V-Record](https://github.com/amiaopensource/vrecord).
 
+## VITC Technical Data
 
-
-## VITC Technical Data (With ld-process-vbi)
+This is how ld-process-vbi outputs the data into the .JSON metadata file.
 
 This object represents Vertical Interval Timecode data for a field.
 
