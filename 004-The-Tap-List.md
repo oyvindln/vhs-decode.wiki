@@ -30,7 +30,7 @@ K-Deck HiFi VCR
 
 Standard test point tap, can fit an 25v 10uf cap nicely inside the removable TBC module easy access to solder-able surface for grounding, then thread RG178 cable though the plastic mounting gap to a BNC.
 
-### Direct Head Amp Tapping
+### Direct Head Amp Tapping 
 
 ![](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
 
@@ -99,6 +99,8 @@ Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and 
 01. GND
 02. HF ADJ - Audio FM (Needs test)
 
+DuPont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
+
 ## Notes
 
 For the PAL variants at least, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
@@ -107,7 +109,7 @@ For the PAL variants at least, it seems these often have some capacitors in the 
 
 ![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Papapishu3230.jpg)
 
-Dupont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
+DuPont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
 
 01. REC CUR (Current)
 02. PB RF - Video RF
@@ -131,12 +133,12 @@ HiFi RF Capture is not possible, due to the modern IC used.
 
 Test Points are left-hand side of the mainboard, using floating bar style next to the TV pack.
 
-![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
-
 01. HiFi - HiFi RF
 02. H.SW - Head Switching Signals
 03. V. ENV - Video RF (Requires cap 10uf & 100uf tested)
 04. Service (Unknown Need to Check Service Manual)
+
+![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
 
 ![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
 
@@ -144,23 +146,17 @@ Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
 ![](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
 
-## JVC HR-S9800U
-
-01. A.FM
-02. PB.FM
-
-# Thomson vp-4650
+# Thomson VP-4650
 
 pal/secam/ntsc Thomson vp-4650
 
 01. PB_YC (PB On Board Label)
 
-## Panasonic AG-MD280
+## Panasonic AG-MD830
 
 ![Overview Of Unit](assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG)
 
 01. Video PB TP6 (Test)
-
 02. HiFi - Currently Unknown
 
 Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
@@ -179,13 +175,13 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
 # Panasonic AG-5260 (Compact K-Mech)
 
-All test points are accessible on the top board or underside of the board, 10uf cap on Video test point clean and stable both RF and conventional.
+All test points are accessible on the top board or underside of the board, 10uf cap on Video test point clean and stable both RF and conventional, good SVHS LP playback.
 
-HiFi In Testing on this unit.
+The RF Points can be acsessed via the top or underside, you can also adjust the head switching position with ease during playback on this unit.
 
-01. Video ENV TP1 (To the front side of the unit)
+1.  Video ENV TP1 (Top, the front side of the unit)
 
-02. HiFi ENV TP5 (At the back side of the unit)
+2.  HiFi ENV TP5 (Top, the back side of the unit)
 
 ![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
 
@@ -197,7 +193,7 @@ HiFi In Testing on this unit.
 
 Z-Mech, Easily accessible test points without mech removal needed, 10uf caps recommended and tested.
 
-![Test Points Marked](assets/images/vhs/Panasonic-HD630B-Test-Points-Marked-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg)
+![Test Points Marked](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Test-Points-Marked-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg)
 
 Marked in order
 
@@ -237,7 +233,43 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 **Note:** No HiFi on this deck.
 
+## JVC HR-S9800U
+
+01. A.FM
+02. PB.FM
+
+## JVC-BR-S622U
+
+**Note** we have dumped EPROM chips for this VCR.
+
+
+![Test Point](assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230108_185306.jpg)
+
+![Direct Board](assets/images/vhs/JVC-BR-S622U/BR-S622U_RF_tap.jpg)
+
+## JVC BR-S800
+
+
+![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230105_191110.jpg)
+
+![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230113_145615.jpg)
+
+![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230113_150715.jpg)
+
+C55 Is tap point.
+
+
+## AKAI-VS-G245EA
+
+PB ENV - Directly On Head Amplifyer Board
+
+![AKAI-VS-G245EA-001](assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg)
+
+
 # BetaMax Decks
+
+Genrally Sony used header pins on the Beta formats for test points so you can easily use DuPont Connectors  [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
+
 
 ## Sanyo VTC5000
 

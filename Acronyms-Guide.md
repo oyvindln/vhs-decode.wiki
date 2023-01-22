@@ -1,22 +1,31 @@
-This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common shorthand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity.
+# Acronyms Guide
 
-# Acronyms:
+This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common short-hand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity.
+
 
 ## RF Tap & Tap Point
 
-This is a BNC (bulkhead type) connector that's mounted to the back normally (if there is space) of a playback device, then a cable is routed going to a Video or HiFi audio test point or soldered to a point in the mainboard or amplification board with a full unprocessed modulated signal.
+RF Tap this is a BNC or SMA (bulkhead type) connector that's mounted to the back normally (if there is space) of a analouge playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
 
-This allows reliable easy and permanent access to that signal, but can also allow you to add a composite on for example a SCART-only PAL player.
+Tap Point is the location of a signal witch can be tapped into to make a RF Tap.
 
-Note: Most current setups have a 10uf cap on the Video RF test points this allows real-time normal playback alongside, so you can get audio and standard video as a reference if needed, and can avoid the white spec effect which is signal losses.
+This allows reliable easy and permanent access to the signals for external capture, without disrupting the shielding by keeping the lid off and such.
 
-## Y+C, Luma+Chroma or Luminance/Chrominance
+This can also allow you to add a Composite output on for example SCART-only PAL players.
+
+**Note:** Most current setups have a 3.3uf to 10uf cap on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
+
+## Y+C, Luma + Chroma, Luminance/Chrominance
 
 Luma = Light, Black & White Image information
 
 Chroma = Colour, Coloring of Image information
 
-Composite is combined Y+C 1 signal and 1 ground, S-Video has Y+C on 2 pairs of signal and ground wires. 
+Example:
+
+Composite is combined Y+C so 1 signal and 1 ground. 
+
+S-Video has Y+C on 2 pairs of shielded signal and ground wires. 
 
 # [Colour-Under Tape Formats](assets\docs\Technical-Standards-Docs\Sencore-VCR-Tape-Colour-Under-Formats.pdf)
 
@@ -36,17 +45,31 @@ The luminance signal is then used to FM modulate a carrier before it is recorded
 
 Ranges slightly differ based on TV system & format.
 
-Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital S-Video.
+Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Video" as we now call it.
+
+## Baseband RF
+
+This is an RF signal that has no modulation such as Linear audio that goes from a head to an pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
 ## Composite & S-Video
 
-S-Video (4 pin 1 plastic orientation bit, shielded cable/connector) carry's video signals Luminance & Chrominance are kept separate Luminance is baseband like normal yellow RCA composite and chrominance is modulated to stop interference until the signal is physically received by the input device witch can then re-combine the signals to make a colour picture.
+### Composite (CVBS)
+
+The defacto bseband video signal standard with 1 signal and 1 ground wire, used in all camaras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for interfacing equipment.
+
+### S-Video 
+
+In simple terms ''better composite'' video signals are carryed over 2 pairs of shielded wires the Luminance baseband & Chrominance however the Chrominance is modualted to prevent standard interferance and loss over short distances this signal is de-modulated in hardware on the receiving device.
+
+This is called a Y + C pair when used with BNCs on capture or output equipment.
+
+(4 pin & 1 plastic orientation bit) 
 
 ## RF
 
 Radio Frequency
 
-In the context of this project, FM RF information is stored on the tape and transmitted via analogue electric signals over copper cable and or traces on the VCR'S PCB boards after being read by tiny magnetic heads in the head drum.
+In the context of this project, FM RF information is stored on the tape and transmitted via analogue electric signals over copper cable and or traces on the VCR'S PCB boards after being read by tiny magnetic heads in the head drum and amplifyed by 90s hardware.
 
 ## FM RF
 
@@ -54,9 +77,6 @@ Frequency Modulated Radio Frequency
 
 This is the RF signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/High8 use multiple modulated carriers to put video/hifi/timecode into one signal.
 
-## Baseband RF
-
-This is an RF signal that has no modulation such as Linear audio that goes from a head to an pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
 ## MSPS
 
@@ -96,22 +116,22 @@ Warning: There is a later series (CX23884 - CX23889) that will not work as they 
 
 ## CXADC
 
-This is a modified driver that controls the CX Cards onboard hardware and allows a mode called RAW16 to output information directly instead of just digitising TV Signals and Composite ones.
+This is a modified driver that replaces the stock control driver for CX Cards onboard hardware and allows a mode called `RAW16` to output all signal information directly to file instead of just digitising TV Signals and Composite ones to normal video. 
 
-## .TBC & TBC File Format
+## .TBC & Time Base Corrected File Format
 
-This is the decoded output of, VHS-Decode (tapes), LD-Decode (LaserDisk) & CVBS-Decode (Composite).
+This is the processed file output of VHS-Decode (Colour-Under Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
 
-There is 2 versions,
+This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite standard.
 
-Composite which is 1 file, and Separated (like S-Video) which is 2 files, simple just like the physical cable equivalents only in the digital domain.
+Tape is 2 files like S-Video.
 
-Tape is decoded to 2 files Chroma/Luma, this allows a lot more fine control.
+Composite/LaserDisc is just 1 single combined .TBC file
 
-Composite is just 1 file, Laserdisc is as well.
 
-This is the lossless 4fsc decoded Luminance & Chrominance image data that's been demodulated and time base corrected.
+`media-name.tbc` & `media-name_chroma.tbc`
 
+There is also a `media-name.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files.
 # Secondary Acronyms You Will Encounter
 
 ## ADV
@@ -136,9 +156,9 @@ Affectionately called spinning rust this is a plater of magnetic disks in an air
 
 HDD's are speed limited to around 200MB/s per drive at the 7200rpm spec.
 
-## Solid State Hard Drive
+## SSHD - Solid State Hard Drive
 
-SSHD up to 4TB is an HDD with an 8-64GB solid-state buffer that caches data for quick use from writing data fast to storing files like small game data for quick loading, however, this adds a layer of reliability and recovery issues.
+SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechnical drive.
 
 ## SSD - Solid State Drive,
 
@@ -148,19 +168,17 @@ These got up to 100TB in the 3.5-inch desktop size using stacked boards, and 16T
 
 Hardware speed is limited to 550MB/s (SATA 6Gbps) per drive due to interface limitations.
 
-## NVME (Non-Volatile Memory Express)
+## NVME SSD (Non-Volatile Memory Express)
 
-Today becoming more commonly known as its being adopted in the "M.2 SSD" format NVME is a high-speed solid-state drive that directly connects to a system CPU (central processing unit) via PCIe lines which is how most secondary hardware is connected on computers such as video/graphics cards and HDMI/SDI capture cards and so on.
+Today becoming more commonly known as its been widly adopted in the "M.2 SSD" format NVME is a high-speed solid-state drive that directly connects to a system CPU (central processing unit) via PCIe lines which is how most secondary hardware is connected on computers such as video/graphics cards and HDMI/SDI capture cards and so on.
 
-Due to the direct high bandwidth connection drives have gone in a few short years from 400MB's read and write directly to 2GB/s on the low end and 8GB/s on the higher end that's gigabyte per second not gigabits (Gbps) per second.
+Due to the direct high bandwidth connection consumer storage drives have gone in a few short years from 400MB's read and write directly to 2GB/s on the low end and 8GB/s on the higher end that's gigabyte per second not gigabits (Gbps) per second.
 
-These are mainly used for Boot/Games and even camera recording drives for consumers and buffer/cache drives in more advanced use like storage servers.
+These are mainly used for Boot/Games/Recording & buffer/cache drives in more advanced use like 1PB array storage servers.
 
-Speed limited by storage hardware currently, 3GB/s Read and 2GB/s Write are common but can go up to 5GB/s Read & Write
+As of 2023 NVME is widly adopted by camaras SD & CF cards are slowly being phased out by SD/CF Express as it's and more universally easier to implement in the mirrorless/cine market, CFexpress Type A/B and M.2 directly in caddies are taking over by storm.
 
-In the near future, SD & CF cards will be replaced entirely by SD/CF Express as it's a faster more universally easier to implement in the mirrorless/cine market, CFexpress Type A/B and M.2 directly in caddies are taking over by storm.
-
-Currently, the max capacities are the following
+Currently, the max capacities are the following:
 
 M.2 8TB
 
@@ -222,11 +240,11 @@ All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 
 50GBP / 70USD per top-end BDXL reader/writers M-Disk wins in terms of future-proofing and cost of interface hardware with UDF disk formatting supported on all computer platforms from desktops and even IOS/Android based smartphones.
 
-# GlassMaserDisc
+## GlassMaserDisc
 
 While being the most rugged optical media on the market in terms of stress tests at 1000 Euros for a 25GB or 50GB disc, they are fabricated on-demand primarily used for archive and master copies for duplication of release media.
 
-The real-world value however is little, unless you have endless money these are just not as cost practical as M-Discs or Sony Optical Archive for small or large-scale archival due to the 50GB limit compared to 100GB/5.5TB.
+The real-world value however is little, unless you have endless money these are just not as cost practical as M-Discs or even Sony Optical Archive for small or large-scale archival due to the 50GB limit compared to 100GB/128GB & 5.5TB on standard systems today.
 
 ## Sony Optical Archive
 
