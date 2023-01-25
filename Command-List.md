@@ -236,7 +236,7 @@ NTSC:
 
     --ffll 1 --lfll 259 --ffrl 2 --lfrl 525
 
-These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x524 NTSC`
+These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x528 NTSC`
 
 This produces an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
 
