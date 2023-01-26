@@ -60,6 +60,8 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--ct`	        Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
 
+`--y_comb`  Enables Y Channel comb filter (Luminance), optionally specifying IRE limit.
+
 `--nocomb` Disables Croma Combing, Disable's internal chroma comb filter.
 
 `--sclip` `--sync_clip`	Enables Sync Clipping
