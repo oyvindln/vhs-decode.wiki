@@ -40,7 +40,7 @@
 - [WSS Signals](Wide-Screen-Signalling)
 - [VITC Timecode](VITC-SMPTE-Timecode)
 - [VITS Signals](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) 
-- [NTSC Closed Captioning](NTSC-Closed-Captioning)
+- [Closed Captioning](NTSC-Closed-Captioning)
 - [PAL Teletext](PAL-Teletext-Subtitles) 
 
 ## Tools & Scripts
