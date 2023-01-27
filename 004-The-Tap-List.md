@@ -1,3 +1,7 @@
+# The Tap List 
+
+This list contains a large libary of images and details on RF taps community members have done.
+
 ## Please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) for step by step instructions.
 
 There are 3 types of RF taps you will observe
@@ -6,9 +10,9 @@ There are 3 types of RF taps you will observe
 
 * 2.54mm Header to Dupont Connector used on some Sony VCRs.
 
-* Head Amplifyer Tap see Panasonic NV-HS950B & NV-HS1000 for examples for this.
+* Head Amplifyer Tap see Panasonic [NV-HS950B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-01) & [NV-HS1000](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-02) for examples for this.
 
-# (S)VHS PAL
+# VHS & SVHS Decks
 
 ## Panasonic NV-HS950B:
 
@@ -30,7 +34,7 @@ K-Deck HiFi VCR
 
 Standard test point tap, can fit an 25v 10uf cap nicely inside the removable TBC module easy access to solder-able surface for grounding, then thread RG178 cable though the plastic mounting gap to a BNC.
 
-### Direct Head Amp Tapping 
+### Direct Head Amplifyer Tap Example 01
 
 ![](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
 
@@ -215,6 +219,8 @@ Marked in order
 
 K-Mech, the easiest tap point is the head amplifier, removal of the mainboard is ideal for adding BNCs for RF taps, but is quite a tight case.
 
+### Direct Head Amplifyer Tap Example 02
+
 ![Head Amplifier Pin Tap 1](assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_2.jpg)
 
 ![Head Amplifier Pin Tap 1](assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_0.jpg)
@@ -240,15 +246,19 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 ## JVC-BR-S622U
 
-**Note** we have dumped EPROM chips for this VCR.
-
+**Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1pZup6UA-aphUDAUQtvUblo1P73u8qpID&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
 
 ![Test Point](assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230108_185306.jpg)
 
 ![Direct Board](assets/images/vhs/JVC-BR-S622U/BR-S622U_RF_tap.jpg)
 
-## JVC BR-S800
+## JVC BR-S800U
 
+**Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1rzTsGS0e33lAOFoW04JKMUVgPuzAiZGZ&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
+
+For hifi .01uf polymer capasitor.
+
+For video .1uf polymer capasitor.
 
 ![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230105_191110.jpg)
 
@@ -256,15 +266,11 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 ![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230113_150715.jpg)
 
-C55 Is tap point.
-
-
 ## AKAI-VS-G245EA
 
-PB ENV - Directly On Head Amplifyer Board
+TP851 - PB ENV Directly On Head Amplifyer Board
 
 ![AKAI-VS-G245EA-001](assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg)
-
 
 # BetaMax Decks
 
@@ -291,6 +297,22 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 
 # Video 8 & High8
 
+## Sony Video8 EV-A60
+
+Right hand side of the mech, connector CN402
+
+Standard 2.54mm header pins used. 
+
+01. Ground
+
+02. PB RF
+
+03. PCM PB (High8 Models Only)
+
+![Sony Video8 EV-A60](assets/images/Video8-&-High8/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG)
+
+
 # Umatic Decks
+
 
 # BetaCam Decks
