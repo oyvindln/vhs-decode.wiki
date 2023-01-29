@@ -1,8 +1,12 @@
 Processing Chain Master Diagram
 
-# Basic Usage Workflow
+# Basic Workflow Breakdown
 
 ![VHS-Decode TBC Basic Diagram 2022](assets/images/graphics/VHS-Decode-Continuous-Software-TBC-Basic-Breakdown-Dec-2022.png)
+
+# Detailed Workflow Breakdown
+
+![](assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png)
 
 # Full Decode Workflow Example
 
@@ -10,4 +14,5 @@ Processing Chain Master Diagram
 
 # Standard Workflows Examples
 
-![VHS-Decode-Continuous-Basic-Nov-2022](assets/images/graphics/VHS-Decode-Continuous-Basic-Dec-2022.png)
+![VHS-Decode-Continuous-Basic-Nov-2022](assets/images/graphics/VHS-Decode-Continuous-Basic-Jan-2023.png)
+
