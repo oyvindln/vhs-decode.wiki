@@ -1,18 +1,178 @@
-Tested on Ubuntu 20.04 LTS, On Windows 10.
+## Get ld-tools suite for Windows 
 
-YouTube video: https://youtu.be/IL7Jd9rjgrM
+TBC file inspection & handling and even genaration can be done inside of Windows natively.
+
+You can find the latest build for Windows [here](https://github.com/oyvindln/vhs-decode/releases)
+## Enable WSL2 (Windows Sub-System For Linux)
+
+Tested on Ubuntu 20.04 & 22.04.1 LTS, On Windows 10.
+
+WSL2 install YouTube video: https://youtu.be/IL7Jd9rjgrM
 
 While this is mostly copy-paste, this is still a very borky thing.
 
-## WSL2 PowerShell Enable & Setting Command:
+## Enable the abbility to install and run WSL2
+
+Open Power Shell as Administrator and run 
 
     dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
     dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
     wsl --set-default-version 2
 
-## WSL2 VHS-Decode install
+## Install Unbuntu 22.04.1 LTS (Windows Store)
 
-**Run through the readme install commands as normal** if any issues pop up run through this install command list until errors no longer occur.
+![](assets/images/WSL2/Ubuntu-WSL2-Install-22.04.1.png)
+
+
+Restart your computer.
+# Open Ubuntu
+
+Total install setup size will be around 3~5GB.
+
+## Create your user account
+
+Run update
+
+    sudo apt update
+
+Then run 
+
+    sudo apt install software-properties-common
+
+## Install Utility Tools
+
+Sox
+
+    sudo apt install sox
+
+PV
+
+    sudo apt install pv
+
+FLAC
+
+    sudo apt install flac
+
+# Install VHS-Decode
+
+Fix QT5 installation depencys 
+
+    sudo apt-get install libqt5svg5-dev
+& 
+
+    sudo apt install -y qtcreator qtbase5-dev qt5-qmake cmake
+&
+    sudo apt install --reinstall libqt5widgets5 libqt5gui5 libqt5dbus5 libqt5network5 libqt5core5a
+
+Then
+
+    sudo strip --remove-section=.note.ABI-tag /usr/lib/x86_64-linux-gnu/libQt5Core.so.5
+
+**Run through the [README install commands]([read](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)) as normal** 
+
+## Notes
+
+HiFi-Decode will *eventually* be intergrated with VHS-Decodes github repo.
+
+HiFi-Decode does **NOT** require a re-build but `vhs-decode` /`ld-decode` / `cvbs-decode` **does need a re-build** once a git pull update is downloaded.
+
+# Install HiFi Decode
+
+## Install Dependencys
+
+Install Sound File
+
+    sudo pip3 install -I soundfile==0.10.3.post1
+
+Install GNU Radio
+
+    sudo apt-get install gnuradio
+
+Install Zmq
+
+    sudo apt-get install libzmq3-dev
+
+## Download HiFi-Decode
+
+    git clone https://github.com/VideoMem/ld-decode.git
+
+Enter into the directory
+
+    cd ld-decode
+
+Change the branch to HiFi-Decode
+
+    git checkout hifi-decode
+
+## Rename to hifi-decode
+
+Inside Windows `\\wsl.localhost\Ubuntu-22.04\home\USERNAME`
+
+Rename ld-decode to hifi-decode
+
+## To upgrade HiFi Decode
+
+    git pull hifi-decode
+
+## Using the Terminal 
+
+Right click to paste copyed commands on your current windows clipboard
+
+Then enter root use
+
+    sudo su
+
+Then exit root with <kbd>Ctrl</kbd>+<kbd>D</kbd>
+
+to enter a directory
+
+    cd /home/vhs-decode 
+
+to go back a directory
+
+    cd ..
+
+to discover what files are in a directory use
+
+    ls
+
+Then when inside vhs-decode you can use
+
+`./vhs-decode` / `./cvbs-decode` / `./ld-decode`
+
+When inside hifi-decode 
+
+`./hifi-decode`
+
+To run the decoders
+
+# How to use storage drives and locations 
+
+WSL2 can be used as a self contained system, this however is limited to a 250GB virtual disk as such you want to ideally use storage inside of windows in the NTFS file system this has two benifits, it keeps things easy to acess and you can embdded checksums into the files with [RapidCRC](https://www.ov2.eu/programs/rapidcrc-unicode) with ease to check for any erorrs in the data later.
+
+Acsesss Windows storage via WSL2 Command Line: 
+
+`/mnt/c/Users/USERNAME/Desktop`
+
+Acesss WSL2 Linux storage via Windows Explorer:
+
+ `\\wsl.localhost\Ubuntu-22.04`
+
+## Example of using windows mounted drives
+
+You want to keep spaces out of folders & file names, if you want a fluid copy paste experince with Linux.
+
+Drive letters are always undercase C is c and J is j for example.
+
+In order to keep data outside of the WSL2 virtual directory you need to always defined an input path with an input file and output path with your output file name
+
+In this example we have an internally mounted 8TB drive with RF captures made with the DomesDayDuplicator with a full capture date stamp.
+
+`./vhs-decode --debug --ct --threads 4 --pal --recheck_phase /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23.lds /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23`
+
+## Copy / Paste - Fixes
+
+If any issues pop up run through this install command list until errors no longer occur.
 
 ---------------------------------
 
@@ -33,10 +193,6 @@ While this is mostly copy-paste, this is still a very borky thing.
 ---------------------------------
 
     sudo apt-get install pip3
-
----------------------------------
-
-    sudo pip install Gooey
 
 ---------------------------------
 
@@ -63,30 +219,19 @@ While this is mostly copy-paste, this is still a very borky thing.
 
     sudo python3.9-dev libpython3.9-dev
 
+## For GUI (not needed really as its 3 command copy paste oprations)
+
+    sudo pip install Gooey
 ---------------------------------
     sudo pip3 install Gooey
 
-## Install Utilities
-
-Sox
-
-    sudo apt install sox
-
-PV 
-
-    sudo apt install pv
-
-FLAC 
-
-    sudo apt install flac
-
-## GUI Deployment On Windows:
+## GUI Deployment On Windows
 
 Windows 11 has a native GUI passthrough so ld-analyse will work out of the box and with gooey installed the basic vhs-decode GUI should not be an issue
 
 For Windows 10 users, however, the issue of no GUI support is practically irrelevant as ld-analyse has a windows version and once you understand how to use it's 3 copy-paste-edit commands per tape so sticking to mixed use with the command line is normally less hassle.
 
-## Installing xfce and using xrdp (Remote Desktop Protocol) 
+## Installing xfce and using xrdp (Remote Desktop Protocol)
 
     sudo apt update && sudo apt -y upgrade
     sudo apt-get purge xrdp
@@ -123,6 +268,8 @@ Then log in using your username and password used for your WSL2 install.
 
 ## Helpful Links:
 
+Mount a storage drive: https://learn.microsoft.com/en-gb/windows/wsl/wsl2-mount-disk
+
 Finding Local Windows Drive in WSL2: https://superuser.com/questions/1107618/where-is-the-c-drive-in-the-wsl
 
 Microsoft GUI announcement: https://devblogs.microsoft.com/commandline/the-windows-subsystem-for-linux-build-2020-summary/
@@ -138,3 +285,7 @@ What is WSL? https://docs.microsoft.com/en-us/windows/wsl/about
 WSL documentation: https://docs.microsoft.com/en-us/windows/wsl/
 
 WSL 2 Announcement: https://devblogs.microsoft.com/commandline/announcing-wsl-2/
+
+File Names With Spaces: https://linuxhandbook.com/filename-spaces-linux/
+
+libqt5core Issues: <https://superuser.com/questions/1347723/arch-on-wsl-libqt5core-so-5-not-found-despite-being-installed> & <https://stackoverflow.com/questions/63627955/cant-load-shared-library-libqt5core-so-5>

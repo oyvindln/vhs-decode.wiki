@@ -1,6 +1,7 @@
-[Oln Support List (#20 Issue)](https://github.com/oyvindln/vhs-decode/issues/20) 
+[Oln Support List (Issue #20)](https://github.com/oyvindln/vhs-decode/issues/20)
 
 ## CVBS Decoder
+
 The Decoder is currently **Experimental**
 
 NTSC **Supported**
@@ -22,6 +23,7 @@ MUSECAM **Experimental**
 Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvindln/vhs-decode/blob/695d7d7afff524883c71c5d3ebedd0765fab6de8/tools/ruxpin-decode/readme.pdf) / [Lost Media Link](https://www.lostmediawiki.com/The_New_World_of_Teddy_Ruxpin_(partially_lost_animatronic_voiceovers_for_VHS_and_TV_content;_1998))
 
 ## S-VHS
+
 PAL   **Supported**
 
 NTSC  **Supported**
@@ -32,27 +34,33 @@ PAL-M **Experimental**
 
 ## U-UMATIC
 
-625-line and 525-line Low Band, PAL and NTSC.
+625-line Low Band PAL **Supported**
+
+525-line Low Band NTSC **Supported**
 
 ## Video8
 
-**In development**, Filtering Work Required - Luma Only
+625-line PAL **Supported***
 
-625-line and 525-line, PAL & NTSC
+525-line NTSC **Supported***
 
-## HI8
+*In development, filtering work required only Luma is working currently.
 
-**In development**, Filtering Work Required - Luma Only
+## High8 (HI8)
 
-625-line and 525-line, PAL & NTSC
+625-line PAL **Supported***
+
+525-line NTSC **Supported***
+
+*In development, filtering work required only Luma is working currently.
 
 ## BetaMax
 
-**In development**, Testing & More Samples required
+More Samples & Testing Required
 
-Betamax 625-line and 525-line, PAL & NTSC
+625-line βI PAL **Supported**
 
-In development, Testing & More Samples required
+525-line βI NTSC **Supported**
 
 ## PXL-2000
 
