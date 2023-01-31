@@ -64,7 +64,7 @@ Requires an 10uf capacitor in-line for SVHS RF captures on direct taps the signa
 
 ## Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
 
-![Samsung-SV623F](assets/images/vhs/samsung_SV623F_mech_out.JPG)
+![Samsung-SV623F](assets/images/vhs/Samsung-SV623F/samsung_SV623F_mech_out.JPG)
 
 Test points on Samsun SV-6213 with mechanical mechanism removed
 
@@ -88,15 +88,15 @@ HiFi RF Capture is not possible, due to the modern IC used.
 
 ## Sony late 90s/early 2000s (SLV-SE60)
 
-![SLV-SE60](assets/images/vhs/Sony_Vcr_Test_Point.jpg)
+![SLV-SE60](assets/images/vhs/Sony-SLV-SE60/Sony-SLV-SE60_Vcr_Test_Point.jpg)
 
 Test points on connector with shielding around it behind head drum (CN262)
 
-01. PB RF - Video RF
-02. RF SWP - Head switching signal
-03. GND - Ground
-04. CTL - Control track signal
-05. AV ADJ - Pin used to activate head switch point adjustment
+1.  PB RF - Video RF
+2.  RF SWP - Head switching signal
+3.  GND - Ground
+4.  CTL - Control track signal
+5.  AV ADJ - Pin used to activate head switch point adjustment
 
 Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
 
@@ -271,6 +271,20 @@ For video .1uf polymer capasitor.
 TP851 - PB ENV Directly On Head Amplifyer Board
 
 ![AKAI-VS-G245EA-001](assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg)
+
+## Sony-SVO2100
+
+Top Board, Floating Bar Type Test Point 
+
+J1261 ENV (Video RF)
+
+J1264 GND (Ground)
+
+![](assets/images/vhs/Sony-SVO2100/Sony-SVO2100-Front.jpg)
+
+![](assets/images/vhs/Sony-SVO2100/Sony-SVO2100-Mainboard-Underside-View.jpg)
+
+![](assets/images/vhs/Sony-SVO2100/Sony-SVO2100-Mainboard-Underside-View-ENV.jpg)
 
 # BetaMax Decks
 
