@@ -62,6 +62,7 @@ Fix QT5 installation depencys
 
     sudo apt install -y qtcreator qtbase5-dev qt5-qmake cmake
 &
+    
     sudo apt install --reinstall libqt5widgets5 libqt5gui5 libqt5dbus5 libqt5network5 libqt5core5a
 
 Then
@@ -82,7 +83,7 @@ HiFi-Decode does **NOT** require a re-build but `vhs-decode` /`ld-decode` / `cvb
 
 Install Sound File
 
-    sudo pip3 install -I soundfile==0.10.3.post1
+    pip3 install -I soundfile==0.10.3.post1
 
 Install GNU Radio
 
@@ -124,15 +125,15 @@ Then enter root use
 
 Then exit root with <kbd>Ctrl</kbd>+<kbd>D</kbd>
 
-to enter a directory
+Enter a directory
 
     cd /home/vhs-decode 
 
-to go back a directory
+Go back or exit a directory
 
     cd ..
 
-to discover what files are in a directory use
+Discover what files are in a directory use
 
     ls
 
