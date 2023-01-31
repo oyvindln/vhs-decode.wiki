@@ -169,9 +169,9 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
 ![Overview Of Unit](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG)
 
-01. Video board 1, TP4 ENV - Video RF
+01. Video board 1, TP4 ENV - Video RF (works with and without caps good signal) 
 
-02. HiFi - Currently Unknown
+02. HiFi - Audio board A2 TP707 (TP4707 In manual) underneath plastic retaning clamp.
 
 ![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
 
