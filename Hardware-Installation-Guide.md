@@ -2,6 +2,8 @@ This guide is from the dedicated VCR perspective a guide on tapping and modifyin
 
 First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples as ware and how your RF output is placed on your own VCR is up to you we just set the best practices and document it.
 
+### If YOU have a Sony VCR It can be a plug-and-play hookup [https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf]
+
 ## Helpful Videos for Absolute Beginners
 
 [The NASA Standard of Soldering](https://www.youtube.com/watch?v=_RXugDd0xik)
@@ -38,7 +40,8 @@ Optional but worth it for anything related to electronics work
 * Automatic Wire Strippers ([Stanley Fatmax](https://www.amazon.co.uk/dp/B00CD24EAK/) or equivalent quality)
 * A Basic True RMS Digital Multi Meter (DMM)
 
-Modern Combo DMM's like the [OWON HDS2102S](https://www.aliexpress.com/item/1005003764438360.html) can do Ossiliscope &  Waveform/Tone Generator in one unit.
+Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/1005003764438360.html) are a Digital Multimeter, Ossiliscope & a Waveform/Tone Generator in one unit.
+
 ## Building a Soldering Kit 
 
 * 60/40 Leaded Solder (Lead-free works too)
@@ -56,7 +59,7 @@ Modern Combo DMM's like the [OWON HDS2102S](https://www.aliexpress.com/item/1005
 * 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50 ohm coaxial cable.
 * 10uf Capacitors [standard assorment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade like Nichicon if you like.
 
-Connection Cables
+### Connection Cables
 
 * [Direct BNC to BNC](https://www.aliexpress.com/item/32530974771.html?)
 * [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
@@ -140,7 +143,7 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 **Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector.
 
-**Metal Units** may require an 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
+**Metal Units** may require a 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
 
 # Step 01: First find your video RF and or HiFi test points:
 
@@ -213,9 +216,9 @@ Measure with 5-10cm of slack your cable run from your test point to where you wo
 
 1.  Prepare your iron at 300°C keep it tinned until ready for use then clean off the solder.
 
-2.  Measure about 3cm of length and mark it with a pen or your iron.
+2.  Measure about 3cm of cable length and mark it with a pen or your iron.
 
-3.  Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull off with tweezers or fingers.
+3.  Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull it off with tweezers or fingers.
 
 4.  Pull back the strained outer wire and twist it together.
 
@@ -253,8 +256,8 @@ If making your own cables from the ground up.
 
 ## VCR Routing Example Panasonic NV-HS950
 
-![VCR Example 1](https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
+![VCR Example 1](https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
 
 ## VCR Routing Example Panasonic AG-7150
 
-![VCR Example 2](https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
+![VCR Example 2](https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
