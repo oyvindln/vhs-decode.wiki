@@ -40,7 +40,7 @@ If you know what you are looking for on the right-hand side, the dropdown tab of
 
 [The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals) There have been many documented workflows and processing chains at an overview level this is useful to reference if any part confuses you or you want an idea of how to build a workflow.
 
-[The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high resolution Consumer/Prosumer/Professional VCR's of different tape formats that have been modifyed for daily RF capture usage.
+[The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution Consumer/Prosumer/Professional VCR's of different tape formats that have been modified for daily RF capture usage.
 
 ## How it works
 
@@ -61,8 +61,6 @@ The data is stored in the 16-bit `GREY16` format and Luminance (Y) files can be 
 1135x625 For PAL (17727262 Hz) (25i) (560mbps) (4.2GB/min) (252GB/hour)
 
 910x525 For NTSC (14318181 Hz) (29.97i) (453mbps) (3.4GB/min) (204GB/hour)
-
-
 
 ## The Hardware Side  
 
@@ -115,11 +113,13 @@ There are 4 basic codec choices, but if desired you can encode to anything FFMPE
 
 * Lossless Compressed FFV1 10-bit 4:2:2 in .mkv 70~100mbps. - Archival & Playback.
 
-* Uncompressed V210 10-bit 4:2:2 in .mov 290mbps - Universal Editing & Mastering
+* Uncompressed V210 10-bit 4:2:2 in .mov 290mbps - Universal Editing & Mastering*
 
-* Visually Lossless ProRes HQ 10-bit 4:2:2 in .mov 70mbps Editing & Playback.
+* Visually Lossless ProRes HQ 10-bit 4:2:2 in .mov 70mbps Editing & Playback.*
 
-* Visually Lossless ProRes 4444XQ 10-bit 4:4:4 in .mov 130mbps Universal Editing & Mastering.
+* Visually Lossless ProRes 4444XQ 10-bit 4:4:4 in .mov 130mbps Universal Editing & Mastering.*
+
+(* Currently via manual script change only, this update is being worked on)
 
 ## Software Deinterlacing 
 
