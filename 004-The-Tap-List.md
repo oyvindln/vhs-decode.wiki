@@ -6,9 +6,9 @@ This list contains a large libary of images and details on RF taps community mem
 
 There are 3 types of RF taps you will observe
 
-* Test Point + Capasitor on a Bar/Floating-Bar/Poll/Hook Type Points 
+* Test Point + Capacitor on a Bar/Floating-Bar/Poll/Hook Type Points 
 
-* 2.54mm Header to Dupont Connector used on some Sony VCRs.
+* 2.54mm Header to Dupont Connector used on most Sony VCRs. [Best Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf)
 
 * Head Amplifyer Tap see Panasonic [NV-HS950B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-01) & [NV-HS1000](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-02) for examples for this.
 
@@ -18,11 +18,11 @@ There are 3 types of RF taps you will observe
 
 K-Deck HiFi VCR
 
-**NOTE!** The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in images.
+**NOTE!** The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in the images.
 
-**NOTE!** this is a direct tap testing deck you do not need to directly tap the head amplifier but you can if you want.
+**NOTE!** This is a direct tap testing deck you do not need to directly tap the head amplifier but you can if you want.
 
-4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers via sliding them across the edge.
+4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers by sliding them across the edge.
 
 ![NV-HS950B-Overview](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.49.36.JPG)
 
@@ -32,9 +32,9 @@ K-Deck HiFi VCR
 
 ![NV-HS950B-Back-Ports](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG)
 
-Standard test point tap, can fit an 25v 10uf cap nicely inside the removable TBC module easy access to solder-able surface for grounding, then thread RG178 cable though the plastic mounting gap to a BNC.
+Standard test point tap this can fit a 25v 10uf cap nicely inside the removable TBC module easy access to a solder-able surface for grounding, then thread RG178 cable through the plastic mounting gap to a BNC.
 
-### Direct Head Amplifyer Tap Example 01
+### Direct Head Amplifier Tap Example 01
 
 ![](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
 
@@ -42,7 +42,7 @@ Standard test point tap, can fit an 25v 10uf cap nicely inside the removable TBC
 
 02. Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
 
-Requires an 10uf capacitor in-line for SVHS RF captures on direct taps the signal is just too low otherwise.
+Requires a 10uf capacitor in-line for SVHS RF captures on direct taps the signal is just too low otherwise.
 
 03. Test Point TL3001 RF C (VIDEO ENVE) Requires 10uf cap. (VHS/SVHS Work)
 
@@ -52,7 +52,7 @@ Requires an 10uf capacitor in-line for SVHS RF captures on direct taps the signa
 
 ## Panasonic AG5700
 
-01. TP3301 ENV Test point on top of main pcb (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
+01. TP3301 ENV Test point on top of main PCB (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
 
 02. todo: hi-fi
 
@@ -135,7 +135,7 @@ HiFi RF Capture is not possible, due to the modern IC used.
 
 ## Bush VCR925NSIL (Orion-made)
 
-Test Points are left-hand side of the mainboard, using floating bar style next to the TV pack.
+Test Points are left-hand side of the mainboard, using a floating bar style next to the TV pack.
 
 01. HiFi - HiFi RF
 02. H.SW - Head Switching Signals
@@ -256,9 +256,9 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 **Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1rzTsGS0e33lAOFoW04JKMUVgPuzAiZGZ&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
 
-For hifi .01uf polymer capasitor.
+For hifi .01uf polymer capacitor.
 
-For video .1uf polymer capasitor.
+For video .1uf polymer capacitor.
 
 ![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230105_191110.jpg)
 
@@ -268,7 +268,7 @@ For video .1uf polymer capasitor.
 
 ## AKAI-VS-G245EA
 
-TP851 - PB ENV Directly On Head Amplifyer Board
+TP851 - PB ENV Directly On Head Amplifier Board
 
 ![AKAI-VS-G245EA-001](assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg)
 
@@ -313,7 +313,7 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 
 ## Sony Video8 EV-A60
 
-Right hand side of the mech, connector CN402
+Right-hand side of the mech, connector CN402
 
 Standard 2.54mm header pins used. 
 
