@@ -42,3 +42,16 @@ if self.options.double_lpf:
             # make more configurable.
             self.Filters["FVideo"] *= filter_video_lpf
 
+
+## Smooths out high-frequency noise in the chroma signal.
+
+[Discord Note](https://discordapp.com/channels/665557267189334046/665834485975351307/1070395739848577124)
+
+vhsdecode/addons/chromaAFC.py
+
+stock luma filter settings, chromaafc.py settings:
+(self.fsc_mhz - .44) / self.out_frequency_half,
+(self.fsc_mhz + .34) / self.out_frequency_half,
+
+and `--nld`
+
