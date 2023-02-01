@@ -1,6 +1,6 @@
-## Get ld-tools suite for Windows 
+## Get the ld-tools suite for Windows 
 
-TBC file inspection & handling and even genaration can be done inside of Windows natively.
+TBC file inspection & handling can be done inside Windows natively.
 
 You can find the latest build for Windows [here](https://github.com/oyvindln/vhs-decode/releases)
 ## Enable WSL2 (Windows Sub-System For Linux)
@@ -11,7 +11,7 @@ WSL2 install YouTube video: https://youtu.be/IL7Jd9rjgrM
 
 While this is mostly copy-paste, this is still a very borky thing.
 
-## Enable the abbility to install and run WSL2
+## Enable the ability to install and run WSL2
 
 Open Power Shell as Administrator and run 
 
@@ -55,7 +55,7 @@ FLAC
 
 # Install VHS-Decode
 
-Fix QT5 installation depencys 
+Fix QT5 installation Dependencies
 
     sudo apt-get install libqt5svg5-dev
 & 
@@ -73,13 +73,13 @@ Then
 
 ## Notes
 
-HiFi-Decode will *eventually* be intergrated with VHS-Decodes github repo.
+HiFi-Decode will *eventually* be integrated with the VHS-Decodes GitHub Repository.
 
 HiFi-Decode does **NOT** require a re-build but `vhs-decode` /`ld-decode` / `cvbs-decode` **does need a re-build** once a git pull update is downloaded.
 
 # Install HiFi Decode
 
-## Install Dependencys
+## Install Dependencies
 
 Install Sound File
 
@@ -117,7 +117,7 @@ Rename ld-decode to hifi-decode
 
 ## Using the Terminal 
 
-Right click to paste copyed commands on your current windows clipboard
+Right-click to paste copied commands on your current windows clipboard
 
 Then enter root use
 
@@ -133,7 +133,7 @@ Go back or exit a directory
 
     cd ..
 
-Discover what files are in a directory use
+Discover what files are in a directory using
 
     ls
 
@@ -149,23 +149,23 @@ To run the decoders
 
 # How to use storage drives and locations 
 
-WSL2 can be used as a self contained system, this however is limited to a 250GB virtual disk as such you want to ideally use storage inside of windows in the NTFS file system this has two benifits, it keeps things easy to acess and you can embdded checksums into the files with [RapidCRC](https://www.ov2.eu/programs/rapidcrc-unicode) with ease to check for any erorrs in the data later.
+WSL2 can be used as a self-contained system, this, however, is limited to a 250GB virtual disk as such you want to ideally use storage inside of windows in the NTFS file system this has two benefits, it keeps things easy to access and you can embed checksums into the files with [RapidCRC](https://www.ov2.eu/programs/rapidcrc-unicode) with ease to check for any errors in the data later.
 
 Acsesss Windows storage via WSL2 Command Line: 
 
 `/mnt/c/Users/USERNAME/Desktop`
 
-Acesss WSL2 Linux storage via Windows Explorer:
+Access WSL2 Linux storage via Windows Explorer:
 
  `\\wsl.localhost\Ubuntu-22.04`
 
 ## Example of using windows mounted drives
 
-You want to keep spaces out of folders & file names, if you want a fluid copy paste experince with Linux.
+You want to keep spaces out of folders & file names `like-this-for-example` if you want a fluid copy-paste experience with Linux.
 
-Drive letters are always undercase C is c and J is j for example.
+Drive letters are always under case C is c and J is j for example.
 
-In order to keep data outside of the WSL2 virtual directory you need to always defined an input path with an input file and output path with your output file name
+In order to keep data outside of the WSL2 virtual directory you need to always define an input path with an input file and an output path with an output file name.
 
 In this example we have an internally mounted 8TB drive with RF captures made with the DomesDayDuplicator with a full capture date stamp.
 
