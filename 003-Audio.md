@@ -2,18 +2,17 @@
 
 **HiFi Audio is a Frequency Modulated (FM) format**, which means more information can be encoded at the cost of extra circuits to de-modulate to baseband for playback allowing for a much higher range of information to be saved.
 
-**Linear Audio is a Baseband format**, this is the same as normal audio cassete tapes, heads read it and send it on directly to an amplifyer and or speakers/headphones.
+**Linear Audio is a Baseband format**, this is the same as normal audio cassette tapes, heads read it and send it on directly to an amplifier and or speakers/headphones.
 
-It's recommended to always do standard audio capture with your video RF capture to have a sync refrance, ideally alongside video of some sort to check for drift or dropout.
+It's recommended to always do some form of standard audio/video capture with your video RF capture to have a sync reference, this makes it easy to check for drift or dropout.
 
-HiFi audio capture is the same practice as you would for video, but using the Audio FM RF point instead, though due to how HiFi is recorded if the playback hardware is out of spec or tracking slightly off this can cause drastic diffrances so its a little more fiddly.
-
+HiFi audio capture is the same practice as you would for video, but using the Audio FM RF point instead, though due to how HiFi is recorded if the playback hardware is out of spec or tracking slightly off this can cause drastic differences so its a little more fiddly.
 
 # Signal Range On Tape
 
 HiFi audio only requires 10msps or 5mhz of bandwidth half the 20msps or more recommended for video, as such audio takes up less space feel free to capture higher and downsample later.
 
-Linear audio, as its a baseband signal requries direct capture as such its recommneded to keep the linear heads clean and use conventional methods, eg SDI equipment, line-in or external audio interfaces & recorders like current Zoom F3/Sound Devices MixPre II 24-bit Interger & 32-bit float units these are ideal due to low self-noise.
+Linear audio, as its a baseband signal requires direct capture as such its recommended to keep the linear heads clean and use conventional methods, eg SDI equipment, line-in or external audio interfaces & recorders like current Zoom F3/Sound Devices MixPre II 24-bit Integer & 32-bit float units these are ideal due to low self-noise.
 
 ## Recorded Information Range
 
@@ -25,7 +24,7 @@ Linear audio, as its a baseband signal requries direct capture as such its recom
 
 FM HiFi Stereo (CH1/CH2) (1 Signal Modulated)
 
-PCM Stereo (1 Signal Modualted) (Used on rare SVHS PCM decks)
+PCM Stereo (1 Signal Modulated) (Used on rare SVHS PCM decks)
 
 Linear Mono (CH1) (1 Signal Baseband)
 
@@ -44,13 +43,14 @@ These formats are all digital audio.
 HiFi Stereo (CH1/CH2) - Carrier Modualted with TimeCode/Video
 
 PCM Stereo (CH1/CH2) - Carrier Modualted with TimeCode/Video
+
 # HiFi Decode
 
-HiFi decode converts the FM signal into standard digital audio in a simple 1 command workflow.
+HiFi decode converts the FM signal into standard digital audio in a simple 1-command decode workflow.
 
 RF Input --> Demodulation --> Noise Reduction --> 192khz 24bit FLAC File
 
-## Installation and usage.
+## Installation
 
 ### Required Dependencies To Install
 
@@ -76,11 +76,13 @@ Install Zmq
 
 `git checkout hifi-decode`
 
-Rename the folder to hifi-decode and use `git pull hifi-decode` to update.
+Rename the new ld-decode folder to hifi-decode.
 
-### There is also the original tool for inspection and tinkering
+## How to update?
 
-[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HiFi decoding tool. (Ouputs 16-bit 192khz PCM)
+Use while inside the directory
+
+    git pull hifi-decode
 
 ## File Input Support
 
@@ -88,11 +90,11 @@ FLAC Compressed & RAW Uncompressed Captures 8-bit or 16-bit
 
 ## Usage
 
-Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extention at the end outherwise it will be an extentionless output.
+Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extension at the end otherwise it will be an extensionless output and your default system audio player will not open the file automatically for example. 
 
 ## Example Usage Command
 
-    ./hifi-decode -t 8-p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.flac
+    ./hifi-decode -t 8 -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.flac
 
 ## TV System
 
@@ -104,11 +106,15 @@ Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extention at 
 
 `f` Manual Input Hz, Mhz, Ghz.
 
-`-f` 40 For DomesDayDuplicator
+### For DomesDayDuplicator Captures:
+
+`-f 40`
+
+### For CX Card Captures:
 
 `--cxadc`    28.6 MHz/8-bit  (8fsc)
 
-`--cxadc3`   35.8 MHz/8-bit  (10fsc)
+`--cxadc3`   35.8 MHz/8-bit  (10fsc) 
 
 `--10cxadc`  14.3 MHz/16-bit (4fsc) (Tehnically 4fsc NTSC)
 
@@ -120,15 +126,15 @@ Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extention at 
 
 `-t` To set the threads for parallel decoding.
 
-`--original` To force use of vhs-decodes fm demodualtion.
+`--original` To force the use of vhs-decodes fm demodulation.
 
 `--preview` Enables a faster decoder for real-time preview. (faster and noisier)
 
 `--noise_reduction NOISE_REDUCTION` Set noise reduction on/off (default is on)
                                         
-`--auto_fine_tune AUTO_FINE_TUNE` Set auto tuning of the analog front end on/off (useful for mixed standards tapes)
+`--auto_fine_tune AUTO_FINE_TUNE` Set auto-tuning of the analogue front end on/off (useful for mixed standards tapes)
 
-`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjusment smaller = more aggressive)
+`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 
 `--h8` Sony 8mm formats, Video8 & High8 HiFi tape format
 
@@ -136,9 +142,9 @@ Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extention at 
 
 ## HiFi Decode Output Formats
 
-24-bit 192khz FLAC .FLAC (Defualt)
+24-bit 192khz FLAC (.FLAC) (Default)
 
-24-bit 192khz PCM  .WAV (Arguments to be implemented)
+24-bit 192khz PCM  (.WAV) (Arguments to be implemented)
 
 Support to be later added for: (Arguments to be implemented)
 
@@ -148,9 +154,9 @@ Sample rate options: 48k / 96k / 192k
 
 ## HiFi Decode Notes
 
-HiFi is recorded within a defined limited range the futher it deviates from that range the more likey it is to have or cause interfrance with the lumanance channel.
+HiFi is recorded within a defined limited range the further it deviates from that range the more likely it is to have or cause interference with the luminance channel.
 
-With `--bg` you will see somthing like the following as it guesses and finds the L/R carriers.
+With `--bg` you will see something like the following as it guesses and finds the L/R carriers.
 
     L carrier found at 1.65 MHz, R carrier found at 1.80 MHz
 
@@ -168,13 +174,17 @@ With `--bg` you will see somthing like the following as it guesses and finds the
     the standard and/or the sample rate specified are wrong
     Progress [##                                      ] 4.93%
 
-Example of a badly clibrated VCR the left channel is noise and right is clean, you can check this by selecting left or right playback in VLC with a test captures.
+For example, in a badly calibrated VCR, the left channel is noisy and the right is clean, you can check this by selecting left or right playback in VLC with quick test captures.
 
-You can fix this by adjusting tracking normally, and fine adjusting of pots on higher end VCRs.
+You can fix this by adjusting tracking as you would normally for video and fine-adjusting pots on higher-end VCRs.
+
+## There is also the Videomem's original tool for inspection and tinkering
+
+[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HiFi decoding tool. (Ouputs 16-bit 192khz PCM)
 
 # Mixed Video/Audio Signal Capture? (VHS/SVHS)
 
-As this idea has been tried sadly to no avail causing interference issues so the only option with currently available hardware is septate capture, unless the frequency is shifted with some from of in-the-middle hardware.
+As this idea has been tried sadly to no avail causing interference issues so the only option with currently available hardware is septate capture unless the frequency is shifted with some form of in-the-middle hardware.
 
 # Processing Recommendations?
 
@@ -182,10 +192,10 @@ The [EBU R128 Standard](https://github.com/oyvindln/vhs-decode/wiki/Documents) o
 
 # ADAT Audio Tapes
 
-ADAT tapes are audio instead of video it's just all digital modulated audio, research has begun into this format samples are needed and decks are needed for testing.
+ADAT tapes are audio instead of video it's just all digitally modulated audio, research has begun into this format samples are needed and decks are needed for testing.
 # PCM Audio & PCM Tapes
 
-While quite rare, there is PCM standard audio on some VHS tapes, but there is numarus formats that are PCM audio only and this uses the video track to store PCM data blocks visually. 
+While quite rare, there is PCM standard audio on some VHS tapes, but there are numerous formats that are PCM audio only and this uses the video track to store PCM data blocks visually. 
 
 ## PCM Audio Decoder & Hardware
 
