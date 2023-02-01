@@ -2,7 +2,7 @@ This guide is from the dedicated VCR perspective a guide on tapping and modifyin
 
 First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples as ware and how your RF output is placed on your own VCR is up to you we just set the best practices and document it.
 
-### If YOU have a Sony VCR It can be a plug-and-play hookup [https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf]
+### If YOU have a Sony VCR It can be a plug-and-play hookup [Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf)
 
 ## Helpful Videos for Absolute Beginners
 
