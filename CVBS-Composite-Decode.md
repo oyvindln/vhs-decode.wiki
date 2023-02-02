@@ -22,9 +22,9 @@ Composite analogue video signals have been used from the pre-digital era to earl
 
 # Capturing RAW CVBS
 
-The DomesDayDuplicator's input filtering is not suited for said signal range, C401 Ideally needs to be modifyed but currently this does not work well either capturing the signal improperly.
+The DomesDayDuplicator's input filtering is not suited for said signal range, C401 Ideally needs to be modified but currently, this does not work well either capturing the signal improperly.
 
-CX Cards can try to switch back into standard mode causing wavy, jiggling, loss of vertical sync frames, if the card is in 8-bit or 16-bit modes and in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
+CX Cards can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, if the card is in 8-bit or 16-bit modes and in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
 
 There is also using a T adaptor to feed a secondary signal via waveform generator to keep CX Cards in raw output mode, then in post to low pass filter it and then decode it.
 ## Installation
@@ -35,7 +35,7 @@ Might need to do:
 
     python3 setup.py build_ext --inplace
 
-Thats it you are ready to use CVBS-Decode!
+That's it you are ready to use CVBS-Decode!
 
 # Usage
 
@@ -85,21 +85,21 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `-S` Seek Frame of Capture
 
-`--right_hand_hsync` Use right hand horisontal sync detection.
+`--right_hand_hsync` Use right-hand horizontal sync detection.
 
-`--ct` Chroma Trap, cleans up chorma interferance on the luma channel.
+`--ct` Chroma Trap, cleans up chroma interference on the luma channel.
 
 `--sl` Defines sharpness by default this is set to 0. (0-100 Range)
 
 `--notch` Define the centre frequency for the optional built-in notch "bandpass" filter.
 
-`--notch_q` define Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
+`--notch_q` defines the Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
 ## Time Base Corrected Output 
 
 The Composite signal is stored in a single `.tbc` 
 
-lossless digital version of the entire baseband composite signal like a D2/D3 digital tape.
+This is a lossless digital version of the entire baseband composite signal like a D2/D3 digital tape.
 
 Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)
 
@@ -109,24 +109,25 @@ Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 
 CVBS-Decode is the same workflow as Laserdisc (without audio) using the suite of ld-tools.
 
-The chroma-decoder can use over 20GB of ram if avalible.
+The chroma-decoder can use over 20GB of ram if available.
 
-`ld-chroma-decoder` is used to render the TBC to a full colour video file you can render to y4m or pip to ffmpeg to make a FFV1 or V210 file.
+`ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pip to FFmpeg to make a Y4M or FFV1 or V210 file this has lots of options that can be tweaked but the commands below will get you started.
 
 Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
 
-## Export to video 4:2:2 PAL
+## Export to video FFV1 4:2:2 PAL 
 
-    ld-chroma-decoder -f pal2d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10 OUTPUT.mkv
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10 OUTPUT.mkv
 
-## Export to video 4:2:2 NTSC
+## Export to video FFV1 4:2:2 NTSC
 
-    ld-chroma-decoder -f ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10 OUTPUT.mkv
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10 OUTPUT.mkv
+
 
 ## Remux to V210 (Interlaced)
  
-    ffmpeg -i -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -metadata:s:v:0 “encoder=Uncompressed 10-bit 4:2:2” -movflags write_colr" -pix_fmt yuv422p10le -c:a s24le output.mov
+    ffmpeg -i -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -c:a s24le output.mov
 
 ## Remux to V210 (Passthough)
 
-    ffmpeg -i -c:v v210 -f mov -metadata:s:v:0 “encoder=Uncompressed 10-bit 4:2:2” -movflags write_colr" -pix_fmt yuv422p10le -c:a s24le output.mov
+    ffmpeg -i -c:v v210 -f mov -pix_fmt yuv422p10le -c:a s24le output.mov
