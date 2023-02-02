@@ -1,10 +1,39 @@
-This guide is from the dedicated VCR perspective a guide on tapping and modifying camcorders for Video8/High8 will be added later.
+# RF Tap Installation Guide 
 
-First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples as ware and how your RF output is placed on your own VCR is up to you we just set the best practices and document it.
+This guide is mostly VHS based but the idea is universal on all videocassete decks.
 
-### If YOU have a Sony VCR It can be a plug-and-play hookup [Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf)
+First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples, the method you wish to go is upto you!  
 
-## Helpful Videos for Absolute Beginners
+# Soldering-Free Setups
+
+While soldering is encoraged and quite easy in practice it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR especially higher end one.
+
+This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as its a mechnical machine just like a car or any outher tool it requires some level of care read more below for basic information on that.
+
+### DuPont Pin Method
+
+Sony/Sanyo decks with pin-header test points can use [DuPont to Female BNC](https://www.amazon.com/dp/B09VB9TS89/) & [DuPont Male BNC](https://www.amazon.com/dp/B09VBC7611/) adapters.
+
+[Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applys to VHS/Beta/Video8/High8)
+
+If you go the Dupont pin method use an In-line Capasitor (Limits Signal Draw) [Aliexpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/BNC-J-K-Coaxial-Attenuator-6-0GHz-1-40db/dp/B07JX8DHYK/)
+
+![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg)
+
+### BNC Probe Method
+
+BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap.
+
+[BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
+
+[BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
+
+![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
+
+
+*(Not the best methods, but better than nothing if soldering is not physically possible)*
+
+# Helpful Videos for Absolute Beginners
 
 [The NASA Standard of Soldering](https://www.youtube.com/watch?v=_RXugDd0xik)
 
@@ -44,19 +73,18 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/10050
 
 ## Building a Soldering Kit 
 
-* 60/40 Leaded Solder (Lead-free works too)
+* 60/40 Leaded Solder (Lead-free can work too)
 * Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
 * [Metal Soldering Wireball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
 * [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
-* [More TS100 Type Tips](https://www.aliexpress.com/item/1005004444193347.html) - PINCEL
-* [More 900M Type Tips](https://www.aliexpress.com/item/1005003707336091.html) - RHAEGON
+* [More TS100 Type Tips](https://www.aliexpress.com/item/1005004444193347.html) - For PINCEL
+* [More 900M Type Tips](https://www.aliexpress.com/item/1005003707336091.html) - For RHAEGON
 
-## Parts for RF Tap
+## Basic Parts for making an RF Tap
 
-[What tools do I need?](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide)
 
 * 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solderable thread mounted](https://www.aliexpress.com/item/4000639816847.html).
-* 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50 ohm coaxial cable.
+* 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50Ohm coaxial cable.
 * 10uf Capacitors [standard assorment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade like Nichicon if you like.
 
 ### Connection Cables
@@ -65,7 +93,7 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/10050
 * [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
 * [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
 
-On CX White Cards you use the S-Video Luma pin for the RF input, but a BNC can be easily added.
+Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this can be modifyed for a BNC if desired.
 
 ## Notes
 
@@ -77,21 +105,15 @@ On CX White Cards you use the S-Video Luma pin for the RF input, but a BNC can b
 
 **Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax decks.
 
-## Optional but very helpful:  
-
-[BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
-
-[BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
-
-For decks with pin-header test points (Sony/Sanyo) You can also use [Dupont to Female BNC](https://www.amazon.com/dp/B09VB9TS89/) & [Dupont Male BNC](https://www.amazon.com/dp/B09VBC7611/) adapters.
-
-BNC probes can be used for a solderless hook-up, but may not have as a reliable signal or be as user convenient as they are more suited for testing but better than nothing if soldering is not physically possible.
-
 ## Cleaning Supplies
 
-* 99.9% IPA (Isopropanol/Rubbing alcohol)
+This is all you need for cleaning the head drum & VCR tracks boards and plastics even a light servicing can make a world of diffrance in reliablity of a VCR.
 
-* Paper & Lint free nail wipes
+* 99.9% IPA (Isopropanol/Rubbing alcohol) (Dont use on rubbers)
+
+* Wet Wipes & Paper Towels (Genaral Cleaning)
+
+* Nail Wipes & Printer Paper (Cleaning of VCR head/tracks)
 
 * Cotton Buds (Q-Tips)
 
@@ -101,11 +123,8 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * Assortment of Brushes
 
+
 ## Maintenance Supplies
-
-* Wet Wipes & Paper Towels
-
-* Nail Wipes (Dry) & Printer Paper (VCR head/track & soldering cleaning)
 
 * White Lithium Grease (Metal Track Guides Only)
 
@@ -113,21 +132,25 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Belts, Cogs)
 
-This is all you need for cleaning the head drum & VCR tracks boards and plastics.
-
 **Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
 # Step 00: Check the Model & Open the lid/top panel.
 
-First, inspect your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck if not already serviced.
+If you don't know what your doing then first you need to, inspect your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck, if its in good working order and already been serviced just clean the heads, and remove the little head cleaner as they are just dirt spreaders.
 
 Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything a once over with some IPA and cotton buds/pads.
 
 Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR.
 
-Note here modifying an [IEC C14](https://www.aliexpress.com/item/32706948395.html?) fused socket into your deck [example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#bush-vcr925nsil-orion-made) this also allows you to add a proper ground to 2-pin decks and a removable power cord, this can be helpful for removing interference or adding a layer of safety to equipment.
+---
 
-Components that are involved:
+**Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector this is the most easy mod and looks very clean if you mark it properly.
+
+**Metal Units** may require a 1/2-inch drill bit ideal for bigger Bulkhead pre-made cables this is useful on decks like the MD/AG/BR lines of SVHS decks witch normally have blank or user-replaceable add-in module panels for external deck control boards.
+
+---
+
+#### Components that are involved:
 
 Here is a £1 Coin & an AA Battery for size reference.
 
@@ -135,23 +158,31 @@ Here is a £1 Coin & an AA Battery for size reference.
 
 BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
-![Parts](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
+![Parts](assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
 
-![Tools-1](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
+Heres PINECIL with a built up kit.
 
-![Tools-2](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg)
+![Tools-1](assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
 
-**Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector.
+Heres Rhaegon RJ2090 iron with what comes in the box.
 
-**Metal Units** may require a 1/2-inch drill bit ideal for Bulkheads this is useful on decks like the MD/AG SVHS lines with blank or user-replaceable add-in module panels for external deck control.
+![Tools-2](assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg)
 
 # Step 01: First find your video RF and or HiFi test points:
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's.
 
-**Note!:** Most decks will also have a composite test point which can be useful for adding a composite output on SCART-only decks.
+**Note!:** 
 
-**Note!:** If your VCR was serviced likely there are some pen marks on the board at these locations
+Most decks will also have a composite test point which can be useful for adding a composite output on SCART-only decks.
+
+**Note!:** 
+
+If your VCR was serviced likely there are some pen marks on the board at test point locations.
+
+## How to read service manuals 
+
+In modern manuals the servicing book will directly corresonnd to lables physically on the boards in older manuals, they will like like TW1000 (but be TW1 on the board) or for example HiFi on the AG-7150 is TP4707 in the manual but just 707 on the lable its sometimes confusing if your not used to reading them or probing every test point.
 
 ## Test Point Names
 
@@ -168,31 +199,33 @@ Test points vary in type generally all are through-hole.
 
 Consumer Decks will have bar style and floating bar style test points with floating being easy to probe but bar style generally needs fine tip probes.
 
-Prosumer & Professional decks typically have hook-to and poll-style easy test points easily user accessible.
+Prosumer & Professional decks typically have hook-to and poll-style easy test points to solder to and easily user accessible.
 
 Flat Bar Style
 
-![Flat-Bar-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Flat-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.03-16.16.16.JPG)
+![Flat-Bar-Style](assets/images/Hardware-Guide/Flat-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.03-16.16.16.JPG)
 
 Floating Bar Style
 
-![Floating-Bar-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG)
+![Floating-Bar-Style](assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG)
 
 Poll Style
 
-![Poll-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG)
+![Poll-Style](assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG)
 
 Loop Style
 
-![Loop-Style](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
+![Loop-Style](assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
 
-# Step 02: Adding a simple signal buffer to your test points
+# Step 02: Using an capasitor to buffer & limit signal draw
 
-**NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify.
+**NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify. 
 
-You can test your test points directly with a 10-sec capture at this point via probes or skip straight to a full installation.
+(If both are even then this is a non-polarised cap and does not matter)
 
-Once your test points have been located depending on your available space you will most likely want to line up your 10-100uf range capacitor to the test point holding it down with tweezers or via tape/hot glue.
+You can test your test points with a 10-sec capture at this point with no displays connected via probes.
+
+Once your test points have been located depending on your available space you will most likely want to line up your 3.3-100uf range capacitor to the test point holding it down with tweezers or via tape/hot glue.
 
 For polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the negative leg goes into the test point and the positive to your cable.
 
@@ -200,11 +233,11 @@ Take your soldering iron that's heated to 280-340°C
 
 Lay your capacitor next to for bar style or wrap half around for poll style
 
-# Step 03: Preparing your cable
+# Step 03: Preparing your cable & Planning your route
 
 There are 2 standardised cable types.
 
-![Cables](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
+![Cables](assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG)
 
 **Top** - RG316 cable this is used on most 50ohm pre-made cables.
 
@@ -226,21 +259,19 @@ The inner insulator is easier to pressure the cable with the tip of your iron ag
 
 **NOTE!** without flux you may have insulation residue, automatic wire strippers are more suited for this task.
 
-![Soldering-Insualtion-Stripping](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
+![Soldering-Insualtion-Stripping](assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
 
 1.  Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
 
 If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board which can be helpful as you can hold the capacitor with tweezers or a finger.
 
-If making your own cables from the ground up.
+### Properly Stripped Cable 
 
-## Properly Stripped Cable 
+![RG178-Stripped](assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg)
 
-![RG178-Stripped](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg)
+### Then measure up to the BNC connector & solder it
 
-## Then measure up your write to the BNC connector:
-
-![Cable-Fitting](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
+![Cable-Fitting](assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
 
 1.  Clean and flow some fresh solder onto your Iron. 
 
@@ -252,12 +283,43 @@ If making your own cables from the ground up.
 
 (Note will append a video later)
 
-![Cable-Soldering-BNC](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
+![Cable-Soldering-BNC](assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
 
-## VCR Routing Example Panasonic NV-HS950
+### Insulate your connector 
 
-![VCR Example 1](https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
+You can do this with heat-shrink but I just use hot-glue once I know I have a good weld on the signal and ground solder joints as its easy to mould but Sugru/Silicone is also handy for this task.
 
-## VCR Routing Example Panasonic AG-7150
+# Step 05 - Installing Your RF Tap 
 
-![VCR Example 2](https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
+Using an easy example here, as the rackmount decks have removable Audio/Video cards.
+
+line Up your capasitor to the test point bend the negative leg into a U then cut the exsess off.
+
+Tin your iron clean it, then tin again and flow some solder onto the iron while in contact with the leg and wire.
+
+Once the capasitor is added then solder your cable to the positive end.
+
+Run the outer shield to ground or run a little extra cable for grouding.
+
+![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
+
+![VCR Example 1](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
+
+
+## Hookup your capture device
+
+[Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)
+
+Use 50Ohm cables or a [direct doupler](https://www.aliexpress.com/item/32530974771.html?) for DdD.
+
+For CX Cards use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable.
+
+
+![CX-White](assets/images/hardware/CX-White-S-Video-Sony-ILCE-7RM3-2023.02.02-10.48.14.JPG)
+
+
+![DdD-Direct](assets/images/hardware/DdD-Rev3-Sony-ILCE-7RM3-2023.02.02-10.26.13.JPG)
+
+# Capture! 
+
+## [The RF Capture Guide](RF-Capture-Guide.md)
