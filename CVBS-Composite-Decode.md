@@ -8,7 +8,7 @@ Baseband signals are ready for direct use for audio this means a speaker and for
 
 Composite analogue video signals have been used from the pre-digital era to early digital equipment, developed in the 1950s and in full use from the 1960s to even today analogue systems using the ''Yellow RCA jack'' on consumer equipment and a BNC jack on prosumer/broadcast equipment.
 
-**S-Video** is just composite Lumanance with the Chromance modulated this minimizes colour interference during transport inside a cable with a pair of 2 shield cables shielded S-Video cable or 2 seprate BNC cables then the chroma is demodulated at the input device level, there are 3 versions of this standard.
+**S-Video** is just composite Luminance with the Chromance modulated this minimizes colour interference during transport inside a cable with a pair of 2 shield cables shielded S-Video cable or 2 separate BNC cables then the chroma is demodulated at the input device level, there are 3 versions of this standard.
 
 ## CVBS Resolution Standards
 
@@ -18,18 +18,19 @@ Composite analogue video signals have been used from the pre-digital era to earl
 
 240p / 280p PAL/NTSC
 
-900p CCTV (An non-standard use of the extra resolution area)
+960h CCTV (An non-standard use of the VBI area providing more image)
 
 # Capturing RAW CVBS
 
-The DomesDayDuplicator's input filtering is not suited for said signal range, C401 Ideally needs to be modified but currently, this does not work well either capturing the signal improperly.
+CX Cards can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, **however** if the card is in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
 
-CX Cards can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, if the card is in 8-bit or 16-bit modes and in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
+The DomesDayDuplicator's input filtering is not suited for said signal range, the input filtering stage needs to be modified currently, this does not work well as it captures the signal improperly.
 
 There is also using a T adaptor to feed a secondary signal via waveform generator to keep CX Cards in raw output mode, then in post to low pass filter it and then decode it.
+
 ## Installation
 
-Install vhs-decode first. 
+Install vhs-decode first.
 
 Might need to do:
 
@@ -47,15 +48,19 @@ Example Usage Command:
 
 To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
+Extract VBI Data:
+
+    ld-process-vbi composite-test.tbc
+
 ## [Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
 
 Click the link for the full list, the below are just basic usage commands only.
 
 ## Set Input Frequency
 
-Just like vhs-decode & ld-decode the default is 40msps 8-bit/10-bit/16-bit input. 
+Just like vhs-decode & ld-decode the default is 40msps 8-bit/10-bit/16-bit input.
 
-Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc 
+Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `-f` Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc
 
@@ -81,7 +86,7 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `--debug` Enables debug detailed logging output.
 
-`-A` Automatic Sync Detection **(Currently Mandatory)**
+`-A` Automatic Sync Detection **(Currently Mandatory For CVBS-Decode to work)**
 
 `-S` Seek Frame of Capture
 
@@ -95,9 +100,9 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `--notch_q` defines the Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
-## Time Base Corrected Output 
+## Time Base Corrected Output
 
-The Composite signal is stored in a single `.tbc` 
+The Composite signal is stored in a single `.tbc`
 
 This is a lossless digital version of the entire baseband composite signal like a D2/D3 digital tape.
 
@@ -107,27 +112,99 @@ Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 
 # Export to video file
 
-CVBS-Decode is the same workflow as Laserdisc (without audio) using the suite of ld-tools.
+CVBS-Decode is the same workflow as Laserdisc's in with LD-Decode (without audio etc) using the suite of ld-tools.
 
-The chroma-decoder can use over 20GB of ram if available.
+`ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
 
-`ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pip to FFmpeg to make a Y4M or FFV1 or V210 file this has lots of options that can be tweaked but the commands below will get you started.
+The chroma-decoder can use over 20GB of ram if available and can run in real-time on fairly modern systems.
+
+The decoder has lots of options that can be tweaked but the list of pre-made commands below will get you started with a good basic export with proper interlaced flagging.
+
+Use `ld-chroma-decoder -h` to list all the options available to the decoder.
 
 Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
 
-## Export to video FFV1 4:2:2 PAL 
 
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10 OUTPUT.mkv
+To render the top [VBI area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment) (Y4M Only*) you can use these 2 commands.
 
-## Export to video FFV1 4:2:2 NTSC
+NTSC:
 
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10 OUTPUT.mkv
+    ld-chroma-decoder --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+PAL:
+
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+----
+
+For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
+
+## FFV1 (4:2:2) (Lossless Compressed)
+
+### PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+### NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+----
+
+## V210 (4:2:2) (Uncompressed)
+
+### NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+### PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+----
+
+## ProRes HQ (4:2:2) (Visually Lossless)
+
+### NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+### PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+----
+
+## Y4M (4:4:4) (Uncompressed)
+
+### NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+### PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+----
+
+## V410 (4:4:4) (Uncompressed)
+
+### NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+### PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+----
+## ProRes 4444QX (4:4:4) (Visually Lossless)
 
 
-## Remux to V210 (Interlaced)
- 
-    ffmpeg -i -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -c:a s24le output.mov
+### NTSC
 
-## Remux to V210 (Passthough)
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-    ffmpeg -i -c:v v210 -f mov -pix_fmt yuv422p10le -c:a s24le output.mov
+### PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
