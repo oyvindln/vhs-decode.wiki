@@ -1,71 +1,112 @@
-# Contact 
+# Contact
 
-Hello, my name is Harry Munday, I'm the lead documentation writer for questions email harry@opcomedia.com or reach out to TheRealHarrypm#1667 on Discord, I am UK based but not always on GMT standard time.
+Hello, my name is Harry Munday, I'm the documentation writer (I also do hardware testing) for
+
+VHS-Decode, CVBS-Decode, HiFi-Decode, TBC-FL2K-Player.
+
+Hardware: CX-Cards (& CXADC Driver), DomesDayDuplicator
+
+To a limited extent ld-decode as well.
+
+For questions, live demonstrations or just general support regarding the project email harry@opcomedia.com or reach out to TheRealHarrypm#1667 on Discord, I am UK based but not always on GMT standard time.
+
+For quick keyword lookup and historical development references and links please see my old [Google Doc](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit).
 
 # Who is this document for and why?
 
-This document is being made after recent publications due to, a lack of proper fact-checking, and usage of out-of-date examples which are not representative of the current state and so on.
+This document is being made after a poorly written hack a day article, we love media coverage but hate when it promotes out of date information and lacks breaking down the most important aspect, witch if the initial capture is the preservation the method, and its hardware universal its done the end game of analogue capture is finished, now processing it is what vhs-decode/hifi-decode/cvbs-decode/ld-decode provides for those captures.
 
-In any media publication, it should be stated that this is not just 1 project it's 1 final yet accessible media-preserving method with a community of projects working together to standardise and improve on the preservation and archival of analogue media affordably and effectively.
+It should be clearly stated that this is not just a single project, in fact it's a highly accessible media-preserving toolset with a family of projects working together to improve on digital archival and preservation of analogue media, entirely replacing ineffective old and costly methods, allowing anyone with standard hardware to get restoration house results at home.
 
-The concept is capturing the RF of original unprocessed signals, preserving and processing them in digital files. 
+The RF Capture projects in order of development is CXADC (CX Card Driver) & DomesDayDuplicator (USB 3.0 based solution)
 
-The projects are LD-Decode, VHS-Decode, CVBS-Decode, HiFi-Decode & TBC-To-Analouge-FL2K.
+The Decoding projects are in order of development LD-Decode, VHS-Decode, CVBS-Decode, HiFi-Decode & TBC-To-Analogue-FL2K.
 
-The projects are all under the DomesDay86 community with members sharing code, and sample data collectively assisting and advancing each other.
+The projects are all under the DomesDay86 community umbrella with members sharing code, sample data and generally assisting and advancing each others work, with core members and developers in the United Kingdom, United States, Scandinavia & Mainland Europe.
 
-# Summary
+## Short Summary
 
-VHS-Decode provides a de-modulation toolset, with the LD-Tools suite and time base correction code being shared with LD-Decode.
+Analogue video and HiFi audio is stored as frequency modulated (FM) signals on magnetic tape, via RF capture with an ADC off pre-amplified signal points (test points normally) via processing boards inside a VCR the signals be captured in its most direct state as its read off the heads, before any hardware processing past tracking the signal off the tape, allowing us digitally capture and preserve that unprocessed RF FM data on M-Disks or the Cloud for example, complete preservation of original source signal.
 
-Software decoding levels the digitising playing field, in 2 clear ways easy 1:1 archival of original signal information, and a world-leading software digital time base corrector all while being 100% open source.
+Today we can process it with software de-modulation and time base correction, this frees analogue media from the limits of hardware processing inside a VCR and ageing correction hardware such as time base correctors of witch are scalped to death.
 
-Currently, the time base correction code beats Panasonic and JVC's TBC cards built into their prosumer and professional VCR's, consumer "DVD Player Passthough TBCs" such as but not limited to the DMR-ES10 and ES15 from Pansonic, dedicated external units such as the FORA-310P, DataVideo TBC-1000/3000.
+What was impossible with dedicated hardware solutions witch provided an limited backed-in results has been removed from the equation entirely if you don't like the initial results just adjust the commands and decode it again.
 
-Decode does not just beat dedicated units, it has now surpassed on-chip modern solutions in most cases mainly referring to the current generation Analogue Devices ADV7842 based digitisation systems made by AJA/BlackMagic/Magewell/EnsembleDesigns in SDI/USB/PCIe devices.
+# The VHS-Decode & HiFi Decode
 
-The biggest advantage of the software is handling damaged tape, and correcting errors without dropping frames of information if there is information picked up by the heads it's there.
+## Diagrams Page [here](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals)
 
-However, while the time base correction is world-leading, the filtering and de-modulation are not perfect nor cover every format and signal type.
+The workflow is not a magical black box its as simple as the following:
 
-SVHS & VHS in the SP/LP/ED is fully supported. HiFi decode is also supported.
+![](assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png)
 
-Umatic has stable support.
+![](assets/images/graphics/VHS-Decode-Silm-Export-Harry's-Workflow-Jan-2023.png)
 
-BetaMax is supported, but filtering is not quite up to par with VHS.
 
-Video8/High8 or 8mm Sony, Are supported fully by HiFi Decode, Lumanace decoding is supported for video.
+## FM RF Preservation
 
-# The workflow is 3 simple parts
+RF Data after capture or even during capture in some cases can then be FLAC compressed and even down-sampled allowing for less costly long term storage of source material signals.  
 
-* RF Capture
+## The Main Benefits
 
-* RF Decoding
+* Source Signal Archival (Tape FM information is preserved)
 
-* Media Archival
+* Smaller Archives Compared to lossless V210 & JPEG2000
 
-# RF Capture
+* Full-Frame (4fsc) Signal Processing (full signal area preservation)
 
-RF Capture in layman's terms is directly copying the stored electrical signal values on the tape or other analogue media such as the LaserDisc this is a modulated radio frequency signal and can be 2:1 or higher ratio sampled to be preserved. 
+* Software Time Base Correction
 
-This process is hardware agnostic and finished in terms of the standardised acquisition, any real-time SDR or digital oscilloscope can be used with any mentioned formats if it correctly covers the 250khz to 14mhz range with enough bandwidth generally this is 20mhz or more for tapes and for LaserDisc.
+## Software extraction of Vertical Blanking Interval (VBI) data such as:
 
-Currently, we have the [CX Card](https://github.com/happycube/cxadc-linux3#where-to-find-current-pcie-1x-cx2388x-cards--notes) a PCIe 1x computer add-in card White version we standardised it to the pcie version due to noise performance and ease of modification.
+* Closed Captions (CC)
 
-And the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator) which is a USB 3.0 capture device that works on Windows/Linux/MacOS.
+* Teletext (European Subtitles & Information)
 
-# RF Media Decoding
+* VITC -  Vertical Interval TimeCode
 
-Video RF decoding is the process of de-modulating and time base correcting the captured signal, giving you a fully corrected and signal-compliant composite baseband (non-modulated) video signal in the aptly named .TBC format tape has 2 files one for Lumanace and one for Chrominance or black/white image data and colour data in layman's terms.
+* VITS - Vertical Interval Test Signals
 
-The TBC files can be easily converted into a digital video file for further software processing or with a DAC (Digital To Analogue Converter) like the common FL2K based USB 3.0 adapters be played back to analogue S-Video or Composite for viewing on your analogue CRT/Projector or even back to tape!
+# Is this new technology?
 
-Inside the TBC is a full-frame signal area that is visually available, unlike conventional systems you get not just the video picture content or ''active picture area'' but information like **Closed Captions (CC) Teletext subtitling or production signals like Timecode or VITS testing signals are easily inspected or translated.**
+Nope but this is the first fully open-source method that has a built up tool suite anyone can deploy and that is truly future proofed.
 
-HiFi Decoding is just de-modulation and noise filtering then a .wav FLAC or PCM standard audio file is created this is a 1 command process after RF capture is very simple then the file can be muxed with the decoded video after with FFMPEG.
+Now anyone who is well informed will know Cube-Tec have there own version of direct RF signal processing but its a "black-box" solution using an FPGA based system, aimed primary at broadcast stable formats like BetaCam, (witch the decode workflow can support) however what there solution fails to offer is the original digitised RF FM signal the actual tape source so its still hard limited to real-time processing.
 
-# Media Archival & Preservation
+## The RF Capture Hardware
 
-Unlike film (celluloid) analogue video is electrical signals with them stored on magnetic videotape, over years they degrade very badly in some cases, thanks to low-cost ADCs we can preserve this signal correctly today, then store it on LTO Tape or Sony Optical Disc for commercial scale or M-Disc for consumers and less not forget formats like and GlassMasterDisc for historical libraries and re-production runs.
+We have two standardised methods.
 
-Decoders only cost around 1GB of space with dependencies, RF for formats like VHS can be compressed down to under 25GB an hour with zero information loss the source media and the ability to read it are preserved together.
+![CX & DdD](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png)
+
+[DomesDayDuplicator - Left](https://github.com/harrypm/DomesdayDuplicator) which is a plug and play USB 3.0 capture device that works on Windows/Linux/MacOS, with original fabrication & flashing docs having been re-made so that anyone can order and build at home without any reading past 1 page.
+
+[CX Card - Right](https://github.com/happycube/cxadc-linux3#where-to-find-current-pcie-1x-cx2388x-cards--notes) a PCIe 1x computer add-in card, PCIe version was standardised due to noise performance and ease of modification.
+
+[Analogue Devices AD8367](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) a basic RMS amplifier that allows you to replace the on-board gain stage of the CX Card or extend cabling.
+
+(CX Card is propped up on a M.2 to PCIe 8x riser, this does not have any significance)
+
+# Media Examples
+
+RAW & Processed data can be directly obtained for viewing here on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6).
+
+**Note** while this media is publicly available, we respectfully ask for it to be correctly attributed to the contributors of the community as this segment of the project is 100% community driven.
+
+There are a few people who have published their media online and their channels are listed below the reason why Odyssey is liked is due to zero processing or transcoding of media files witch makes it ideal compared to YouTube witch requires heavy upscaling or black image data will be utterly crushed by compression artefacts.
+
+Odysee [VHS-Decode](https://odysee.com/@vhs-decode:7) - TheRealHarrypm#1667
+
+Odysee [The Rewinding](https://odysee.com/@therewinding:4) - MrCarter#8417
+
+Odysee [Zcooger](https://odysee.com/@Zcooger:1) - Zcooger#3991
+
+Zcooger's older Tests:
+
+[DMR-ES15 / VHS-Decode 2021](https://odysee.com/@Zcooger:1/dmr-es15-vhs-decode-comparison-24-05-2021:c])
+
+[Software Dropout Compensation 2020](https://odysee.com/@Zcooger:1/Domesday86-VHS-Decode--First-Tape-Dropout-Compensation-Demo-24.11.2020:e)
+
+# Further Reading
+
+[Order of Documentation](https://github.com/oyvindln/vhs-decode/wiki/#order-of-documentation)
