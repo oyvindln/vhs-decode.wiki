@@ -2,7 +2,7 @@
 
 ## [Acronyms Guide](https://github.com/oyvindln/vhs-decode/wiki/)
 
-If any words or terms is confusing and or completely unknown to you read the adove document first it covers all the little things and more.
+If any words or terms is confusing and or completely unknown to you read the above document first it covers all the little things and more.
 
 ## Q: Does xyz deck matter?
 
@@ -32,9 +32,9 @@ To see examples of current setups have a look at the [The Tap List](https://gith
 
 ## Q: Is this the best way to preserve analogue media?
 
-A: Yes, as the method of capture preserves the orignal tape signal just after initial tracking and amplification there is no alteration of content in any way.
+A: Yes, as the method of capture preserves the original tape signal just after initial tracking and amplification there is no alteration of content in any way.
 
-Thanks to [FM RF](Signal-Sampling.md) capture you are no longer limited to the processing abilities of a VCR, off-shelf capture and ageing correction hardware available today leveraging the full potential of today's tools and tomorrows software advances. 
+Thanks to [FM RF](Signal-Sampling.md) capture you are no longer limited to the processing abilities of a VCR, off-shelf capture and ageing correction hardware available today leveraging the full potential of today's tools and tomorrows software advances.
 
 It's a direct capture of the source signal, as pure as perseveration will ever get on any analogue tape format or VCR past making new heads, better mechanical units and then capturing the RF off that this is the end of methods in real-world terms.
 
@@ -48,11 +48,11 @@ The RF capture process provides an exact copy of the **original modulated signal
 
 Setup normally takes under an hour for hardware and software.
 
-* Capturing an FM RF signal is just one click or command. 
+* Capturing an FM RF signal is just one click or command.
 
-* Decoding is just one command. 
+* Decoding is just one command.
 
-* TBC to normal video is just one command. 
+* TBC to normal video is just one command.
 
 ld-analyse is GUI based and all ld-tools are practically 1 command for processing the TBC files.
 
@@ -80,17 +80,19 @@ The Framerate in SD video is 25i (50i) PAL & 29.97i (59.97i) NTSC
 
 Automatic signal correction and drop-out detection is built into the decoding process alongside the hands-off TBC that applies to the entire signal a full-frame TBC in simple conventional terms with decoded information to a pair of TBC files for Luma/Chroma.
 
-The time base corrected format (.TBC) supports stacking, dropout correction, and fixed framerate output after initial decoding and correction processing. 
+The time base corrected format (.TBC) supports stacking, dropout correction, and fixed framerate output after initial decoding and correction processing.
 
 For those who know what a TBC or spent too much on one, It beats the FA-310P and TBC-1000/3000, DMR-ES10/15 handling LP and unstable media incredibly well.
 
-## Q: How do I get started is there a quick setup guide? 
+## Q: How do I get started is there a quick setup guide?
 
 A: Yes we have a [Quick Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/Quick-Setup-Guide).
 
 ## Q: Why does the colour sometimes look weird in ld-analyse?
 
 As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking but make a short video export with `./gen_chroma_vid.sh` script to see the actual quality.
+
+You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`
 
 ## Q: Do I need a normal capture card or a conventional setup at all?
 
@@ -148,7 +150,7 @@ Solution: Visually adjust tracking and re-capture.
 
 02. **Weak RF Signal Output**
 
-Solution: Try increasing the gain or add a 10-100uf 16v electrolytic or polymer capacitor to the RF test point before cabling, negative leg on test point positive on cable to your tap point, and or a amplifyer.
+Solution: Try increasing the gain or add a 10-100uf 16v electrolytic or polymer capacitor to the RF test point before cabling, negative leg on test point positive on cable to your tap point, and or a amplifier.
 
 03. **Hard Dropouts** (large white lines across the whole frame)
 
@@ -184,15 +186,15 @@ The software is nowhere near-complete nor extremely optimised for multi-threadin
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
 
-A: As JVC decks generally don't apply much amplification on their head amplifier stage, this results in a lower level of signal output compared to Panasonic/Samsung decks on their respective standard test points. 
+A: As JVC decks generally don't apply much amplification on their head amplifier stage, this results in a lower level of signal output compared to Panasonic/Samsung decks on their respective standard test points.
 
 They may be fancy for standard playback but in reality, not the best option between inflated prices and the requirement to add amplifiers on each test point to achieve an optimal signal for capture.
 
 ## Q: Ware is vhs-decode.exe / ld-decode.exe / cvbs-decode.exe ??
 
-A: Currently there are no pre-compiled builds for Windows or MacOS currently, But yes it is supported and can be compiled for them. 
+A: Currently there are no pre-compiled builds for Windows or MacOS currently, But yes it is supported and can be compiled for them.
 
-There will be windows builds eventually but for now WSL2 and Virtual Machines is good enough with USB bootable Linux installs also being viable for CXADC use on standard windows desktops for those who dont want to fully install Linux.
+There will be windows builds eventually but for now WSL2 and Virtual Machines is good enough with USB bootable Linux installs also being viable for CXADC use on standard windows desktops for those who don't want to fully install Linux.
 
 ## Q: Can the lossless .TBC files be played back to Composite/S-Video?
 
@@ -206,13 +208,13 @@ You can also create TBC files with the [chroma-encoder](https://github.com/happy
 
 While we do share the same concept and basic scope of abilities it ends past the RF Tap point.
 
-Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proriatry RF Capture & FPGA Processing boards --> Digital files.
+Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proprietary RF Capture & FPGA Processing boards --> Digital files.
 
-VHS-Decode: FM RF Taps --> Off-Shelf Amplifier Boards --> Open-Sorce RF Capture --> Open-Sorce Software Processing --> Digital files
+VHS-Decode: FM RF Taps --> Off-Shelf Amplifier Boards --> Open-Source RF Capture to Digital files --> Open-Source Software Video & Audio Processing --> Digital Master Files
 
-(Note with the Quadriga system you dont get to keep the source RF information)
+(Note with the Quadriga system you don't get to keep the source RF information!)
 
-The suite of decoders we use is meant to run on standard computer hardware and is entirely open-source and can be ported to anything, ware, as Quadriga uses entirely closed-source code on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing its end result to users, is a limited video file a slightly better but still baked-in.
+The suite of decoders we use is meant to run on standard computer hardware and is entirely open-source and can be ported to anything, ware, as Quadriga uses entirely closed-source code on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing its end result to users, is a limited video file a slightly better but still a baked-in fixed file with limited adjustment potential.
 
 ## Q: What's the catch?
 
@@ -232,13 +234,13 @@ The final and ongoing cost will be data storage, which is relative to the amount
 
 If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME capture drive and an 8TB (WD/Seagate Sucked Drives are cheep) working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD.
 
-Now saving the RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard and have a real-world archive life of 100+ years in a 15-20c environment slightly less if 30-40c etc.
+Now saving the RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard in the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-20c environment slightly less if 30-40c etc.
 
-### Compressed Captures & Decoding 
+### Compressed Captures & Decoding
 
 FLAC Compression alongside resampling have been employed for space saving.
 
-54msps 8-bit Compared to Resampled 16msps 8-bit for example has a negligible visable diffrance unpreceiveable in motion.
+54msps 8-bit Compared to Resampled 16msps 8-bit for example has a negligible visible difference unperceivable in motion.
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
 
