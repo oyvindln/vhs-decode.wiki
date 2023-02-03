@@ -1,4 +1,4 @@
-## Get the ld-tools suite for Windows 
+## Get the ld-tools suite for Windows
 
 TBC file inspection & handling can be done inside Windows natively.
 
@@ -13,13 +13,21 @@ While this is mostly copy-paste, this is still a very borky thing.
 
 ## Enable the ability to install and run WSL2
 
-Open Power Shell as Administrator and run 
+Open Power Shell as Administrator and run
 
     dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
     dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
     wsl --set-default-version 2
 
-## Install Unbuntu 22.04.1 LTS (Windows Store)
+## Install FFmpeg inside windows
+
+Install [Chocolatey](https://chocolatey.org/install)
+
+Then just copy paste, FFmpeg will be installed into path as usable system wide without .exe needed.
+
+`choco install ffmpeg`
+
+## Install Ubuntu 22.04.1 LTS (Windows Store)
 
 ![](assets/images/WSL2/Ubuntu-WSL2-Install-22.04.1.png)
 
@@ -35,7 +43,7 @@ Run update
 
     sudo apt update
 
-Then run 
+Then run
 
     sudo apt install software-properties-common
 
@@ -58,18 +66,18 @@ FLAC
 Fix QT5 installation Dependencies
 
     sudo apt-get install libqt5svg5-dev
-& 
+&
 
     sudo apt install -y qtcreator qtbase5-dev qt5-qmake cmake
 &
-    
+
     sudo apt install --reinstall libqt5widgets5 libqt5gui5 libqt5dbus5 libqt5network5 libqt5core5a
 
 Then
 
     sudo strip --remove-section=.note.ABI-tag /usr/lib/x86_64-linux-gnu/libQt5Core.so.5
 
-**Run through the [README install commands]([read](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)) as normal** 
+**Run through the [README install commands]([read](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)) as normal**
 
 ## Notes
 
@@ -115,7 +123,7 @@ Rename ld-decode to hifi-decode
 
     git pull hifi-decode
 
-## Using the Terminal 
+## Using the Terminal
 
 Right-click to paste copied commands on your current windows clipboard
 
@@ -127,7 +135,7 @@ Then exit root with <kbd>Ctrl</kbd>+<kbd>D</kbd>
 
 Enter a directory
 
-    cd /home/vhs-decode 
+    cd /home/vhs-decode
 
 Go back or exit a directory
 
@@ -141,23 +149,35 @@ Then when inside vhs-decode you can use
 
 `./vhs-decode` / `./cvbs-decode` / `./ld-decode`
 
-When inside hifi-decode 
+When inside hifi-decode
 
 `./hifi-decode`
 
 To run the decoders
 
-# How to use storage drives and locations 
+# How to use storage drives and locations
 
 WSL2 can be used as a self-contained system, this, however, is limited to a 250GB virtual disk as such you want to ideally use storage inside of windows in the NTFS file system this has two benefits, it keeps things easy to access and you can embed checksums into the files with [RapidCRC](https://www.ov2.eu/programs/rapidcrc-unicode) with ease to check for any errors in the data later.
 
-Acsesss Windows storage via WSL2 Command Line: 
+Acsesss Windows storage via WSL2 Command Line:
 
 `/mnt/c/Users/USERNAME/Desktop`
 
 Access WSL2 Linux storage via Windows Explorer:
 
  `\\wsl.localhost\Ubuntu-22.04`
+
+Access WSL2 Linux storage via Windows Directly (Stock Install Only):
+
+`C:\Users\YOUR-USER-NAME\AppData\Local\Packages`
+
+You will see somthing like
+
+`CanonicalGroupLimited.Ubuntu22.04LTS_79rhkp1fndgsc`
+
+Then go to your home directory
+
+`\LocalState\rootfs\home`
 
 ## Example of using windows mounted drives
 
@@ -170,6 +190,18 @@ In order to keep data outside of the WSL2 virtual directory you need to always d
 In this example we have an internally mounted 8TB drive with RF captures made with the DomesDayDuplicator with a full capture date stamp.
 
 `./vhs-decode --debug --ct --threads 4 --pal --recheck_phase /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23.lds /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23`
+
+**IF THIS STOPS WORKING**
+
+Open CMD
+
+`wsl.exe --shutdown`
+
+## How do I dump/backup my WSL2 Install?
+
+This video covers all that.
+
+https://www.youtube.com/watch?v=ON_dPAO4KZs&t
 
 ## Copy / Paste - Fixes
 
@@ -197,7 +229,7 @@ If any issues pop up run through this install command list until errors no longe
 
 ---------------------------------
 
-    sudo apt install build-essential git ffmpeg flac libavcodec-dev libavformat-dev libqwt-qt5-dev qt5-qmake qtbase5-dev python3 python3-pip python3- 
+    sudo apt install build-essential git ffmpeg flac libavcodec-dev libavformat-dev libqwt-qt5-dev qt5-qmake qtbase5-dev python3 python3-pip python3-
     distutils libfftw3-dev openssl
 
 ---------------------------------
