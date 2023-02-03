@@ -6,11 +6,11 @@ This list contains a large libary of images and details on RF taps community mem
 
 There are 3 types of RF taps you will observe
 
-* Test Point + Capacitor on a Bar/Floating-Bar/Poll/Hook Type Points 
+* Test Point + Capacitor on a Bar/Floating-Bar/Poll/Hook Type Points.
 
 * 2.54mm Header to Dupont Connector used on most Sony VCRs. [Best Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf)
 
-* Head Amplifyer Tap see Panasonic [NV-HS950B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-01) & [NV-HS1000](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-02) for examples for this.
+* Head Amplifyer Tap see Panasonic [NV-HS1000](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-02) & [NV-HS950B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-01) for examples for this.
 
 # VHS & SVHS Decks
 
@@ -272,7 +272,7 @@ TP851 - PB ENV Directly On Head Amplifier Board
 
 ![AKAI-VS-G245EA-001](assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg)
 
-## Sony-SVO2100
+## Sony SVO-2100
 
 Top Board, Floating Bar Type Test Point 
 
@@ -282,9 +282,23 @@ J1264 GND (Ground)
 
 ![](assets/images/vhs/Sony-SVO2100/Sony-SVO2100-Front.jpg)
 
-![](assets/images/vhs/Sony-SVO2100/Sony-SVO2100-Mainboard-Underside-View.jpg)
+![](assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View.jpg)
 
-![](assets/images/vhs/Sony-SVO2100/Sony-SVO2100-Mainboard-Underside-View-ENV.jpg)
+![](assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View-ENV.jpg)
+
+## Sony SVO-5800
+
+Head Amplifyer board right to left order (based off expandtion probe board)
+
+1. AFM PB RF 
+2. Video CH-1 REC Current
+3. Video CH-2 REC Current
+4. Video PB RF Output
+5. RF Switching Pluse
+6. Ground
+
+![](assets/images/vhs/Sony-SVO-5800/Sony-SVO-5800-Head-Amp-2023.02.01_19.19.16.45.42.jpg)
+
 
 # BetaMax Decks
 
