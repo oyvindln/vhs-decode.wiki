@@ -1,22 +1,22 @@
-# RF Tap Installation Guide 
+# RF Tap Installation Guide
 
-This guide is mostly VHS based but the idea is universal on all videocassete decks.
+This guide is mostly VHS based but the idea is universal on all videocassette decks.
 
 First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples, the method you wish to go is upto you!  
 
 # Soldering-Free Setups
 
-While soldering is encoraged and quite easy in practice it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR especially higher end one.
+While soldering is encouraged and quite easy in practice it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR especially higher end one.
 
-This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as its a mechnical machine just like a car or any outher tool it requires some level of care read more below for basic information on that.
+This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as its a mechanical machine just like a car or any other tool it requires some level of care read more below for basic information on that.
 
 ### DuPont Pin Method
 
 Sony/Sanyo decks with pin-header test points can use [DuPont to Female BNC](https://www.amazon.com/dp/B09VB9TS89/) & [DuPont Male BNC](https://www.amazon.com/dp/B09VBC7611/) adapters.
 
-[Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applys to VHS/Beta/Video8/High8)
+[Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
 
-If you go the Dupont pin method use an In-line Capasitor (Limits Signal Draw) [Aliexpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/BNC-J-K-Coaxial-Attenuator-6-0GHz-1-40db/dp/B07JX8DHYK/)
+If you go the Dupont pin method use an In-line Capacitor (Limits Signal Draw) [Aliexpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/BNC-J-K-Coaxial-Attenuator-6-0GHz-1-40db/dp/B07JX8DHYK/)
 
 ![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg)
 
@@ -53,14 +53,14 @@ How to use a Digital Multi Meter (DMM):
 
 You will need the following items
 
-## Essentials 
+## Essentials
 
-* Philips & Flathead Standard Screwdrivers 
+* Philips & Flathead Standard Screwdrivers
 
 * Side Cutters / Sharp Scissors
 
 * A Soldering Iron the [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) or [RHAEGON](https://www.rhaegontools.com/products/soldering-iron) are great options with accurate temperature control.
-* Heat Shrink / Electrical Tape / Hot-Glue (These are for insulating cables and connections) 
+* Heat Shrink / Electrical Tape / Hot-Glue (These are for insulating cables and connections)
 
 Note the RHAEGON comes in a kit with basic Solder/Flux/Tweezers/Cleaning Spouge
 
@@ -69,9 +69,9 @@ Optional but worth it for anything related to electronics work
 * Automatic Wire Strippers ([Stanley Fatmax](https://www.amazon.co.uk/dp/B00CD24EAK/) or equivalent quality)
 * A Basic True RMS Digital Multi Meter (DMM)
 
-Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/1005003764438360.html) are a Digital Multimeter, Ossiliscope & a Waveform/Tone Generator in one unit.
+Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/1005003764438360.html) are a Digital Multimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
 
-## Building a Soldering Kit 
+## Building a Soldering Kit
 
 * 60/40 Leaded Solder (Lead-free can work too)
 * Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
@@ -93,7 +93,7 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/10050
 * [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
 * [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
 
-Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this can be modifyed for a BNC if desired.
+Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this can be modified for a BNC if desired.
 
 ## Notes
 
@@ -101,17 +101,17 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 **Note** The RHAEGON iron generally comes in a kit with basic flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder, ware as the PINCEL can run off USB-C PD or DC power and tips can be hot swapped on the fly.
 
-**Note** A clean & tinned soldering tip is a happy long lasting tip. 
+**Note** A clean & tinned soldering tip is a happy long lasting tip.
 
 **Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax decks.
 
 ## Cleaning Supplies
 
-This is all you need for cleaning the head drum & VCR tracks boards and plastics even a light servicing can make a world of diffrance in reliablity of a VCR.
+This is all you need for cleaning the head drum & VCR tracks boards and plastics even a light servicing can make a world of difference in reliability of a VCR.
 
-* 99.9% IPA (Isopropanol/Rubbing alcohol) (Dont use on rubbers)
+* 99.9% IPA (Isopropanol/Rubbing alcohol) (Don't use on rubbers)
 
-* Wet Wipes & Paper Towels (Genaral Cleaning)
+* Wet Wipes & Paper Towels (General Cleaning)
 
 * Nail Wipes & Printer Paper (Cleaning of VCR head/tracks)
 
@@ -128,7 +128,7 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * White Lithium Grease (Metal Track Guides Only)
 
-* WD40 Multipurpose Oil (Pinch Roller, Metal Bearings) 
+* WD40 Multipurpose Oil (Pinch Roller, Metal Bearings)
 
 * Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Belts, Cogs)
 
@@ -172,17 +172,17 @@ Heres Rhaegon RJ2090 iron with what comes in the box.
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's.
 
-**Note!:** 
+**Note!:**
 
 Most decks will also have a composite test point which can be useful for adding a composite output on SCART-only decks.
 
-**Note!:** 
+**Note!:**
 
 If your VCR was serviced likely there are some pen marks on the board at test point locations.
 
-## How to read service manuals 
+## How to read service manuals
 
-In modern manuals the servicing book will directly corresonnd to lables physically on the boards in older manuals, they will like like TW1000 (but be TW1 on the board) or for example HiFi on the AG-7150 is TP4707 in the manual but just 707 on the lable its sometimes confusing if your not used to reading them or probing every test point.
+In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 (but be TW1 on the board) or for example HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label its sometimes confusing if your not used to reading them or probing every test point.
 
 ## Test Point Names
 
@@ -193,7 +193,7 @@ RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENV
 **HiFi Audio FM Signal:**
 
 HIFI, A.PB, A FM, Audio FM, A-Out, A ENV, HIFI Envelope
-## Types of Test Points 
+## Types of Test Points
 
 Test points vary in type generally all are through-hole.
 
@@ -217,9 +217,9 @@ Loop Style
 
 ![Loop-Style](assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
 
-# Step 02: Using an capasitor to buffer & limit signal draw
+# Step 02: Using an capacitor to buffer & limit signal draw
 
-**NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify. 
+**NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify.
 
 (If both are even then this is a non-polarised cap and does not matter)
 
@@ -255,17 +255,17 @@ Measure with 5-10cm of slack your cable run from your test point to where you wo
 
 4.  Pull back the strained outer wire and twist it together.
 
-The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off, though 
+The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off, though
 
 **NOTE!** without flux you may have insulation residue, automatic wire strippers are more suited for this task.
 
-![Soldering-Insualtion-Stripping](assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
+![Soldering-Insulation-Stripping](assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
 
 1.  Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
 
 If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board which can be helpful as you can hold the capacitor with tweezers or a finger.
 
-### Properly Stripped Cable 
+### Properly Stripped Cable
 
 ![RG178-Stripped](assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg)
 
@@ -273,11 +273,11 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 
 ![Cable-Fitting](assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
 
-1.  Clean and flow some fresh solder onto your Iron. 
+1.  Clean and flow some fresh solder onto your Iron.
 
 2.  To flow solder into the middle pin, add a small dab of flux into the middle pin hole.
 
-3. Dubble back your cable if using RG178, holding the connector the cable inside the connector, then add some more solder to your Iron and gently press into the open end of the connector this will in 1-2 sec flow solder correctly. 
+3. Double back your cable if using RG178, holding the connector the cable inside the connector, then add some more solder to your Iron and gently press into the open end of the connector this will in 1-2 sec flow solder correctly.
 
 4. Wipe excess flux off and insulate with hot glue and or heat shrink.
 
@@ -285,21 +285,21 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 
 ![Cable-Soldering-BNC](assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
 
-### Insulate your connector 
+### Insulate your connector
 
 You can do this with heat-shrink but I just use hot-glue once I know I have a good weld on the signal and ground solder joints as its easy to mould but Sugru/Silicone is also handy for this task.
 
-# Step 05 - Installing Your RF Tap 
+# Step 05 - Installing Your RF Tap
 
 Using an easy example here, as the rackmount decks have removable Audio/Video cards.
 
-line Up your capasitor to the test point bend the negative leg into a U then cut the exsess off.
+line Up your capacitor to the test point bend the negative leg into a U then cut the excess off.
 
 Tin your iron clean it, then tin again and flow some solder onto the iron while in contact with the leg and wire.
 
-Once the capasitor is added then solder your cable to the positive end.
+Once the capacitor is added then solder your cable to the positive end.
 
-Run the outer shield to ground or run a little extra cable for grouding.
+Run the outer shield to ground or run a little extra cable for grounding.
 
 ![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
 
@@ -314,12 +314,10 @@ Use 50Ohm cables or a [direct doupler](https://www.aliexpress.com/item/325309747
 
 For CX Cards use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable.
 
+![CX-White](assets/images/hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG)
 
-![CX-White](assets/images/hardware/CX-White-S-Video-Sony-ILCE-7RM3-2023.02.02-10.48.14.JPG)
+![DdD-Direct](assets/images/hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG)
 
-
-![DdD-Direct](assets/images/hardware/DdD-Rev3-Sony-ILCE-7RM3-2023.02.02-10.26.13.JPG)
-
-# Capture! 
+# Capture!
 
 ## [The RF Capture Guide](RF-Capture-Guide.md)
