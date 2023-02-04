@@ -314,9 +314,9 @@ Use 50Ohm cables or a [direct doupler](https://www.aliexpress.com/item/325309747
 
 For CX Cards use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable.
 
-![CX-White](assets/images/hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG)
+![CX-White](assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG)
 
-![DdD-Direct](assets/images/hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG)
+![DdD-Direct](assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG)
 
 # Capture!
 
