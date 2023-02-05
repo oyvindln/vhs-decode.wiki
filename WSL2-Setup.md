@@ -19,20 +19,34 @@ Open Power Shell as Administrator and run
     dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
     wsl --set-default-version 2
 
-## Install FFmpeg inside windows
+## Install FFmpeg/SoX/FLAC inside windows
 
-Install [Chocolatey](https://chocolatey.org/install)
+These commands will instlal these in `PATH` so the tools are available system wide.
 
-Then just copy paste, FFmpeg will be installed into path as usable system wide without .exe needed.
+Install Choco (chocolatey package manager)
 
-`choco install ffmpeg`
+    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+
+Then you can install these system wide without any hassle.
+
+Install FFmpeg
+
+    choco install ffmpeg
+
+Install FLAC
+
+    choco install flac
+
+Install SoX
+
+    choco install sox.portable
 
 ## Install Ubuntu 22.04.1 LTS (Windows Store)
 
 ![](assets/images/WSL2/Ubuntu-WSL2-Install-22.04.1.png)
 
-
 Restart your computer.
+
 # Open Ubuntu
 
 Total install setup size will be around 3~5GB.
@@ -63,6 +77,8 @@ FLAC
 
 # Install VHS-Decode
 
+**Run through the current [README Install Commands](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian) as normal**
+
 Fix QT5 installation Dependencies
 
     sudo apt-get install libqt5svg5-dev
@@ -76,8 +92,6 @@ Fix QT5 installation Dependencies
 Then
 
     sudo strip --remove-section=.note.ABI-tag /usr/lib/x86_64-linux-gnu/libQt5Core.so.5
-
-**Run through the [README install commands]([read](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)) as normal**
 
 ## Notes
 
