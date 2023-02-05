@@ -48,9 +48,25 @@ Example Usage Command:
 
 To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
-Extract VBI Data:
+Extract VBI Data to .JSON:
 
     ld-process-vbi composite-test.tbc
+
+## Output
+
+cvbs-decode outputs 3 files
+
+`filename.tbc`        - Luminance & Chrominance Image Data
+
+`filename.tbc.json`   - Frame Descriptor Table (Resolution/Dropouts/SNR/Frames/VBI Data)
+
+`filename.log`        - Timecode Indexed Action/Output Log
+
+### Inspect TBC and adjust inside ld-analyse
+
+    ld-analyse composite-test.tbc
+
+![cvbs-decode-ld-tools](assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
 
 ## [Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
 
@@ -123,7 +139,6 @@ The decoder has lots of options that can be tweaked but the list of pre-made com
 Use `ld-chroma-decoder -h` to list all the options available to the decoder.
 
 Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
-
 
 To render the top [VBI area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment) (Y4M Only*) you can use these 2 commands.
 
