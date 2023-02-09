@@ -4,39 +4,49 @@ Due to ever growing format support and the agnostic, openly standardised methods
 
 As such this naming guide has been expanded into a basic data management guide.
 
+You can submit sample data in single folders/files or even in mass to the [public shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6)
+
 # The Key Simple Stuff
 
-FLAC compressed final captures are preferred for archival, and long term storage with context of rf data in the name with .vhs .betamax etc giving context to it being flac compressed.
+FLAC compressed final captures are preferred for archival, and long term storage with context provided in both the name and the extension, the decoders are RAW/FLAC file agnostic same with bit-depth so as long as the correct sample rate is known alongside the TV system you are good to go.
 
-Add VCR/Player/Camara used and or original source of media generation if known.
+Add VCR/Player/Camera used and or original source of media generation if known this keeps track of what came from ware.
 
-External .txt or .md or .pdf for supporting documentation files are recommended.
+External .txt or .md or .pdf for supporting documentation files are recommended also screen snips of Black SNR/Dropouts from `ld-analyse` if not the entire `.JSON` alongside.
 
-Image data of the physical cassette for easy high resolution scans of labels use a flatbed scanner at 1200dpi although 600dpi or a phone photo will work if thats all you have.
+Image data of the physical cassette for easy high resolution scans of labels use a flatbed scanner at 1200dpi although 600dpi or a phone photo will work if that's all you have.
+
+Tools recommended for windows users is [Everything](https://www.voidtools.com/downloads/) & [WinDirStat](https://windirstat.net/) these make life easier when doing mass file management.
 
 ## Checksums
 
 The point of checksums today is to verify a clean file upload or download and backups are still clean, this is both a data corruption/manipulation detection system but an foundation for offline or archival storage systems, if you cant verify something is wrong early it could be too late to recover.
 
-[RapidCRC](https://ov2.eu/programs/rapidcrc-unicode) - Windows GUI Tool
+Key value in doing this is confirming data moved from HDD/SSD system to system and or burned to M-Disks for example is an exact copy without system or user errors in the process.
+
+[RapidCRC](https://ov2.eu/programs/rapidcrc-unicode) / [TeraCopy](https://www.codesector.com/teracopy) - Windows GUI Tools
 
 [GTKHash](https://github.com/tristanheaven/gtkhash) - Linux GUI Tool
 
-An combination of CRC/MD5 & Sha3-512 is recommended for data integrity validation.
+How this works is it computes a unique hash value for every single byte of data this looks like the following:
+
+CRC: `2E462BD1`
+
+SHA3-512:`9C6269C2D26B37B6086CDFC443FA31B20FF9BF5D68A12299FB3E9A275FA36DC8D6CFD32ABCBBFD43C64DEA5947F8BD7E70C84420CDCA85AEEA56654B0202097C`
 
 MD5 is small enough to embed into file names for quick check.
 
 Sha3-512 can be easily stored as a file and within an documentation file for absolute check.
 
-Although FLAC/RAW files have an degree of redundancy and TBC's are header-less so a few bit flips wont destroy captures so easily this process is more about .json & supporting files but the key value is confirming data moved from HDD/SSD or burned to M-Disks for example is an exact copy without system or user errors.
+An combination of CRC/MD5 & Sha3-512 is recommended for data integrity validation although it should be noted CRC32 can be embedded into files stored on NTFS systems like what windows uses.
 
-## Formating Captures:
+Although FLAC/RAW files have an degree of redundancy and the time base corrected files are header-less so a few bit flips wont destroy captures easily this process is more about ensuring the `.json` & supporting files remain in tact.
 
-Both - and _ are legal separators i.e will not have system conflicts spaces can however cause command issues so are recommended to not be used in file names if possible.
+## Formatting Captures:
 
-For Stock CX cards the CXADC Designators can be used i.e cxadc3 etc (list below)
+Both `-` and `_` are legal separator, spaces in file names is a hassle with Linux and UNIX systems so its best to avoid them all together on RF data as it avoids conflicts and allows copy pasting.
 
-For sample sharing just add an username tag to the beginning of the name.
+For sample sharing just add an username tag (typically discord etc) to the beginning of the name this way its easy to reference who added the sample.
 
 **MediaName - MediaType - TV System - VCR_Name - Capture_Device - Gain - BitDepth - SampleRate**
 
@@ -60,13 +70,15 @@ Tape type should always be in file name if the .vhs or .svhs or new format exten
 
 ## CXADC Designators:
 
+Stock CX Card captures can use the CXADC Designators.
+
 `--cxadc`    28.6 MHz/8-bit  (8fsc)
 
-`--cxadc3`   35.8 MHz/8-bit  (10fsc)
+`--cxadc3`   35.8 MHz/8-bit  (10fsc) (No longer recommended for capture)
 
-`--10cxadc`  14.3 MHz/16-bit (4fsc) (Tehnically 4fsc NTSC)
+`--10cxadc`  14.3 MHz/16-bit (4fsc) (Technically 4fsc NTSC*)
 
-`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Tehnically 4fsc PAL)
+`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Technically 4fsc PAL*)
 
 `-f 20`  20Mhz8-bit  - Standard Current Driver Capture
 
@@ -90,9 +102,9 @@ Video8 -  .video8
 
 High8  -  .hi8
 
-BetaMax - .betamax
+βetaMax - .betamax
 
-BetaCam - .betacam
+βetaCam - .betacam
 
 Video2000 - .v2000
 
@@ -102,9 +114,9 @@ Video2000 - .v2000
 
 Frames: 63500
 
-25÷63500 = 2,540 Seconds (TV System 25 PAL 30 NTSC)
+25 ÷ 63500 = 2,540 Seconds (TV System 25 PAL 29.97 NTSC)
 
-2,540 ÷60 = 42.33 (Minutes.Seconds)
+2,540 ÷ 60 = 42.33 (Minutes.Seconds)
 
 ### Sample Calculation:
 
@@ -130,9 +142,46 @@ For Percentage: Uncompressed Divided By Compressed Times 100
 
 Percentage: 303.6436235148109
 
-## Formatting An Index File
+# Formatting An Index File
 
-While there is a lot of data that can be genarated.
+Now you know how to get the basic information of your captures, you need some level of formatting this is a basic example used for home media archives going onto discs for archive.
+
+# Index file example:
+
+## Media Information:
+
+(Append photos in DNG/JPEG if any)
+
+Cassette: (S)VHS or (S)VHS-C (etc)
+
+Condition: Clean, No mould, Shedding, Sticky (etc)
+
+Tape Name: Title On Cassette (if any)
+
+Tape Date or Year: 00.00.0000 DD.MM.YYYY
+
+Tape Format: VHS / SVHS / Umatic / Video8 / High8 / βetaCam / βetaMax (etc)
+
+Tape Speed: SP / LP / β I / β II (etc)
+
+Tape System: NTSC / NTSC-J / SECAM / MUSECAM / PAL / PAL-M /
+
+Tape Runtime: 00:00:00:00 (HH:MM:SS:FF Hours Minutes Seconds Frames)
+
+Audio Modes: Linear / HiFi
+
+Timecode: (VITC/LTC Yes/No/Both)
+
+Head switch: Normal / Moved
+
+(this is if you want the bottom lines recovered by moving the head switching position or ''the distorted line'' at the bottom of analogue tapes)
+
+## RF Capture Information:
+
+RF Video Start Point: (If multiple formats cut points should be noted due to decoders fixed format mode though this is only really an issue with VHS/S-VHS)
+
+`-s 286`
+`-s 5763`
 
 RF Capture:
 Tape-002-TP-DdD-Gain2.02_PAL_Cap1_2022-04-28_01-04-10.lds
@@ -140,44 +189,19 @@ Tape-002-TP-DdD-Gain2.02_PAL_Cap1_2022-04-28_01-04-10.lds
 Duration: (Total RF Capture Duration)
 00:30:17 HH:MM:SS
 
-Orignal: (Inital Capture Size)
+Original: (Initial Capture Size)
 88,514,560 KB
 
 Compressed: (After Compression Size)
 29,701,474 KB
 
 Compression Ratio:
+xxxxx
 
-## Media Information:
+Resampled: (Size after 16~24msps 8-bit resampling)
+9.902.103 KB
 
-Cassete: ((S)VHS or (S)VHS-C etc)
-
-Condition: Clean, No mould (etc etc)
-
-Tape Name: Title On Cassete
-
-Tape Date or Year: 00.00.0000 DD.MM.YYYY
-
-Tape Format: VHS / SVHS / Umatic / Video8 / High8 / BetaCam / BetaMax (etc)
-
-Tape System: PAL / NTSC / SECAM / NTSC-J
-
-Tape Runtime: 00:00:00:00 (HH:MM:SS:FF Hours Minites Seconds Frames)
-
-Video Modes: (LP & SP etc)
-
-Audio Modes: Linear / HiFi
-
-Timecode: (VITC/LTC Yes/No/Both)
-
-Capture Information:
-
-RF Video Start Point: (If multiple formats cut points should be noted due to decoders fixed format mode though this is only really an issue with VHS/S-VHS)
-
--s 286
--s 5763
-
-Notes:
+## Notes Section:
 
 From simple to the smallest detail
 
@@ -186,6 +210,6 @@ Duplicate Made.
 
 Chapter Notes:
 
-HH:MM:SS:FF (Hours Minites Seconds Frames)
+HH:MM:SS:FF (Hours Minutes Seconds Frames)
 
 02:34:12:03 Event Notation
