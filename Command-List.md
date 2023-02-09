@@ -8,7 +8,7 @@
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows lower sample rates i.e 14-20mhz to de-code natively and should allow faster decoding.
 
-`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 4fps observed on x86 and upto 7-8fps on Apple M1 Max Silicon.
+`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 7-8fps on Apple M1 Max Silicon.
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
@@ -44,23 +44,23 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## Decode TBC - Time Base Correction Control
 
-`--sl`	Sharpness Level	0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
+`--sl` Sharpness Level 0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
 
-`-L`,`--level_adjust`	Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
+`-L`,`--level_adjust` Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
 `--recheck_phase` Re-check chroma phase on every field, useful for multiple recordings on one single VHS tape for example. (No effect on U-matic)
 
 ![--recheck_phase](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Gifs/Phase-Recheck.gif)
 
-`--drh`, `--disable_right_hsync`	Horizontal Sync Check,	Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
+`--drh`, `--disable_right_hsync` Horizontal Sync Check, Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
-`--noAGC`	(deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
+`--noAGC` (deprecated, already disabled by default) Disables Automatic Gain Control image brightness/gamma levels use if fluctuating
 
 `--AGC` Enables Automatic Gain Control
 
 `--ct`	        Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
 
-`--y_comb`  Enables Y Channel comb filter (Luminance), optionally specifying IRE limit like `--y_comb 75` this option is used to eliminate crosshatch/diamond patterns sometimes found in decoded images.
+`--y_comb`  Enables Y Channel comb filter (Luminance), optionally specifying IRE limit like `--y_comb 5` this option is used to eliminate crosshatch/diamond patterns sometimes found in decoded images.
 
 `--nocomb` Disables Croma Combing, Disable's internal chroma comb filter.
 
@@ -124,7 +124,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## Gen Chroma Script / Chroma Decoder Combined Command-List
 
-**Simple Use Example:** `./gen_chroma_vid.sh input.tbc output`
+**Simple Use Example:** `./gen_chroma_vid.sh input-tbc-name`
 
 Outputs an FFV1 4:2:2 .mkv video file to the same directory as the TBC file.
 
@@ -180,17 +180,9 @@ RGB - `RGB48` (RGB 16-16-16)
 
 `--pad` or `--output-padding` <number> Pad the output frame to any multiple of 2 (needs testing)
 
-## Full Frame Output
-
-`-f` or `--full`                                  
-
-Sets output to full-frame of composite video signal 1135x625 PAL & 910x525 NTSC **Experimental**
-
-![Ebay-NV-S7-VHS-SP-PAL-Full-Frame-Video-Levels](https://user-images.githubusercontent.com/56382624/211372520-071d2b38-0fd5-421a-a8dd-caa33ab72d52.png)
-
 ## Vertical Framing Adjustment
 
-The Following commands adjust the image output in the vertical plane, horizontal adjustment is yet to be implemented. 
+The Following commands adjust the image output in the vertical plane, horizontal adjustment is yet to be implemented.
 
 `--ffll`,
 `--first_active_field_line <number>` The first visible line of a field.
@@ -228,21 +220,35 @@ Range's
 
 1-620 for PAL (default: 620)
 
-Example use case of these commands:
+## Example usage of these commands:
 
-PAL: 
+# Full-Frame Output "Open Matte"
 
-    --ffll 2 --lfll 308 --ffrl 2 --lfrl 620
+`-f` or `--full`
 
-NTSC: 
+Sets output to full-frame of composite video signal `1135x625 PAL` & `910x525 NTSC` **Experimental**
 
-    --ffll 1 --lfll 259 --ffrl 2 --lfrl 525
+[![Panasonic-NV7-Humid-Tropics-Biome-VITC-Full-Frame](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i.jpg)](https://odysee.com/@vhs-decode:7/vhs-decode-full-frame-pal-2022:9)
+## Standard + VBI (Full Vertical Blanking Top Area)
 
 These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x528 NTSC`
 
-This produces an image like this on SVHS allowing you to read the [VITC Timecode](VITC-SMPTE-Timecode):
 
-![VITC Frame Export Example](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/SVHS-VITC-Example-Harry.png)
+PAL:
+
+    --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <tbc-name>
+
+NTSC:
+
+    --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 <tbc-name>
+
+This produces an image like this on SVHS allowing you to see or manually read data in the VBI area such as the [VITC Timecode](VITC-SMPTE-Timecode) shown:
+
+![VITC Frame Export Example](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
+
+## 16:9 Widescreen Letterbox Crop
+
+These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a `928x432 PAL` & `760x432 NTSC`Image ideal for scaling/de-interlacing to 720p 50/60p for Blu-Ray mastering.
 
 PAL:
 
@@ -252,9 +258,7 @@ NTSC:
 
     --ffll 2 --lfll 308 --ffrl 118 --lfrl 453 <tbc-name>
 
-These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a `928x432 PAL` & `760x432 NTSC`Image ideal for scaling/de-interlacing to 720p 50/60p for Blu-Ray mastering.
-
-![Walking-Around-Garden-QTGMC](https://user-images.githubusercontent.com/56382624/189020816-6def66b1-3f27-469c-ba39-b5adb1436986.jpg)
+![Walking-Around-Garden-QTGMC](assets/images/Post-Processing/Munday-Walking-Around-Garden-Letter-Box-Crop.png)
 
 # Exporting VITC to file
 
@@ -268,7 +272,7 @@ Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output
 
 You will see the `HH:MM:SS:FF` counter at the bottom of `ld-analyse` when viewing the TBC files.
 
-![image](https://user-images.githubusercontent.com/56382624/212208412-2e84a14a-7fda-4590-943f-a703bc5f509b.png)
+![ld-anlyse-VITC-readout](assets/ld-analyse-rev7/ld-analyse_VITC_readout.png)
 
 ## Extract VITC from a video file with a VBI area.
 
@@ -408,7 +412,7 @@ Example:
 
 `outfile`               base name for destination files
 
-## Positional arguments:
+## Time Positional Arguments:
 
 `--start file-location`, `-s file-location` rough jump to frame n of capture (default is 0)
 
@@ -430,15 +434,11 @@ Example:
 
 `--MTF_offset mtf_offset` Mtf compensation offset
 
-`--noAGC`               Disable AGC
-
-`--noDOD`               Disable dropout detector
+## Audio Decoding
 
 `--noEFM`               Disable EFM front end
 
 `--preEFM`              Write filtered but otherwise pre-processed EFM data
-
-## Audio Decoding
 
 `--disable_analog_audio`, `--disable_analogue_audio`, `--daa`  Disable analog(ue) audio decoding
 
@@ -447,6 +447,10 @@ Example:
 `--audio_filterwidth`   FREQ Analog audio filter width
 
 ## Decoder Control
+
+`--noAGC`               Disable AGC
+
+`--noDOD`               Disable dropout detector
 
 `--ignoreleadout`       Continue decoding after lead-out seen
 
@@ -458,7 +462,7 @@ Example:
 
 `--lowband`             Use more restricted RF settings for noisier disks
 
-`--NTSC_color_notch_filter`, `-N`    Mitigate interference from analog audio in reds in NTSC captures
+`--NTSC_color_notch_filter`, `-N`    Mitigate interference from analogue audio in reds in NTSC captures
 
 `--V4300D_notch_filter`, `-V`       LD-V4300D PAL/digital audio captures: remove spurious ~8.5mhz signal
 
@@ -473,3 +477,13 @@ Example:
 `--video_lpf FREQ`      Video low-pass filter frequency
 
 `--video_lpf_order`     VLPF_ORDER Video low-pass filter order
+
+# Useful Data Handling Commands
+
+Say for some reason you have a source file in a certain format that you are either piping or otherwise can't change the extension of to get *-decode to recognize the datatype.
+
+You can use mkfifo to create a named pipe to overcome this.  
+
+Example: mkfifo link.u8
+
+`flac -d u8capture.flac --force-raw-format --endian=little --sign=unsigned -o link.u8 -f |vhs-decode link.u8 out/u8capture`
