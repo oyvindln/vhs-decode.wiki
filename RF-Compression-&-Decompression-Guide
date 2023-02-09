@@ -1,0 +1,61 @@
+## RF Compression & Resampling Commands - Windows / Linux Users
+
+FM RF data is just like audio data same handling just more information in a different pattern then normal sound data as such we can use lossless codecs like FLAC to compress this down A LOT.
+
+## RF Compression & Resampling Commands - Windows Users
+
+Open PowerShell as an administrator
+
+Install Choco (chocolatey package manager)
+
+    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+
+Then you can install these tools system wide (PATH) without any hassle.
+
+Install FFmpeg
+
+    choco install ffmpeg
+
+Install FLAC
+
+    choco install flac
+
+Install SoX
+
+    choco install sox.portable
+
+Manual .exe downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
+
+## Make a spectrum graph with SoX
+
+   sox input.u8 -n spectrogram
+
+### FLAC Compression with FFmepg
+
+ld-lds-converter.exe -u -i INPUT.lds | ffmpeg.exe -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac
+
+### FLAC 16msps 8-bit
+
+ld-lds-converter.exe -i INPUT | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-7650000 | flac -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUPUT.flac
+
+### FLAC 20msps 8-bit
+
+ld-lds-converter.exe -i INPUT | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 20000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-10000000 | flac -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUPUT.flac
+
+### FLAC 40msps 10-bit packed to 16msps 8-bit FLAC (DdD)
+
+This can result in a 10:1 compression ratio for VHS/Betamax.
+
+Convert 10-bit Packed Data to 16-bit
+
+`ld-lds-converter.exe -i INPUT.lds`
+
+Then convert the 16-bit unpacked data
+
+`sox -i INPUT.s16 -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-7650000 -o OUTPUT_16msps_8-bit.s16`
+
+Then FLAC compress the 16msps 8-bit re-sampled file
+
+`flac -i OUTPUT_16msps_8-bit.s16 -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_16msps_8-bit_FLAC.flac`
+
+Rename the .flac to your media format name using [standard designators](Capture-Naming-Guide.md)
