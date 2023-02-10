@@ -30,32 +30,29 @@ Manual .exe downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.
 
    sox input.u8 -n spectrogram
 
-### FLAC Compression with FFmepg
 
-ld-lds-converter.exe -u -i INPUT.lds | ffmpeg.exe -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac
+# FLAC Compression with FFmepg
 
-### FLAC 16msps 8-bit
+## DomesDayDuplicator
 
-ld-lds-converter.exe -i INPUT | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-7650000 | flac -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUPUT.flac
+ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac
 
-### FLAC 20msps 8-bit
+## Down-sampling + FLAC Compression
 
-ld-lds-converter.exe -i INPUT | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 20000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-10000000 | flac -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUPUT.flac
+Down-sampling is ideal for maximum space saving of stable media, however this is **not lossless this is lossy** so is not recommended unless you absolutely have to save space as this can yield up~to a 10:1 ratio.
 
-### FLAC 40msps 10-bit packed to 16msps 8-bit FLAC (DdD)
+### NTSC - VHS/Betamax (16msps 8-bit)
 
-This can result in a 10:1 compression ratio for VHS/Betamax.
+    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-7650000 | flac -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_NTSC_16msps_8-bit.flac
 
-Convert 10-bit Packed Data to 16-bit
+### PAL - VHS/BetaMax (18msps 8-bit)
 
-`ld-lds-converter.exe -i INPUT.lds`
+    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8670000 | flac -8 --sample-rate=17000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_PAL_18msps_8-bit.flac
 
-Then convert the 16-bit unpacked data
+### NTSC/PAL - Umatic/SVHS/SuperBeta/ED-Beta (24msps 8-bit)
 
-`sox -i INPUT.s16 -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-7650000 -o OUTPUT_16msps_8-bit.s16`
+    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-9400000 | flac -8 --sample-rate=20000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_24msps_8-bit.flac
 
-Then FLAC compress the 16msps 8-bit re-sampled file
-
-`flac -i OUTPUT_16msps_8-bit.s16 -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_16msps_8-bit_FLAC.flac`
+# Rename & Format Your Files
 
 Rename the .flac to your media format name using [standard designators](Capture-Naming-Guide.md)
