@@ -16,7 +16,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 
 720x480i NTSC
 
-240p / 280p PAL/NTSC
+240p / 288p PAL/NTSC
 
 960h CCTV (An non-standard use of the VBI area providing more image)
 
