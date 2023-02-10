@@ -6,9 +6,9 @@ First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if y
 
 # Soldering-Free Setups
 
-While soldering is encouraged and quite easy in practice it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR especially higher end one.
+While soldering is encouraged and quite easy in practice it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one.
 
-This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as its a mechanical machine just like a car or any other tool it requires some level of care read more below for basic information on that.
+This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care read more below for basic information on that.
 
 ### DuPont Pin Method
 
@@ -64,7 +64,7 @@ You will need the following items
 
 Note the RHAEGON comes in a kit with basic Solder/Flux/Tweezers/Cleaning Spouge
 
-Optional but worth it for anything related to electronics work
+Optional but worth it for anything related to electronic's work
 
 * Automatic Wire Strippers ([Stanley Fatmax](https://www.amazon.co.uk/dp/B00CD24EAK/) or equivalent quality)
 * A Basic True RMS Digital Multi Meter (DMM)
@@ -119,34 +119,33 @@ This is all you need for cleaning the head drum & VCR tracks boards and plastics
 
 For initial board cleaning and removal of dust and other surface contaminants also recommended is:
 
-* WD40 Electronics Cleaner
+* WD40 Electronics Cleaner (Arsol Liquid Version of WD40 basically) 
 
 * Assortment of Brushes
-
 
 ## Maintenance Supplies
 
 * White Lithium Grease (Metal Track Guides Only)
 
-* WD40 Multipurpose Oil (Pinch Roller, Metal Bearings)
+* WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
 
-* Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Belts, Cogs)
+* Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Cogs)
 
 **Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
 # Step 00: Check the Model & Open the lid/top panel.
 
-If you don't know what your doing then first you need to, inspect your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck, if its in good working order and already been serviced just clean the heads, and remove the little head cleaner as they are just dirt spreaders.
+If you don't know what you're doing then first you need to, inspect your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck, if its in good working order and already been serviced just clean the heads, and remove the little head cleaner as they are just dirt spreaders and your ready to go.
 
-Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything a once over with some IPA and cotton buds/pads.
+Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything a once over with some alcohol and dry wipes. 
 
 Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR.
 
 ---
 
-**Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector this is the most easy mod and looks very clean if you mark it properly.
+**Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector this is the easiest mod and looks very clean if you mark it properly.
 
-**Metal Units** may require a 1/2-inch drill bit ideal for bigger Bulkhead pre-made cables this is useful on decks like the MD/AG/BR lines of SVHS decks witch normally have blank or user-replaceable add-in module panels for external deck control boards.
+**Metal Units** may require a 1/2-inch drill bit ideal for bigger Bulkhead pre-made cables this is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
 
 ---
 
@@ -160,11 +159,11 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 ![Parts](assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
 
-Heres PINECIL with a built up kit.
+Heres the PINECIL with a built-up kit.
 
 ![Tools-1](assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
 
-Heres Rhaegon RJ2090 iron with what comes in the box.
+Heres the Rhaegon RJ2090 iron with what comes in the box.
 
 ![Tools-2](assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg)
 
@@ -182,7 +181,7 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 ## How to read service manuals
 
-In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 (but be TW1 on the board) or for example HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label its sometimes confusing if your not used to reading them or probing every test point.
+In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 (but be TW1 on the board) or for example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point.
 
 ## Test Point Names
 
@@ -199,7 +198,7 @@ Test points vary in type generally all are through-hole.
 
 Consumer Decks will have bar style and floating bar style test points with floating being easy to probe but bar style generally needs fine tip probes.
 
-Prosumer & Professional decks typically have hook-to and poll-style easy test points to solder to and easily user accessible.
+Prosumer & Professional decks typically have hook-to and poll-style easy test points to solder to and are easily user accessible.
 
 Flat Bar Style
 
@@ -217,7 +216,7 @@ Loop Style
 
 ![Loop-Style](assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
 
-# Step 02: Using an capacitor to buffer & limit signal draw
+# Step 02: Using a capacitor to buffer & limit signal draw
 
 **NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify.
 
@@ -287,7 +286,7 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 
 ### Insulate your connector
 
-You can do this with heat-shrink but I just use hot-glue once I know I have a good weld on the signal and ground solder joints as its easy to mould but Sugru/Silicone is also handy for this task.
+You can do this with heat-shrink but I just use hot-glue once I know I have a good weld on the signal and ground solder joints as it's easy to mould but Sugru/Silicone is also handy for this task.
 
 # Step 05 - Installing Your RF Tap
 
@@ -299,7 +298,7 @@ Tin your iron clean it, then tin again and flow some solder onto the iron while 
 
 Once the capacitor is added then solder your cable to the positive end.
 
-Run the outer shield to ground or run a little extra cable for grounding.
+Run the outer shield to the ground or run a little extra cable for grounding.
 
 ![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
 
