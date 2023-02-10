@@ -238,13 +238,13 @@ Now saving the RF data is actually more practical than video considering the dec
 
 ### Compressed Captures & Decoding
 
-FLAC Compression alongside resampling have been employed for space saving.
+FLAC Compression alongside resampling has been employed for space saving.
 
-54msps 8-bit Compared to Resampled 16msps 8-bit for example has a negligible visible difference unperceivable in motion.
+54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC) for example has a negligible visible difference unperceivable in motion.
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
 
-16msps 8-bit with FLAC compression for VHS/BetaMax:
+16msps 8-bit with FLAC compression for VHS **(NTSC Only)**:
 
 
 | Runtime | File Size |             Storage Medium Note             |
