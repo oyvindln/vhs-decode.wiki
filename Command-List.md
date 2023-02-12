@@ -4,15 +4,15 @@
 
 ## Data Input & Processing Speed
 
-`-f` 	Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc Manual setting of capture file input frequency of the RF capture, recommended sticking to Mhz or CXADC commands, with the DomesDayDuplicator this can be ignored in stock use 16bit 40mhz is the default decoder setting.
+`-f` 	Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc (or [CXADC desgnators](Command-List#cxadc-sample-rates-stock)) the default is 40msps 16-bit the rate the DomesDayDuplicator uses (decoder is 8-bit/16-bit agnostic & 10-bit packed is unpacked automatically) 
 
-`--no_resample` **Experimental** Skips internal resampling to 40mhz, allows lower sample rates i.e 14-20mhz to de-code natively and should allow faster decoding.
+`--no_resample` **Experimental** Skips internal resampling to 40mhz, allows for native use of lower sample rates i.e 16-28msps and faster decoding.
 
-`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 7-8fps on Apple M1 Max Silicon.
+`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 8fps+ on Apple M1 Max Silicon (Apple hardware needs re-testing with current code*)
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
-`--tf`, `--tape_format` Sets tape format ''VHS''  ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
+`--tf`, `--tape_format` Sets tape format ''VHS'' ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
 
 `--use_saved_levels` **Experimental** Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
 
@@ -172,11 +172,11 @@ Pixel formats (colour encoding) are currently:
 
 RGB - `RGB48` (RGB 16-16-16)
 
-10Bit 4:2:2 - `YUV422P10LE`
+10-Bit 4:2:2 - `YUV422P10LE`
 
-10Bit 4:4:4 - `YUV444P16`
+10-Bit 4:4:4 - `YUV444P16`
 
-16bit Grey Scale - `GRAY16`
+16-bit Grey Scale - `GRAY16`
 
 `--pad` or `--output-padding` <number> Pad the output frame to any multiple of 2 (needs testing)
 
