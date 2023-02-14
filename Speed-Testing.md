@@ -14,11 +14,11 @@ The `time` command can give you read-out statistics like this
 
 ## You need to provide
 
-The above results corresponding to test samples below (or any from the [shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=share_link) so it's easily replicable)
+The above results corresponding to the test samples below (or any from the [shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=share_link) so it's easily replicable)
 
 Include what your install is running on bare metal Linux, in WSL2/VMware/VirtualBox on Windows and of course Qemu or Parallels Desktop on MacOS for example.
 
-If your running a compiled version native then this needs to be moted.
+If your running a compiled version native then this needs to be noted.
 
 As always please get your current builds' commit information, and date/time in dd.mm.yyyy formatting. 
 
@@ -52,7 +52,7 @@ This skips doing most of the level detect code on each frame and only does it at
 
 `--recheck_phase`
 
-Checks chroma phase on each field. 
+Checks chroma phase on each field this can slow performance for colour correctness between multiple tape segments. 
 
 `--ct` 
 
