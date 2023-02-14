@@ -1,44 +1,44 @@
 # Processing Speed Testing Guide 
 
-This guide is for testing processing speed on hardware configurations with new or old code in the vhs/ld/cvbs deoode suits. 
+This guide is for testing processing speed on hardware configurations with new or old code in the vhs/ld/cvbs decode suits. 
 
-`hifi-decode` is excluded due to faster then realtime being possible with 10msps sampling.
+`hifi-decode` is excluded due to faster than real-time being possible with 10msps sampling.
 
 ## Logging Commands & Info 
 
-The `time` command can give you read out stadistics like so
+The `time` command can give you read-out statistics like this
 
-real    154m30.056s
-user    0m0.736s
-sys     0m1.886s
+    real    154m30.056s
+    user    0m0.736s
+    sys     0m1.886s
 
 ## You need to provide
 
-The Above Results corrsponding to samples below (or any from the [shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=share_link) so its replicatable)
+The above results corresponding to test samples below (or any from the [shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=share_link) so it's easily replicable)
 
-Include what your install is running on bare metal Linux, in WSL2/VMware/VirtualBox on Windwos and of course Qemu or Parrells Desktop on MacOS for example.
+Include what your install is running on bare metal Linux, in WSL2/VMware/VirtualBox on Windows and of course Qemu or Parallels Desktop on MacOS for example.
 
 If your running a compiled version native then this needs to be moted.
 
-As always please get your current builds commit infomation 
+As always please get your current builds' commit information, and date/time in dd.mm.yyyy formatting. 
 
 CPU/GPU (Make Model & Cooling Solution)
 
-Memory (Amount. Speed and if its in single, duel or quad channel mode)
+Memory (Amount. Speed and if it's in single, dual or quad channel mode)
 
-Storage (HDD, SATA SSD, NVME SSD etc etc make model)
+Storage (HDD, SATA SSD, NVME SSD etc make model)
 
-If the captures are decoded/encoded to or from SSD/HDD etc ideally always on the fastest drive avalible.
+If the captures are decoded/encoded to or from SSD/HDD etc ideally always on the fastest drive available.
 
 ## Commands of Intrest 
 
 `--threads` 
 
-While the decoder can only fully use around 4~8 threads this is also a factor dependent of cache and raw single core speed.
+While the decoder can only fully use around 4~8 threads this is also a factor dependent on cache and raw single-core speed.
 
 `--no_resample`
 
-Decodes Input at native defined sample rate i.g `16msps` or `28msps`
+Decodes Input at natively defined sample rate i.g `16msps` or `28msps`
 
 `--use_saved_levels`
 
@@ -86,7 +86,7 @@ You can pull these files with `gdown` if you like via the links (Note these may 
 
 ## Example Commands 
 
-Add `-f` followed by samplerate and `-n` for NTSC and `-p` for PAL
+Add `-f` followed by sample rate and `-n` for NTSC and `-p` for PAL
 
 While `--debug` gives a lot more readout information it can cause a drastic slowdown although realistically you always want that extra log information for sanity and testing checks.
 
@@ -98,3 +98,7 @@ As accurate as possible
 
 `vhs-decode -l 500 --ct --level_detect_divisor 1 --no_resample --recheck_phase --threads 8`
 
+## Submitting Test Data
+
+* Via Email: harry@opcomedia.com 
+* Via Document: In the [Testing Data folder](https://drive.google.com/drive/folders/18f6s5TvRjkrT_ai_oSQHpYAK_T7FghYa) (In Word/Excel or Docs/Sheets even Plain TXT/PDF) 
