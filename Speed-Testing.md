@@ -1,0 +1,100 @@
+# Processing Speed Testing Guide 
+
+This guide is for testing processing speed on hardware configurations with new or old code in the vhs/ld/cvbs deoode suits. 
+
+`hifi-decode` is excluded due to faster then realtime being possible with 10msps sampling.
+
+## Logging Commands & Info 
+
+The `time` command can give you read out stadistics like so
+
+real    154m30.056s
+user    0m0.736s
+sys     0m1.886s
+
+## You need to provide
+
+The Above Results corrsponding to samples below (or any from the [shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=share_link) so its replicatable)
+
+Include what your install is running on bare metal Linux, in WSL2/VMware/VirtualBox on Windwos and of course Qemu or Parrells Desktop on MacOS for example.
+
+If your running a compiled version native then this needs to be moted.
+
+As always please get your current builds commit infomation 
+
+CPU/GPU (Make Model & Cooling Solution)
+
+Memory (Amount. Speed and if its in single, duel or quad channel mode)
+
+Storage (HDD, SATA SSD, NVME SSD etc etc make model)
+
+If the captures are decoded/encoded to or from SSD/HDD etc ideally always on the fastest drive avalible.
+
+## Commands of Intrest 
+
+`--threads` 
+
+While the decoder can only fully use around 4~8 threads this is also a factor dependent of cache and raw single core speed.
+
+`--no_resample`
+
+Decodes Input at native defined sample rate i.g `16msps` or `28msps`
+
+`--use_saved_levels`
+
+This skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
+
+`--level_detect_divisor`
+
+(Default 2) Experimental (May lower processing time)
+
+`1`-`6` value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy.
+
+`--recheck_phase`
+
+Checks chroma phase on each field. 
+
+`--ct` 
+
+Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
+
+## Testing Length 
+
+`-l 500` 500 Frames
+
+## Files To Test 
+
+You can pull these files with `gdown` if you like via the links (Note these may pull entire folders with decoded data too)
+
+### NTSC 
+
+[40msps SMPTE Bars](https://drive.google.com/drive/folders/1sJ0BexVDHAnXSbuJF3-cws1x0tAmxoiE?usp=share_link) (30sec) (.ldf) (FLAC)
+
+[40msps Nentendo](https://drive.google.com/drive/folders/1cDSqBuzBN2LUfstNKLCz95O-iSMqUHLd?usp=sharing)
+
+[16msps 09_wnbc_friends_1997](https://drive.google.com/file/d/1IQglz-azRjkgmYmbCzTl7zux4wfZjJbO/view?usp=sharing)
+
+[17.6msps](https://drive.google.com/file/d/1JXc6MCFC4cGsXwuUxnHqNDSMlJHnadoy/view?usp=share_link)
+
+## PAL 
+
+[40msps Eden Project](https://drive.google.com/file/d/1N8ySlx526wXihG-TrYjiCS6XDPL7aXxO/view?usp=share_link)
+
+[40msps Munday Walking Around](https://drive.google.com/open?id=1jCByYDcpWy-SqNZgBWxSmhWyVw30T90o&authuser=harry%40opcomedia.com&usp=drive_fs) (30sec) (.lds & .ldf) (FLAC)
+
+[16msps Itewreed Tape 158](https://drive.google.com/file/d/1yid6udtcT5HbR0KyabzHqQU0UVxS-KJH/view?usp=sharing)
+
+## Example Commands 
+
+Add `-f` followed by samplerate and `-n` for NTSC and `-p` for PAL
+
+While `--debug` gives a lot more readout information it can cause a drastic slowdown although realistically you always want that extra log information for sanity and testing checks.
+
+As fast as possible (with 16msps raw or FLAC compressed)
+
+`vhs-decode -l 500 --level_detect_divisor 6 --no_resample --use_saved_levels --threads 8`
+
+As accurate as possible 
+
+`vhs-decode -l 500 --ct --level_detect_divisor 1 --no_resample --recheck_phase --threads 8`
+
