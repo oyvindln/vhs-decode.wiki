@@ -1,4 +1,4 @@
-## What Is & Was Telext?
+## What Is & Was Teletext?
 
 It was an information system that was embedded into the top VBI picture area on live broadcasts, this was news, BBS boards, weather and even games.
 
@@ -19,3 +19,7 @@ Thanks to Ali1234 for the R&D into this you can see an
 [Raspberry Pi Teletext](https://github.com/ali1234/raspi-teletext)
 
 Raspberry Pi based Closed Captions & Teletext generator tool that uses the composite output, can be used on TRRS 3.5mm jack current pi boards with breakout cables or older pi models with dedicated yellow composite RCA jack.
+
+## Viewers
+
+https://zapping.sourceforge.net/Zapping/Zapzilla.html
