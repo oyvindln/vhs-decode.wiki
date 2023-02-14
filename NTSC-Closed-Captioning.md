@@ -43,3 +43,24 @@ This tool is available from [the ttconv github](https://github.com/sandflow/ttco
 https://github.com/amiaopensource/sccyou
 
 sccyou is a bash script that allows easy generation of standard .srt files
+
+
+## PBS Time and XDS
+
+<https://discordapp.com/channels/665557267189334046/687532251868823553/1065906289173082112>
+
+<https://discordapp.com/channels/665557267189334046/687532251868823553/1066031886159327363>
+
+
+<https://discordapp.com/channels/665557267189334046/687532251868823553/1066057549037699082>
+
+drfsupercenter — 20/01/2023 18:12
+XDS Channel Station Call-Sign:
+XDS Current Scheduled Start Time: 21:00 on Day 30 of Month 09
+XDS Current Program Name: VOTE 2004 PRESIDENTIAL DEBATES
+XDS Rating: N/A
+XDS Channel Name: ABC
+XDS Channel Station Call-Sign:
+XDS Current Length of Show: 02:00 XDS Current Elapsed time: 00:02:15
+
+<https://discordapp.com/channels/665557267189334046/687532251868823553/1066067285674037369>
