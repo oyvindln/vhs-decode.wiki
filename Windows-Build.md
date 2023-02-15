@@ -1,0 +1,43 @@
+# Windows Native Builds 
+
+## Downloads
+
+The RF Decoders [Download Here](https://github.com/oyvindln/vhs-decode/releases/tag/vhsdecode_0.1)
+
+The ld-tools suite [Download Here](https://github.com/oyvindln/vhs-decode/releases/tag/tools_prerelease_7)
+
+## Usage
+
+Ideally you should use windows terminal (and have it open as CMD settings-->defauly profile-->Command prompt)
+
+Then you can open the `decode` folder and run `decode.exe` followed by a space with with the `vhs` / `ld` / `cvbs` for the respective decoders.
+
+    Options are vhs, ld, cvbs
+
+Example:
+
+    C:\Users\harry\Desktop\decode>decode.exe vhs -f 16 -p family-cut-16msps-8bit.vhs Windows-Test-Decode-2023
+
+**NOTE**
+
+**Commands are all the same as Linux all normal docs apply for usage and handling**
+
+## Issues
+
+This is in the alpha phase but fully working to actually `decode` and view the data.
+
+### ld-decode 
+
+Is fully working! with the DdD and RF capture. (if sticking to resorces provided within the projects)
+
+### cvbs-decode
+
+Is fully working! (ish), will require an SDR or Linux Live install to make captures of RF data as there is no CXADC driver for windows. (yet)
+
+### vhs-decode
+
+Its Decoding! But sadly due to the requirement of the `gen_chroma_vid.sh` script to combine the two chroma and luma TBC files you can capture and decode compress and uncompress data 100% windows side but you cant make colour video files without using the script inside a [WSL2](WSL2-Setup) or full Linux install, as the `ld-chroma-decoder.exe` will only read one file input currently and make a mono or B/W video so if you dont need colour it works just fine. (The script issue will be adressed in future updates) 
+
+### hifi-decode
+
+Is not ported or in the main branch currently, however decoding and capture can be done fully windows side with GNU Radio or WSL2 is always there.
