@@ -15,6 +15,7 @@
 
 - [Linux Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
 - [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
+- [Windows Native Builds](Windows-Build)
 
 ## Hardware Installation
 
