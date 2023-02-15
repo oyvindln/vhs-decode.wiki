@@ -5,17 +5,16 @@
 ## Start Here!
 
 - [FAQ - Frequently Asked Questions](FAQ)
-- [VCR Reports](VCR-reports)
-- [Diagram Breakdown](Diagram-Visuals)
+- [Diagram Breakdown](Diagram-Visuals) 
+- [VCR Reports (Semi-Outdated)](VCR-reports)
 - [Setup Guide](Quick-Setup-Guide)
 - [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
-- [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
 ## Software Installation
 
-- [Linux Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
+- [Linux Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian) **/** [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 - [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
-- [Windows Native Builds](Windows-Build)
+- [Windows Native Builds (Alpha)](Windows-Build)
 
 ## Hardware Installation
 
@@ -35,6 +34,7 @@
 - [ld-analyse Guide](ld-analyse-User-Guide)
 - [LD Tools Suite](ld-decode-tools)
 - [Audio & HiFi Decoding](003-Audio)
+- [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
 
 ## VBI Data Extraction 
 
@@ -43,7 +43,7 @@
 - [VITS Signals](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) 
 - [Closed Captioning](NTSC-Closed-Captioning)
 - [PAL Teletext](PAL-Teletext-Subtitles)
-- [XDS Data](XDS-VBI-Data)
+- [XDS Data (PBS)](XDS-VBI-Data)
 
 ## Tools & Scripts
 
@@ -72,10 +72,8 @@
 
 - [Composite (CVBS) Decode](CVBS-Composite-Decode)
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
-- [LaserDisk Decode](https://github.com/happycube/ld-decode)
+- [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
-- [Playing TBC Back to Analogue](TBC-To-Analouge)
-
 ## Support
 
 - [For Press & Media](Press-&-Media)
