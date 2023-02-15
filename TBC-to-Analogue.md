@@ -2,7 +2,11 @@ The TBC format is a lossless digital version of S-Video & Composite.
 
 These files can be played via the software ld-analyse.
 
-However hardware adapter playback has been achieved, currently, this is not perfect but working.
+However hardware adapter or DAC (digital to analogue) playback has been achieved, currently, this is not perfect but working.
+
+## Limitations 
+
+FL2K does not output a fully compliant signal so while a VCR or Modern TV won't care too much a CRT won't like the signal directly or just will give a black-and-white image though the most stable signals are from `ld-decode` produced TBC files in terms of playback.
 
 ## Playing Back to Analogue Via FL2K 
 
