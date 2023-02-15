@@ -2,7 +2,7 @@
 
 ## [Acronyms Guide](https://github.com/oyvindln/vhs-decode/wiki/)
 
-If any words or terms is confusing and or completely unknown to you read the above document first it covers all the little things and more.
+If any words or terms are confusing and or completely unknown to you read the above document first it covers all the little things and more.
 
 ## Q: Does xyz deck matter?
 
@@ -16,9 +16,9 @@ For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as t
 
 ## Q: Why FM RF capture and software decoding instead of normal video capture?
 
-A: Its just better!
+A: It's just better!
 
-No It's a little more advanced, yet very simple in practice.
+No, It's a little more advanced, yet very simple in practice.
 
 What comes out of the VCR's normal video and audio connections in an absolute sense, it's whatever the digital chips handling the processing has interpreted the signal as, this digital processing from an archival perspective this is a nightmare... sharpness, interference from off-spec components to over or under-filtering of colour noise etc the list is as endless as the number of posts about ''best this'' and ''bad that'' for XYZ tape or VCR format.
 
@@ -26,23 +26,21 @@ What comes out of the VCR's normal video and audio connections in an absolute se
 
 With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media.
 
-Now the RF test points witch we commonly tap for capture are universal for recording & playback adjustment on all video tape decks, regardless of the format/region of the medium making RF Taps an drop-in upgrade for almost any VCR you can find.
+Now the RF test points that we commonly tap for capture are universal for recording & playback adjustment on all video tape decks, regardless of the format/region of the medium making the RF Tap and capture method a drop-in upgrade for almost any VCR you can find.
 
 To see examples of current setups have a look at the [The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List)
 
 ## Q: Is this the best way to preserve analogue media?
 
-A: Yes, as the method of capture preserves the original tape signal just after initial tracking and amplification there is no alteration of content in any way.
+A: Yes, this is the end of methods in real-world terms.
 
-Thanks to [FM RF](Signal-Sampling.md) capture you are no longer limited to the processing abilities of a VCR, off-shelf capture and ageing correction hardware available today leveraging the full potential of today's tools and tomorrows software advances.
+As the [FM RF](Signal-Sampling.md) method of direct capture preserves the original tape signals just after initial tracking and amplification there is no alteration of content in any way, this detaches the medium from the fixed limits of hardware & software solutions today.
 
-It's a direct capture of the source signal, as pure as perseveration will ever get on any analogue tape format or VCR past making new heads, better mechanical units and then capturing the RF off that this is the end of methods in real-world terms.
+Since RF signals are basically audio in terms of how software sees it with FLAC compression (a zip file basically) and even re-sampling in some cases a single Sony 128GB Blu-Ray disc can hold 6 hours of lossless analogue media signals and a copy of the tools to decode it, leveraging the full potential of today's tools and tomorrow's software advances.
 
 Due to this process, there are fewer worries if there is tape shedding or handling damage happens afterwards if the FM RF data was fine on the first run it can be combined later, so keeping the original media is recommended.
 
-*Capture today, decode forever!*
-
-The RF capture process provides an exact copy of the **original modulated signal content** and then using FLAC compression this data (basically a zip file) can be made 40-60% smaller this is smaller than any lossless compressed video format available.
+*Capture today, Decode forever!*
 
 ## Q How complex is using vhs-decode and its tool suite?
 
@@ -54,7 +52,7 @@ Setup normally takes under an hour for hardware and software.
 
 * TBC to normal video is just one command.
 
-ld-analyse is GUI based and all ld-tools are practically 1 command for processing the TBC files.
+ld-analyse is GUI based and all ld-tools are practically 1 single command for processing the TBC files.
 
 Overall very simple operation copy, paste, edit and run and come back the next day.
 
@@ -64,7 +62,9 @@ While SP will always have a better signal, decode supports LP & EP just as well 
 
 ## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
 
-A: **YES**, as long as the deck tracks the signal you can decode it, as however, most consumer/prosumer 90's to 2000s decks have some form of SQPB mode to output the amplification stage has the full tape signal then the secondary hardware makes a slightly lower quality but viewable output.
+A: **YES*!*, 
+
+as long as the deck tracks the signal you can decode it, as however, most consumer/prosumer 90's to 2000s decks have some form of SQPB mode to output the amplification stage has the full tape signal then the secondary hardware makes a slightly lower quality but viewable output.
 
 On non-SQPB decks, HiFi/Linear audio will work just fine but the video will have massive colour/signal drop issues on the normal video output.
 
@@ -76,11 +76,11 @@ VHS-Decode features the world's first software-defined digital TBC for analogue 
 
 Digital time base correctors typically feature manual but mostly hands-off automatic video level, black level, chroma level & chroma phase adjustment alongside dropout compensation based on reference RF input, and frame storing for stable constant output
 
-The Framerate in SD video is 25i (50i) PAL & 29.97i (59.97i) NTSC
+The Framerate in SD video is 25i (50i) PAL & 29.97i (59.94i) NTSC Interlaced (Typically the TBC format can handle progressive frames also) 
 
-Automatic signal correction and drop-out detection is built into the decoding process alongside the hands-off TBC that applies to the entire signal a full-frame TBC in simple conventional terms with decoded information to a pair of TBC files for Luma/Chroma.
+Automatic signal correction and drop-out detection are built into the decoding process alongside the hands-off TBC that applies to the entire signal a full-frame TBC in simple conventional terms with decoded information to a pair of TBC files for Luma/Chroma.
 
-The time base corrected format (.TBC) supports stacking, dropout correction, and fixed framerate output after initial decoding and correction processing.
+The Time Base Corrected format (TBC) supports stacking, dropout correction, and fixed framerate output after initial decoding and correction processing.
 
 For those who know what a TBC or spent too much on one, It beats the FA-310P and TBC-1000/3000, DMR-ES10/15 handling LP and unstable media incredibly well.
 
@@ -126,7 +126,7 @@ The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xX
 
 ## Q: Does VHS-Decode produce a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
 
-A: It does everything broadcast and consumer TBCs like the FA-310P and TBC-3000 can do and more down to frame or even RF sample-level control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` & `--ct` commands witch correct video colour phase errors and lower noise or the blotchy colour effect providing an very clean image.
+A: It does everything broadcast and consumer TBCs like the FA-310P and TBC-3000 can do and more down to frame or even RF sample-level control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` & `--ct` commands witch correct video colour phase errors and lower noise or the blotchy colour effect providing a very clean image.
 
 NV-HS950B with TBC on (S-Video to Blackmagic Analogue to SDI *ADV7842 Based Unit*) (720x576)
 
@@ -150,7 +150,7 @@ Solution: Visually adjust tracking and re-capture.
 
 02. **Weak RF Signal Output**
 
-Solution: Try increasing the gain or add a 10-100uf 16v electrolytic or polymer capacitor to the RF test point before cabling, negative leg on test point positive on cable to your tap point, and or a amplifier.
+Solution: Try increasing the gain or add a 10-100uf 16v electrolytic or polymer capacitor to the RF test point before cabling, negative leg on test point positive on cable to your tap point, and or an amplifier.
 
 03. **Hard Dropouts** (large white lines across the whole frame)
 
@@ -192,15 +192,17 @@ They may be fancy for standard playback but in reality, not the best option betw
 
 ## Q: Ware is vhs-decode.exe / ld-decode.exe / cvbs-decode.exe ??
 
-A: Currently there are no pre-compiled builds for Windows or MacOS currently, But yes it is supported and can be compiled for them.
+A: We now have [Windows Build](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) of the tools and decoders! 
 
-There will be windows builds eventually but for now WSL2 and Virtual Machines is good enough with USB bootable Linux installs also being viable for CXADC use on standard windows desktops for those who don't want to fully install Linux.
+MacOS currently has to be manually compiled sill. (or via Virtual Machines)
+
+Capture on windows is limited to the DdD and other SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install for just convenience as exporting colour video is dependent on the `gen_chroma_vid.sh` script.
 
 ## Q: Can the lossless .TBC files be played back to Composite/S-Video?
 
 A: Yes using an ADC (Analogue to digital converter)
 
-Using the FL2K VGA adapters (10USD) and breakout cables we have achieved this for more information read [TBC-Analouge](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analouge)
+Using the FL2K VGA adapters (10USD) and breakout cables we have achieved this for more information read [TBC-Analogue](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue)
 
 You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded data and make a single Composite or S-Video separated file.
 
