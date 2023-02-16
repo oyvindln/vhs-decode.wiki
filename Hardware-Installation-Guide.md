@@ -16,7 +16,7 @@ Sony/Sanyo decks with pin-header test points can use [DuPont to Female BNC](http
 
 [Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
 
-If you go the Dupont pin method use an In-line Capacitor (Limits Signal Draw) [Aliexpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/BNC-J-K-Coaxial-Attenuator-6-0GHz-1-40db/dp/B07JX8DHYK/)
+If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [Aliexpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
 
 ![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg)
 
