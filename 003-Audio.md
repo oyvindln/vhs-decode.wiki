@@ -110,6 +110,8 @@ Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extension at 
 
 `-f 40`
 
+**Note:** that 10-bit packed or `.lds` output does not *currently* work you need to use FLAC compressed or `.raw`/`.s16` in 16-bit singed mode you can do this on initial capture within the DdD app or compress/unpack after the fact.
+
 ### For CX Card Captures:
 
 `--cxadc`    28.6 MHz/8-bit  (8fsc)
