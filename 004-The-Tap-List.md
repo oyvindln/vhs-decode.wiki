@@ -193,7 +193,20 @@ The RF Points can be acsessed via the top or underside, you can also adjust the 
 
 ![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG)
 
-## Panasonic HD630B
+## Note for NV-HD/NV-SD models, the non-european and multi-system variants are sometimes closer to the next year's central europe variant with the same number (excl letter prefix)
+
+## Panasonic NV-HD610EC
+
+1. RF C TP TP3001 video RF (main board)
+2. RF TP4502 Hi-Fi RF (on head amp, not tested) 
+
+
+## Panasonic NV-HD620EC
+
+1. RF C TP TW3001 video RF (upper left behind luma/chroma pack when seen from the front)
+2. RF - TP4502(on head amp) / TL4519 on hi-fi pack - Hi-Fi RF (don't remember which one I used)
+
+## Panasonic NV-HD630B
 
 Z-Mech, Easily accessible test points without mech removal needed, 10uf caps recommended and tested.
 
