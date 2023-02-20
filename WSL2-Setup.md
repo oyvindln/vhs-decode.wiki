@@ -75,7 +75,9 @@ FLAC
 
     sudo apt install flac
 
-# Install VHS-Decode
+# Install VHS-Decode 
+
+(Also installs ld-decode/cvbs-decode/hifi-decode) 
 
 **Run through the current [README Install Commands](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian) as normal**
 
@@ -92,50 +94,6 @@ Fix QT5 installation Dependencies
 Then
 
     sudo strip --remove-section=.note.ABI-tag /usr/lib/x86_64-linux-gnu/libQt5Core.so.5
-
-## Notes
-
-HiFi-Decode will *eventually* be integrated with the VHS-Decodes GitHub Repository.
-
-HiFi-Decode does **NOT** require a re-build but `vhs-decode` /`ld-decode` / `cvbs-decode` **does need a re-build** once a git pull update is downloaded.
-
-# Install HiFi Decode
-
-## Install Dependencies
-
-Install Sound File
-
-    pip3 install -I soundfile==0.10.3.post1
-
-Install GNU Radio
-
-    sudo apt-get install gnuradio
-
-Install Zmq
-
-    sudo apt-get install libzmq3-dev
-
-## Download HiFi-Decode
-
-    git clone https://github.com/VideoMem/ld-decode.git
-
-Enter into the directory
-
-    cd ld-decode
-
-Change the branch to HiFi-Decode
-
-    git checkout hifi-decode
-
-## Rename to hifi-decode
-
-Inside Windows `\\wsl.localhost\Ubuntu-22.04\home\USERNAME`
-
-Rename ld-decode to hifi-decode
-
-## To upgrade HiFi Decode
-
-    git pull hifi-decode
 
 ## Using the Terminal
 
@@ -159,13 +117,9 @@ Discover what files are in a directory using
 
     ls
 
-Then when inside vhs-decode you can use
+Then when inside the vhs-decode directory you can use
 
-`./vhs-decode` / `./cvbs-decode` / `./ld-decode`
-
-When inside hifi-decode
-
-`./hifi-decode`
+`./vhs-decode` / `./cvbs-decode` / `./ld-decode` / `./hifi-decode`
 
 To run the decoders
 
@@ -185,7 +139,7 @@ Access WSL2 Linux storage via Windows Directly (Stock Install Only):
 
 `C:\Users\YOUR-USER-NAME\AppData\Local\Packages`
 
-You will see somthing like
+You will see something like
 
 `CanonicalGroupLimited.Ubuntu22.04LTS_79rhkp1fndgsc`
 
