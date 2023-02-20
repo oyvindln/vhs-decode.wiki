@@ -62,40 +62,27 @@ We recommend [Linux Mint](https://www.linuxmint.com/download.php) on or with an 
 
 Any standard decent office PC from the last 14 years should be powerful enough to capture, decoding will run on anything.
 
-(Windows driver support will hopefully be implemented after [GUI developmet](https://github.com/tandersn/cx_capture_app) is finished)
+(Windows driver support will hopefully be implemented after [GUI development](https://github.com/tandersn/cx_capture_app) is finished)
 
 Run through the readme and install all everything.
 
-`timeout 10s cat /dev/cxadc0 |pv > output.raw`
+`./leveladj` sets the gain level best to start the tape a few seconds in to set the gain then rewind and begin full capture.
+
+In technicality, the 16-bit unsigned scaled output is recommended over 8-bit to make the most of the 10-bit ADC chip for initial captures, however for space-saving 20msps 8-bit is a treading standard on the CX Cards and works just fine in current practice for standard VHS/Betamax and even less is required for HiFi signals around 10msps so an RTLSDR can be used for that.
 
 ### Compress Capture Down
 
 ## [FLAC Compression Command List](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
 
-This has a full list of commands for each sample rate note do not use 35mhz 8-bit as its just upsampling.
-
-`./leveladj` sets the gain level best to start the tape a few seconds in to set the gain then rewind and begin full capture.
-
-In technicality, 16-bit unsigned scaled output is recommended over 8-bit as to make the most of the 10-bit ADC chip for initial captures, however for space-saving 20msps 8-bit is a treading standard on the CX cards and works just fine in current practice for standard VHS/BetaMax and even less is needed for HiFi signals.
-
-20 Mhz 8-bit - Stock Card
-
-`sudo echo 20 >/sys/module/cxadc/parameters/tenxfsc`
-
-`sudo echo 0 >/sys/module/cxadc/parameters/tenbit`
-
-17.9 MHz 16-bit - Stock Card
-
-`sudo echo 2 >/sys/module/cxadc/parameters/tenxfsc`
-
-`sudo echo 1 >/sys/module/cxadc/parameters/tenbit`
+This has a full list of commands for each sample rate note **do not use 35mhz 8-bit** as it's just upsampling wasting space.
 
 # Quick WSL2 Use
 
 Stock install location in Windows File Explorer:
+
 `\\wsl$\Ubuntu-20.04\home\your user name here\vhs-decode`
 
-Move data into the directory or capture it into the directory
+Move data into the directory or capture it in the directory
 
 Open your WSL2 terminal example Ubuntu 20.04
 
@@ -113,7 +100,7 @@ Ouput will be YourTapeName.ldf
 
 For CXADC Use: (Edit based on your capture setup config)
 
-`vhs-decode --debug -t 8 -cxadc -tf VHS -p --recheck_phase YourTapeName6.u8 YourTapeName`
+`vhs-decode --debug -t 8 --cxadc --tf VHS -p --recheck_phase YourTapeName6.u8 YourTapeName`
 
 Quickly Export to Video
 
@@ -125,23 +112,25 @@ YourTapeName.mkv
 
 ## Fine Adjustments
 
-With VCRs assuming no major issues you have 2 main controls physical tape guides and digital tracking IC the tracking is normally manipulatable via a knob on a pro deck and channel up/down on prosumer deck front's, or via remote if you have the remote, however, if its physical guides not aligned you will need to adjust them until the tape plays within spec.
+With VCRs assuming no major issues you have 2 main controls physical tape guides and digital tracking IC the tracking is normally manipulatable via a knob on a pro deck and channel up/down on prosumer deck fronts, or via remote if you have the remote, however, if its physical guides not aligned you will need to adjust them until the tape plays within spec.
 
 A CRT is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with underscan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and underscan modes are preferable, but any old later Sony Trinitron, for example, should work.
 
+<img src="assets/images/Hardware/HV-Shift-WSS-16.9-Sony-ILCE-7RM3-2023.02.01-12.33.43.jpg" width="400" height="300">
+
 ## RF & Reference Capture Setup
 
-**Note!:** With a 10-100uf capacitor in-line you should be able to capture RF and conventional normal baseband i.e CVBS output at the same time.
+**Note!:** With a 10~100uf capacitor in-line you should be able to capture RF and conventional normal baseband i.e CVBS output at the same time.
 
 Having a conventual capture for reference is very useful to understand the state of a tape and possible errors like tracking, so a one-run capture is better than staring into a CRT/Monitor over and over as well, if you don't have an integrated TBC then you may want to acquire a Panasonic DMR-ES10 or ES15 to act as one on external link passthrough mode (if no remote press eject then external link up/down) you can have a complete setup for around 50USD or less.
 
 When the term "tap point" is used think signal output connection point, a cable soldered at a test point or signal path point using a cable like RG316 or RG178 to a BNC or SMA connector, or simply a BNC hook probe.
 
-The **middle wire is signal** and the **outer wrapping wire is ground** coax is much loved as it provides basic RF shielding and is not only cheep but universally available worldwide.
+The **middle wire is signal** and the **outer wrapping wire is ground** coax is much loved as it provides basic RF shielding and is not only cheap but universally available worldwide.
 
 ## RF Tap points
 
-On most VCRs you have test points next to each other or by the conventional video outputs, if you're going to modify your consumer/prosumer VCR its worth installing a couple more BNC or SMA pigtails to signal points and the common ground point, for SCART only decks this is a oppitunity to add CVBS in/out etc.
+On most VCRs you have test points next to each other or by the conventional video outputs, if you're going to modify your consumer/prosumer VCR its worth installing a couple more BNC or SMA pigtails to signal points and the common ground point, for SCART only decks this is an opportunity to add CVBS in/out etc.
 
 Test points normally will be called the following:
 
@@ -161,7 +150,7 @@ WD (Western Digital) make EasyStores/Elements lines
 
 Seagate makes Desktop/Backup lines
 
-These are great mass storage drives, however, do not use the included USB caddy and you may need a simple Molex to SATA power adapter due to power pinning standards used on the drives to use on desktops, USB caddies is not preferred for mass storage nor is keeping it some ware it can be physically knocked common sense and keeping critical equipment off USB is hand in hand as USB bus data is a shared system ware as SATA to SATA is direct and unaffected, however, if using USB dont use the included adapter as that makes the drive crippled in terms of being able to use it in a desktop it after the fact without copying or deleting all the data off.
+These are great mass storage drives, however, do not use the included USB caddy and you may need a simple Molex to SATA power adapter due to power pinning standards used on the drives to use on desktops, USB caddies are not preferred for mass storage nor is keeping it some ware it can be physically knocked common sense and keeping critical equipment off USB is hand in hand as USB bus data is a shared system ware as SATA to SATA is direct and unaffected, however, if using USB dont use the included adapter as that makes the drive crippled in terms of being able to use it in a desktop it after the fact without copying or deleting all the data off.
 
 There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646) community around these drives due to the low cost per gigabyte new 14TB+ units should be server-grade drives as some 8TB drives are now lower grade on the WD side.
 
@@ -171,15 +160,15 @@ There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+
 
 [Backblase](https://www.backblaze.com/cloud-backup.html) Personal Backup Plan *7USD/m
 
-However for testing and example's or issues you encounter feel free to store them on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing) please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
+However, for testing and examples or issues you encounter feel free to store them on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing) please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
 
-## Creating Archives and Perservation
+## Creating Archives and Preservation
 
-Currently we only have M-Disk as a soild archive format usinng the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks and are not affected by humidity/thermals/radaitaion and magnetic forces if stored in a crush proof environment these disks will last better then factory stamped non-dye disks decades if not ''a 1000 years'' as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics the meterials used could last 10,000 years but the polycarbynote plastics only are rated for 1000 years give or take.
+Currently, we only have M-Disk as a solid archive format using the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks are not affected by humidity/thermals/radiation and magnetic forces if stored in a crush-proof environment these disks will last better then factory stamped non-dye disks decades if not ''a 1000 years'' as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics the materials used could last 10,000 years but the polycarbonate plastics only are rated for 1000 years give or take.
 
-Once written all modern DVD/BluRay reader/writer & players support this format witch is just a slightly higher power mode to burn (2x mode only), if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
+Once written all modern DVD/BluRay readers/writers & players support this format which is just a slightly higher power mode to burn (2x mode only), if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
 
-Amazon US has a constant suppply at reasonable cost [Link](https://www.amazon.com/gp/product/B017H13DFS/) at 10.26USD per 100GB disk.
+Amazon US has a constant supply at a reasonable cost [Link](https://www.amazon.com/gp/product/B017H13DFS/) at 10.26USD per 100GB disk.
 
 # Refrance Diagrams
 
