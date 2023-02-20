@@ -6,9 +6,41 @@ The RF Decoders [Download Here](https://github.com/oyvindln/vhs-decode/releases/
 
 The ld-tools suite [Download Here](https://github.com/oyvindln/vhs-decode/releases/tag/tools_prerelease_7)
 
+## Dependencys
+
+[Microsoft Visual C++ 2022 Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) to be installed (Often already installed by other apps)
+
+&
+
+[GNU Radio Companion](https://wiki.gnuradio.org/index.php/InstallingGR)
+
+## Install FFmpeg/SoX/FLAC inside windows
+
+These commands will install these in `PATH` so the tools are available system-wide.
+
+Open a PowerShell Terminal as administrator.
+
+Install Choco (chocolatey package manager) 
+
+    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+
+Then you can install the following system-wide without any hassle.
+
+Install FFmpeg
+
+    choco install ffmpeg
+
+Install FLAC
+
+    choco install flac
+
+Install SoX
+
+    choco install sox.portable
+
 ## Usage
 
-Ideally you should use windows terminal (and have it open as CMD settings-->defauly profile-->Command prompt)
+Ideally, you should use windows terminal (and have it open as CMD settings-->defauly profile-->Command prompt)
 
 Then you can open the `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
 
