@@ -68,8 +68,6 @@ cvbs-decode outputs 3 files
 
 ![cvbs-decode-ld-tools](assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
 
-![cvbs-decode-3d](assets/images/cvbs-decode/VBS-Decode-PAL-3D-Chroma-Decoder.png)
-
 ## [Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
 
 Click the link for the full list, the below are just basic usage commands only.
@@ -129,6 +127,9 @@ Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)
 Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 
 # Export to video file
+
+![cvbs-decode-3d](assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png)
+
 
 CVBS-Decode is the same workflow as Laserdisc's in with LD-Decode (without audio etc) using the suite of ld-tools.
 
