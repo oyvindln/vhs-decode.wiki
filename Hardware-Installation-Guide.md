@@ -12,7 +12,9 @@ This **does not mean** however you can neglect the basics of cleaning your VCR h
 
 ### DuPont Pin Method
 
-Sony/Sanyo decks with pin-header test points can use [DuPont to Female BNC](https://www.amazon.com/dp/B09VB9TS89/) & [DuPont Male BNC](https://www.amazon.com/dp/B09VBC7611/) adapters.
+Sony/Sanyo decks with pin-header test points can use 
+
+[DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?) / [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?) adapters.
 
 [Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
 
@@ -29,6 +31,15 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 [BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
 
 ![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
+
+## Jig Method 
+
+<img src="assets/images/Video8-&-High8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
+
+At the back of some Sony camcorders, the battery area, there is a rubber gromit once removed exposes the Jig connection point for testing this is normally 16/18/20 pin ribbion connectors.
+
+
+[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?)
 
 
 *(Not the best methods, but better than nothing if soldering is not physically possible)*
