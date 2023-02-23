@@ -4,11 +4,13 @@ This list contains a large libary of images and details on RF taps community mem
 
 ## Please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) for step by step instructions.
 
-There are 3 types of RF taps you will observe
+There are 4 types of RF taps you will observe
 
 * Test Point + Capacitor on a Bar/Floating-Bar/Poll/Hook Type Points.
 
 * 2.54mm Header to Dupont Connector used on most Sony VCRs. [Best Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf)
+
+* Jig-Hookup for some camcorders Video8/High8/Digital8 there is a 20pin 0.5mm pitch ribbion cable slot as observed with the [Sony DCR-TRV840](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#-Video-8-&-High8) camcorder.
 
 * Head Amplifyer Tap see Panasonic [NV-HS1000](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-02) & [NV-HS950B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-01) for examples for this.
 
@@ -338,7 +340,31 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 
 # Video 8 & High8
 
-## Sony Video8 EV-A60
+## Sony Digital8 DCR-TRV840 (Video8 & High8) (NTSC)
+
+<img src="assets/images/Video8-&-High8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
+
+At the back of the camcorder, battery area, there is a rubber gromit once removed exposes the Jig connection point for testing.
+
+<img src="assets/images/Video8-&-High8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="500">
+
+1. Pin 5 - PB RF (Video/Audio)
+
+2. Pin 6 - Ground
+
+[20pin Jig (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?)
+
+[20pin Jig (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?)
+
+[DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?)
+
+[DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?)
+
+[20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
+
+[SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
+
+## Sony Video8 EV-A60 (NTSC)
 
 Right-hand side of the mech, connector CN402
 
