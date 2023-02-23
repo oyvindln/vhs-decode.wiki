@@ -25,7 +25,7 @@ Example:
 
 Composite is combined Y+C so 1 signal and 1 ground. 
 
-S-Video has Y+C on 2 pairs of shielded signal and ground wires. 
+S-Video has Y + C (Modulated C) on 2 pairs of shielded signal and ground wires 
 
 # [Colour-Under Tape Formats](assets\docs\Technical-Standards-Docs\Sencore-VCR-Tape-Colour-Under-Formats.pdf)
 
@@ -55,15 +55,32 @@ This is an RF signal that has no modulation such as Linear audio that goes from 
 
 ### Composite (CVBS)
 
-The defacto bseband video signal standard with 1 signal and 1 ground wire, used in all camaras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for interfacing equipment.
+Composite Video Baseband Signal or Colour, Video, Blanking, & Sync.
+
+The defacto baseband video signal standard with 1 signal (center) and 1 ground (outer) wire, used in all camaras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for physically interfacing with equipment.
 
 ### S-Video 
 
-In simple terms ''better composite'' video signals are carryed over 2 pairs of shielded wires the Luminance baseband & Chrominance however the Chrominance is modualted to prevent standard interferance and loss over short distances this signal is de-modulated in hardware on the receiving device.
+Seprated Video, Y+C, Y/C 443
 
-This is called a Y + C pair when used with BNCs on capture or output equipment.
+Commonly confused with SVHS whitch introduced the standard to consumer VCR's.
 
-(4 pin & 1 plastic orientation bit) 
+In simple terms ''better composite'' video signals are carryed over 2 pairs of shielded wires the Luminance is baseband & Quadrature-modulated Chrominance to prevent standard interferance such as dot-crawl and this signal is de-modulated in hardware on the receiving device.
+
+This is called a Y+C pair when used with BNCs on prosumer equipment 
+
+(4 pins & 1 plastic orientation bit) (four-pin mini-DIN)
+
+An analog interface conveying luma (Y’) and quadrature-modulated
+chroma (C) separately on a specific four-pin mini-DIN
+connector. 
+
+S-video is not exactly component video, and not
+exactly composite video. 
+
+There are three types of S-video:
+S-video-525, S-video-525-J (used in Japan), and S-video-625.
+S-video uses quadrature modulation. 
 
 ## RF
 
@@ -75,7 +92,7 @@ In the context of this project, FM RF information is stored on the tape and tran
 
 Frequency Modulated Radio Frequency
 
-This is the RF signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/High8 use multiple modulated carriers to put video/hifi/timecode into one signal.
+This is a audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/High8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/betamax have seprate audio and video FM signal points.
 
 
 ## MSPS
@@ -100,13 +117,14 @@ The 4fsc frequency sample rate is typically:
 
 In simple terms the same system used for D2/D3 tape.
 
-![Page 171](https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-171.png)
+<img src="assets/docs/Book-Extracts/Poynton/Book-02/Page-171.png"  width="400" height="500">
 
-![Page 172](https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png)
+<img src="assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png"  width="400" height="500">
+
 
 ## DdD - DomesdayDuplicator
 
-The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built for LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/High8 and so on making it a very easy plug-and-play user experience on both Windows/Linux.
+The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/High8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
 
 ## CX Card
 
@@ -128,15 +146,15 @@ Tape is 2 files like S-Video.
 
 Composite/LaserDisc is just 1 single combined .TBC file
 
-
 `media-name.tbc` & `media-name_chroma.tbc`
 
 There is also a `media-name.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files.
+
 # Secondary Acronyms You Will Encounter
 
-## ADV
+## ADV / Analog Devices
 
-Analog Devices, Inc. chips of note, i.e. ADV7842 used by Blackmagic/AJA/Magewell in desktop cards USB cards and SDI equipment.
+Analog Devices, Inc. chips of note, i.e. ADV7842 used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment.
 
 ## PEC Pads / Cleaning Pads
 
@@ -146,19 +164,19 @@ There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a r
 
 # Storage Mediums HDD, SSHD, SSD, NVME.
 
-There is 2 interfaces internally, SATA III and NVME,
+There is two interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express)
 
 ## HDD - Hard Disk Drive
 
-Affectionately called spinning rust this is a plater of magnetic disks in an airtight helium-filled box they go upto 20TB in storage capacity in the 3.5-inch desktop sizing form factor.
+Affectionately called spinning rust this is a plater of magnetic disks in an airtight helium-filled box they go upto 22TB in storage capacity in the 3.5-inch desktop sizing form factor.
 
 1-2TB (7mm depth) (7200rpm) and 2-5TB (15mm depth) (5400rpm) in the laptop 2.5 inch form factor
 
-HDD's are speed limited to around 200MB/s per drive at the 7200rpm spec.
+HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this is due ot the physical speed of actuators, however current genration HDDs can reach 500MB/s.
 
 ## SSHD - Solid State Hard Drive
 
-SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechnical drive.
+SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechnical drive.
 
 ## SSD - Solid State Drive,
 
@@ -183,6 +201,11 @@ Currently, the max capacities are the following:
 M.2 8TB
 
 U.2 16TB (2.5 Inch) (SATA Sized Connector with Extra Pins)
+
+Current fastest speed 
+
+7,450 MB/s Read / 6,900 Write (SAMSUNG 990 PRO Gen 4 PCIe)
+
 
 # Non-Volatile Optical Storage Mediums
 
@@ -248,7 +271,7 @@ The real-world value however is little, unless you have endless money these are 
 
 ## Sony Optical Archive
 
-Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks, this scales from desktop units to rackmount scale [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
+Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks, this scales from desktop units to rackmount scale in 7U boxes [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
 
 Using a platter of 12 disks in a cartridge at 200USD per 5.5TB is very cost-effective for large archives i.e 100+ 3-6 hour tapes, but at a cost of 4000-5000USD for the desktop reader/writer units these have a high entry adoption cost, the software suite is free and self-contained for Linux/macOS/Windows but not open source however, disks do use the UDF (Universal Disk Format) system so can be read easily later on rated for a 50-100+ year shelf life.
 

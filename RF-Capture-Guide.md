@@ -1,0 +1,296 @@
+# RF Capture Guide
+
+Previous Page [Hardware Installation Guide](Hardware-Installation-Guide.md)
+
+Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide.md)
+
+This guide go's over what options you have for [FM RF](Acronyms-Guide.md) (Frequency Modulated Radio Frequency) capture and best practices.
+
+RF Capture in practice is very simple.
+
+## This guide assumes 2 things
+
+You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server.
+
+# Cleaning
+
+Its a complex concept involving (C6H1O5)n & C3H8O
+
+**That's a joke**, its paper and rubbing alcohol.
+
+Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, press on the drum **lightly** and hand rotate **slowly** **don't go up and down** and always **gently pull away** from drum once you have rotated for 10 seconds repeat until clean.
+
+Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads the fibres will tare them off they are fine however for linear audio heads, that's it really clean heads and lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
+
+# Before You Start 
+
+CVBS can be only captured with SDRs and CX Cards not the DdD
+
+Tape/HiFi/LaserDiscs can be captured with the CX Cards or DdD
+
+# Hardware
+
+![](assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png)
+
+[DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) USB 3.0 Card
+
+[CX Card White](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) PCIe 1x Card
+
+[Analogue Devices AD8367](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification)  RMS Amplifier with SMA Connectors.
+
+# Example Setup & Workflow
+
+![](assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png)
+
+# Cabling
+
+If possible direct coupling is the best method with the DdD, but 1m of 50Ohm cable is normally fine but less cable = more signal.
+
+If amplifiers are employed internally/externally directly after or before the RF Tap then 2-3m cabling can be used without issues.
+
+**NOTE:** RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however.
+
+## File Handling & Indexing
+
+### [Naming Guide For RF Captures!](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
+
+Name your captures properly, **ignore this at your own peril** as managing any media collection is a nightmare if you don't do it right from the start.
+
+### Checksums
+
+Many people don't know or care about checksums but they are used every signal day in every signal device you own, checksums are what allow us to sanity check if data is damaged in handling, or has started to data rot while being stored.
+
+[Rapid CRC (Windows)](https://www.ov2.eu/programs/rapidcrc-unicode) & [Tera Copy (Windows & MacOS)](https://www.codesector.com/teracopy)
+
+[GTK Hash (Linux / Universal)](https://github.com/tristanheaven/gtkhash/releases)
+
+## CX Cards & CXADC
+
+Currently there are no modified Windows drivers so this is limited to a [Linux live install](https://www.youtube.com/watch?v=pwWfJwlZLWg) on a USB drive or a full install on a local drive in your system If you want to stick to windows and WSL2 for most stuff then the live USB option is your best bet with a internal drive formatted in exFat for captures allowing you to hop back and forth between systems without issues,
+
+**Note you will want to disconnect your windows boot drive either way you go to avoid issues.**
+
+These cards have a digital gain control of 0-31 range with a 6db "digital boost" option you want your digitally controlled gain around level 0-10 and 6dB set to off almost always to have a clean as possible capture as higher gain introduces internal noise from the CX Chips, though this varies based off signal strenth of what your capturing.
+
+**NOTE** if gain is set above level 0 & sixdb is used you cant capture raw composite or CVBS on the cards though on modulated signals from VHS/BetaMax etc this does not matter as much.
+
+Ideally you use an external amplifier and or upgrade the crystal to get better performance on these CX Cards if you want the absolute best out of them its worth the small investment.
+
+## Using CX Cards with the CXADC Driver
+
+Ubuntu is standard but Mint Cinnamon is more user friendly these days capture can be done inside any location system wide that you open a terminal in.
+
+Command Line Capture (CLI)
+
+    timeout 10s cat /dev/cxadc0 |pv > CX_Card_28msps_8-bit.u8
+
+Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to past the command use <kbd><</kbd>+<kbd>></kbd> to move edit position on the command line to edit the name or command and <kbd>Enter</kbd> to run the command.
+
+`timeout 10s` defines the capture duration of 10 seconds, this can be defined in `h`ours `m`inutes or `s`econds if a timeout duration is not defined it will capture until storage space runs out.
+
+<kbd>Ctrl</kbd>+<kbd>C</kbd> Will kill the current process, use this to stop the capture manually.
+
+![CXADC-CLI](assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif)
+
+## Driver Config
+
+List Current Configueration Settings
+
+
+    ls /dev |grep cxadc |sed -e's/dev//g'|xargs -I % bash -c 'find /sys/class/cxadc/%/device/parameters|grep -v parameters$'|xargs -I % bash -c 'echo -n "% "  && cat %'
+
+This will look like
+
+    /sys/class/cxadc/cxadc0/device/parameters/audsel -1
+    /sys/class/cxadc/cxadc0/device/parameters/center_offset 8
+    /sys/class/cxadc/cxadc0/device/parameters/crystal 28636363
+    /sys/class/cxadc/cxadc0/device/parameters/latency -1
+    /sys/class/cxadc/cxadc0/device/parameters/level 16
+    /sys/class/cxadc/cxadc0/device/parameters/sixdb 1
+    /sys/class/cxadc/cxadc0/device/parameters/tenbit 0
+    /sys/class/cxadc/cxadc0/device/parameters/tenxfsc 0
+    /sys/class/cxadc/cxadc0/device/parameters/vmux 1
+
+## Config
+
+`sudo echo 1 >/sys/class/cxadc/cxadc0/device/parameters/vmux`  - Physical Input (0-2)
+
+`sudo echo 0 >/sys/class/cxadc/cxadc0/device/parameters/level` - Internal Gain (0-31)
+
+`sudo echo 0 >/sys/class/cxadc/cxadc0/device/parameters/sixdb` - Digital Gain Boost (1 On / 0 Off)
+
+Adjust level for capture, start playback of media, then run this command
+
+`./leveladj`
+
+To use this on different cards
+
+`./leveladj -d 1` (1 means for device 2/3/4 and so on device 0 is assumed when `-d` is not used)
+
+Decode the first 10 sec to see if all is working correctly, re-wind and start full capture.
+
+If an RMS amplifier is employed set your gain level manually between 0~10 for best results.
+
+## GUI Capture
+
+<img src="assets/images/hardware/CXADC-GUI-Alpha-002.png"  width="400" height="500">
+
+## FLAC Compress Capture
+
+    flac --best --sample-rate=28636 --sign=unsigned --channels=1 --endian=little --bps=8 -f Tape_Name_CX_Card_8-bit_28msps.u8 -o "Tape_Name_CX_Card_8-bit_28msps.flac"
+
+## CX Card - Duel Capture
+
+As CX Card drivers can be loaded on a per card basis you can capture off 2-16 cards at the same time in one system (driver supports upto 256 cards)
+
+## Preview The Live Signal
+
+    sudo ffplay -hide_banner -async 1 -f rawvideo -pixel_format gray8 -video_size 1832x625 -i /dev/cxadc0 -vf scale=1135x625,eq=gamma=0.5:contrast=1.5
+
+No Signal
+
+![CXADC-No-Signal](assets/images/Signal-Examples/No-Signal-2023-02-04%2014-04-40.png)
+
+CVBS Signal (Note you need to set level to 0 and sixdb to 0 to capture for CVBS-Decode)
+
+![CVBS-Signal](assets/images/Signal-Examples/CVBS-2023-01-25-23-45-53.png)
+
+Modulated Video Signal
+
+![Video-FM-Signal](assets/images/Signal-Examples/Video-FM-2023-02-04-14-08-13.png)
+
+Modulated HiFi Signal
+
+![HiFi-FM-Signal](assets/images/Signal-Examples/HiFi-FM-Playing-2023-02-04-14-09-48.png)
+
+## Fix Ownership
+
+Use chmod command on your installation directory's and or the driver files under dev/cxadc if permissions are broken and you need to `sudo su` to enter root to even oprate it. (<kbd>CTRL</kbd> + <kbd>D</kbd>)
+
+    sudo chmod -R 777 home/vhs-decode
+
+---
+
+    sudo chmod -R 777 home/cxadc
+
+## DomesDayDuplicator
+
+The domes day duplicator or DdD is limited to just 1 RF device per system but is entirely USB 3.0 based allowing for universal support with modern systems of all formats and sizes.
+
+Today the GUI application has 1024 sample amplitude readout this tells you if an input signal is too strong or too weak.
+
+![DdD-GUI-Amplitude-Readout](assets/images/Hardware/DdD-Capture-App-Harry-Mint-Cinimon-2023-01-10-09-51-36.png)
+
+![DdD Gain DIP 2](assets/images/Hardware/DdD-VHS-FM-RF-Messuerment.gif)
+
+0 - Nothing (No movement)
+
+0.1 - Something
+
+0.3~0.8 Good Signal
+
+### Physical Gain Controls
+
+The duplicator has one point of physical control this is a 4 DIP switch that controls the gain level of the amplifier.
+
+`0000` is `1-2-3-4` dips, In orientation to bottom numbers up is 1 and down is 0
+
+![DdD Gain DIP 1](assets/images/Hardware/DdD-Gain-dip_switch_config.JPG)
+
+All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4 are down it's 1000 this is the maximum gain of 8.5, the table below shows all possible positions.
+
+![](assets/user/dip_switch_config.JPG)
+
+|**Configuration**|**Switch Position**|**Gain**|
+|-----------------|-------------------|--------|
+|15               |1111               |2.02    |
+|7                |0111               |2.17    |
+|11               |1011               |2.27    |
+|13               |1101               |2.45    |
+|3                |0011               |2.54    |
+|14               |1110               |2.59    |
+|5                |0101               |2.79    |
+|6                |0110               |3.02    |
+|9                |1001               |3.04    |
+|10               |1010               |3.34    |
+|1                |0001               |3.8     |
+|12               |1100               |4       |
+|2                |0010               |4.4     |
+|4                |0100               |6       |
+|8                |1000               |8.5     |
+
+RF Capture Mode: 10-bit packed
+
+We use 10-bit packed as its the most space effective before FLAC compression, decoding can be done with 10-bit packed or FLAC compressed data as its basically the same as a ZIP file, on NVME SSDs this is a 5~10% decoding speed difference for a 40-60% space saving
+
+Straight Forward GUI capture
+
+## DdD FLAC Compression Linux 
+
+To compress RF data on Linux use `ld-compress input.lds`
+
+# Windows 7~11 Usage
+
+## Install basic tools inside windows
+
+[Download ld-tools Suite For Windows](https://github.com/oyvindln/vhs-decode/releases)
+
+Rename the extracted folder ld-tools-suite-windows and place it inside your C drives main directory, inside then pin ld-analyse to your task bar as its the only GUI app currently.
+
+[DdD Capture App For Windows](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases)
+
+Put the ld-tools for windows build files into your capture directory, and open as CMD terminal
+
+If this is a secondary drive it will be `cd /d J:\vhs-decode` for example.
+
+### System Wide Tools In Windows
+
+**If you ran though the WSL2 setup guide you already should have this installed**
+
+Open PowerShell as an administrator
+
+Install Choco (chocolatey package manager)
+
+    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+
+Then you can install these system wide without any hassle.
+
+Install FFmpeg
+
+    choco install ffmpeg
+
+Install FLAC
+
+    choco install flac
+
+Install SoX
+
+    choco install sox.portable
+
+## Compression & Resampling
+
+### FLAC Compression
+
+RF Data for maximum space saving
+
+For FLAC compression simply rename `INPUT` & `OUTPUT` then rename .flac to .ldf
+
+`C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac`
+
+This allows you to record in the space saving 10-bit packed mode and convert it to the lossless FLAC compressed format.
+
+## MacOS Usage?
+
+Currently DdD is the only directly usable device on MacOS systems unless you have a desktop based mac with duel boot with Linux or thunderbolt 3/4 to PCIe Docks for laptops and AIO desktop units running Linux natively.
+
+Some people have already built the decoders and tools on MacOS X86/M1 and we have done tests inside Ubuntu Virtual Machines its negligible in terms of performance slowdown with current speed optimised commands this can be as fast as 10fps+.
+
+There has yet to be full docs for Intel & Apple Silicone hardware.
+
+*Unless someone wants to donate a few units to the dev/hardware team :)*
+
+# Page End
+
+Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide.md)
+
+Previous Page [Hardware Installation Guide](Hardware-Installation-Guide.md)
