@@ -2,7 +2,6 @@
 
 This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common short-hand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity.
 
-
 ## RF Tap & Tap Point
 
 RF Tap this is a BNC or SMA (bulkhead type) connector that's mounted to the back normally (if there is space) of a analouge playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
@@ -61,11 +60,13 @@ The defacto baseband video signal standard with 1 signal (center) and 1 ground (
 
 ### S-Video 
 
-Seprated Video, Y+C, Y/C 443
+Also called: Seprated Video, Y+C, Y/C 443
 
 Commonly confused with SVHS whitch introduced the standard to consumer VCR's.
 
-In simple terms ''better composite'' video signals are carryed over 2 pairs of shielded wires the Luminance is baseband & Quadrature-modulated Chrominance to prevent standard interferance such as dot-crawl and this signal is de-modulated in hardware on the receiving device.
+In simple terms video signals are carryed over 2 pairs of shielded wires the Luminance is baseband composite video and Chrominance is Quadrature-modulated (QAM) to prevent RF interferance such as dot-crawl and this signal is then de-modulated in hardware on the playback device.
+
+(**NOTE** The TBC format has its chroma in modulated form as is compataible with S-Video)
 
 This is called a Y+C pair when used with BNCs on prosumer equipment 
 
@@ -94,7 +95,6 @@ Frequency Modulated Radio Frequency
 
 This is a audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/High8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/betamax have seprate audio and video FM signal points.
 
-
 ## MSPS
 
 Million Samples Per Second, 2msps is = to 1mhz of effective information sampling of an analogue signal.
@@ -121,7 +121,6 @@ In simple terms the same system used for D2/D3 tape.
 
 <img src="assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png"  width="400" height="500">
 
-
 ## DdD - DomesdayDuplicator
 
 The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/High8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
@@ -140,15 +139,24 @@ This is a modified driver that replaces the stock control driver for CX Cards on
 
 This is the processed file output of VHS-Decode (Colour-Under Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
 
-This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite standard.
+This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
 
-Tape is 2 files like S-Video.
 
-Composite/LaserDisc is just 1 single combined .TBC file
+| TV System | Full-Frame 4fsc | Active Area SD | Full Vertical (VBI Area) |
+|-----------|-----------------|----------------|--------------------------|
+| PAL       | 1135x624        | 928x576        | 928x624                  |
+| NTSC      | 910x524         | 760x488        | 760x528                  |
+
+
+Colour-Under or consumer tape media is two files or digital S-Video.
 
 `media-name.tbc` & `media-name_chroma.tbc`
 
-There is also a `media-name.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files.
+Composite/LaserDisc is just 1 single combined TBC file used directly with chroma-decoder to make video files.
+
+`media-name.tbc`
+
+There is also a `media-name.tbc.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files without this file the tools do not know what the TBC data is.
 
 # Secondary Acronyms You Will Encounter
 
