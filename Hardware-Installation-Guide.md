@@ -20,7 +20,8 @@ Sony/Sanyo decks with pin-header test points can use
 
 If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [Aliexpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
 
-![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg)
+<img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg"  width="500" height="400">
+
 
 ### BNC Probe Method
 
@@ -30,7 +31,7 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 [BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
 
-![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG"  width="500" height="400">
 
 ## Jig Method 
 
@@ -84,7 +85,7 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/10050
 
 ## Building a Soldering Kit
 
-* 60/40 Leaded Solder (Lead-free can work too)
+* 60/40 Leaded Solder (2~5% Flux, Lead-free can work too)
 * Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
 * [Metal Soldering Wireball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
 * [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
@@ -329,5 +330,7 @@ For CX Cards use the Luma Pin with an [S-Video](https://github.com/happycube/cxa
 ![DdD-Direct](assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG)
 
 # Capture!
+
+# Page End 
 
 ## [The RF Capture Guide](RF-Capture-Guide.md)

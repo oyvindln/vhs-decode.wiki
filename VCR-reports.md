@@ -1,3 +1,7 @@
+# VCR Reports 
+
+This page is for inital and long term notes about VCR testing however not to be confused with [The Tap List](004-The-Tap-List.md) that has more upto-date information and images of many VCRs that dont *yet* have reports.
+
 # (S)VHS PAL
 
 * Philips VR900, Hitachi VT-MX730EVPS, VT-MX905EVPS (newer Philips turbo drive decks, not actually Hitachi!)- oyvindln, didn't test, but found that these and related don't have an easily accessible rf test point when servicing (these are made by Philips not Hitachi I think)
@@ -36,11 +40,11 @@
 
 * Panasonic AG-5700 - oyvindln, captured ok with scope probe + DdD from env TP on top board, at back on hinge side (Gives RF C out from head amp + 0.1 uf cap)
 
-* [Panasonic AG-5260](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-5260-compact-k-mech) - Harrypm, ENV Test point (top board) needs 10uf Cap, HiFi RF is just called ENV at the back slightly confusing just take note, Note very stable transport and tracking with clean freeze frame and fast-forward playback decodes fine if tracking is adjusted correctly during a slow advance.
+* [Panasonic AG-5260](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-5260-compact-k-mech) - Harrypm, ENV Test point (top board) needs 10uf Cap, HiFi RF is just called ENV at the back near standard A/V output left channel is low (high pass filter?), Note very stable transport and tracking with clean freeze frame and fast-forward playback decodes fine if tracking is adjusted correctly during a slow advance.
 
-* [Panasonic AG-7150](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-7150-professional-3u-rackmount-player) - Harrypm, First board V1, TP4 ENV Video with TP Ground next to it under plastic cover tests fine without any caps needed in-line with VHS, to do SVHS via DdD and 1x probe, Audio board A2 TP707 (TP4707 In manual) underneath plastic retaining clamp.
+* [Panasonic AG-7150](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-7150-professional-3u-rackmount-player) - Harrypm, First board V1, TP4 ENV Video with TP Ground next to it under plastic cover tests fine without any caps needed in-line with VHS, ( need to do SVHS SP) via DdD 2.02 Gain and 1x probe, Audio board A2 TP707 (TP4707 In manual) underneath plastic retaining clamp, left channel is low (high pass filter?).
 
-* Panasonic AG-7350 - Harrypm, First board V1, TP4 ENV Video with TP Ground next to it under plastic cover tests fine without any caps needed in-line with VHS, to do SVHS via DdD 2.02 Gain with 1x probe, Audio board A2 TP707 (TP4707 In manual) underneath plastic retaining clamp.
+* [Panasonic AG-7350](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-7150-professional-3u-rackmount-player) -  Harrypm, Same as Panasonic AG-7150 for playback (just recording to tape componets are populated on the A/V boards)
 
 * Panasonic AG-7650 - Harrypm, Testing to be done. (notation)
 
@@ -88,3 +92,21 @@ CCD-TRV328 - kaliohelix#5414, Due to the AGC (Automatic Gain Control IC) the sig
 # Of Interest - harrypm
 
 World Wide Multi-Region Players
+
+# Notes 
+
+[Sony Test Point Voltage Level](https://discord.com/channels/665557267189334046/782578245408653313/1078729904419504168)
+
+Im not sure how much this matters but I think all these SONY VCRs have 200mV Pb RF test points which is a big waveform because it says that in their service manuals and I got a few different NTSC models in the list that I confirmed are large waveforms:
+
+rmt-v154c, rmt-v158, rmt-v161, rmt-v162, rmt-v164b, slv-733hf, slv-733hfcs, slv-733hfmx, slv-733hfpa, slv-740fpx, slv-740hf, slv-741hf, slv-780hf, slv-781hf, slv-940hf, slv-940hfcs, slv-940hfmx, slv-940hf, 
+
+SLV-E325EG/E475EG/E570EE/E570EG/E715B/E717VC/E720B/E720BZ/E720EE/E720EG/E720EX/E720NC/E720NP/E720UX/E720VC/E720VP/E725NC
+
+RMT-V197/V197A/V197B/V198/V198A/V198K/V198J/V199/V199A
+
+&
+
+SLV-E580EE/E580EG/E630AE/E630NP/E727VC/E730B/E730EX/E730NC/E730NP/E730UX/E730VC/E730VP/E735B/E735NC/E735VC/E780EE/E780EG/E780EN * All model names SLV- E580, E630, E727, E730, E735, E780  E580EE E580EG  RMT-V220B/V221D/V223/V223A/V223B/V224/V224C SLV-E780 E580 E630 E630AE E630NP  E727 E730 E727VC E730B E730EX E730NC E730NP E730UX E730VC E730VP AEP Model French Model East European Model SLV-E580EE/E780EE Middle European Model SLV-E580EG/E780EG/E780EN North European Model SLV-E730NC/E735NC Irish Model Spanish Model SLV-E630NP/E730NP German Model SLV-E727VC/E730VC/E730VP/E735VC E735 E735B E780EE E735NC E780EG E735VC E780EN (edited)
+
+200mVp-p +- 500mVp-p
