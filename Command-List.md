@@ -12,7 +12,7 @@
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
-`--tf`, `--tape_format` Sets tape format ''VHS'' ''SVHS'' ''UMATIC'' ''HIGH8'' ''Video8'' ''BETAMAX'' Selects tape format (default is VHS)
+`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `HIGH8`, `Video8`, `BETAMAX`, `EIAJ`, `TYPEC` (default is VHS)
 
 `--use_saved_levels` **Experimental** Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
 
