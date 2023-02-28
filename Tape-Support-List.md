@@ -1,68 +1,178 @@
 [Oln Support List (Issue #20)](https://github.com/oyvindln/vhs-decode/issues/20)
 
-## CVBS Decoder
 
-The Decoder is currently **Experimental**
+## Types Of TV Systems 
 
-NTSC **Supported**
+405 Lines
 
-PAL  **Supported**
+819 Lines
 
-## VHS
+525 Lines (NTSC)
 
-PAL   **Supported**
+625 Lines (PAL)
 
-NTSC  **Supported**
+NTSC / NTSCJ
 
-NTSCJ **Supported**
+PAL / PAL-M 
 
-PAL-M **Experimental**
+SECAM / MUSECAM
 
-MUSECAM **Experimental**
+
+# CVBS - Composite Video
+
+| Signal Format | Resolution | Field System | TV System | Aspect Ratio | RF Capture Support | Decoding Support |
+|---------------|------------|--------------|-----------|--------------|--------------------|------------------|
+| CVBS          | 525 Lines  | Interlaced   | 525 NTSC  | 4:3 / 16:9   | Yes*               | Yes*             |
+| CVBS          | 625 Lines  | Interlaced   | 625 PAL   | 4:3 / 16:9   | Yes*               | Yes*             |
+| CVBS 240p     | 240 Lines  | Progressive  | NTSC      | 4:3 / 16:9   | Yes*               | Yes*             |
+| CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Yes*             |
+| 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested       |
+
+*Capture is currently only possible by CX Cards and CXADC currently.
+
+*Decoding is currently **Experimental**
+
+# VHS
+
+<img src="assets/images/logos/VHS_Logo.png" width="200" height="">
+
+| Tape Format | Resolution | Tape Speed | TV System   | RF Capture Support | Decoding Support |
+|-------------|------------|------------|-------------|--------------------|------------------|
+| JVC VHS     | 200 Lines  | SP         | 625 PAL     | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | LP         | 625 PAL     | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | EP         | 625 PAL     | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | SP         | 625 PAL-M   | Yes                | Experimental     |
+| JVC VHS     | 200 Lines  | LP         | 625 PAL-M   | Yes                | Experimental     |
+| JVC VHS     | 200 Lines  | EP         | 625 PAL-M   | Yes                | Experimental     |
+| JVC VHS     | 200 Lines  | SP         | 625 MUSECAM | Yes                | Experimental     |
+| JVC VHS     | 200 Lines  | LP         | 625 MUSECAM | Yes                | Experimental     |
+| JVC VHS     | 200 Lines  | EP         | 625 MUSECAM | Yes                | Experimental     |
+| JVC VHS     | 200 Lines  | SP         | 525 NTSC    | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | LP         | 525 NTSC    | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | EP         | 525 NTSC    | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | SP         | 525 NTSCJ   | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | LP         | 525 NTSCJ   | Yes                | Yes              |
+| JVC VHS     | 200 Lines  | EP         | 525 NTSCJ   | Yes                | Yes              |
 
 Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvindln/vhs-decode/blob/695d7d7afff524883c71c5d3ebedd0765fab6de8/tools/ruxpin-decode/readme.pdf) / [Lost Media Link](https://www.lostmediawiki.com/The_New_World_of_Teddy_Ruxpin_(partially_lost_animatronic_voiceovers_for_VHS_and_TV_content;_1998))
 
-## S-VHS
+# S-VHS (Super VHS)
 
-PAL   **Supported**
+<img src="assets/images/logos/S-VHS_Logo.png" width="200" height="">
 
-NTSC  **Supported**
 
-NTSCJ **Supported**
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------|
+| JVC SVHS    | 400 Lines  | SP         | 625 PAL   | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | LP         | 625 PAL   | Yes                | Yes*             |
+| JVC SVHS    | 400 Lines  | EP         | 625 PAL   | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | SP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | LP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | EP         | 525 NTSC  | Yes                | Yes              |
 
-PAL-M **Experimental**
+# BetaMax (βeta)
 
-## U-UMATIC
+More Samples & Testing Required!
 
-625-line Low Band PAL **Supported**
+<img src="assets/images/logos/Betamax_Logo.png" width="" height="">
 
-525-line Low Band NTSC **Supported**
+
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------|
+| Betamax     | 250 Lines  | βI         | PAL       | Yes                | Yes              |
+| Betamax     | 250 Lines  | βI         | NTSC      | Yes                | Yes              |
+
+
+# Umatic
+
+More Samples & Testing Required!
+
+<img src="assets/images/logos/U-matic_logo.png" width="" height="">
+
+
+| Tape Format | Resolution | Tape Mode | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|-----------|--------------------|------------------|
+| Sony Umatic | 240 lines  | LoBand    | 525 NTSC  | Yes                | Yes              |
+| Sony Umatic | 240 lines  | LoBand    | 625 PAL   | Yes                | Yes              |
+| Sony Umatic | 240 lines  | HiBand    | 625 PAL   | Yes                | Yes              |
+| Sony Umatic | 340 lines  | HiBand SP | 525 NTSC  | Yes (Not Tested)   | Not implemented  |
+| Sony Umatic | 340 lines  | HiBand SP | 625 PAL   | Yes (Not Tested)   | Not implemented  |
+
+
+# Sony 8mm
+
+Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 ## Video8
 
-625-line PAL **Supported***
+<img src="assets/images/logos/Video_8_Logo.png" width="140" height="">
 
-525-line NTSC **Supported***
 
-*In development, filtering work required only Luma is working currently.
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------|
+| Sony Video8 | 255 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
+| Sony Video8 | 255 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
 
-## High8 (HI8)
+## HI8
 
-625-line PAL **Supported***
+<img src="assets/images/logos/Hi8_logo.png" width="180" height="">
 
-525-line NTSC **Supported***
 
-*In development, filtering work required only Luma is working currently.
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------|
+| Sony HI8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
+| Sony HI8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
 
-## BetaMax
+*Colour (chorma) decoding needs improvements.
 
-More Samples & Testing Required
+*In development, filtering work required only Luma is working properly currently.
 
-625-line βI PAL **Supported**
 
-525-line βI NTSC **Supported**
+# EIAJ
 
-## PXL-2000
+| Tape Format | Tape Mode  | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|--------------------|------------------|
+| EIAJ        | Monocrome  | 405 PAL   | Yes                | Preliminary      |
+| EIAJ        | Monocrome  | 405 NTSC  | Yes                | Not implemented  |
+| EIAJ        | Monocrome  | 625 PAL   | Yes                | Preliminary      |
+| EIAJ        | Monocrome  | 525 NTSC  | Yes                | Not implemented  |
+| EIAJ        | Colour     | 625 PAL   | Yes                | Preliminary      |
+| EIAJ        | Colour     | 525 NTSC  | Yes                | Not implemented  |
+
+
+# 1" SMPTE Type C
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|--------------------|------------------|
+| Type C      | 300 Lines  | 625 NTSC  | Yes                | Preliminary      |
+| Type C      | 300 Lines  | 525 PAL   | Yes                | Not implemented  |
+
+
+
+# Video 2000
+
+Samples Required!
+
+<img src="assets/images/logos/Video2000_logo.png" width="150" height="">
+
+
+# BetaCam
+
+More Samples Required!
+
+<img src="assets/images/logos/Betacam_logo.png" width="150" height="">
+
+340 lines of resolution.
+
+
+# BetaCam SP
+
+More Samples Required!
+
+<img src="assets/images/logos/Betacam_sp_logo.png" width="150" height="">
+
+
+# PXL-2000
 
 There is already a [decoder](https://github.com/sevkeifert/pxl-2000-decoder
 ) and [Youtube Documentation](https://www.youtube.com/watch?v=G4hM5X7m5_k) on this.
