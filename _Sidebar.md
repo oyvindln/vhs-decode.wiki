@@ -47,11 +47,11 @@
 
 ## Tools & Scripts
 
+- [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 - [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
+- [Tony's GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
 - [DomesDay Duplicator Utilities](DomesDayDuplicator-Utils)
 - [ld-decode Utilities](ld-decode-utilities)
-- [GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
-- [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 
 ## Full Guides (Comming soon...) 
 
