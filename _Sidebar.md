@@ -47,11 +47,11 @@
 
 ## Tools & Scripts
 
+- [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 - [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
+- [Tony's GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
 - [DomesDay Duplicator Utilities](DomesDayDuplicator-Utils)
 - [ld-decode Utilities](ld-decode-utilities)
-- [GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
-- [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 
 ## Full Guides (Comming soon...) 
 
@@ -74,14 +74,11 @@
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
+
 ## Support
 
 - [For Press & Media](Press-&-Media)
-
 - [Discord](https://discord.gg/pVVrrxd)
-
-- [Legacy IRC #domesday86](https://web.libera.chat/)
-
+- [Reddit](https://www.reddit.com/r/vhsdecode/) 
 - [Google Doc Documentation](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit?usp=sharing)
-
 - [VideoHelp Forum](https://forum.videohelp.com/threads/394168-Current-status-of-ld-decode-vhs-decode-(true-backup-of-RF-signals)#post2558660)
