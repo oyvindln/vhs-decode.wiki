@@ -38,3 +38,16 @@ Teletext On VHS
 
 ![Teletext-TestCard-F-1994](assets/images/VBI/Teletext-TestCardF1994.png)
 
+
+## Macrovison (Copy Protection)
+
+![Macrovison-1](assets/images/VBI/macrovision1.png)
+
+
+## LaserDisc FM Code (NTSC)
+
+![ld-fm-code](assets/images/VBI/ld-fm-code-nsc-only.png)
+
+## Manchester bi-phase code
+
+![bi-phase code](assets/images/VBI/ld-biphase-code.png)
