@@ -98,6 +98,11 @@ As accurate as possible
 
 `vhs-decode -l 500 --ct --level_detect_divisor 1 --no_resample --recheck_phase --threads 8`
 
+## Pulling Test Data Down Via CLI
+
+https://stackoverflow.com/questions/25010369/wget-curl-large-file-from-google-drive
+
+
 ## Submitting Test Data
 
 * Via Email: harry@opcomedia.com 

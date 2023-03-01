@@ -1,3 +1,9 @@
+# RF Tapping
+
+This is a semi-depricated overview information page about the concept and process of RF Tapping
+
+[RF Capture Guide](RF-Capture-Guide.md) / [The Tap List](004-The-Tap-List.md) / [Hardware Installation Guide](Hardware-Installation-Guide.md)
+
 ## Complete Hardware Signal Chain of a VCR 
 
 Tape Inside VCR Running across Drum --> Drum With Magnetic Heads Reading Tape Signals -> Drum Connection Board -> Ribbon Cable -> Board with Control IC Chip (Internal Signal Tracking & Pre-Amplfication) -> Tracked RF Output -> Pushdown/Ribbon (Could also be all on Mainboard) -> Mainboard or Processing Boards (Test Points) -> Demodulation -> Possibly TBC & DNR systems -> Baseband Composite Playback (1 RCA/BNC CVBS/Composite or S-Video/Y+C separated)

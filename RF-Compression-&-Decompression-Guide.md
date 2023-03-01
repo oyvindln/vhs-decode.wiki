@@ -1,14 +1,22 @@
-## RF Compression & Resampling Commands - Linux & Windwos Users
+# RF Compression & De-Compression Guide 
 
-FM RF data is just like audio data same handling just more information in a different pattern then normal sound data as such we can use lossless codecs like FLAC to compress this down A LOT.
+Previous Page [RF Capture Guide](RF-Capture-Guide.md)
 
-Re-sampling is practical with 40msps 8-bit and 40msps 16-bit captures from the DomesDayDuplicator or Modifyed CX Cards in some use cases like using limited size optical discs for archival the commands can be easily tweaked on an as needed basis however.
+Next Page [RF Decoding Guide](RF-Capture-Decoding-Guide.md)
 
-# Linux Scripts
+Sub-Page [Speed & Decoding Testing](Speed-Testing.md)
 
-Copy the scripts below into a text document, save and then add .sh extention to the end, you can use these in any directory witch the file is put inside of you can name the scripts however you like but the below example is clear enough. 
+## RF Compresson & Resampling Commands - Linux & Windows Users
 
-`40msps-DdD-16mps-8bit.sh DdD-capture.lds`
+FM RF data is just like audio data same electrical values digised, handling just more information in a different pattern then normal sound data, as such we can use lossless audio codecs like FLAC to compress this RF data down A LOT or lossy ones to just break the files in fun ways too! 
+
+Re-sampling is practical with 40msps 8-bit and 40msps 16-bit captures from the DomesDayDuplicator or CX Cards Modifyed/Stock ideal in some use cases like using limited size optical discs for archival the commands can be easily tweaked on an as needed basis however and for unstable media its advised to keep just normal FLAC compressed RF not re-sampling it. 
+
+# Linux Scripts (40msps DomesDayDuplicator Captures)
+
+Copy the scripts below into a text document, save and then add .sh extention to the end, you can use these in any directory witch the script file is put inside of, you can name the scripts however you like but the below example is clear enough.
+
+`40msps-DdD-16msps-8bit.sh DdD-capture.lds`
 
 Will make a `DdD-capture.flac`
 
@@ -16,7 +24,11 @@ Will make a `DdD-capture.flac`
 
     ld-compress DdD-capture.lds
 
-Will just compress your capture to a lossless 40msps 16-bit FLAC 
+Will just compress your capture to a lossless 40msps 16-bit FLAC
+
+## Down Sampling + FLAC Compression
+
+Down-sampling is ideal for maximum space saving of stable media, however this is **not lossless this is lossy** so is not recommended unless you absolutely have to save space as this can yield up~to a 10:1 ratio these values below should be taken with a grain of salt as re-sampling can very per media format and per TV system such as NTSC/PAL. (NTSC VHS command has been fully tested)
 
 ### NTSC - VHS/Betamax (16msps 8-bit)
 
@@ -32,7 +44,7 @@ Will just compress your capture to a lossless 40msps 16-bit FLAC
 
     echo "Conversion of 10-bit 40msps .lds to 8-bit 18msps PAL .flac has started"
 
-    ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8670000 | flac -8 --sample-rate=17000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_PAL_18msps_8-bit.flac
+    ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8670000 | flac -8 --sample-rate=18000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_PAL_18msps_8-bit.flac
 
 ### NTSC/PAL - Umatic/SVHS/SuperBeta/ED-Beta (24msps 8-bit)
 
@@ -42,13 +54,17 @@ Will just compress your capture to a lossless 40msps 16-bit FLAC
 
     ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-9400000 | flac -8 --sample-rate=20000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_24msps_8-bit.flac
 
-## HiFi FM Audio 
+## VHS HiFi FM Audio
 
     #!/bin/bash
 
     echo "Conversion of 10-bit 40msps .lds to 8-bit 10msps .flac has started"
 
-    ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=10000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_HiFi.flac
+    ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=10000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_VHS_HiFi.flac
+
+## Note
+
+Video8/High8 hifi is in the same modulated signal as video just diffrent carriers.
 
 ## RF Compression & Resampling Commands - Windows Users
 
@@ -74,11 +90,9 @@ Install SoX
 
 Manual .exe downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
 
-
 ## Make a spectrum graph with SoX
 
    sox input.u8 -n spectrogram
-
 
 # FLAC Compression with FFmepg
 
@@ -86,11 +100,11 @@ Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases)
 
 ## DomesDayDuplicator
 
-C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac
+2.8GB/Min 10-bit packed to 16-bit FLAC 
 
-## Down-sampling + FLAC Compression
+    C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac
 
-Down-sampling is ideal for maximum space saving of stable media, however this is **not lossless this is lossy** so is not recommended unless you absolutely have to save space as this can yield up~to a 10:1 ratio.
+## Down-sampling + FLAC Compression (Windows Commands)
 
 ### NTSC - VHS/Betamax (16msps 8-bit)
 
@@ -98,16 +112,24 @@ Down-sampling is ideal for maximum space saving of stable media, however this is
 
 ### PAL - VHS/BetaMax (18msps 8-bit)
 
-    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8670000 | flac -8 --sample-rate=17000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_PAL_18msps_8-bit.flac
+    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8800000 | flac -8 --sample-rate=17000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_PAL_18msps_8-bit.flac
 
 ### NTSC/PAL - Umatic/SVHS/SuperBeta/ED-Beta (24msps 8-bit)
 
     C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-9400000 | flac -8 --sample-rate=20000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_24msps_8-bit.flac
 
-## HiFi FM Audio 
+## HiFi FM Audio
 
     C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=10000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_HiFi.flac
 
 # Rename & Format Your Files
 
 Rename the .flac to your media format name using [standard designators](Capture-Naming-Guide.md)
+
+# Page End
+
+Sub-Page [Speed & Decoding Testing](Speed-Testing.md)
+
+Previous Page [RF Capture Guide](RF-Capture-Guide.md)
+
+Next Page [RF Decoding Guide](RF-Capture-Decoding-Guide.md)
