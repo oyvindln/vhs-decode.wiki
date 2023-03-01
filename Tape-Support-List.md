@@ -1,5 +1,36 @@
 [Oln Support List (Issue #20)](https://github.com/oyvindln/vhs-decode/issues/20)
 
+# Index 
+
+- [CVBS Composite](#cvbs---composite-video)
+
+
+## Open Reel Formats
+
+   - [EIAJ-1](#eiaj)
+   - [EIAJ-2](#eiaj)
+
+## Colour Under Formats
+
+   - [VHS](#vhs)
+   - [SVHS](#s-vhs-super-vhs)
+   - [Betamax](#betamax-βeta)
+   - [Sony 8mm](#sony-8mm)
+     - [Video8](#video8)
+     - [HI8](#hi8)
+   - [Umatic](#umatic)
+   - [Video2000](#video-2000)
+
+
+## Broadcast Formats
+
+   - [1" Type C](#1-smpte-type-c)
+   - [Betacam](#betacam)
+   - [Betacam SP](#betacam-sp)
+
+## Toy Formats
+
+  - [PLX2000](#pxl-2000)
 
 ## Types Of TV Systems 
 
@@ -18,7 +49,7 @@ PAL / PAL-M
 SECAM / MUSECAM
 
 
-# CVBS - Composite Video
+# Composite Video
 
 | Signal Format | Resolution | Field System | TV System | Aspect Ratio | RF Capture Support | Decoding Support |
 |---------------|------------|--------------|-----------|--------------|--------------------|------------------|
@@ -34,7 +65,7 @@ SECAM / MUSECAM
 
 # VHS
 
-<img src="assets/images/logos/VHS_Logo.png" width="200" height="">
+<img src="assets/images/logos/VHS_Logo.png" width="200" height="100">
 
 | Tape Format | Resolution | Tape Speed | TV System   | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-------------|--------------------|------------------|
@@ -58,7 +89,7 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 
 # S-VHS (Super VHS)
 
-<img src="assets/images/logos/S-VHS_Logo.png" width="200" height="">
+<img src="assets/images/logos/S-VHS_Logo.png" width="200" height="90">
 
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
@@ -69,6 +100,8 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 | JVC SVHS    | 400 Lines  | SP         | 525 NTSC  | Yes                | Yes              |
 | JVC SVHS    | 400 Lines  | LP         | 525 NTSC  | Yes                | Yes              |
 | JVC SVHS    | 400 Lines  | EP         | 525 NTSC  | Yes                | Yes              |
+
+*Filtering needs improvement, missing correct sub-deemphasis.
 
 # BetaMax (βeta)
 
@@ -130,14 +163,14 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 # EIAJ
 
-| Tape Format | Tape Mode  | TV System | RF Capture Support | Decoding Support |
-|-------------|------------|-----------|--------------------|------------------|
-| EIAJ        | Monocrome  | 405 PAL   | Yes                | Preliminary      |
-| EIAJ        | Monocrome  | 405 NTSC  | Yes                | Not implemented  |
-| EIAJ        | Monocrome  | 625 PAL   | Yes                | Preliminary      |
-| EIAJ        | Monocrome  | 525 NTSC  | Yes                | Not implemented  |
-| EIAJ        | Colour     | 625 PAL   | Yes                | Preliminary      |
-| EIAJ        | Colour     | 525 NTSC  | Yes                | Not implemented  |
+| Tape Format | Resolution | Tape Mode  | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------|
+| EIAJ        | 300 Lines  | Monocrome  | 405 PAL   | Yes                | Preliminary      |
+| EIAJ        | 300 Lines  | Monocrome  | 405 NTSC  | Yes                | Not implemented  |
+| EIAJ        | 300 Lines  | Monocrome  | 625 PAL   | Yes                | Preliminary      |
+| EIAJ        | 300 Lines  | Monocrome  | 525 NTSC  | Yes                | Not implemented  |
+| EIAJ        | 300 Lines  | Colour     | 625 PAL   | Yes                | Preliminary      |
+| EIAJ        | 300 Lines  | Colour     | 525 NTSC  | Yes                | Not implemented  |
 
 
 # 1" SMPTE Type C
