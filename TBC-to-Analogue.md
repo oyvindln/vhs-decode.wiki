@@ -6,21 +6,26 @@ These files can be played via the software ld-analyse, encoded to colour video f
 
 But these files via a DAC (digital to analogue converter) can be played back to devices with analouge inputs.
 
-## Example
+## FL2000 (FL2K) Method
 
-FL2000 (FL2K)
-
-<img src="assets/images/Hardware/FL2K-Blue-Sony-ILCE-6000-2023.02.23-00.23.31.jpg" width="640" height="400">
+<img src="assets/images/Hardware/FL2K-Blue-Sony-ILCE-6000-2023.02.23-00.23.31.jpg" width="" height="">
 
 VGA to BNC Breakout Adapter
 
-<img src="assets/images/Hardware/VGA-To-BNC-Sony-ILCE-6000-2023.02.23-00.30.03.jpg" width="640" height="400">
+<img src="assets/images/Hardware/VGA-To-BNC-Sony-ILCE-6000-2023.02.23-00.30.03.jpg" width="" height="">
 
+VG to RCA Breakout Adapter
+
+<img src="assets/images/Hardware/VGA-To-BNC-Sony-ILCE-6000-2023.02.23-00.30.03.jpg" width="" height="">
 
 ## Limitations 
 
 
 FL2K does not output a fully compliant signal level (0.6~0.7vpp vs 1vpp) so while a VCR or Modern TV, or timebase corrector won't care too much a CRT won't like the signal directly or just will give a black-and-white image though the most stable signals are from `ld-decode` produced TBC files in terms of playback of colour images.
+
+## Note 
+
+When the signal reaches end of file currently it will lose sync and repeat the last frame untill stopped.
 
 ### LaserDisc Playback
 
