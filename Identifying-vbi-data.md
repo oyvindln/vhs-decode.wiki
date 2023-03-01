@@ -22,7 +22,7 @@ VITS on LaserDisc (NTSC)
 
 ![Closed Captions](assets/images/VBI/Closed-Captions-pal.png)
 
-## SMPTE VITC - Vertical Interval Timecode "vesee"
+## SMPTE VITC - Vertical Interval Timecode "vitsee"
 
 VITC On Release Media
 
