@@ -4,7 +4,6 @@
 
 - [CVBS Composite](#cvbs---composite-video)
 
-
 ## Open Reel Formats
 
    - [EIAJ-1](#eiaj)
@@ -47,7 +46,6 @@ NTSC / NTSCJ
 PAL / PAL-M 
 
 SECAM / MUSECAM
-
 
 # Composite Video
 
@@ -177,10 +175,10 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| Type C      | 300 Lines  | 625 NTSC  | Yes                | Preliminary      |
+| Type C      | 300 Lines  | 625 NTSC  | Yes                | Preliminary*     |
 | Type C      | 300 Lines  | 525 PAL   | Yes                | Not implemented  |
 
-
+*Requires --fallback_vsync currently
 
 # Video 2000
 
