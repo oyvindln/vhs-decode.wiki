@@ -131,7 +131,11 @@ Decode the first 10 sec to see if all is working correctly, re-wind and start fu
 
 If an RMS amplifier is employed set your gain level manually between 0~10 for best results.
 
-## GUI Capture
+## GUI Capture (Alpha)
+
+[Tony's CX Capture GUI](https://github.com/tandersn/cx_capture_app)
+
+[Harry's Docs Fork](https://github.com/harrypm/CX-Card-GUI-Capture-App)
 
 <img src="assets/images/hardware/CXADC-GUI-Alpha-002.png"  width="400" height="500">
 
@@ -178,6 +182,8 @@ Use chmod command on your installation directory's and or the driver files under
 The domes day duplicator or DdD is limited to just 1 RF device per system but is entirely USB 3.0 based allowing for universal support with modern systems of all formats and sizes.
 
 Today the GUI application has 1024 sample amplitude readout this tells you if an input signal is too strong or too weak.
+
+This is a 47 Second Rolling RMS Readout (During Capture Only)
 
 ![DdD-GUI-Amplitude-Readout](assets/images/Hardware/DdD-Capture-App-Harry-Mint-Cinimon-2023-01-10-09-51-36.png)
 
