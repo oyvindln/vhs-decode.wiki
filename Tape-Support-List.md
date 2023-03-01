@@ -65,7 +65,8 @@ SECAM / MUSECAM
 
 # VHS
 
-<img src="assets/images/logos/VHS_Logo.png" width="200" height="100">
+![vhs-logo](assets/images/logos/VHS_Logo.png)
+
 
 | Tape Format | Resolution | Tape Speed | TV System   | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-------------|--------------------|------------------|
@@ -89,8 +90,7 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 
 # S-VHS (Super VHS)
 
-<img src="assets/images/logos/S-VHS_Logo.png" width="200" height="90">
-
+![vhs-logo](assets/images/logos/S-VHS_Logo.png)
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
@@ -114,6 +114,7 @@ More Samples & Testing Required!
 |-------------|------------|------------|-----------|--------------------|------------------|
 | Betamax     | 250 Lines  | βI         | PAL       | Yes                | Yes              |
 | Betamax     | 250 Lines  | βI         | NTSC      | Yes                | Yes              |
+| Betamax     | 250 Lines  | βII        | NTSC      | Yes                | Untested         |
 
 
 # Umatic
