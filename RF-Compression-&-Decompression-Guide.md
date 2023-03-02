@@ -8,9 +8,9 @@ Sub-Page [Speed & Decoding Testing](Speed-Testing.md)
 
 ## RF Compresson & Resampling Commands - Linux & Windows Users
 
-FM RF data is just like audio data same electrical values digised, handling just more information in a different pattern then normal sound data, as such we can use lossless audio codecs like FLAC to compress this RF data down A LOT or lossy ones to just break the files in fun ways too! 
+FM RF data is just like audio data same electrical values digitised, handling just more information in a different pattern than normal sound data, as such we can use lossless audio codecs like FLAC to compress this RF data down A LOT or lossy ones to just break the files in fun ways too! 
 
-Re-sampling is practical with 40msps 8-bit and 40msps 16-bit captures from the DomesDayDuplicator or CX Cards Modifyed/Stock ideal in some use cases like using limited size optical discs for archival the commands can be easily tweaked on an as needed basis however and for unstable media its advised to keep just normal FLAC compressed RF not re-sampling it. 
+Re-sampling is practical with 40msps 8-bit and 40msps 16-bit captures from the DomesDayDuplicator or CX Cards Modified/Stock ideal in some use cases like using limited size optical discs for archival the commands can be easily tweaked on an as-needed basis however and for unstable media it's advised to keep just normal FLAC compressed RF not re-sampling it. 
 
 # Linux Scripts (40msps DomesDayDuplicator Captures)
 
@@ -64,7 +64,7 @@ Down-sampling is ideal for maximum space saving of stable media, however this is
 
 ## Note
 
-Video8/High8 hifi is in the same modulated signal as video just diffrent carriers.
+Video8/High8 hifi is in the same modulated signal as video just on different carriers so you use 1 file for both video/hifi decoding.
 
 ## RF Compression & Resampling Commands - Windows Users
 
@@ -74,7 +74,7 @@ Install Choco (chocolatey package manager)
 
     Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 
-Then you can install these tools system wide (PATH) without any hassle.
+Then you can install these tools system-wide (PATH) without any hassle.
 
 Install FFmpeg
 
@@ -100,7 +100,7 @@ Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases)
 
 ## DomesDayDuplicator
 
-2.8GB/Min 10-bit packed to 16-bit FLAC 
+2.8GB/Min 10-bit packed to 625MB/Min 16-bit FLAC 
 
     C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac
 
