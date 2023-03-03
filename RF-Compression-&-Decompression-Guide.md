@@ -102,7 +102,7 @@ Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases)
 
 2.8GB/Min 10-bit packed to 625MB/Min 16-bit FLAC 
 
-    C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac
+    C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 -f ogg OUTPUT.flac
 
 ## Down-sampling + FLAC Compression (Windows Commands)
 
