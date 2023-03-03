@@ -58,7 +58,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--AGC` Enables Automatic Gain Control
 
-`--ct`	        Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
+`--ct`, `--chroma_trap` Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
 
 `--y_comb`  Enables Y Channel comb filter (Luminance), optionally specifying IRE limit like `--y_comb 5` this option is used to eliminate crosshatch/diamond patterns sometimes found in decoded images.
 
@@ -343,10 +343,6 @@ NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 `--ntsc-phase-comp` Use NTSC QADM decoder taking burst phase into account (BETA)
 
 # HiFi Decode
-
-## Required Dependencies To Install:
-
-    sudo pip3 install -I soundfile==0.10.3.post1
 
 ## Usage
 
