@@ -1,3 +1,59 @@
+# Command List
+
+This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decode`/`ld-decode` and secondary items such as key scripts and the ld-tools suite.
+
+# Table of Contents 
+
+------------
+
+- [VHS-Decode](#vhs-decode-command-list)
+  - [Data Input \& Processing Speed](#data-input--processing-speed)
+  - [Debug \& Statistics Data Output](#debug--statistics-data-output)
+  - [Time \& Location Control](#time--location-control)
+  - [Decode TBC - Time Base Correction Control](#decode-tbc---time-base-correction-control)
+  - [Dropout Correction \& Compensation (DOC)](#dropout-correction--compensation-doc)
+  - [Advanced Frequency Controls](#advanced-frequency-controls)
+  - [TV Colour System Setting](#tv-colour-system-setting)
+  - [CXADC Sample Rates (Stock)](#cxadc-sample-rates-stock)
+  - [Gen Chroma Script / Chroma Decoder Combined Command-List](#gen-chroma-script--chroma-decoder-combined-command-list)
+  - [Basic Operation](#basic-operation)
+  - [Image Colour Control](#image-colour-control)
+  - [Image Colour Format & Frame Size Output Control](#image-colour-format--frame-size-output-control)
+  - [Vertical Framing Adjustment](#vertical-framing-adjustment)
+
+-----------
+
+- [CVBS Composite Decode](#cvbs-composite-decode)
+  - [Usage](#usage)
+  - [Set Input Frequency](#set-input-frequency)
+  - [Set TV System](#set-tv-system)
+  - [Decode Control](#decode-control)
+  - [Export CVBS to Video](#export-cvbs-to-video)
+
+------------
+
+- [HiFi Decode](#hifi-decode)
+  - [Usage](#usage-1)
+  - [TV System](#tv-system)
+  - [HiFi Decode Sample Rate Commands](#hifi-decode-sample-rate-commands)
+  - [HiFi Decode Control Options](#hifi-decode-control-options)
+
+-----------
+
+- [LD-Decode](#ld-decode)
+  - [Input/Output Arguments](#inputoutput-arguments)
+  - [Time Positional Arguments](#time-positional-arguments)
+  - [TV System](#tv-system-1)
+  - [Audio Decoding](#audio-decoding)
+  - [Decoder Control](#decoder-control)
+  - [TBC Control](#tbc-control)
+
+------------
+
+- [Useful Data Handling Commands](#useful-data-handling-commands)
+
+- [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
+
 ## VHS Decode Command List
 
 `--debug`	Enables Verbose Mode Better Logging Information.
@@ -124,9 +180,11 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## Gen Chroma Script / Chroma Decoder Combined Command-List
 
+This script allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
+
 **Simple Use Example:** `./gen_chroma_vid.sh input-tbc-name`
 
-Outputs an FFV1 4:2:2 .mkv video file to the same directory as the TBC file.
+Outputs an FFV1 10-bit 4:2:2 .mkv video file to the same directory as the TBC file.
 
 **Note!** inputs and outputs can be drag and drop added in Ubuntu/Mint GUI environments.
 
@@ -138,7 +196,7 @@ Name of the input, without extension. This option is mandatory.
 
 `--input-json` <filename>
 
-Specify the input JSON file
+Manually specify the input JSON file. (This is automatic based off input TBC name)
 
 `-v` or `--videosystem`                           
 
@@ -156,7 +214,7 @@ Specify the start frame number.
 
 Specify the length (number of frames to process)
 
-## Post Decode TBC - Time Base Correction Control
+## Image Colour Control
 
 `--chroma-gain`  (Saturation) Gain factor applied to chroma components (default 1.5 for PAL, 2.0 for NTSC)
 
@@ -164,7 +222,7 @@ Specify the length (number of frames to process)
 
 `-b` or `--blackandwhite` Output video in black and white.
 
-# Image Colour & Frame Size Output Control
+## Image Colour Format & Frame Size Output Control
 
 Pixel formats (colour encoding) are currently:
 
@@ -222,17 +280,16 @@ Range's
 
 ## Example usage of these commands:
 
-# Full-Frame Output "Open Matte"
+### Full-Frame Output "Open Matte"
 
 `-f` or `--full`
 
 Sets output to full-frame of composite video signal `1135x625 PAL` & `910x525 NTSC` **Experimental**
 
 [![Panasonic-NV7-Humid-Tropics-Biome-VITC-Full-Frame](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i.jpg)](https://odysee.com/@vhs-decode:7/vhs-decode-full-frame-pal-2022:9)
-## Standard + VBI (Full Vertical Blanking Top Area)
+### Standard + VBI (Full Vertical Blanking Top Area)
 
 These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x528 NTSC`
-
 
 PAL:
 
@@ -246,7 +303,7 @@ This produces an image like this on SVHS allowing you to see or manually read da
 
 ![VITC Frame Export Example](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
 
-## 16:9 Widescreen Letterbox Crop
+### 16:9 Widescreen Letterbox Crop
 
 These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a `928x432 PAL` & `760x432 NTSC`Image ideal for scaling/de-interlacing to 720p 50/60p for Blu-Ray mastering.
 
@@ -259,56 +316,6 @@ NTSC:
     --ffll 2 --lfll 308 --ffrl 118 --lfrl 453 <tbc-name>
 
 ![Walking-Around-Garden-QTGMC](assets/images/Post-Processing/Munday-Walking-Around-Garden-Letter-Box-Crop.png)
-
-# Exporting VITC to file
-
-Thanks to FFMPEG we have a useful filter to read this data in software, although it is technically human readable.
-
-Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output.mkv" / "vitc.txt" with your input files and desired output name.
-
-## Decode VITC Data to .JSON
-
-    ld-process-vbi
-
-You will see the `HH:MM:SS:FF` counter at the bottom of `ld-analyse` when viewing the TBC files.
-
-![ld-anlyse-VITC-readout](assets/ld-analyse-rev7/ld-analyse_VITC_readout.png)
-
-## Extract VITC from a video file with a VBI area.
-
-    ffmpeg -i input.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
-
-This will make a human-readable .txt file if the filter correctly detects the data.
-
-# ld-chroma-decoder direct luma export:
-
-## PAL Extract .TBC to Luma only
-
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <tbc-name>
-
-## NTSC Extract .TBC to Luma only
-
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 <tbc-name>
-
-# Extract VITC from .TBC (Luma) to .TXT
-
-## PAL:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
-
-## NTSC:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
-
-# FFMPEG Quick Export Luma B/W FFV1 .MKV
-
-## PAL:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 939:626 -r 50 "output.mkv"
-
-## NTSC:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 760:526 -r 60000/1001 "output.mkv"
 
 ## Gen Chroma Script - Chroma Decoder Control
 
@@ -342,15 +349,137 @@ NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
 `--ntsc-phase-comp` Use NTSC QADM decoder taking burst phase into account (BETA)
 
+# Exporting VITC to file
+
+(Semi-Depricated due to ld-process-vbi support)
+
+Thanks to FFmpeg we have a useful filter to read this data in software, although it is technically human readable.
+
+Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output.mkv" / "vitc.txt" with your input files and desired output name.
+
+#### Decode VITC Data to .JSON
+
+    ld-process-vbi
+
+You will see the `HH:MM:SS:FF` counter at the bottom of `ld-analyse` when viewing the TBC files.
+
+![ld-anlyse-VITC-readout](assets/ld-analyse-rev7/ld-analyse_VITC_readout.png)
+
+##### Extract VITC from a video file with a VBI area.
+
+    ffmpeg -i input.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+
+This will make a human-readable .txt file if the filter correctly detects the data.
+
+##### ld-chroma-decoder direct luma export:
+
+.TBC to Luma (Black & White) only.
+
+PAL 
+
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <tbc-name>
+
+NTSC
+
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 <tbc-name>
+
+#### Extract VITC from .TBC (Luma) to .TXT
+
+PAL
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+
+NTSC
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
+
+#### FFMPEG Quick Export Luma B/W FFV1 .MKV
+
+PAL
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 939:626 -r 50 "output.mkv"
+
+NTSC
+
+    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 760:526 -r 60000/1001 "output.mkv"
+
+
+
+
+# CVBS Composite Decode
+
+# Usage
+
+Currently, this decoder will work just fine with <u>stable signals and live media</u>.
+
+Example Usage Command:
+
+    ./cvbs-decode --debug --pal -A --cxadc composite-test.u8 composite-test
+
+To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
+
+Extract VBI Data to .JSON:
+
+    ld-process-vbi composite-test.tbc
+
+## Set Input Frequency
+
+Just like vhs-decode & ld-decode the default is 40msps 8-bit/10-bit/16-bit input.
+
+Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
+
+`-f` Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc
+
+`--cxadc` 28.6 MHz/8-bit (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
+
+`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
+
+`--10cxadc` 14.3 MHz/16-bit (4fsc) Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode
+
+`--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit Filtered Vertical Blanking Interval Data
+
+## Set TV System
+
+`-n` NTSC
+
+`--NTSCJ` NTSC-J
+
+`-p` PAL
+
+`--pm` PAL-M
+
+## Decode Control
+
+`--debug` Enables debug detailed logging output.
+
+`-A` Automatic Sync Detection **(Currently Mandatory For CVBS-Decode to work)**
+
+`-S` Seek Frame of Capture
+
+`--right_hand_hsync` Use right-hand horizontal sync detection.
+
+`--ct` Chroma Trap, cleans up chroma interference on the luma channel.
+
+`--sl` Defines sharpness by default this is set to 0. (0-100 Range)
+
+`--notch` Define the centre frequency for the optional built-in notch "bandpass" filter.
+
+`--notch_q` defines the Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
+
+## Export CVBS to Video 
+
+See [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
+
+
+
 # HiFi Decode
 
 ## Usage
 
-In-file **RF Data**, TV System, out-file **Audio Data** must have .wav extension at the end can be renamed to .flac afterwards if desired for 8mm formats the `--h8` flag is needed.
-
+In-file **RF Data**, TV System, out-file **Audio Data** must have an `.wav` or `.flac` extension manually at the end.
 Example:
 
-    ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.wav
+    ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.flac
 
 ## TV System
 
@@ -388,13 +517,31 @@ Example:
 
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 
-`--h8` Video8 & High8 HiFi tape format.
+`--h8` Sony 8mm Video8 & High8 tape formats HiFi FM (Not PCM)
 
 `--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # LD-Decode
 
-`-h`, `--help`            show this help message and exit
+`-h`, `--help`    show this help message and exit
+
+`--debug`         enable verbose logging
 
 ## Input/Output Arguments
 
@@ -408,7 +555,7 @@ Example:
 
 `outfile`               base name for destination files
 
-## Time Positional Arguments:
+## Time Positional Arguments
 
 `--start file-location`, `-s file-location` rough jump to frame n of capture (default is 0)
 
@@ -425,10 +572,6 @@ Example:
 `--NTSC`, `-n`, `--ntsc`   Source is in NTSC format
 
 `--NTSCJ`, `-j`            Source is in NTSC-J (IRE 0 black) format
-
-`-m mtf`, `--MTF mtf`     Mtf compensation multiplier
-
-`--MTF_offset mtf_offset` Mtf compensation offset
 
 ## Audio Decoding
 
@@ -450,13 +593,17 @@ Example:
 
 `--ignoreleadout`       Continue decoding after lead-out seen
 
+`-m mtf`, `--MTF mtf`     Mtf compensation multiplier
+
+`--MTF_offset mtf_offset` Mtf compensation offset
+
+`--lowband`             Use more restricted RF settings for noisier disks
+
 ## TBC Control
 
 `--RF_TBC`              Create a .tbc.ldf file without decoding, only time base corrects the signal.
 
 `--verboseVITS`         Enable additional JSON fields
-
-`--lowband`             Use more restricted RF settings for noisier disks
 
 `--NTSC_color_notch_filter`, `-N`    Mitigate interference from analogue audio in reds in NTSC captures
 
@@ -483,3 +630,129 @@ You can use mkfifo to create a named pipe to overcome this.
 Example: mkfifo link.u8
 
 `flac -d u8capture.flac --force-raw-format --endian=little --sign=unsigned -o link.u8 -f |vhs-decode link.u8 out/u8capture`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ld-chroma-decoder Export Commands 
+
+`ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
+
+The chroma-decoder can use over 20GB of ram if available and can run in real-time on fairly modern systems.
+
+The decoder has lots of options that can be tweaked but the list of pre-made commands below will get you started with a good basic export with proper interlaced flagging.
+
+Use `ld-chroma-decoder -h` to list all the options available to the decoder.
+
+Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
+
+## Note 
+
+For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
+
+### Table Of Contents 
+  - [Active + VBI area](#active--vbi-area)
+  - [FFV1 (4:2:2) (Lossless Compressed)](#ffv1-422-lossless-compressed)
+  - [V210 (4:2:2) (Uncompressed)](#v210-422-uncompressed)
+  - [ProRes HQ (4:2:2) (Visually Lossless)](#prores-hq-422-visually-lossless)
+  - [Y4M (4:4:4) (Uncompressed)](#y4m-444-uncompressed)
+  - [V410 (4:4:4) (Uncompressed)](#v410-444-uncompressed)
+  - [ProRes 4444QX (4:4:4) (Visually Lossless)](#prores-4444qx-444-visually-lossless)
+
+## [Active + VBI Area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment)
+
+(Y4M Only*) you can use these 2 commands.
+
+NTSC
+
+    ld-chroma-decoder --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+![Example To Update Later](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
+
+
+## FFV1 (4:2:2) (Lossless Compressed)
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+
+## V210 (4:2:2) (Uncompressed)
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+----
+
+## ProRes HQ (4:2:2) (Visually Lossless)
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+## Y4M (4:4:4) (Uncompressed)
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+
+## V410 (4:4:4) (Uncompressed)
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+## ProRes 4444QX (4:4:4) (Visually Lossless)
+
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
