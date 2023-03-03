@@ -130,7 +130,6 @@ Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 
 ![cvbs-decode-3d](assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png)
 
-
 CVBS-Decode is the same workflow as Laserdisc's in with LD-Decode (without audio etc) using the suite of ld-tools.
 
 `ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
@@ -143,39 +142,65 @@ Use `ld-chroma-decoder -h` to list all the options available to the decoder.
 
 Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
 
-To render the top [VBI area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment) (Y4M Only*) you can use these 2 commands.
-
-NTSC:
-
-    ld-chroma-decoder --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
-
-PAL:
-
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
-
-----
+## Note 
 
 For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
 
+### Table Of Contents 
+- [Capturing RAW CVBS](#capturing-raw-cvbs)
+  - [Installation](#installation)
+- [Usage](#usage)
+  - [Output](#output)
+    - [Inspect TBC and adjust inside ld-analyse](#inspect-tbc-and-adjust-inside-ld-analyse)
+  - [Command List](#command-list)
+  - [Set Input Frequency](#set-input-frequency)
+  - [Set TV System](#set-tv-system)
+  - [Decode Control](#decode-control)
+  - [Time Base Corrected Output](#time-base-corrected-output)
+- [Export to video file](#export-to-video-file)
+  - [Note](#note)
+    - [Table Of Contents](#table-of-contents)
+  - [Active + VBI Area](#active--vbi-area)
+  - [FFV1 (4:2:2) (Lossless Compressed)](#ffv1-422-lossless-compressed)
+  - [V210 (4:2:2) (Uncompressed)](#v210-422-uncompressed)
+  - [ProRes HQ (4:2:2) (Visually Lossless)](#prores-hq-422-visually-lossless)
+  - [Y4M (4:4:4) (Uncompressed)](#y4m-444-uncompressed)
+  - [V410 (4:4:4) (Uncompressed)](#v410-444-uncompressed)
+  - [ProRes 4444QX (4:4:4) (Visually Lossless)](#prores-4444qx-444-visually-lossless)
+
+## [Active + VBI Area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment)
+
+(Y4M Only*) you can use these 2 commands.
+
+NTSC
+
+    ld-chroma-decoder --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+PAL
+
+    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
+
+![Example To Update Later](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
+
+
 ## FFV1 (4:2:2) (Lossless Compressed)
 
-### PAL
-
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
-
-### NTSC
+NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
 
-----
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
 
 ## V210 (4:2:2) (Uncompressed)
 
-### NTSC
+NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-### PAL
+PAL
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
@@ -183,46 +208,42 @@ For standard output this list of export commands is provided you only need to ch
 
 ## ProRes HQ (4:2:2) (Visually Lossless)
 
-### NTSC
+NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-### PAL
+PAL
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-----
-
 ## Y4M (4:4:4) (Uncompressed)
 
-### NTSC
+NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
 
-### PAL
+PAL
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
 
-----
 
 ## V410 (4:4:4) (Uncompressed)
 
-### NTSC
+NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-### PAL
+PAL
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-----
 ## ProRes 4444QX (4:4:4) (Visually Lossless)
 
 
-### NTSC
+NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-### PAL
+PAL
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
