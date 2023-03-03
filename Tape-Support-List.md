@@ -180,6 +180,14 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 *Requires --fallback_vsync currently
 
+
+# 1" SMPTE Type B
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|--------------------|------------------|
+| Type B      | 300 Lines  | 625 NTSC  | Yes                | Not implemented  |
+| Type B      | 300 Lines  | 525 PAL   | Yes                | Not implemented  |
+
 # Video 2000
 
 Samples Required!
