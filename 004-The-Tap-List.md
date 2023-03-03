@@ -14,6 +14,7 @@ There are 4 types of RF taps you will observe
 
 * Head Amplifyer Tap see Panasonic [NV-HS1000](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-02) & [NV-HS950B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#Direct-Head-Amplifyer-Tap-Example-01) for examples for this.
 
+
 # VHS & SVHS Decks
 
 ## Panasonic NV-HS950B:
@@ -51,6 +52,18 @@ Requires a 10uf capacitor in-line for SVHS RF captures on direct taps the signal
 04. Test Point TP2001 RF Head Switching (H.SW)
 
 05. Test Point TW4S02 HIFI Audio Tap (Left Side)
+
+
+## Pansonic AG1980P
+
+01. TP1 ENV - Video RF 
+
+
+![](assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg)
+
+![](assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012208540.jpg)
+
+
 
 ## Panasonic AG5700
 
@@ -202,7 +215,6 @@ The RF Points can be acsessed via the top or underside, you can also adjust the 
 1. RF C TP TP3001 video RF (main board)
 2. RF TP4502 Hi-Fi RF (on head amp, not tested) 
 
-
 ## Panasonic NV-HD620EC
 
 1. RF C TP TW3001 video RF (upper left behind luma/chroma pack when seen from the front)
@@ -313,6 +325,16 @@ Head Amplifyer board right to left order (based off expandtion probe board)
 6. Ground
 
 ![](assets/images/vhs/Sony-SVO-5800/Sony-SVO-5800-Head-Amp-2023.02.01_19.19.16.45.42.jpg)
+
+## LG-V280
+
+ENV is on a flat touch test point pad, easily solderable onto. 
+
+![](assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152621.jpg)
+
+![](assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152658.jpg)
+
+![](assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152636.jpg)
 
 
 # BetaMax Decks
