@@ -146,20 +146,8 @@ Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
 
 For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
 
-### Table Of Contents 
-- [Capturing RAW CVBS](#capturing-raw-cvbs)
-  - [Installation](#installation)
-- [Usage](#usage)
-  - [Output](#output)
-    - [Inspect TBC and adjust inside ld-analyse](#inspect-tbc-and-adjust-inside-ld-analyse)
-  - [Command List](#command-list)
-  - [Set Input Frequency](#set-input-frequency)
-  - [Set TV System](#set-tv-system)
-  - [Decode Control](#decode-control)
-  - [Time Base Corrected Output](#time-base-corrected-output)
-- [Export to video file](#export-to-video-file)
-  - [Note](#note)
-    - [Table Of Contents](#table-of-contents)
+## Pre-Made Command List
+
   - [Active + VBI Area](#active--vbi-area)
   - [FFV1 (4:2:2) (Lossless Compressed)](#ffv1-422-lossless-compressed)
   - [V210 (4:2:2) (Uncompressed)](#v210-422-uncompressed)
