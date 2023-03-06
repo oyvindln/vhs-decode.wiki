@@ -35,12 +35,11 @@ There are 4 types of RF taps you will observe
    - [BetaCam](#betacam-decks)
    - [BetaCam SP](#betacam-sp-decks)
 
- 
 # Consumer "Colour-Under" Formats
 
 # VHS & SVHS Decks
 
-## Panasonic NV-HS950B:
+## Panasonic NV-HS950B
 
 K-Deck HiFi VCR
 
@@ -456,14 +455,29 @@ Standard 2.54mm header pins used.
 
 
 
-# Brodcast Tape Formats
+# Broadcast Tape Formats
 
-These are video-tape formats that have Composite video and or chroma/luma seprated tracks on tape instead of colour-under tapes like consumer~prosumer formats.
+These are video-tape formats that have Composite video and or chroma/luma seprated tracks on tape instead of colour-under tapes like the consumer~prosumer formats.
 
 # SMPTE 1" Type C Decks
 
 Widly found in UK/USA/France 
 
+## Sony BVH-3100PS
+
+Sony BVH-3100 (Applys to NTSC/PAL/SECAM versions)
+
+Behind the control panel the first card on the top, number 7 VO-16
+
+First test point is on the left hand side TP12 is video FM no capacitor required on inital testing. 
+
+Behind the control panel, you can access a RF test point on the top board (VO-16). It's the first thing on the left, called TP12.
+
+RF Captures have been made without caps, more testing required.
+
+![Sony BVH-3100PS Front of Unit](assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_1.jpg)
+
+![Sony BVH-3100PS Processing Boards](assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg)
 
 # SMPTE 1" Type B Decks
 
@@ -471,6 +485,34 @@ Widly found in Germany/Mainland Europe
 
 
 # Umatic Decks
+
+There is two types of Umatic decks standard Umatic with Lo-Band PAL/NTSC and Hi-Band PAL and then the later to last genaration decks with Umatic SP with HiBand PAL/NTSC.
+
+
+## Sony BVU-800
+
+Should apply to  NTSC / PAL / SECAM versions.
+
+Tap point is TP29 on board YD.
+
+![](assets/images/Umatic/Sony-BVU-800/Sony_BVU_800_Font.jpg)
+
+![](assets/images/Umatic/Sony-BVU-800/BVU-800P.jpeg)
+
+![](assets/images/Umatic/Sony-BVU-800/BVU-800_1.jpg)
+
+
+## Sony VO-5630
+
+Tri-standard Umatic Deck (NTSC / PAL / SECAM).
+
+Video RF tap point is TP18 on board RP-8B.
+
+![](assets/images/Umatic/Sony-VO-5630/VO-5630_Front.jpg)
+
+![](assets/images/Umatic/Sony-VO-5630/VO-5630_Top_Board.jpg)
+
+![](assets/images/Umatic/Sony-VO-5630/VO-5630_Test-Point.jpg)
 
 
 
@@ -486,5 +528,25 @@ Widly found in Germany/Mainland Europe
 
 # Open Reel Formats
 
+These are formats that are non-cassete based like film reels and are manually laced onto a take-up reel for playback or recording, and pre-dates most formats you will see or know about in most common use.
 
 # EIAJ 1/2
+
+## Sony AV-3670CE
+
+1/2 inch EIAJ
+
+Take the VTR out of its wooden box, Board V3 is located at the front of the machine.
+
+Test point TP207 is located in the middle of the board. It's called TP207 in the manual, though on the board it may just be called "TP7".
+The point is located directly to the right of the text.
+
+Use a capacitor, especially if you want to monitor the composite output at the same time (otherwise, the RF level will collapse
+
+![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Top-Of-Unit.png)
+
+![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Back-Of-Unit.png)
+
+![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE_Electronics.jpg)
+
+![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Video-RF-Point.jpg)
