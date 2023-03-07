@@ -39,6 +39,7 @@
 
 ## VBI Data Extraction 
 
+- [Visual VBI Data Guide](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data)
 - [WSS Signals](Wide-Screen-Signalling)
 - [VITC Timecode](VITC-SMPTE-Timecode)
 - [VITS Signals](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) 
@@ -65,7 +66,7 @@
 ## Technical
 
 - [Technical Standards Data]()
-- [JSON Metadata](JSON-metadata-format)
+- [TBC JSON Metadata](JSON-metadata-format)
 - [File & Data Formats](File-&-Data-Formats)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
 
@@ -76,7 +77,7 @@
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 
-## Support
+## Community & Support
 
 - [For Press & Media](Press-&-Media)
 - [Discord](https://discord.gg/pVVrrxd)
