@@ -102,7 +102,7 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 
 # BetaMax (βeta)
 
-More Samples & Testing Required!
+More Samples & Testing are Required!
 
 <img src="assets/images/logos/Betamax_Logo.png" width="" height="">
 
@@ -175,13 +175,11 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| Type C      | 300 Lines  | 525 NTSC  | Yes                | Not implemented  |
+| Type C      | 300 Lines  | 525 NTSC  | Yes                | Preliminary*     |
 | Type C      | 300 Lines  | 625 PAL   | Yes                | Preliminary*     |
 | Type C      | 300 Lines  | 625 SECAM | Yes                | Not implemented  |
 
-
 *Requires --fallback_vsync currently
-
 
 # 1" SMPTE Type B
 
@@ -201,7 +199,7 @@ Samples Required!
 
 # BetaCam
 
-More Samples Required!
+More Samples are Required!
 
 <img src="assets/images/logos/Betacam_logo.png" width="150" height="">
 
@@ -210,7 +208,7 @@ More Samples Required!
 
 # BetaCam SP
 
-More Samples Required!
+More Samples are Required!
 
 <img src="assets/images/logos/Betacam_sp_logo.png" width="150" height="">
 
