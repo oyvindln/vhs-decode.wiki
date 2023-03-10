@@ -1,4 +1,31 @@
-This documents has notes on Amp development and a on going list of amps in testing and or availability.
+# Amplification R&D 
+
+This document has notes on Amp development and a on going list of amps in testing and or availability and outher misc notes.
+
+This doc is mostly related to the imporovment of the CX Cards SNR or signal to noise ratio. 
+
+# Amplifyers
+
+Analogue Devices AD8367 an RMS amplifyer considered the go-to for HiFi/Video FM from tape and laserdisc formats.
+
+<img src="assets\images\Hardware\Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG"  width="600" height="400">
+
+Analog Devices Dual Channel OPA AD605 (In-testing)
+
+<img src="assets\images\Hardware\Analog-Devices-AD605-Sony-ILCE-6000-2023.03.09-01.46.49.JPG"  width="600" height="400">
+
+Texas Instruments OPA657 (Confirmed on LD players)
+
+<img src="https://raw.githubusercontent.com/tandersn/cxadc-hw-mod/main/X_Pictures/opa657/IMG_20221201_134947_816.jpg"  width="600" height="400">
+
+Texas Instruments OPA690 (Used by the DomesDayDuplicator)
+
+<img src="assets\images\Hardware\DdD-OPA690-Sony-ILCE-6000-2023.03.09-01.56.59.jpg"  width="450" height="">
+
+
+
+
+# Notes
 
 ## 4 Chip CX card
 https://hellocctv.en.ec21.com/Conexant_23881_ChipSet_DVR_Cards--3404368_3476920.html
@@ -8,7 +35,8 @@ https://amtechdirect.com/shop/amtech-nws-4200-tf-water-washable-anti-oxidation-t
 
 # Note: Testing list
 
-## AD8367
+## AD8367 - Standerdised
+
 https://www.aliexpress.com/item/32860308324.html - 12GBP (14GBP with VAT)
 
 ## AD605
@@ -28,3 +56,7 @@ https://www.aliexpress.com/item/33008732817.html
 
 ## OPA657 - In testing
 https://www.aliexpress.com/item/32790115607.html
+
+## LT1252
+
+Analog Devices Linear Technology LT1252 Low-Cost Video Amplifier (built for application used by CubeTec for example)
