@@ -1,22 +1,22 @@
 # Video Exporting & Gen Chroma Scripts
 
-Back Page [RF Capture Decoding Guide](RF-Capture-Decoding-Guide.md) 
+Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide) 
 
-Forward Page [Post-Processing Guide](Post-Production.md)
+Forward Page [Post-Processing Guide](https://github.com/oyvindln/vhs-decode/wiki/Post-Production)
 
 ## This is a guide on making video exports.
 
-*And a basic post processing handbook*
+*And a basic post-processing handbook*
 
-`./gen_chorma_vid.sh` - The script that takes your media and makes video.
+`./gen_chorma_vid.sh` - The script that takes your media and makes the video file.
 
-This guide assumes you have a WSL2 or Windows Box handy, 100% MacOS and Linux guides will follow later but this is the most easy from a hassle perspective currently.
+This guide assumes you have a WSL2 or Windows Box handy, 100% MacOS and Linux guides will follow later but this is the easiest from a hassle perspective currently.
 
 ## ld-analyse (TBC Viewer & Adjustmnet tool)
 
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in real time with the ld-chroma-decoder this allows you to play with diffrent chroma decoders and filtering settings on a basic level.
+As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in real-time with the ld-chroma-decoder this allows you to play with different chroma decoders and filtering settings on a basic level.
 
-PAL Trasform 2D for VHS and 3D for CVBS sorces for example.
+PAL Transform 2D for VHS and 3D for CVBS sources for example.
 
 [VHS-decode windows build](https://github.com/oyvindln/vhs-decode/releases)
 
@@ -74,7 +74,7 @@ These commands work well for 16:9 widescreen letterbox crop tapes rendering only
 
 These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x528 NTSC`
 
-This is not perfect due to lack of horistonal adjustment from the chroma-decode currently.
+This is not perfect due to the lack of horizontal adjustment from the chroma-decode currently.
 
 PAL:
 
@@ -84,7 +84,7 @@ NTSC:
 
     ./gen_chroma_vid.sh --ffll 1 --lfll 259 --ffrl 2 --lfrl 525
 
-This produces an image like this allowing you to read VBI data, however if your image is not centered properly this will make a hard right cut.
+This produces an image like this allowing you to read VBI data, however, if your image is not centred properly this will make a hard right cut.
 
 ![SVHS-Tape-VBI VITC](https://user-images.githubusercontent.com/56382624/215228297-b74d620a-b463-46f3-9deb-b6aa3a03024b.png)
 
@@ -96,7 +96,7 @@ This produces an image like this allowing you to read VBI data, however if your 
 
 `-f` or `--full`
 
-Sets output to full-frame of composite video signal 1135x625 PAL & 910x525 NTSC **Experimental**
+Sets the output to full-frame of composite video signal 1135x625 PAL & 910x525 NTSC **Experimental**
 
 [![Panasonic-NV7-Humid-Tropics-Biome-VITC-Full-Frame](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i.jpg)](https://odysee.com/@vhs-decode:7/vhs-decode-full-frame-pal-2022:9)
 
@@ -119,15 +119,15 @@ With Correct TV Levels
 
 ![mpc-hc64_YU6sxPPwrr](assets/images/Post-Processing/TV-PC-Levels.png)
 
-DaVinchi Resolve (Curve Adjustmnet)
+DaVinchi Resolve (Curve Adjustment)
 
 ![resolve-curve-adjustment](assets/images/Post-Processing/Resolve-Curves-Adjustment-SD-Full-Frame.PNG)
 
-(**NOTE** BetaMax media releases will have ColourBars at the start for refrance setting same for most ''pro'' shot fottage)
+(**NOTE** BetaMax media releases will have ColourBars at the start for reference setting same for most ''pro'' shot footage)
 
-# Test your images on diffrent displays 
+# Test your images on different displays 
 
-Depending on how colour accurate your display is these iamges can look bright white in the yellows this is called level clipping you need to adjust your display.
+Depending on how colour accurate your display is these images can look bright white in the yellows this is called level clipping you need to adjust your display.
 
 The example here is 2 sRGB photos taken of 2 displays
 
@@ -136,27 +136,27 @@ The example here is 2 sRGB photos taken of 2 displays
 
 <img src="assets/images/Post-Processing/Sony-ILCE-7RM3-2023.01.28-02.16.29.JPG"  width="900" height="600">
 
-### This one should look clipped in the right corrner
+### This one should look clipped in the right corner
 
 <img src="assets/images/Post-Processing/Sony-ILCE-7RM3-2023.01.28-02.16.00-2.JPG"  width="900" height="600">
 
 # So now what? De-interlacing
 
-Today de-interlacing is not a dauting task hard or complex.
+Today de-interlacing is not a daunting task hard or complex.
 
-Interlaced video is 2 fields of information that are timed together to make a soild picture to the human eye, ware as progressive video is a soild single frame picture every single frame.
+Interlaced video is 2 fields of information that are timed together to make a solid picture to the human eye, ware as progressive video is a solid single frame picture in every single frame.
 
-Instead of wasting time like most YouTube videos will do, 90% of the time just go to QTGMC (unless your doing this 100% in Linux Avisynth/Wine setup guide comming soon) here is everything you need up-front one simple windows package with a set of basic templates and a handy list of encoding profiles.
+Instead of wasting time like most YouTube videos will do, 90% of the time just go to QTGMC (unless your doing this 100% in Linux Avisynth/Wine setup guide coming soon) here is everything you need up-front one simple windows package with a set of basic templates and a handy list of encoding profiles.
 
-Movies, Anime etc are 12p and 24p content can use the IVTC/Anime IVTC filters.
+Movies, Anime etc are 12p and 24p content and can use the IVTC/Anime IVTC filters.
 
 [Pre-Made StaxRip Bundle V0.1](https://drive.google.com/open?id=18e_uJGx4rZYR2y0NyayvgFrktoGILWmo) 
 
 ## [StaxRip](https://github.com/staxrip/staxrip/wiki/) - Your new best media friend
 
-StaxRip has FFmpeg, Avisynth+, Vapoursynth and over 40 tools for muxing, subtitling, audio timing but one thing it has always provided is a decent visual croping tool and simple start/end cut mode for the most basic of editing.
+StaxRip has FFmpeg, Avisynth+, Vapoursynth and over 40 tools for muxing, subtitling, and audio timing but one thing it has always provided is a decent visual cropping tool and simple start/end cut mode for the most basic of editing.
 
-Its not a 1-click encoder its a 5 click and your done encoder.
+It's not a 1-click encoder it's a 5 click and your done encoder.
 
 ### Layout
 
@@ -168,13 +168,13 @@ Bottom Left - Your filters (manipulators for video)
 
 Center - Resolution & Aspect ratio control
 
-Bottom - First 2 Audio tracks (4 Channels in 2 stereo tracks is all analouge has anyways)
+Bottom - First 2 Audio tracks (4 Channels in 2 stereo tracks is all analogue has anyways)
 
 ## Basic Usage 
 
-Crop - Lets you crop using mouse wheel or dragging margin (to the pixel level of control)
+Crop - This lets you crop using a mouse wheel or dragging margin (to the pixel level of control)
 
-Cut - Preview --> Set your playing position -- HOME for start point and END for stop point
+Cut - Preview --> Set your playing position -- HOME for the start point and END for stop point
 
 
 ## Profiles 
@@ -186,7 +186,7 @@ There are templates for drag and drop but also encoding profiles suited for FFV1
 
 ## Always Check and Set Aspect Ratio
 
-If using profiles you only need to flag aspect ratio correctly as this can change somtimes. 
+If using profiles you only need to flag the aspect ratio correctly as this can change sometimes. 
 
 For 4:3 this will in most cases be `DAR: 1.363636` / `SAR: 1.25` / `PAR: 12:11` inside StaxRip.
 
@@ -197,7 +197,7 @@ For 4:3 this will in most cases be `DAR: 1.363636` / `SAR: 1.25` / `PAR: 12:11` 
 
 ---
 
-    1.777777 = 16:9 (Letterbox Crop or Anmorphic)
+    1.777777 = 16:9 (Letterbox Crop or Anamorphic)
 
 ---
 
@@ -212,17 +212,17 @@ For 4:3 this will in most cases be `DAR: 1.363636` / `SAR: 1.25` / `PAR: 12:11` 
 
 While Blu-Ray is defacto due to disk size/cost and better format support we still have profiles for DVD.
 
-We are also working on DVD/BluRay for both NTSC & PAL regions, but Sony DVD Arcitect witch is the last easy to get ''it works'' tool for Blu-Rays takes ProRes HQ that is properly encoded with FFmpeg directly and does not make any compliency errors that players or software players made in the last 8 years or so should run into. 
+We are also working on DVD/BluRay for both NTSC & PAL regions, but Sony DVD Architect witch is the last easy to get ''it works'' tool for Blu-Rays takes ProRes HQ that is properly encoded with FFmpeg directly and does not make any compliancy errors that players or software players made in the last 8 years or so should run into. 
 
 # FFmpeg Commands (Universal)
 
-These commands take the FFV1 output and make fully flagged video files that are basic editor complient and playback complient.
+These commands take the FFV1 output and make fully flagged video files that are basic editor compliant and playback compliant.
 
 Replace `input.mkv` and `output.mov` with your desired input file and output name.
 
 ## Trascode to ProRes HQ 
 
-PAL (Passthough)
+PAL (Passthrough)
 
     ffmpeg -i input.mkv -vf setfield=tff -flags +ilme+ildct -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg -vf setfield=tff   -aspect 1.333333 output.mov
 
@@ -232,26 +232,26 @@ NTSC (Passthough)
 
 ----
 
-## Trascode to V210 
+## Transcode to V210 
 
-NTSC (Passthough)
+NTSC (Passthrough)
 
     ffmpeg -i input.mkv -c:v v410 -pixel_format yuv444p10le -vf setfield=tff -flags +ilme+ildct -top 1 -color_range tv -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -aspect 1.333333 output.mov
 
-PAL (Passthough)
+PAL (Passthrough)
 
     ffmpeg -i input.mkv -c:v v410 -pixel_format yuv444p10le -vf setfield=tff -flags +ilme+ildct -top 1 -color_range tv -color_primaries bt470bg -colorspace bt470bg  -color_trc gamma28 -aspect 1.333333 output.mov
 
 ## Colr & CLAP Atom Setting (Universal)
 
-If you know what this is then you can thank me for showing it to you, but credit goes to `Wrapscallion (Ty)` on the DD86 Discord for showing me this truly invluable and easy to use cross platform tool. 
+If you know what this is then you can thank me for showing it to you, but credit goes to `Wrapscallion (Ty)` on the DD86 Discord for showing me this truly invaluable and easy-to-use cross-platform tool. 
 
-AMCDX Video Patcher [Live Link](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Link](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) This tool is dead simple to use and allows you to correctly flag recordings and files like dedicated hardware can (and should) do for analouge video injest to digital.
+AMCDX Video Patcher [Live Link](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Link](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) This tool is dead simple to use and allows you to correctly flag recordings and files like dedicated hardware can (and should) do for analogue video ingest to digital.
 
 ![AMCDXVideoPatcher_Metdata_Editor](assets/images/Post-Processing/AMCDXVideoPatcher_Metdata_Editor.png)
 
 # Page End 
 
-Back Page [RF Capture Decoding Guide](RF-Capture-Decoding-Guide.md) 
+Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide) 
 
-Forward Page [Post-Processing Guide](Post-Production.md)
+Forward Page [Post-Processing Guide](https://github.com/oyvindln/vhs-decode/wiki/Post-Production)
