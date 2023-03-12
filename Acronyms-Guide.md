@@ -58,8 +58,7 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="200" height="">
 
-
-This is an RF signal that has no modulation such as Linear audio that goes from a head to an pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
+This is an RF signal that has no modulation such as Linear audio that goes from a head to a pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
 <img src="assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
 
@@ -105,8 +104,7 @@ S-video uses quadrature modulation.
 
 In the context of this project, FM RF information is stored on the tape and transmitted via analogue electric signals over copper cable and or traces on the VCR'S PCB boards after being read by tiny magnetic heads in the head drum and amplified by 90s hardware.
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/SDRPP_UK_FM-Radio-RTL-SDR.png
-"  width="600" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/SDRPP_UK_FM-Radio-RTL-SDR.png" width="600" height="">
 
 Example of waterfall visualisation of the local FM radio waves and a tuned-in radio station on an RTL-SDR.
 
