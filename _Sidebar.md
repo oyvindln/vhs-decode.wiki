@@ -2,12 +2,11 @@
 
 - [Home](Home)
 
-## Start Here!
+## Starting & Contributing
 
 - [FAQ - Frequently Asked Questions](FAQ)
-- [Diagram Breakdown](Diagram-Visuals) 
-- [VCR Reports (Semi-Outdated)](VCR-reports)
-- [Setup Guide](Quick-Setup-Guide)
+- [Diagram Breakdowns](Diagram-Visuals) 
+- [VCR Reports](VCR-reports) / [RF Tap Examples](004-The-Tap-List)
 - [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
 
 ## Software Installation
@@ -16,25 +15,29 @@
 - [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
 - [Windows Native Builds (Alpha)](Windows-Build)
 
+## Capture Hardware
+
+- [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
+- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator) 
+- [RTL-SDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
+
 ## Hardware Installation
 
 - [Hardware Installation Guide](Hardware-Installation-Guide)
 - [Finding RF Locations](RF-Tapping)
 - [The Tap List Example VCR's](004-The-Tap-List)
 
-## Capture Hardware Setup 
+## Software Usage
 
-- [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
-- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator) 
-- [RTL-SDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
+- [Full Command List](Command-List)
 
-## Core Usage
-
-- [Basic Usage](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
-- [Command List](Command-List)
-- [ld-analyse Guide](ld-analyse-User-Guide)
-- [LD Tools Suite](ld-decode-tools)
-- [Audio & HiFi Decoding](003-Audio)
+- [RF Capture Guide](RF-Capture-Guide)
+   - [RF Compression Guide](RF-Compression-&-Decompression-Guide)
+- [Decode Basic Use](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
+   - [ld-analyse Guide](ld-analyse-User-Guide)
+   - [ld-tools Suite](ld-decode-tools)
+   - [Composite (CVBS) Decode](CVBS-Composite-Decode)
+   - [Audio & HiFi Decoding](003-Audio)
 - [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
 
 ## VBI Data Extraction 
@@ -72,7 +75,6 @@
 
 ## Other Decoders
 
-- [Composite (CVBS) Decode](CVBS-Composite-Decode)
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
