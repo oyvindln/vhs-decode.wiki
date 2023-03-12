@@ -4,9 +4,17 @@ This guide is something most projects forget, technical detail while needed to u
 
 ## RF Tap & Tap Point
 
-RF Tap this is a BNC or SMA (bulkhead type) connector that's mounted to the back normally (if there is space) of a analouge playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
+A RF Tap is a BNC or SMA (bulkhead type) connector that's mounted to the back normally (if there is space) of a analouge playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
 
-Tap Point is the location of a signal witch can be tapped into to make a RF Tap.
+<img src="assets\images\vhs\Panasonic-HD630\Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
+
+<img src="assets\images\vhs\Panasonic-HD630\Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
+
+(CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
+
+## Tap Point 
+
+Is the location of a signal witch can be tapped into to make a RF Tap.
 
 This allows reliable easy and permanent access to the signals for external capture, without disrupting the shielding by keeping the lid off and such.
 
@@ -48,25 +56,34 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 
 ## Baseband RF
 
+<img src="assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="200" height="">
+
+
 This is an RF signal that has no modulation such as Linear audio that goes from a head to an pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
+<img src="assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
+
+EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
 ## Composite & S-Video
+
+<img src="assets/images/Cables-&-Connectors/Sony-ILCE-6000-2023.02.22-23.52.23.jpg"  width="400" height="">
+
 
 ### Composite (CVBS)
 
-Composite Video Baseband Signal or Colour, Video, Blanking, & Sync.
+**C**omposite **V**ideo **B**aseband **S**ignal or **C**olour, **V**ideo, **B**lanking, & **S**ync.
 
 The defacto baseband video signal standard with 1 signal (center) and 1 ground (outer) wire, used in all camaras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for physically interfacing with equipment.
 
 ### S-Video 
 
-Also called: Seprated Video, Y+C, Y/C 443
+Also called: **S**eprated **V**ideo, **Y**+**C**, **Y**/**C** **443**
 
 Commonly confused with SVHS whitch introduced the standard to consumer VCR's.
 
 In simple terms video signals are carryed over 2 pairs of shielded wires the Luminance is baseband composite video and Chrominance is Quadrature-modulated (QAM) to prevent RF interferance such as dot-crawl and this signal is then de-modulated in hardware on the playback device.
 
-(**NOTE** The TBC format has its chroma in modulated form as is compataible with S-Video)
+(**NOTE** The TBC format in Y+C is S-Video playback compatible)
 
 This is called a Y+C pair when used with BNCs on prosumer equipment 
 
@@ -85,29 +102,54 @@ S-video uses quadrature modulation.
 
 ## RF
 
-Radio Frequency
+**R**adio **F**requency
 
 In the context of this project, FM RF information is stored on the tape and transmitted via analogue electric signals over copper cable and or traces on the VCR'S PCB boards after being read by tiny magnetic heads in the head drum and amplifyed by 90s hardware.
 
+<img src="assets/images/Signal-Examples/SDRPP_UK_FM-Radio-RTL-SDR.png
+"  width="600" height="">
+
+Example of waterfall visulisation of the local FM radio waves and a tuned in radio station.
+
 ## FM RF
 
-Frequency Modulated Radio Frequency
+**F**requency **M**odulated **R**adio **F**requency
 
 This is a audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/High8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/betamax have seprate audio and video FM signal points.
 
+<img src="assets/images/Signal-Examples/VHS-FM-RF-Waveform.png"  width="300" height="">
+
+VHS FM RF - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
+
 ## MSPS
 
-Million Samples Per Second, 2msps is = to 1mhz of effective information sampling of an analogue signal.
+**M**illion **S**amples **P**er **S**econd 
+
+2msps = 1mhz of effective information sampling of an analogue signal this is a basic concept of digtisation of analouge information called Nyquest sampling.
 
 ## SNR
 
-Signal to Noise Ratio, this is the ratio of usable signal to background or external noise or electromagnetic interference, for example, you want to keep phones/radios/wifi antennas and 120-240v power cables away from an RF line or connector that's not shielded.
+**S**ignal to **N**oise **R**atio
 
-You can tell what this is under ld-analyse with the Black SNR Analysis tab.
+This is the ratio of usable signal information to background or external noise from electromagnetic interference. 
+
+For example, you want to keep phones/radios/wifi antennas and 120-240v power cables away from an RF line or connector that's not shielded this can introduce noise.
+
+You can see this information in graphing form is under ld-analyse with the Black SNR Analysis tab  
+
+`40-50 dB` - Great Signal
+
+`30-40 dB` - Good Signal
+
+`20-30 dB` - Weak Signal
+
+`10-20 dB` - Poor Signal 
 
 ## 4fsc
 
-Four times the frequency of sub-carrier, this is normally based on the composite signal standard for PAL/NTSC.
+Four times the frequency of sub-carrier, or actual signal within an range in simple terms. 
+
+This is normally based on the composite signal standard for PAL/NTSC.
 
 The 4fsc frequency sample rate is typically:
 
@@ -123,19 +165,30 @@ In simple terms the same system used for D2/D3 tape.
 
 ## DdD - DomesdayDuplicator
 
+<img src="https://user-images.githubusercontent.com/56382624/183899501-a1914f3f-0710-4095-8f0e-b84e6d266d1c.png"  width="300" height="">
+
+
 The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/High8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
 
 ## CX Card
 
-These are referring to the Conexant CX2388x series of PCI chips (where x = 0-3), or the cards using them (PCI, or PCIE 1x via a bridge chip).
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png"  width="300" height="">
+
+This refures to a desktop card using the Conexant CX2388x series of PCI chips (where x = 0-3) these come in PCI, or PCIE 1x via a bridge chip).
 
 Warning: There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
 
 ## CXADC
 
-This is a modified driver that replaces the stock control driver for CX Cards onboard hardware and allows a mode called `RAW16` to output all signal information directly to file instead of just digitising TV Signals and Composite ones to normal video. 
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif"  width="300" height="">
+
+This is a modified Linux driver that replaces the stock control & capture driver for CX Cards onboard hardware.
+
+This allows via a testing mode called `RAW16` to output all signal information thats digtised directly to a file instead of just digitising and decoding TV Signals and Composite ones as it was orignally made to do.
 
 ## .TBC & Time Base Corrected File Format
+
+
 
 This is the processed file output of VHS-Decode (Colour-Under Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
 
