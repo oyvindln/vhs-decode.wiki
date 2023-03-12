@@ -1,18 +1,18 @@
 # Amplification R&D 
 
-This document has notes on Amp development and a on going list of amps in testing and or availability and outher misc notes.
+This document has notes on amplifier development and a list of off-shelf amps in testing and available to buy and other misc notes.
 
-This doc is mostly related to the imporovment of the CX Cards SNR or signal to noise ratio. 
+This doc is mostly related to the improvement of the CX Cards SNR or signal-to-noise ratio. 
 
 # Amplifyers
 
-Analogue Devices AD8367 an RMS amplifyer considered the go-to for HiFi/Video FM from tape and laserdisc formats.
+Analogue Devices AD8367 an RMS amplifier considered the go-to for HiFi/Video FM from tape and laserdisc formats.
 
-<img src="assets\images\Hardware\Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG"  width="600" height="400">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG"  width="600" height="400">
 
 Analog Devices Dual Channel OPA AD605 (In-testing)
 
-<img src="assets\images\Hardware\Analog-Devices-AD605-Sony-ILCE-6000-2023.03.09-01.46.49.JPG"  width="600" height="400">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-AD605-Sony-ILCE-6000-2023.03.09-01.46.49.JPG"  width="600" height="400">
 
 Texas Instruments OPA657 (Confirmed on LD players)
 
@@ -20,7 +20,7 @@ Texas Instruments OPA657 (Confirmed on LD players)
 
 Texas Instruments OPA690 (Used by the DomesDayDuplicator)
 
-<img src="assets\images\Hardware\DdD-OPA690-Sony-ILCE-6000-2023.03.09-01.56.59.jpg"  width="450" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/DdD-OPA690-Sony-ILCE-6000-2023.03.09-01.56.59.jpg"  width="450" height="">
 
 
 
