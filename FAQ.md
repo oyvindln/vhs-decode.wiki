@@ -1,6 +1,6 @@
 # Frequently Asked Questions & Answers
 
-## [Acronyms Guide](https://github.com/oyvindln/vhs-decode/wiki/)
+## [Acronyms Guide](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide)
 
 If any words or terms are confusing and or completely unknown to you read the above document first it covers all the little things and more.
 
