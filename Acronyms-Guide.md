@@ -6,9 +6,9 @@ This guide is something most projects forget, technical detail while needed to u
 
 A RF Tap is a BNC or SMA (bulkhead type) connector that's mounted to the back normally (if there is space) of a analouge playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
 
-<img src="assets\images\vhs\Panasonic-HD630\Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
 
-<img src="assets\images\vhs\Panasonic-HD630\Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
 
 (CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
 
