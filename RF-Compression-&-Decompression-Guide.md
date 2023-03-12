@@ -1,10 +1,10 @@
-# RF Compression & De-Compression Guide 
+# FLAC Compression & De-Compression Guide 
 
-Previous Page [RF Capture Guide](RF-Capture-Guide.md)
+Previous Page [RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
 
-Next Page [RF Decoding Guide](RF-Capture-Decoding-Guide.md)
+Sub-Page [Speed & Decoding Testing](https://github.com/oyvindln/vhs-decode/wiki/Speed-Testing)
 
-Sub-Page [Speed & Decoding Testing](Speed-Testing.md)
+Next Page [RF Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide)
 
 ## RF Compresson & Resampling Commands - Linux & Windows Users
 
@@ -54,7 +54,7 @@ Down-sampling is ideal for maximum space saving of stable media, however this is
 
     ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-9400000 | flac -8 --sample-rate=20000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_24msps_8-bit.flac
 
-## VHS HiFi FM Audio
+## VHS HiFi FM Audio - (S)VHS-HiFi 40msps to 10msps 8-bit 
 
     #!/bin/bash
 
@@ -64,7 +64,9 @@ Down-sampling is ideal for maximum space saving of stable media, however this is
 
 ## Note
 
-Video8/High8 hifi is in the same modulated signal as video just on different carriers so you use 1 file for both video/hifi decoding.
+Video8/Hi8 hifi is in the same modulated signal as video just on different carriers so you use 1 file for both video/hifi decoding.
+
+There will be WSL2 passthough scripts for windows made soon.
 
 ## RF Compression & Resampling Commands - Windows Users
 
@@ -100,36 +102,25 @@ Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases)
 
 ## DomesDayDuplicator
 
+You can capture in 16-bit uncompresed or 10-bit packed
+
 2.8GB/Min 10-bit packed to 625MB/Min 16-bit FLAC 
 
     C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 -f ogg OUTPUT.flac
 
-## Down-sampling + FLAC Compression (Windows Commands)
+This outputs a unpacked file in FLAC (Not Actually Compressed)
 
-### NTSC - VHS/Betamax (16msps 8-bit)
+You can then compress this file to a FLAC compresed file.
 
-    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-7650000 | flac -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_NTSC_16msps_8-bit.flac
-
-### PAL - VHS/BetaMax (18msps 8-bit)
-
-    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8800000 | flac -8 --sample-rate=17000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_PAL_18msps_8-bit.flac
-
-### NTSC/PAL - Umatic/SVHS/SuperBeta/ED-Beta (24msps 8-bit)
-
-    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-9400000 | flac -8 --sample-rate=20000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_24msps_8-bit.flac
-
-## HiFi FM Audio
-
-    C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=10000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_HiFi.flac
-
+    ffmpeg INPUT.flac -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 -f ogg OUTPUT.flac
 # Rename & Format Your Files
 
-Rename the .flac to your media format name using [standard designators](Capture-Naming-Guide.md)
+Rename the .flac to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
 
 # Page End
 
-Sub-Page [Speed & Decoding Testing](Speed-Testing.md)
+Sub-Page [Speed & Decoding Testing](https://github.com/oyvindln/vhs-decode/wiki/Speed-Testing)
 
-Previous Page [RF Capture Guide](RF-Capture-Guide.md)
+Previous Page [RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
 
-Next Page [RF Decoding Guide](RF-Capture-Decoding-Guide.md)
+Next Page [RF Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide)
