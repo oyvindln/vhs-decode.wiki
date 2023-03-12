@@ -137,6 +137,8 @@ For example, you want to keep phones/radios/wifi antennas and 120-240v power cab
 
 You can see this information in graphing form is under ld-analyse with the Black SNR Analysis tab  
 
+<img src="https://user-images.githubusercontent.com/56382624/215228239-d6aa11fe-e001-494c-9246-a4a9f95c180e.png"  width="400" height="">
+
 `40-50 dB` - Great Signal
 
 `30-40 dB` - Good Signal
@@ -144,6 +146,7 @@ You can see this information in graphing form is under ld-analyse with the Black
 `20-30 dB` - Weak Signal
 
 `10-20 dB` - Poor Signal 
+
 
 ## 4fsc
 
@@ -188,8 +191,6 @@ This allows via a testing mode called `RAW16` to output all signal information t
 
 ## .TBC & Time Base Corrected File Format
 
-
-
 This is the processed file output of VHS-Decode (Colour-Under Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
 
 This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
@@ -210,6 +211,19 @@ Composite/LaserDisc is just 1 single combined TBC file used directly with chroma
 `media-name.tbc`
 
 There is also a `media-name.tbc.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files without this file the tools do not know what the TBC data is.
+
+TBC Luma or Y 
+
+<img src="assets/images/TBC/frame_pal_source_107_Munday-Walking-Around-Garden-luma-y-tbc.png"  width="300" height="">
+
+TBC Chroma or C
+
+<img src="assets/images/TBC/frame_pal_chroma_107_Munday-Walking-Around-Garden-c-chroma-tbc.png"  width="300" height="">
+
+TBC Luma & Chroma Y + C (Via Chroma Decoder)
+
+<img src="assets/images/TBC/frame_pal_chroma_ar43_114_Munday-Walking-Around-Garden-y-&-c-tbc.png"  width="300" height="">
+
 
 # Secondary Acronyms You Will Encounter
 
