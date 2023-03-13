@@ -1,8 +1,10 @@
 # RF Tap Installation Guide
 
+Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
+
 This guide is mostly VHS based but the idea is universal on all videocassette decks.
 
-First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples, the method you wish to go is upto you!  
+## First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, the method you wish to go is upto you but soldering is recommended!  
 
 # Soldering-Free Setups
 
@@ -12,9 +14,11 @@ This **does not mean** however you can neglect the basics of cleaning your VCR h
 
 ### DuPont Pin Method
 
-Sony/Sanyo decks with pin-header test points can use 
+Sony/Sanyo decks normally have 2.54mm pin-header test points
 
 [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?) / [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?) adapters.
+
+(These can be made at home with RG316 & 26AGW copper wire via soldering iron/crimper and heatshrink)
 
 [Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
 
@@ -43,7 +47,7 @@ At the back of some Sony camcorders, the battery area, there is a rubber gromit 
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?)
 
 
-*(Not the best methods, but better than nothing if soldering is not physically possible)*
+*(Not always the best methods, but better than nothing if soldering is not physically possible)*
 
 # Helpful Videos for Absolute Beginners
 
@@ -93,7 +97,6 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/10050
 * [More 900M Type Tips](https://www.aliexpress.com/item/1005003707336091.html) - For RHAEGON
 
 ## Basic Parts for making an RF Tap
-
 
 * 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solderable thread mounted](https://www.aliexpress.com/item/4000639816847.html).
 * 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50Ohm coaxial cable.
@@ -169,15 +172,25 @@ Here is a £1 Coin & an AA Battery for size reference.
 
 BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
-![Parts](assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG)
+<img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG"  width="600" height="400">
 
 Heres the PINECIL with a built-up kit.
 
-![Tools-1](assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG)
+<img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG"  width="600" height="400">
 
 Heres the Rhaegon RJ2090 iron with what comes in the box.
 
-![Tools-2](assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg)
+<img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg"  width="600" height="400">
+
+
+
+
+
+
+
+
+
+
 
 # Step 01: First find your video RF and or HiFi test points:
 
@@ -195,6 +208,16 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 (but be TW1 on the board) or for example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point.
 
+
+
+
+
+
+
+
+
+
+
 ## Test Point Names
 
 **Video FM RF Signal:**
@@ -204,6 +227,17 @@ RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENV
 **HiFi Audio FM Signal:**
 
 HIFI, A.PB, A FM, Audio FM, A-Out, A ENV, HIFI Envelope
+
+
+
+
+
+
+
+
+
+
+
 ## Types of Test Points
 
 Test points vary in type generally all are through-hole.
@@ -227,6 +261,59 @@ Poll Style
 Loop Style
 
 ![Loop-Style](assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
+
+## Types of RF Connector 
+
+## **Full-BNC**  
+
+Is the best for fixed backports with a locking and reliable connector used in everything from 1960's communications gear to current-day cine cameras, this is the most preferred connector due to reliability.
+
+<img src="assets\images\Cables-&-Connectors\BNC-Connector-Set.jpg"  width="400" height="200">
+
+
+## **SMA** 
+
+Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units small and versitile for internal use.
+
+**Note** 
+
+RP stands for reversed polarity so signal is on the ground and ground is interal these pins are respecivly also re-versed for there connectors.
+
+<img src="assets\images\Cables-&-Connectors\SMA-Connectors-Set.jpg"  width="400" height="400">
+
+
+## **SMB** 
+
+Is the lesser-known sibling of SMA but it's a tighter than TS-9 style non-locking connector.
+
+<img src="assets\images\Cables-&-Connectors\SMB-Connectors-Set.png"  width="500" height="400">
+
+## **Micro-BNC** 
+
+Also called DIN 1.0/2.3 Is the smallest locking knock safe connector seen on portable equipment like PCIe cards and field recorders (Reference Part Number: 45K201-400L5)
+
+<img src="assets\images\Cables-&-Connectors\BNC-Connectors-Set.jpg"  width="500" height="300">
+
+**DuPont Connector "Header Pins"**
+
+These the the most widly known connector technically called a 2.54mm Header Pin these are used for kids kits to diagnotic test points or low power connectors for computer hardwardware such as fans or molex power, these normally use 26AGW wire.
+
+<img src="assets\images\Cables-&-Connectors\DuPont-Connectors-Set.jpg"  width="" height="">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Step 02: Using a capacitor to buffer & limit signal draw
 
@@ -278,11 +365,14 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 
 ### Properly Stripped Cable
 
-![RG178-Stripped](assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg)
+
+<img src="assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg"  width="600" height="300">
+
 
 ### Then measure up to the BNC connector & solder it
 
-![Cable-Fitting](assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG)
+<img src="assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG"  width="600" height="400">
+
 
 1.  Clean and flow some fresh solder onto your Iron.
 
@@ -294,11 +384,23 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 
 (Note will append a video later)
 
-![Cable-Soldering-BNC](assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG)
+<img src="assets/images/Hardware-Guide/RG178-Soldered-BNC-Sony-ILCE-7RM3-2022.10.13-00.45.43.JPG"  width="600" height="">
 
-### Insulate your connector
+## Always Insulate your connector
 
 You can do this with heat-shrink but I just use hot-glue once I know I have a good weld on the signal and ground solder joints as it's easy to mould but Sugru/Silicone is also handy for this task.
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Step 05 - Installing Your RF Tap
 
@@ -317,7 +419,7 @@ Run the outer shield to the ground or run a little extra cable for grounding.
 ![VCR Example 1](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
 
 
-## Hookup your capture device
+## Hookup your capture device & Capture!
 
 [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)
 
@@ -329,8 +431,6 @@ For CX Cards use the Luma Pin with an [S-Video](https://github.com/happycube/cxa
 
 ![DdD-Direct](assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG)
 
-# Capture!
-
 # Page End 
 
-## [The RF Capture Guide](RF-Capture-Guide.md)
+Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
