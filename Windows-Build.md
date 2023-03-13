@@ -38,9 +38,17 @@ Install SoX
 
     choco install sox.portable
 
+# Quality of Life Improvements 
+
+Giving ld-analyse.exe an Icon
+
+Setting ld-analyse.exe to always open .tbc files.
+
+Giving .tbc files an Icon
+
 ## Usage
 
-Ideally, you should use windows terminal (and have it open as CMD settings-->defauly profile-->Command prompt)
+Ideally, you should use windows terminal (and have it open as CMD settings --> default profile --> Command prompt)
 
 Then you can open the `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
 
@@ -52,24 +60,60 @@ Example:
 
 **NOTE**
 
-**Commands are all the same as Linux all normal docs apply for usage and handling**
+Commands are all the same as Linux all normal docs apply for usage and handling.
+## Exporting Video (vhs-decode)
 
-## Issues
+To export a full colour video for duel tbc file formats you will need a WSL2 install, vertual machine or linux live install to run compression and the `ld-compress` & `gen_chroma_vid.sh` properly.
 
-This is in the alpha phase but fully working to actually `decode` and view the data.
+This takes the TBC passes it though to WSL2 and combines the files and then encodes the final video file to the same directory.
+
+`gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 /mnt/c/decode/video-file-name.tbc`
+
+## Compressing FM RF Data (DdD)
+
+**NOTE** - WSL2 has a 250GB disk limit unless manually expanded.
+
+ld-compress script 
+
+This takes 10-bit packed 40msps captures and encodes them to loessless FLAC files for 2.8GB to 625MB per min compression.
+
+`ld-compress /mnt/j/RF-Data/EXAMPLE-CAPTURE_VHS_PAL_DdD_Gain_8.5_2023-03-01_15-29-18.lds`
+
+`/mnt/j/` is your drive path based on the windows side drive letter. 
+
+Pipe does not work on windows so compression is a bit of a data intensive task with 10-bit packed needing to be unpacked to 16-bit then compressed to FLAC unless the capture is small enough to fit inside WSL2 or you use a live linux install.
+
+## Issues & Level of Support
+
+Windows builds are in the alpha phase but fully working to actually `decode`, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue).
 
 ### ld-decode 
 
-Is fully working! with the DdD and RF capture. (if sticking to resources provided within the projects)
+- [x] Capture (Via DdD)
+- [x] Decoding
+- [x] Video Export
+
+**NOTE** RF capture is standerdised around the DomesDayDuplicator and its windows app all core tools required have been compiled for windows and is fully working.
 
 ### cvbs-decode
 
-Is fully working! (ish), will require an SDR or Linux Live install to get captures of FM RF data as there is no CXADC driver for windows. (yet)
+- [] Capture 
+- [x] Decoding
+- [x] Video Export
+
+Is fully working! (ish), will require an windows supported SDR 28msps+ or Linux Live install and a CX Card to get captures of FM RF data as there is no CXADC driver for windows. (yet) and the DomesDayDuplicator does not work for CVBS capture.
 
 ### vhs-decode
 
-Its Decoding! But sadly due to the requirement of the `gen_chroma_vid.sh` script to combine the two chroma and luma TBC files you can capture and decode compress and uncompress data 100% windows side but you cant make colour video files without using the script inside a [WSL2](WSL2-Setup) or full Linux install, as the `ld-chroma-decoder.exe` will only read one file input currently and make a mono or B/W video so if you dont need colour video files it works just fine. (The scripting issue will be addressed in future updates) 
+- [x] Capture (Via DdD)
+- [x] Decoding
+- [x] Video Export (Via WSL2/Virtual Machine)
+
+Sadly due to the requirement of the `gen_chroma_vid.sh` script to combine the two chroma and luma TBC files you can capture and decode compress and uncompress data 100% windows side but you cant make colour video files without using the script inside a [WSL2](WSL2-Setup) or full Linux install, as the `ld-chroma-decoder.exe` will only read one file input currently and make a mono or B/W video so if you dont need colour video files it works just fine. (The scripting issue will be addressed in future updates) 
 
 ### hifi-decode
 
-Is not ported to the windows build currently, however decoding and capture can be done fully windows side with GNU Radio or WSL2 is always there.
+- [x] Capture (DdD/RTL-SDR)
+- [x] Decoding to Audio (GNU Radio Only Currntly)
+
+Full HiFi-Decode is not yet ported to the windows builds currently, however decoding and capture can be done with GNU Radio and hifi-decode can be used in WSL2.
