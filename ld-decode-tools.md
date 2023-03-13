@@ -4,9 +4,15 @@ ld-decode-tools is a suite of applications for processing the .tbc output from t
 
 The tools enable various processing of time base corrected analogue video signals including VBI such as but not limited to
 
-VITS Vertical Interval Test Signals, Closed Captioning, SMPTE VITC Vertical Interval TimeCode, 40-bit FM code, White-Flag, Dropout Detection/Correction and Comb Filtering. 
+- VITS Vertical Interval Test Signals
+- Closed Captioning
+- SMPTE VITC Vertical Interval TimeCode
+- 40-bit FM code, 
+- White-Flag
+- Dropout Detection/Correction
+- Comb Filtering.
 
-The ld-decode-tools use a JSON based metadata file to store and communicate information about the .tbc. 
+The ld-decode-tools use a JSON based metadata file to store and communicate information about the .tbc.
 
 Details of the JSON format can be found on the [JSON Metadata format](https://github.com/happycube/ld-decode/wiki/JSON-Metadata-format) wiki pages.
 
@@ -17,7 +23,7 @@ Details of the JSON format can be found on the [JSON Metadata format](https://gi
 ```
     mkdir build2
     cd build2
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=5 
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=5
     make -j4
     sudo make install # to install (optional, can also be ran without installing)
 ```
@@ -32,7 +38,7 @@ Note: If updating from an older release that used qmake to one that used cmake y
 ```
 Use `sudo make uninstall` to remove.
 
-From the tools directory (of the ld-decode repo) type 'qmake' followed by 'make all'.  Once all of the applications are compiled use 'sudo make install' to install and 
+From the tools directory (of the ld-decode repo) type 'qmake' followed by 'make all'.  Once all of the applications are compiled use 'sudo make install' to install and
 
 Note: The ld-decode-tools.pro qmake project file is designed only for command line compilation with Ubuntu.  The individual application .pro files can be used within the Qt Creator IDE (you should build ld-decode-shared first in order to make a local copy of the required shared libraries).
 
@@ -81,7 +87,7 @@ The VBI data is stored as both the raw data value for the 3 VBI lines as well as
 
 Currently Supporting:
 
-* VITC Timecode 
+* VITC Timecode
 * Closed Captions
 * 40-bit FM Codes (NTSC LaserDiscs)
 * White Flags (NTSC LaserDiscs)
@@ -89,7 +95,7 @@ Currently Supporting:
 Syntax:
 
 ld-process-vbi \<options> \<input TBC file name>
-  
+
 ```
 Options:
   -h, --help                Displays this help.
@@ -105,7 +111,7 @@ Options:
 Arguments:
   input                     Specify input TBC file
 ```
-  
+
 ## ld-process-vits
 
 This application performs an analysis of the VITS (Vertical Interval Test Signals) and recalculates the white and black SNR values in the metadata.  Note that any TBC file will already have this metadata provided by ld-decode.  This tool is generally used along with dropout correction and stacking as the video content of the TBC is modified - running ld-process-vits therefore allows you update the SNR metadata in order to analyse the result (using ld-analyse).
@@ -168,7 +174,7 @@ This application uses the drop-out information in the JSON metadata file to perf
 Syntax:
 
 ld-dropout-correct \<options> \<input TBC file name> \<output TBC file name>
-  
+
 ```
 Options:
   -h, --help                Displays this help.
@@ -197,7 +203,7 @@ This application takes the PAL or NTSC TBC input video and performs chroma decod
 Syntax:
 
 ld-chroma-decoder \<options> \<input TBC file name> (\<output RGB file name>)
-  
+
 The output RGB file name is optional.  If omitted the output will be sent to stdout (for pipe-lining).
 
 Most of the options here correspond to settings in ld-analyse's 'Chroma decoder configuration' window, so you can experiment with them interactively using ld-analyse. For more information on what the settings mean, see the [ld-analyse User Guide](https://github.com/happycube/ld-decode/wiki/ld-analyse-User-Guide).
@@ -247,7 +253,7 @@ Arguments:
                                   output)
 ```
 
-  
+
 ## ld-analyse
 
 This GUI application provides a range of features for examining TBC output including drop-out detection, video extent, line scope and VBI data.  The application works with NTSC and PAL TBC output files.
@@ -282,7 +288,7 @@ Audio output is a stereo 44.1KHz 16-bit PCM file.
 Syntax:
 
 ld-process-efm \<options> \<input EFM file name> (\<output PCM file name>)
-  
+
 ```
 Options:
   -h, --help            Displays this help.
@@ -319,7 +325,7 @@ GUI options:
   * F1 Frame to audio samples debug
   * F1 Frame to data sector debug
 
-**Note as of 2023 there is no longer a GUI version** 
+**Note as of 2023 there is no longer a GUI version**
 
 ## ld-lds-converter
 
@@ -328,7 +334,7 @@ This application can accept 10-bit packed format .lds files and convert them to 
 Syntax:
 
 ld-lds-converter \<options>
-  
+
 ```
 Options:
   -h, --help           Displays this help.
@@ -399,11 +405,15 @@ Arguments:
 
 This application does the opposite of ld-chroma-**de**coder.  
 
-It reads a stream of RGB48 or YUV444P16 frames, encodes them into a PAL or NTSC Composite signal, and writes a single or TBC file as output for S-Video it can write two TBC files.
+It reads a stream of `RGB48` or `YUV444P16` frames, encodes them into a PAL or NTSC Composite signal, and writes a single or TBC file as output for S-Video it can write two TBC files.
 
 It's primarily useful for testing and development purposes.  For example, you can use it to generate TBC files from standard test videos and then look at the effects of decoding them with different options in `ld-analyse` or `ld-chroma-decoder`.
 
-The input is assumed to be either 922x576 for PAL (top field first) or 758x486 for NTSC (bottom field first).
+The input is assumed to be either
+
+928x576 for PAL (top field first)
+
+758x486 for NTSC (bottom field first)
 
 Syntax:
 
@@ -414,6 +424,32 @@ Specify the input filename as `-` to read from standard input.
 If you specify a chroma TBC filename syncs and luma are written to the main TBC and chroma is written to the chroma TBC. (same as vhs-decode output)
 
 This is particularly useful for calibrating chroma filters (e.g. Transform PAL) since it gives you the "ideal" output from the filter to compare against.
+
+### DVD to TBC
+
+To use a standard video file as an input source to create an TBC file
+
+NTSC
+
+CVBS (Single .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=758:480,pad=758:486:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f NTSC - OUTPUT.tbc`
+
+S-Video (Two .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=758:480,pad=758:486:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f NTSC - OUTPUT.tbc OUTPUT_chroma.tbc`
+
+PAL
+
+CVBS (Single .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=922:576,pad=922:576:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f PAL - OUTPUT.tbc`
+
+S-Video (Two .TBC)
+
+`ffmpeg -i INPUT.mkv -an -vf "scale=922:576,pad=922:576:0:3" -vcodec rawvideo -pix_fmt yuv444p16 -f rawvideo - | ld-chroma-encoder -p yuv -f PAL - OUTPUT.tbc OUPUT_chroma.tbc`
+
+### ld-chroma-encoder Command List
 
 ```
 Options:
