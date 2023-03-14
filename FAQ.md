@@ -14,6 +14,8 @@ Whether it's an NTSC/PAL/SECAM/MUSECAM deck this does not matter as long as the 
 
 For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as the later 90's units support SECAM/NTSC (Thanks Linus...)
 
+To see the decks that have been tapped [The Tap List Example VCRs](004-The-Tap-List)
+
 ## Q: Why FM RF capture and software decoding instead of normal video capture?
 
 A: It's just better!
@@ -24,11 +26,19 @@ What comes out of the VCR's normal video and audio connections in an absolute se
 
 **Instead of dealing with that mess, we skip past it all entirely so.**
 
-With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media.
+<img src="assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png"  width="" height="">
+
+With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analouge and digital domains.
 
 Now the RF test points that we commonly tap for capture are universal for recording & playback adjustment on all video tape decks, regardless of the format/region of the medium making the RF Tap and capture method a drop-in upgrade for almost any VCR you can find.
 
 To see examples of current setups have a look at the [The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List)
+
+## Q: How resorce intensive is software decoding?
+
+<img src="assets/images/Hardware/vhs-decode-usage-windows-2023.PNG"  width="" height="">
+
+Not much for the actual FM RF processing, and is running on Windows 10 any standard desktop from the last 10 years can run it at 2~5fps. 
 
 ## Q: Is this the best way to preserve analogue media?
 
@@ -62,9 +72,9 @@ While SP will always have a better signal, decode supports LP & EP just as well 
 
 ## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
 
-A: **YES*!*, 
+A: **YES*!*
 
-as long as the deck tracks the signal you can decode it, as however, most consumer/prosumer 90's to 2000s decks have some form of SQPB mode to output the amplification stage has the full tape signal then the secondary hardware makes a slightly lower quality but viewable output.
+As long as the deck tracks the signal you can decode it, as however, most consumer/prosumer 90's to 2000s decks have some form of SQPB mode to output the amplification stage has the full tape signal then the secondary hardware makes a slightly lower quality but viewable output.
 
 On non-SQPB decks, HiFi/Linear audio will work just fine but the video will have massive colour/signal drop issues on the normal video output.
 
@@ -102,27 +112,33 @@ Essentially you don't even need a monitor for your VCR, with just a CX card you 
 
 But in practical terms, if you can get your hands on a CRT, especially something like a Sony PVM or JVC equivalent it will make your life easier to check for VBI area data, and servicing of your VCR/VRT but any basic TV/CRT would allow you to visually adjust the tracking as well using playback then slow advance or pause + fast forward etc.
 
-## Q: What about HiFi & Linear audio capture?
+## Q: What about Audio!? 
 
-HiFi audio capture is just as easy as video, it's just another test point, however, some decks are better than others in terms of signal separation, and calibration is more sensitive so conventional capture alongside to capture audio is always recommended.
+VHS has 2 modulated signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio this is why reference conventional captures are recommended during your RF capture to save on tape re-runs.
 
-Now you need one capture device per signal so while it's simple you may depending on the investment of setup i.e one CX card over 2, you will need to do multiple capture runs.
+Linear Audio Capture, 
 
-**NOTE:** You can also use a lot of off-shelf SDR units for HiFi FM as it's a very small signal compared to the video.
+Either you can use line inputs or desktop interfaces but if you care about noise and post flexibility this tops out practically speaking current Zoom 32-bit float recorders and desktop interfaces (unless you have a SoundDevices MixPre handy) 48khz is the pratical mimium for sampling linear but 92khz to 192khz can offer some benifits for post processing with high-quality RCA to XLR cables is about as good as it gets, alongside **making sure to keep the linear heads physically clean**.
 
-For example:
+HiFi FM Audio Capture,
 
-VHS has 2 modulated signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio this is why reference captures are recommended during your RF capture to save on tape re-runs.
+[HiFi-Decode](003-Audio) & [RTL-SDR Decode](RTLSDR)
 
-Linear Audio capture, either you can use line inputs or desktop interfaces but if you care about noise and post flexibility this tops out practically speaking at the Zoom F3 in 32-bit float 48khz or 192khz mode (48-92khz supported via USB interface mode) uncompressed with high-quality RCA to XLR cables is about as good as it gets, alongside making sure to keep the linear heads clean.
+Capture is just as easy as video it's just another tap point, thanks to the low cost RTL-SDR units HiFi calibration real-time decoding and capture is very easy to get into, ware as full HiFi-Decode offers a greater level of processing.
 
-This is less of an issue for one combined signal format like Video8 & High8 which has a single point of RF capture with a signal containing all information Video/Audio/Timecode on different modulated carriers.
+However, some decks are better than others, though this is a limit of currnet software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel of which is yet to be compensated for in software. 
+
+**Note** Video8 & High8 which has a single point of FM RF capture with one signal containing all information Video/Audio/Timecode on different modulated carriers you just run the approprate decoder on a single file.
+
+## Q: Do I need a seprate device for HiFi? 
+
+You will need 2 capture devices for real-time single run captures, you can do multible runs to save cost however with the cost of the RTL-SDR this is practially an non issue today most opt to get just 2 CX Cards for dedicated capture setups. 
 
 ## Q: What are the costs?
 
-A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available, the [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifyers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is under 50USD depending on how budget restrictive you need to be or if you preferer to make cables from the ground up etc.
+A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available, the [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifyers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25~100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc.
 
-The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/edit) can cost upto 300USD* is each ware as China has 1000's of CX cards and amplifier boards available so if you already have a VCR/Desktop you are just 2 steps away.
+The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/) can cost upto 300USD* is each ware as China has 1000's of CX Cards and amplifier boards available fopr order so if you already have a VCR/Desktop you are just 2 steps away.
 
 ## Q: Does VHS-Decode produce a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
 
@@ -166,11 +182,14 @@ A: It's pulling too much signal, either add a capacitor 10uf to 100uf 16v in-lin
 
 ## Q: What about VITC Timecode & Subtitles like Closed-Captions/Teletext?
 
+<img src="assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i.mkv_snapshot_00.00.000.jpg"  width="" height="">
+
 A: If the signal portion is intact, almost any data in the vertical blanking area (VBI) can be inspected via `ld-analyse` and extracted with `ld-process-vbi` after decoding.
 
 You can also manually use the full signal 1135x625 PAL & 910x525 NTSC .tbc (not the _chroma.tbc) with software like FFmpeg as its just standard `GREY16` raw video data.
 
 [There are wiki pages for this subject](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles)
+
 
 ## Q: Why does decode only run at 2-10fps on x86 hardware and 7-8fps on an M1 / M1 Max?
 
@@ -182,17 +201,17 @@ However, this does not stop you from running multiple decodes at separate points
 
 ## Q: Will VHS-Decode ever be real-time?
 
-The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' real-time if not faster, if GPU support is implemented than faster then real-time would be easy.
+The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' real-time if not faster, if GPU support is implemented than faster then real-time would be easy, chroma-decoding is already realtime.
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
 
-A: As JVC decks generally don't apply much amplification on their head amplifier stage, this results in a lower level of signal output compared to Panasonic/Samsung decks on their respective standard test points.
+A: As JVC prosumer to rackmount decks generally don't apply much amplification on their head amplifier stage, this results in a lower level of signal output compared to Panasonic/Samsung decks on their respective standard test points.
 
 They may be fancy for standard playback but in reality, not the best option between inflated prices and the requirement to add amplifiers on each test point to achieve an optimal signal for capture.
 
 ## Q: Ware is vhs-decode.exe / ld-decode.exe / cvbs-decode.exe ??
 
-A: We now have [Windows Build](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) of the tools and decoders! 
+A: We now have a [Windows Build](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) of the tools and decoders! 
 
 MacOS currently has to be manually compiled sill. (or via Virtual Machines)
 
@@ -204,7 +223,7 @@ A: Yes using an ADC (Analogue to digital converter)
 
 Using the FL2K VGA adapters (10USD) and breakout cables we have achieved this for more information read [TBC-Analogue](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue)
 
-You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded data and make a single Composite or S-Video separated file.
+You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded video files and make a single Composite or S-Video separated file.
 
 ## Q: How does decode compare to Cube-Tec & The Quadriga system?
 
@@ -224,30 +243,35 @@ Welcome to the digital era.
 
 The final and ongoing cost will be data storage, which is relative to the amount of media, so if you know how long your media runs for you can get a comprehensive cost calculation + 10-20% for overhead, with current standards expect around:
 
-* FM RF 1.5-4.5GB per minute of real-time capture space.
+The TBC files can be deleted after decoding, just keep the `.json` and always note the command/version used to decode allowing you to recreate it again later.
+
+* FM RF 800MB~4.5GB per minute of real-time capture space. (Dependent on capture device & sample rate used*)
 
 * FLAC Compressed RF 325MB-600MB per minute of permanent space.
 
-* .TBC PAL being 4.2GB/min (2.1GB each for chroma/luma data) (252GB/hour ish)
+Dependent on if tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats.
 
-* .TBC NTSC being 3.4GB/min (1.7GB each for chroma/luma data) (204GB/hour ish)
+* .TBC PAL being 2.1GB/min CVBS 4.2GB/min S-Video (126GB/hour & 252GB/hour)
 
-* .mkv FFV1 video files are around 70-80mbps or just under 1GB per minute.
+* .TBC NTSC being 1.7GB CVBS 3.4GB/min S-Video  (102GB/hour & 204GB/hour)
 
-If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME capture drive and an 8TB (WD/Seagate Sucked Drives are cheep) working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD.
+* .mkv FFV1 video files are around 70-80mbps 700/800MB per minute.
 
-Now saving the RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard in the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-20c environment slightly less if 30-40c etc.
+## Recommended Setup
 
-### Compressed Captures & Decoding
+If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME as a capture and compressing drive and an 8~22TB (WD/Seagate Sucked Drives are cheep) working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD.
+ 
+Saving only the FM RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard in the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15~20c environment slightly less if 30~40c etc.
+
+### Compressed Captures Sizes & Quality
 
 FLAC Compression alongside resampling has been employed for space saving.
 
-54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC) for example has a negligible visible difference unperceivable in motion.
+54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC) for example has a negligible visible difference unperceivable in motion only distingusable on a modern display inpersevable level of diffrance on a CRT display for example.
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
 
-16msps 8-bit with FLAC compression for VHS **(NTSC Only)**:
-
+16msps 8-bit with FLAC compression for **VHS NTSC**
 
 | Runtime | File Size |             Storage Medium Note             |
 |---------|-----------|---------------------------------------------|
@@ -265,6 +289,6 @@ FLAC Compression alongside resampling has been employed for space saving.
 
 A standard BD-R 25GB M-Disk for example costs around 5USD cost (25USD per 5 pack) 25-30USD for a 100GB single disc and 80-100USD for a 5 pack of 100GB discs.
 
-8TB 3.5inch drives costing only 90-130USD a unit for server-grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers)
+8TB 3.5inch drives costing only 90-130USD a unit for server-grade or NAS grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers prices are based off SATA drives)
 
 BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Disk Blu-Ray)
