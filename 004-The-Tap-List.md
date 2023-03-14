@@ -403,6 +403,20 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 
 02. Pin 2 - Ground
 
+## Sony SL-F1 E/UB
+E is europe model, UB is UK I think?
+CN3 on the underside of the video sub-board
+
+01. Pin1 RF SW(1)
+02. Pin2 Gnd
+03. Pin3 PB Y-RF  (video RF)
+04. Pin4 RF SW(2)
+05. PB CTL
+
+The SL-2000 is the US version of this, may or may not have the same connector.
+See also notes on betamax palsite about unit for servicing notes (important to replace caps in TT-F1 tuner/timer/power supply module if not done already and that is used.)
+http://www.palsite.com/slf1tech.html
+
 # Sony 8mm
 
 # Digital8
