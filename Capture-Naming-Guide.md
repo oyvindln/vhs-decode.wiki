@@ -100,7 +100,7 @@ Umatic -  .umatic
 
 Video8 -  .video8
 
-High8  -  .hi8
+Hi8  -  .hi8
 
 βetaMax - .betamax
 
@@ -160,7 +160,7 @@ Tape Name: Title On Cassette (if any)
 
 Tape Date or Year: 00.00.0000 DD.MM.YYYY
 
-Tape Format: VHS / SVHS / Umatic / Video8 / High8 / βetaCam / βetaMax (etc)
+Tape Format: VHS / SVHS / Umatic / Video8 / Hi8 / βetaCam / βetaMax (etc)
 
 Tape Speed: SP / LP / β I / β II (etc)
 

@@ -38,7 +38,7 @@ Dolby Stereo (CH1/CH2) (2 Signals Baseband) (1980's Prosumer & Broadcast Decks)
 
 These formats are all digital audio. 
 
-## Types of Audio on Video8 & High8
+## Types of Audio on Video8 & Hi8
 
 HiFi Stereo (CH1/CH2) - Carrier Modualted with TimeCode/Video
 
@@ -138,7 +138,7 @@ Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extension at 
 
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 
-`--h8` Sony 8mm formats, Video8 & High8 HiFi tape format
+`--h8` Sony 8mm formats, Video8 & Hi8 HiFi tape format
 
 `--gnuradio` Opens ZMQ REP pipe to gnuradio at port 5555, the samplerate for gnuradio is 8388608 Hz
 

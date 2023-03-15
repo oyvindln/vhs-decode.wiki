@@ -40,7 +40,7 @@ S-Video has Y + C (Modulated C) on 2 pairs of shielded signal and ground wires
 
 * Sony 1/2inch - U-Matic, U-Matic SP, Betamax, Super Beta, ED Beta, BetaCam, BetaCam SP,
 
-* Sony 8mm - High8, Video8
+* Sony 8mm - Hi8, Video8
 
 * Philips 1/2inch - N1500, N1700, V2000
 
@@ -112,7 +112,7 @@ Example of waterfall visualisation of the local FM radio waves and a tuned-in ra
 
 **F**requency **M**odulated **R**adio **F**requency
 
-This is an audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/High8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/betamax have separate audio and video FM signal points.
+This is an audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/Hi8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/betamax have separate audio and video FM signal points.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/VHS-FM-RF-Waveform.png"  width="300" height="">
 
@@ -167,7 +167,7 @@ In simple terms the same system used for D2/D3 tape.
 
 <img src="https://user-images.githubusercontent.com/56382624/183899501-a1914f3f-0710-4095-8f0e-b84e6d266d1c.png"  width="300" height="">
 
-The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/High8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
+The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/Hi8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
 
 ## CX Card
 

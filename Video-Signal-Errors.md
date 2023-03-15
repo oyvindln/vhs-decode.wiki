@@ -13,6 +13,8 @@ Note  the white line is harder then a normal dropout.
 
 ## RF Signal Dropout 
 
+These are dropouts or hard information loss on the physical tape, assuming there is no video head damage.
+
 Small
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/VHS-Dropout-Xmas-1989.png"  width="400" height="">

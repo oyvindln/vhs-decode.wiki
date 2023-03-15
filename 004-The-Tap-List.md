@@ -10,7 +10,7 @@ There are 4 types of RF taps you will observe
 
 * 2.54mm Header to Dupont Connector used on most Sony VCRs. [Best Example](#sony-slv-677hf)
 
-* Jig-Hookup for some camcorders Video8/High8/Digital8 there is a 0.5mm pitch (16/18/20 Pin) ribbon cable slot as observed with the [Sony DCR-TRV840](#sony-digital8-dcr-trv840-video8--high8-ntsc) camcorder.
+* Jig-Hookup for some camcorders Video8/Hi8/Digital8 there is a 0.5mm pitch (16/18/20 Pin) ribbon cable slot as observed with the [Sony DCR-TRV840](#sony-digital8-dcr-trv840-video8--Hi8-ntsc) camcorder.
 
 * Head Amplifyer Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000) & [NV-HS950B](#panasonic-nv-hs950b) for examples for this.
 
@@ -404,6 +404,7 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 02. Pin 2 - Ground
 
 ## Sony SL-F1 E/UB
+
 E is europe model, UB is UK I think?
 CN3 on the underside of the video sub-board
 
@@ -413,6 +414,9 @@ CN3 on the underside of the video sub-board
 04. Pin4 RF SW(2)
 05. PB CTL
 
+<img src="assets/images/Beta/Sony-SL-F1_E-UB/Sony-SL-F1-Probe-Overhead-Cropped.jpg"  width="400" height="">
+
+
 The SL-2000 is the US version of this, may or may not have the same connector.
 See also notes on betamax palsite about unit for servicing notes (important to replace caps in TT-F1 tuner/timer/power supply module if not done already and that is used.)
 http://www.palsite.com/slf1tech.html
@@ -421,13 +425,13 @@ http://www.palsite.com/slf1tech.html
 
 # Digital8
 
-## Sony Digital8 DCR-TRV840 (Video8 & High8) (NTSC)
+## Sony Digital8 DCR-TRV840 (Video8 & Hi8) (NTSC)
 
-<img src="assets/images/Video8-&-High8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
+<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
 
 At the back of the camcorder, battery area, there is a rubber gromit once removed exposes the Jig connection point for testing.
 
-<img src="assets/images/Video8-&-High8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="500">
+<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="500">
 
 1. Pin 5 - PB RF (Video/Audio)
 
@@ -457,11 +461,11 @@ Standard 2.54mm header pins used.
 
 02. PB RF
 
-03. PCM PB (High8 Models Only)
+03. PCM PB (Hi8 Models Only)
 
-![Sony Video8 EV-A60](assets/images/Video8-&-High8/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG)
+![Sony Video8 EV-A60](assets/images/Video8-&-Hi8/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG)
 
-# HI8
+# Hi8
 
 
 

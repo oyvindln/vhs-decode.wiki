@@ -8,7 +8,7 @@ If any words or terms are confusing and or completely unknown to you read the ab
 
 It's universal in terms of the hardware side!
 
-VHS/SVHS/Beta/ED-Beta/BetaCam/Umatic/Video8/High8/LaserDisc etc practically it's all the same and the FM RF capture method is hardware agnostic.
+VHS/SVHS/Beta/ED-Beta/BetaCam/Umatic/Video8/Hi8/LaserDisc etc practically it's all the same and the FM RF capture method is hardware agnostic.
 
 Whether it's an NTSC/PAL/SECAM/MUSECAM deck this does not matter as long as the deck runs and picks up the signal.
 
@@ -128,7 +128,7 @@ Capture is just as easy as video it's just another tap point, thanks to the low 
 
 However, some decks are better than others, though this is a limit of currnet software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel of which is yet to be compensated for in software. 
 
-**Note** Video8 & High8 which has a single point of FM RF capture with one signal containing all information Video/Audio/Timecode on different modulated carriers you just run the approprate decoder on a single file.
+**Note** Video8 & Hi8 which has a single point of FM RF capture with one signal containing all information Video/Audio/Timecode on different modulated carriers you just run the approprate decoder on a single file.
 
 ## Q: Do I need a seprate device for HiFi? 
 

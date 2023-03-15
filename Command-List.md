@@ -68,7 +68,7 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
-`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `HIGH8`, `Video8`, `BETAMAX`, `EIAJ`, `TYPEC` (default is VHS)
+`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `EIAJ`, `TYPEC` (default is VHS)
 
 `--use_saved_levels` **Experimental** Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
 
@@ -517,7 +517,7 @@ Example:
 
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 
-`--h8` Sony 8mm Video8 & High8 tape formats HiFi FM (Not PCM)
+`--h8` Sony 8mm Video8 & Hi8 tape formats HiFi FM (Not PCM)
 
 `--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
 
