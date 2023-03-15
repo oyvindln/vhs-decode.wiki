@@ -39,10 +39,9 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 ## Jig Method 
 
-<img src="assets/images/Video8-&-High8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
+<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
 
-At the back of some Sony camcorders, the battery area, there is a rubber gromit once removed exposes the Jig connection point for testing this is normally 16/18/20 pin ribbion connectors.
-
+At the back of some Sony camcorders, the battery area, there is a rubber grommet once removed exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors.
 
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?)
 
@@ -174,11 +173,11 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 <img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG"  width="600" height="400">
 
-Heres the PINECIL with a built-up kit.
+Here's the PINECIL with a built-up kit.
 
 <img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG"  width="600" height="400">
 
-Heres the Rhaegon RJ2090 iron with what comes in the box.
+Here's the Rhaegon RJ2090 iron with what comes in the box.
 
 <img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg"  width="600" height="400">
 
@@ -262,7 +261,7 @@ Loop Style
 
 ![Loop-Style](assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
 
-## Types of RF Connector 
+## Types of RF Connectors 
 
 ## **Full-BNC**  
 
@@ -277,28 +276,28 @@ Is a flat external-sided, threaded locking connector found in almost all common 
 
 **Note** 
 
-RP stands for reversed polarity so signal is on the ground and ground is interal these pins are respecivly also re-versed for there connectors.
+RP stands for reversed polarity so the signal is on the ground and the ground is internal these pins are respectively also re-versed for these connectors.
 
-<img src="assets\images\Cables-&-Connectors\SMA-Connectors-Set.jpg"  width="400" height="400">
+<img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg"  width="400" height="400">
 
 
 ## **SMB** 
 
 Is the lesser-known sibling of SMA but it's a tighter than TS-9 style non-locking connector.
 
-<img src="assets\images\Cables-&-Connectors\SMB-Connectors-Set.png"  width="500" height="400">
+<img src="assets/images/Cables-&-Connectors/SMB-Connectors-Set.png"  width="500" height="400">
 
 ## **Micro-BNC** 
 
-Also called DIN 1.0/2.3 Is the smallest locking knock safe connector seen on portable equipment like PCIe cards and field recorders (Reference Part Number: 45K201-400L5)
+Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on portable equipment like PCIe cards and field recorders (Reference Part Number: 45K201-400L5)
 
-<img src="assets\images\Cables-&-Connectors\BNC-Connectors-Set.jpg"  width="500" height="300">
+<img src="assets/images/Cables-&-Connectors/BNC-Connectors-Set.jpg"  width="500" height="300">
 
 **DuPont Connector "Header Pins"**
 
-These the the most widly known connector technically called a 2.54mm Header Pin these are used for kids kits to diagnotic test points or low power connectors for computer hardwardware such as fans or molex power, these normally use 26AGW wire.
+These are the most widely known connector technically called a 2.54mm Header Pin these are used for kid's kits to diagnostic test points or low-power/data connectors for computer hardware such as fans or Molex power, these normally use 26AGW wire.
 
-<img src="assets\images\Cables-&-Connectors\DuPont-Connectors-Set.jpg"  width="" height="">
+<img src="assets/images/Cables-&-Connectors/DuPont-Connectors-Set.jpg"  width="" height="">
 
 
 
