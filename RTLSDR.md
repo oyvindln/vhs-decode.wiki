@@ -1,6 +1,8 @@
 # RTL SDR
 
-RTL SDRs are one of the cheapest and most generic USB 2.0 Software Defined Radio (SDR) devices on the market while not enough sampling for video has become quite useful for hifi decoding and calibration.
+RTL SDRs are one of the cheapest and most generic USB 2.0 Software Defined Radio (SDR) devices on the market while not enough sampling for video has become quite useful for HiFi decoding and calibration.
+
+### RF Connector Adapters SMA to BNC [Aliexpress Link](https://www.aliexpress.com/item/1005003752819752.html?)
 
 ![Nooelec RTLSDR V5](assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg)
 
