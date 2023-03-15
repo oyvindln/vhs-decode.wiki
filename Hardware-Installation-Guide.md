@@ -2,8 +2,6 @@
 
 Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
 
-This guide is mostly VHS based but the idea is universal on all videocassette decks.
-
 ## First please look at [The Tap list Example VCR's](004-The-Tap-List) and see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, the method you wish to go is upto you but soldering is recommended!  
 
 # Soldering-Free Setups
@@ -18,7 +16,7 @@ Sony/Sanyo decks normally have 2.54mm pin-header test points
 
 [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?) / [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?) adapters.
 
-(These can be made at home with RG316 & 26AGW copper wire via soldering iron/crimper and heatshrink)
+(These can be made at home with RG316 & 26AGW copper wire via soldering iron/crimper and heat shrink)
 
 [Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
 
@@ -271,7 +269,7 @@ Is the best for fixed backports with a locking and reliable connector used in ev
 
 ## **SMA** 
 
-Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units small and versatile for internal use not the most physically strong for external use however.
+Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units small and versatile for internal use not the most physically strong for external use.
 
 **Note** 
 
@@ -291,7 +289,7 @@ Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on por
 
 <img src="assets/images/Cables-&-Connectors/BNC-Connectors-Set.jpg"  width="500" height="300">
 
-**DuPont Connector "Header Pins"**
+## DuPont Connector "Header Pins"
 
 These are the most widely known connector technically called a 2.54mm Header Pin these are used for kid's kits to diagnostic test points or low-power/data connectors for computer hardware such as fans or Molex power, these normally use 26AGW wire.
 
