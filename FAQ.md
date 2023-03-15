@@ -16,6 +16,8 @@ For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as t
 
 To see the decks that have been tapped [The Tap List Example VCRs](004-The-Tap-List)
 
+Now the RF test points that we commonly tap for capture are universal for recording & playback adjustment for video on all video tape decks, regardless of the format/region of the medium making the RF Tap and capture method a drop-in upgrade for almost any VCR you can find.
+
 ## Q: Why FM RF capture and software decoding instead of normal video capture?
 
 A: It's just better!
@@ -28,17 +30,15 @@ What comes out of the VCR's normal video and audio connections in an absolute se
 
 <img src="assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png"  width="" height="">
 
-With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analouge and digital domains.
+With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analouge and digital domains and every year of updates and provide better gains later down the line.
 
-Now the RF test points that we commonly tap for capture are universal for recording & playback adjustment on all video tape decks, regardless of the format/region of the medium making the RF Tap and capture method a drop-in upgrade for almost any VCR you can find.
-
-To see examples of current setups have a look at the [The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List)
-
-## Q: How resorce intensive is software decoding?
+## Q: How resource intensive is software decoding?
 
 <img src="assets/images/Hardware/vhs-decode-usage-windows-2023.PNG"  width="" height="">
 
-Not much for the actual FM RF processing, and is running on Windows 10 any standard desktop from the last 10 years can run it at 2~5fps. 
+Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and process at around 2~5fps. 
+
+The Chroma-Decoder can run faster then real-time and use upto 35GB of ram if avalible, this is the most heavy processing task but it will be limited by system reasorces in terms of speed, this also limits scrubbing speed inside `ld-analyse`
 
 ## Q: Is this the best way to preserve analogue media?
 
@@ -157,6 +157,8 @@ As it's not baked-in like a video file you're not stuck with a fixed quality lev
 You can re-decode until perfectly adjusted and encode the decoded output to adjusted video files without even touching a video editor if you so wished.
 
 ## Q: I have hard white lines in my decodes what are these?
+
+### [Visual Guide To Video Errors](https://github.com/oyvindln/vhs-decode/wiki/Video-Signal-Errors)
 
 This could be several things:
 
