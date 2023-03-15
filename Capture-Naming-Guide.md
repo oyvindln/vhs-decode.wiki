@@ -213,3 +213,7 @@ Chapter Notes:
 HH:MM:SS:FF (Hours Minutes Seconds Frames)
 
 02:34:12:03 Event Notation
+
+If the decoded TBC/Video is included then you will want to include the version of vhs-decode/hifi-decode used to process it.
+
+`git log` inside the vhs-decode directory and copy the last commit information.
