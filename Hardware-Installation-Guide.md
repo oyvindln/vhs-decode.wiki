@@ -267,19 +267,17 @@ Loop Style
 
 Is the best for fixed backports with a locking and reliable connector used in everything from 1960's communications gear to current-day cine cameras, this is the most preferred connector due to reliability.
 
-<img src="assets\images\Cables-&-Connectors\BNC-Connector-Set.jpg"  width="400" height="200">
-
+<img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg"  width="400" height="200">
 
 ## **SMA** 
 
-Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units small and versitile for internal use.
+Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units small and versatile for internal use not the most physically strong for external use however.
 
 **Note** 
 
 RP stands for reversed polarity so the signal is on the ground and the ground is internal these pins are respectively also re-versed for these connectors.
 
 <img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg"  width="400" height="400">
-
 
 ## **SMB** 
 
@@ -387,7 +385,7 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 
 ## Always Insulate your connector
 
-You can do this with heat-shrink but I just use hot-glue once I know I have a good weld on the signal and ground solder joints as it's easy to mould but Sugru/Silicone is also handy for this task.
+You can do this with heat-shrink but I just use hot glue once I know I have a good weld on the signal and ground solder joints as it's easy to mould but Sugru/Silicone is also handy for this task.
 
 
 
