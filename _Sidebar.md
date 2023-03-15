@@ -1,7 +1,7 @@
 ## Home 
 
 - [Home](Home)
-
+- [For Press & Media](Press-&-Media)
 ## Starting & Contributing
 
 - [FAQ - Frequently Asked Questions](FAQ)
@@ -80,9 +80,9 @@
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 
-## Community & Support
+## Support & Community
 
-- [For Press & Media](Press-&-Media)
+- [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
 - [Discord](https://discord.gg/pVVrrxd)
 - [Reddit](https://www.reddit.com/r/vhsdecode/) 
 - [Google Doc Documentation](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit?usp=sharing)
