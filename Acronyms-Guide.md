@@ -98,6 +98,41 @@ There are three types of S-video:
 S-video-525, S-video-525-J (used in Japan), and S-video-625.
 S-video uses quadrature modulation. 
 
+## TBC - Time Base Corrected File Format
+
+This is the processed file output of VHS-Decode (Colour-Under Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
+
+This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
+
+
+| TV System | Full-Frame 4fsc | Active Area SD | Full Vertical (VBI Area) |
+|-----------|-----------------|----------------|--------------------------|
+| PAL       | 1135x624        | 928x576        | 928x624                  |
+| NTSC      | 910x524         | 760x488        | 760x528                  |
+
+
+Colour-Under or consumer tape media is two files or digital S-Video.
+
+`media-name.tbc` & `media-name_chroma.tbc`
+
+Composite/LaserDisc is just 1 single combined TBC file used directly with chroma-decoder to make video files.
+
+`media-name.tbc`
+
+There is also a `media-name.tbc.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files without this file the tools do not know what the TBC data is.
+
+TBC Luma or Y 
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_source_107_Munday-Walking-Around-Garden-luma-y-tbc.png"  width="300" height="">
+
+TBC Chroma or C
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_107_Munday-Walking-Around-Garden-c-chroma-tbc.png"  width="300" height="">
+
+TBC Luma & Chroma Y + C (Via Chroma Decoder)
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_ar43_114_Munday-Walking-Around-Garden-y-&-c-tbc.png"  width="300" height="">
+
 ## RF
 
 **R**adio **F**requency
@@ -184,41 +219,6 @@ Warning: There is a later series (CX23884 - CX23889) that will not work as they 
 This is a modified Linux driver that replaces the stock control & capture driver for CX Cards onboard hardware.
 
 This allows via a testing mode called `RAW16` to output all signal information that's digitised directly to a file instead of just digitising and decoding TV Signals and Composite ones as it was originally made to do.
-
-## .TBC & Time Base Corrected File Format
-
-This is the processed file output of VHS-Decode (Colour-Under Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
-
-This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
-
-
-| TV System | Full-Frame 4fsc | Active Area SD | Full Vertical (VBI Area) |
-|-----------|-----------------|----------------|--------------------------|
-| PAL       | 1135x624        | 928x576        | 928x624                  |
-| NTSC      | 910x524         | 760x488        | 760x528                  |
-
-
-Colour-Under or consumer tape media is two files or digital S-Video.
-
-`media-name.tbc` & `media-name_chroma.tbc`
-
-Composite/LaserDisc is just 1 single combined TBC file used directly with chroma-decoder to make video files.
-
-`media-name.tbc`
-
-There is also a `media-name.tbc.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files without this file the tools do not know what the TBC data is.
-
-TBC Luma or Y 
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_source_107_Munday-Walking-Around-Garden-luma-y-tbc.png"  width="300" height="">
-
-TBC Chroma or C
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_107_Munday-Walking-Around-Garden-c-chroma-tbc.png"  width="300" height="">
-
-TBC Luma & Chroma Y + C (Via Chroma Decoder)
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_ar43_114_Munday-Walking-Around-Garden-y-&-c-tbc.png"  width="300" height="">
 
 # Secondary Acronyms You Will Encounter
 
@@ -311,7 +311,7 @@ These are used for SD/HD/UHD Video and Game delivery media today hence why all c
 
 ## M-Disk
 
-The only consumer-affordable ISO/IEC 10995 rated archival media! (Currently)
+ISO/IEC 10995
 
 Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today)
 
@@ -332,6 +332,20 @@ M-Disk only has 4 standard certified format versions.
 All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 
 50GBP / 70USD per top-end BDXL reader/writers M-Disk wins in terms of future-proofing and cost of interface hardware with UDF disk formatting supported on all computer platforms from desktops and even IOS/Android based smartphones.
+
+## DM Archive 
+
+[Pioneer DM Archive](https://web.archive.org/web/20230303071045/https://www.cdrinfo.com/d7/content/pioneer-japan-releases-new-bdr-wx01dm-external-bddvdcd-writer-jis-x6257-standard-and-100) - Basically Japan Gov backed M-Disc
+
+JIIMA Standard / JIS X6257 / ISO/IEC 16963
+
+This is the newest system standardised by Japan for Blu-Ray based discs using the "DM Archive" or defect managment stanard simmaler to M-Disc but with "certified" players.
+
+[BDR-WX01DM](https://www.amazon.co.jp/-/en/gp/product/B0BS6F1TRV/ref=ox_sc_act_title_1?smid=AN1VRQENFRJN5&psc=1) - BDXL Player/Reader/Burner
+
+[Pioneer IPS-BD11J03P](https://www.amazon.co.jp/-/en/gp/product/B0BSB7WNRS/) BD-R 25GB - Certified Discs (3 Pack)
+
+Limited to 25GB Discs possible to see upto 128GB in the future.
 
 ## GlassMaserDisc
 
