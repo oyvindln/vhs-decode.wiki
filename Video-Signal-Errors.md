@@ -2,24 +2,23 @@
 
 This is doc much required for archival, understanding what is a result of errors of recording onto media, physical damage on the media to errors of capture and software decoding visually knowing what your looking at is key to getting the best possible results out of any media preservation or analysis.
 
-### Note Right Click & Open Image In new tab to view full size images.
+### Note Right Click & Open Image In a new tab to view full-size images.
 
-## How to make a export
+## How to make an export
 
-Inside ld-analyse do <kbd>CTRL</kbd>+<kbd>S</kbd> to save the current frame as a PNG file, this will save whats displayed, we use the luma channel only for error examples mostly, but errors are more verible for colour as it has to interact with the chroma-decoder, and a fully decoded to video file colour image should be made before calling it an actual error.
+Inside ld-analyse do <kbd>CTRL</kbd>+<kbd>S</kbd> to save the current frame as a PNG file, this will save what's displayed, we use the luma channel only for error examples mostly, but errors are more variable for colour as it has to interact with the chroma-decoder, and a fully decoded to video file colour image should be made before calling it an actual error.
 
 ## Clean Capture & Decode
 
-This is achieved there is little to no errors in the top VBI area or the active picture area, and lines are consistant with each outher.
+This is achieved there are little to no errors in the top VBI area or the active picture area, and the lines are consistent with each other.
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_228_40msps-DdD-raw.tbc.png"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_228_40msps-DdD-raw.tbc.png" width="400" height="">
 
-## TBC Failuer
+## TBC Failure
 
-This is ware the image is skewed, fields are miss-alined, there is lots of grainy noise in the image.
+This is where the image is skewed, fields are miss-alined, and there is lots of grainy noise in the image.
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_176_family-cut-16msps-8bit.tbc.png
-"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_176_family-cut-16msps-8bit.tbc.png" width="400" height="">
 
 This is a *simulated image* from a 40msps source, down-sampled RF data can result in loss of key signal information and result in issues like this.
 
@@ -29,7 +28,7 @@ When a heavy signal loss occurs this is called "snowing" as it's similar to look
 
 Note the white line is harder than a normal dropout.
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/Heavy-RF-Signal-Loss-Snowing.png"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Heavy-RF-Signal-Loss-Snowing.png" width="400" height="">
 
 ## RF Signal Dropout 
 
@@ -37,35 +36,31 @@ These are dropouts or hard information loss on the physical tape, assuming there
 
 Small
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/VHS-Dropout-Xmas-1989.png"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/VHS-Dropout-Xmas-1989.png" width="400" height="">
 
 Large 
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/VHS-Dropout-Large-Xmas-1989.png
-"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/VHS-Dropout-Large-Xmas-1989.png" width="400" height="">
 
 ## Cross Hatch (Diamond)
 
 More common on NTSC Media
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/Cross-Hatching-frame_ntsc_source_409.png
-"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Cross-Hatching-frame_ntsc_source_409.png" width="400" height="">
 
-## Waving RF Interferance
+## Waving RF Interference
 
-This is a very fine patttern to notice in motion very apprent on digital displays.
+This is a very fine pattern to notice in motion very apparent on digital displays.
 
 Chroma-Decoded Colour
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Colour.png
-"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Colour.png" width="400" height="">
 
 Luma TBC Image
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Luma.png
-"  width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Luma.png" width="400" height="">
 
-Note: This capture has the headswitch positon moved into the H-Sync area.
+Note: This capture has the head switch position moved into the H-Sync area.
 
 # Credit & Refrances
 
