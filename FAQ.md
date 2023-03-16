@@ -8,9 +8,9 @@ If any words or terms are confusing and or completely unknown to you read the ab
 
 It's universal in terms of the hardware side!
 
-VHS/SVHS/Beta/ED-Beta/BetaCam/Umatic/Video8/Hi8/LaserDisc etc practically it's all the same and the FM RF capture method is hardware agnostic.
+VHS/SVHS/Video8/Hi8/Beta/ED-Beta/Umatic/EIAJ/SMPTE-C/SMPTE-B/LaserDisc etc practically it's all the same and the FM RF capture method is hardware agnostic.
 
-Whether it's an NTSC/PAL/SECAM/MUSECAM deck this does not matter as long as the deck runs and picks up the signal.
+Whether it's an NTSC/PAL/SECAM/MESECAM tape this does not matter as long as the deck runs and picks up the signal.
 
 For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as the later 90's units support SECAM/NTSC (Thanks Linus...)
 
@@ -30,15 +30,15 @@ What comes out of the VCR's normal video and audio connections in an absolute se
 
 <img src="assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png"  width="" height="">
 
-With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analouge and digital domains and every year of updates and provide better gains later down the line.
+With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analogue and digital domains and every year of updates and provide better gains later down the line.
 
-## Q: How resource intensive is software decoding?
+## Q: How resource-intensive is software decoding?
 
 <img src="assets/images/Hardware/vhs-decode-usage-windows-2023.PNG"  width="" height="">
 
-Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and process at around 2~5fps. 
+Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and processes at around 2~5fps. 
 
-The Chroma-Decoder can run faster then real-time and use upto 35GB of ram if avalible, this is the most heavy processing task but it will be limited by system reasorces in terms of speed, this also limits scrubbing speed inside `ld-analyse`
+The Chroma-Decoder can run faster than real-time and use up to 35GB of ram if available, this is the heaviest processing task but it will be limited by system resources in terms of speed, this also limits scrubbing speed inside `ld-analyse`
 
 ## Q: Is this the best way to preserve analogue media?
 
@@ -138,7 +138,7 @@ You will need 2 capture devices for real-time single run captures, you can do mu
 
 A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available, the [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifyers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25~100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc.
 
-The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/) can cost upto 300USD* is each ware as China has 1000's of CX Cards and amplifier boards available fopr order so if you already have a VCR/Desktop you are just 2 steps away.
+The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/) can cost upto 300USD* is each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away.
 
 ## Q: Does VHS-Decode produce a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
 
@@ -251,7 +251,7 @@ The TBC files can be deleted after decoding, just keep the `.json` and always no
 
 * FLAC Compressed RF 325MB-600MB per minute of permanent space.
 
-Dependent on if tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats.
+Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats.
 
 * .TBC PAL being 2.1GB/min CVBS 4.2GB/min S-Video (126GB/hour & 252GB/hour)
 
@@ -269,7 +269,7 @@ Saving only the FM RF data is actually more practical than video considering the
 
 FLAC Compression alongside resampling has been employed for space saving.
 
-54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC) for example has a negligible visible difference unperceivable in motion only distingusable on a modern display inpersevable level of diffrance on a CRT display for example.
+54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC) for example has a negligible visible difference unperceivable in motion only distinguishable on a modern display imperceivable level of difference on a CRT display for example.
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
 
@@ -291,6 +291,6 @@ FLAC Compression alongside resampling has been employed for space saving.
 
 A standard BD-R 25GB M-Disk for example costs around 5USD cost (25USD per 5 pack) 25-30USD for a 100GB single disc and 80-100USD for a 5 pack of 100GB discs.
 
-8TB 3.5inch drives costing only 90-130USD a unit for server-grade or NAS grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers prices are based off SATA drives)
+8TB 3.5inch drives costing only 90-130USD a unit for server-grade or NAS-grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers prices are based off SATA drives)
 
 BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Disk Blu-Ray)
