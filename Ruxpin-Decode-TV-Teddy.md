@@ -4,7 +4,6 @@
 
 # Background
 
-
 TV Teddy is an interactive Teddy Ruxpin children’s toy
 developed and sold by Shoot the Moon Products, Inc. in 1993.
 Shoot the Moon was founded in 1991 by David Small and Paul
@@ -85,10 +84,13 @@ not produce any adverse affects on any
 consumer equipment.
 
 
-
 # Software Implementation
 
 Software decoding of the tapes is achieved with [vhs-decode](https://github.com/oyvindln/vhs-decode#readme) & [GNU Radio](https://wiki.gnuradio.org/index.php?title=InstallingGR).
+
+You can [Download this GNU Radio Flow Graph Here](https://drive.google.com/open?id=1TRokSrYx1cy4qiabEFE2QOUyQDBRyWMB&)
+
+Audio Samples are also avalible [Sample 1](https://drive.google.com/open?id=1TQRb-vd32Aoaz0Ja6y6G11g7cdLID2fq&) / [Sample 2](https://drive.google.com/open?id=1TQK5QcCNH4Yhotj2FNI7WQb9byL-Ouw4&)
 
 <img src="assets/gnu-radio/Ruxpin-Decode-TV-Teddy/Gnu-Radio-Grapth-Ruxpin-Decode.png" width="800" height="">
 
@@ -206,6 +208,7 @@ This flow chart may be freely redistributed and modified, and is unlicensed.
 
 # Reference Materials
 
+[Orignal PDF of This Page](https://drive.google.com/open?id=1TOYZxVq45zxYQjZLn_waJXQvuNmOU_WX&)
 
 “Decoding TV Teddy – Part One: Discovery”
 [Live](https://www.nicklansley.com/post/decoding-tv-teddy-part-one-discovery) / [Archive](https://web.archive.org/web/20230318110147/https://www.nicklansley.com/post/decoding-tv-teddy-part-one-discovery)
@@ -214,7 +217,7 @@ This flow chart may be freely redistributed and modified, and is unlicensed.
 [Live](https://www.nicklansley.com/post/decoding-tv-teddy-part-two-programming-and-audio-output) / [Archive](https://web.archive.org/web/20230318110216/https://www.nicklansley.com/post/decoding-tv-teddy-part-two-programming-and-audio-output)
 
 “VHS VCR Talking Teddy Bear”
-[Live](https://www.youtube.com/watch?v=e5eH4wG9IgI) / [Archive](https://github.com/downloads/oyvindln/vhs-decode/wiki/assets/gnu-radio/Ruxpin-Decode-TV-Teddy/VHS-VCR-Talking-TV-Teddy-Bear-VP9-Archive.mkv)
+[Live](https://www.youtube.com/watch?v=e5eH4wG9IgI) / [Archive](https://drive.google.com/open?id=1TMm8-VOG71eacZ3wvBTSOGZ0TOZwXv9A&)
 
 “TV Teddy Featured on the BBC”
 
