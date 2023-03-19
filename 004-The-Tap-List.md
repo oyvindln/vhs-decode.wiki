@@ -251,10 +251,10 @@ pal/secam/ntsc Thomson vp-4650
 
 ## Panasonic AG-MD830
 
-![Overview Of Unit](assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG)
+<img src="assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG"  width="600" height="">
 
-01. Video PB TP6 (Test)
-02. HiFi - Currently Unknown
+1.  Video PB TP6 (Test)
+2.  HiFi - Currently Unknown
 
 Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
@@ -316,7 +316,8 @@ Marked in order
 
 ![RF-Taps](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-HiFi-ENVE-Tap-Sony-ILCE-7RM3-2022.10.01-18.58.54.JPG)
 
-![Composite-Tap](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG)
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="400" height="">
+
 
 ![Back-Ports](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG)
 
@@ -347,35 +348,31 @@ For hifi .01uf polymer capacitor.
 
 For video .1uf polymer capacitor.
 
-![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230105_191110.jpg)
+<img src="assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230105_191110.jpg"  width="400" height="">
 
-![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230113_145615.jpg)
 
-![](assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230113_150715.jpg)
+<img src="assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230113_145615.jpg"  width="400" height="">
+
+
+<img src="assets/images/vhs/JVC-BR-S800/JVC-BR-S800-20230113_150715.jpg"  width="400" height="">
 
 ## AKAI-VS-G245EA
 
 TP851 - PB ENV Directly On Head Amplifier Board
 
-![AKAI-VS-G245EA-001](assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg)
+<img src="assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg"  width="400" height="">
 
 ## LG-V280
 
 ENV is on a flat touch test point pad, easily solderable onto. 
 
-![](assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152621.jpg)
-
-![](assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152658.jpg)
-
-![](assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152636.jpg)
+<img src="assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152621.jpg"  width="400" height="">
 
 
+<img src="assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152658.jpg"  width="400" height="">
 
 
-
-
-
-
+<img src="assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152636.jpg"  width="400" height="">
 
 
 
@@ -387,21 +384,26 @@ Sony generally used the generic 2.54mm header pins on there VCR formats for test
 
 ## Sanyo VTC5000
 
-Alignment Test Point (3 Pin header) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
+DuPont & Bulkhead 
 
-![Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022 09 01-20 49 52](https://user-images.githubusercontent.com/56382624/188003164-03b00ffb-9f2b-4203-8f2f-ea76605f49fe.JPG)
+Alignment Test Point (3x 2.54mm header pins) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
+
+<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022.09.01-20.49.52.JPG"  width="400" height="">
+
 
 ## Sony SL-C40 ES
 
-![Sony-SL-C40-ES](assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-External-Example.jpg)
+
+<img src="assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-External-Example.jpg"  width="400" height="">
 
 Test points on the left side of the main board, there is a 3 pin header and a 5 pin header.
 
-![Sony-SL-C40-ES-Test-Points](assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-Test-Points-IMG_20221204_000609.jpg)
+<img src="assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-Test-Points-IMG_20221204_000609.jpg"  width="400" height="">
 
-01. Pin 5 - Video RF
 
-02. Pin 2 - Ground
+1.  Pin 5 - Video RF
+
+2.  Pin 2 - Ground
 
 ## Sony SL-F1 E/UB
 
@@ -416,7 +418,6 @@ CN3 on the underside of the video sub-board
 
 <img src="assets/images/Beta/Sony-SL-F1_E-UB/Sony-SL-F1-Probe-Overhead-Cropped.jpg"  width="400" height="">
 
-
 The SL-2000 is the US version of this, may or may not have the same connector.
 See also notes on betamax palsite about unit for servicing notes (important to replace caps in TT-F1 tuner/timer/power supply module if not done already and that is used.)
 http://www.palsite.com/slf1tech.html
@@ -427,11 +428,15 @@ http://www.palsite.com/slf1tech.html
 
 ## Sony Digital8 DCR-TRV840 (Video8 & Hi8) (NTSC)
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
+Jig Method 
+
+20pin Jig Used
+
+<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="">
 
 At the back of the camcorder, battery area, there is a rubber gromit once removed exposes the Jig connection point for testing.
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="500">
+<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="">
 
 1. Pin 5 - PB RF (Video/Audio)
 
@@ -463,15 +468,23 @@ Standard 2.54mm header pins used.
 
 03. PCM PB (Hi8 Models Only)
 
-![Sony Video8 EV-A60](assets/images/Video8-&-Hi8/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG)
+
+<img src="assets/images/Video8-&-Hi8/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG"  width="400" height="">
+
 
 # Hi8
 
+## Sony TVR318 Hi8
 
+Jig Method 
 
+16-pin Jig + Cap (Appears to require external amplification)
 
+<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.36.24.jpg"  width="400" height="">
 
+<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
 
+<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Jig-Cover_2023.03.17_15.41.09.jpg"  width="400" height=""> <img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="400" height="">
 
 # Broadcast Tape Formats
 
@@ -493,9 +506,12 @@ Behind the control panel, you can access a RF test point on the top board (VO-16
 
 RF Captures have been made without caps, more testing required.
 
-![Sony BVH-3100PS Front of Unit](assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_1.jpg)
+<img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_1.jpg"  width="400" height="">
 
-![Sony BVH-3100PS Processing Boards](assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg)
+Test Point Tap
+
+<img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg"  width="400" height="">
+
 
 # SMPTE 1" Type B Decks
 
