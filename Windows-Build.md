@@ -48,7 +48,7 @@ Giving .tbc files an Icon
 
 ## Usage
 
-Ideally, you should use windows terminal (and have it open as CMD settings --> default profile --> Command prompt)
+Ideally, you should use windows terminal, to have it always open as CMD go into settings --> default profile --> Command prompt.
 
 Then you can open the `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
 
@@ -61,6 +61,7 @@ Example:
 **NOTE**
 
 Commands are all the same as Linux all normal docs apply for usage and handling.
+
 ## Exporting Video (vhs-decode)
 
 To export a full colour video for duel tbc file formats you will need a WSL2 install, vertual machine or linux live install to run compression and the `ld-compress` & `gen_chroma_vid.sh` properly.
@@ -87,7 +88,7 @@ Pipe does not work on windows so compression is a bit of a data intensive task w
 
 Windows builds are in the alpha phase but fully working to actually `decode`, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue).
 
-### ld-decode 
+### ld-decode (LaserDiscs)
 
 - [x] Capture (Via DdD)
 - [x] Decoding
@@ -95,21 +96,29 @@ Windows builds are in the alpha phase but fully working to actually `decode`, ex
 
 **NOTE** RF capture is standerdised around the DomesDayDuplicator and its windows app all core tools required have been compiled for windows and is fully working.
 
-### cvbs-decode
+### cvbs-decode (Composite Video)
 
-- [] Capture 
+- [ ] Capture (Linux Live Install / CXADC)
 - [x] Decoding
 - [x] Video Export
 
-Is fully working! (ish), will require an windows supported SDR 28msps+ or Linux Live install and a CX Card to get captures of FM RF data as there is no CXADC driver for windows. (yet) and the DomesDayDuplicator does not work for CVBS capture.
+Same as ld-decode in terms of one signal to one TBC file, however capture is only standerdised with the CX Cards so SDR/ADC units with 28msps+ need to be vetted for windows side capture, but capture can be done today via Linux Live install.
 
-### vhs-decode
+**Note!** DomesDayDuplicator (Rev 3) does not work for CVBS capture.
+
+### vhs-decode (Tape Media)
 
 - [x] Capture (Via DdD)
 - [x] Decoding
-- [x] Video Export (Via WSL2/Virtual Machine)
+- [ ] Video Export (Via WSL2/Virtual Machine)
 
-Sadly due to the requirement of the `gen_chroma_vid.sh` script to combine the two chroma and luma TBC files you can capture and decode compress and uncompress data 100% windows side but you cant make colour video files without using the script inside a [WSL2](WSL2-Setup) or full Linux install, as the `ld-chroma-decoder.exe` will only read one file input currently and make a mono or B/W video so if you dont need colour video files it works just fine. (The scripting issue will be addressed in future updates) 
+Colour video export is limited via `gen_chroma_vid.sh` script to decode the chroma signal and combine the files to a colour video stream being a linux only script requring [WSL2](WSL2-Setup) / Live USB Install / Full Install to fully take advantage of it.
+
+`ld-chroma-decoder.exe` / [FFmpeg Command](https://github.com/oyvindln/vhs-decode/wiki/Command-List#ffmpeg-quick-export-luma-bw-ffv1-mkv) can export B/W Luma full-frame or active area directly.
+
+Composite formats like SMPTE 1" Type C are 1 TBC file however.
+
+(The scripting issue will be addressed in future updates & tools.) 
 
 ### hifi-decode
 
@@ -117,3 +126,4 @@ Sadly due to the requirement of the `gen_chroma_vid.sh` script to combine the tw
 - [x] Decoding to Audio (GNU Radio Only Currntly)
 
 Full HiFi-Decode is not yet ported to the windows builds currently, however decoding and capture can be done with GNU Radio and hifi-decode can be used in WSL2.
+
