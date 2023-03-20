@@ -214,7 +214,7 @@ Warning: There is a later series (CX23884 - CX23889) that will not work as they 
 
 ## CXADC
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif"  width="400" height="">
 
 This is a modified Linux driver that replaces the stock control & capture driver for CX Cards onboard hardware.
 
