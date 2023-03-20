@@ -19,3 +19,10 @@ Untill piping or scripting is sorted out properly these commands will live here,
 ## HiFi FM Audio
 
     C:\ld-tools-suite-windows\ld-lds-converter.exe -i INPUT.lds | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=10000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o OUTPUT_HiFi.flac
+
+
+## Tools
+
+### Make a spectrum graph with SoX
+
+   sox input.u8 -n spectrogram
