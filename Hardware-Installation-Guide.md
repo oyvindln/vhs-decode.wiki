@@ -137,11 +137,11 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 ## Maintenance Supplies
 
-* White Lithium Grease (Metal Track Guides Only)
-
 * WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
 
-* Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Cogs)
+* Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Cogs) Loctite 399420
+
+* White Lithium Grease (Metal Track Guides Only)
 
 **Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
@@ -181,14 +181,6 @@ Here's the Rhaegon RJ2090 iron with what comes in the box.
 
 
 
-
-
-
-
-
-
-
-
 # Step 01: First find your video RF and or HiFi test points:
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's.
@@ -205,32 +197,19 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 (but be TW1 on the board) or for example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point.
 
+There is always contrasting arrows showing the signal path on service manual diagrams, trace the line to find test points along the signal path.
 
-
-
-
-
-
-
-
-
+`Heads --> Amplfication --> Test Points --> Video Processing --> Video Playback`
 
 ## Test Point Names
 
 **Video FM RF Signal:**
 
-RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE
+RF Y, RF C, RF Y+C, V RF, PB, PB.FM, V ENV, ENV, ENVE, ENVELOPE, VIDEO ENVE, VIDEO ENVELOPE
 
 **HiFi Audio FM Signal:**
 
-HIFI, A.PB, A FM, Audio FM, A-Out, A ENV, HIFI Envelope
-
-
-
-
-
-
-
+HIFI, A.PB, A FM, Audio FM, A-Out, A ENV, HIFI Envelope, FM Mix Out
 
 
 
@@ -243,21 +222,24 @@ Consumer Decks will have bar style and floating bar style test points with float
 
 Prosumer & Professional decks typically have hook-to and poll-style easy test points to solder to and are easily user accessible.
 
-Flat Bar Style
+### Flat Bar Style
 
-![Flat-Bar-Style](assets/images/Hardware-Guide/Flat-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.03-16.16.16.JPG)
+
+<img src="assets/images/Hardware-Guide/Flat-Bar-Style-TP-2-Sony-ILCE-6000-2023.03.18-12.40.19.jpg"  width="500" height="">
 
 Floating Bar Style
 
-![Floating-Bar-Style](assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG)
+<img src="assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG"  width="500" height="">
 
-Poll Style
+### Poll Style
 
-![Poll-Style](assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG)
 
-Loop Style
+<img src="assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG"  width="500" height="">
 
-![Loop-Style](assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG)
+### Loop Style
+
+<img src="assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG"  width="500" height="">
+
 
 ## Types of RF Connectors 
 
