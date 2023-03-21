@@ -91,12 +91,12 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
-| JVC SVHS    | 400 Lines  | SP         | 625 PAL   | Yes                | Yes              |
-| JVC SVHS    | 400 Lines  | LP         | 625 PAL   | Yes                | Yes*             |
-| JVC SVHS    | 400 Lines  | EP         | 625 PAL   | Yes                | Yes              |
-| JVC SVHS    | 400 Lines  | SP         | 525 NTSC  | Yes                | Yes              |
-| JVC SVHS    | 400 Lines  | LP         | 525 NTSC  | Yes                | Yes              |
-| JVC SVHS    | 400 Lines  | EP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 420 Lines  | SP         | 625 PAL   | Yes                | Yes              |
+| JVC SVHS    | 420 Lines  | LP         | 625 PAL   | Yes                | Yes*             |
+| JVC SVHS    | 420 Lines  | EP         | 625 PAL   | Yes                | Yes              |
+| JVC SVHS    | 420 Lines  | SP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 420 Lines  | LP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 420 Lines  | EP         | 525 NTSC  | Yes                | Yes              |
 
 *Filtering needs improvement, missing correct sub-deemphasis.
 
@@ -114,6 +114,18 @@ More Samples & Testing are Required!
 | Betamax     | 250 Lines  | βII        | NTSC      | Yes                | Untested         |
 
 
+# ED Beta 
+
+Extended Deffinition 
+
+<img src="assets/images/logos/ED-Beta.PNG" width="200" height="">
+
+
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------|
+| Betamax     | 500 Lines  | βI         | PAL       | Yes                | Not implemented  |
+| Betamax     | 500 Lines  | βI         | NTSC      | Yes                | Not implemented  |
+
 # Umatic
 
 More Samples & Testing Required!
@@ -126,6 +138,11 @@ More Samples & Testing Required!
 | Sony Umatic | 240 lines  | LoBand    | 525 NTSC  | Yes                | Yes              |
 | Sony Umatic | 240 lines  | LoBand    | 625 PAL   | Yes                | Yes              |
 | Sony Umatic | 240 lines  | HiBand    | 625 PAL   | Yes                | Yes              |
+
+<img src="assets/images/logos/Umatic_SP_Scaled.png" width="250" height="">
+
+| Tape Format | Resolution | Tape Mode | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|-----------|--------------------|------------------|
 | Sony Umatic | 340 lines  | HiBand SP | 525 NTSC  | Yes (Not Tested)   | Not implemented  |
 | Sony Umatic | 340 lines  | HiBand SP | 625 PAL   | Yes (Not Tested)   | Not implemented  |
 
@@ -185,12 +202,16 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| Type B      | 300 Lines  | 625 NTSC  | Yes                | Not implemented  |
-| Type B      | 300 Lines  | 525 PAL   | Yes                | Not implemented  |
+| Type B      | 300 Lines  | 625 PAL   | Yes                | Not implemented  |
+| Type B      | 300 Lines  | 525 NTSC  | Yes                | Not implemented  |
 | Type B      | 300 Lines  | 625 SECAM | Yes                | Not implemented  |
 
 
 # Video 2000
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|--------------------|------------------|
+| Video 2000  | 230 Lines  | 625 PAL   | Yes                | Not implemented  |
 
 Samples Required!
 
@@ -199,19 +220,34 @@ Samples Required!
 
 # BetaCam
 
+<img src="assets/images/logos/Betacam_logo.png" width="250" height="">
+
 More Samples are Required!
 
-<img src="assets/images/logos/Betacam_logo.png" width="150" height="">
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|--------------------|------------------|
+| PAL         | 300 Lines  | 625 PAL   | Yes*               | Not implemented  |
+| NTSC        | 300 Lines  | 525 NTSC  | Yes*               | Not implemented  |
 
-340 lines of resolution.
+
+RF capture requires duel cards for Luma / Chroma signals this will most likey be standerdised to 2x 40mhz crystal CX Cards.
 
 
 # BetaCam SP
 
+<img src="assets/images/logos/Betacam_sp_logo.png" width="250" height="">
+
+
 More Samples are Required!
 
-<img src="assets/images/logos/Betacam_sp_logo.png" width="150" height="">
 
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|--------------------|------------------|
+| PAL         | 340 Lines  | 625 PAL   | Yes*               | Not implemented  |
+| NTSC        | 340 Lines  | 525 NTSC  | Yes*               | Not implemented  |
+
+RF capture requires duel cards for Luma / Chroma signals this will most likey be standerdised to 2x 40mhz crystal CX Cards.
 
 # PXL-2000
 
