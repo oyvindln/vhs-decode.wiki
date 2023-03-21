@@ -6,7 +6,7 @@ Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-
 
 # Soldering-Free Setups
 
-While soldering is encouraged and quite easy in practice it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one.
+While soldering is **encouraged and quite easy in practice** it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one.
 
 This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care read more below for basic information on that.
 
@@ -105,6 +105,18 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.aliexpress.com/item/10050
 * [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
 * [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
 
+* [20pin Jig (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?)
+
+* [20pin Jig (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?)
+
+* [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?)
+
+* [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?)
+
+* [20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
+
+* [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
+
 Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this can be modified for a BNC if desired.
 
 ## Notes
@@ -178,7 +190,6 @@ Here's the PINECIL with a built-up kit.
 Here's the Rhaegon RJ2090 iron with what comes in the box.
 
 <img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg"  width="600" height="400">
-
 
 
 # Step 01: First find your video RF and or HiFi test points:
