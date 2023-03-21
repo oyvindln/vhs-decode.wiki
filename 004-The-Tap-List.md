@@ -310,9 +310,9 @@ Marked in order
 
 02. TW3 CVBS Input - Composite Input
 
-03. TW501 FM Mix Out - HiFi RF
+03. TW501 FM Mix Out - HiFi FM RF
 
-04. TW502 ENVE - Video RF
+04. TW502 ENVE - Video FM RF
 
 ![RF-Taps](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-HiFi-ENVE-Tap-Sony-ILCE-7RM3-2022.10.01-18.58.54.JPG)
 
@@ -332,13 +332,38 @@ Marked in order
 01. A.FM
 02. PB.FM
 
+## JVC JVC HR-S7500
+
+There is enough space for 2 BNC bulkheads next to the right side of the TV Modulation back.
+
+01. A.PB-FM TP2253 - HiFi FM 
+02. PB-FM TP106 - Video FM 
+
+<img src="assets/images/vhs/JVC-HR-S7500/JVC-HR-S7500-Overhead.jpeg"  width="400" height="">
+
+
+<img src="assets/images/vhs/JVC-HR-S7500/JVC-HR-S7500-PB-FM-TP106.jpeg"  width="400" height="">
+
+<img src="assets/images/vhs/JVC-HR-S7500/JVC-HR-S7500-A.PB-FM-TP2253.jpeg"  width="400" height="">
+
+<img src="assets/images/vhs/JVC-HR-S7500/JVC-HR-S7500-RF-Tap.jpeg"  width="400" height="">
+
+<img src="assets/images/vhs/JVC-HR-S7500/JVC-HR-S7500-BNC-On-Back.jpeg"  width="400" height="">
+
+
 ## JVC-BR-S622U
 
 **Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1pZup6UA-aphUDAUQtvUblo1P73u8qpID&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
 
-![Test Point](assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230108_185306.jpg)
+<img src="assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230101_184514.jpg"  width="400" height="">
 
-![Direct Board](assets/images/vhs/JVC-BR-S622U/BR-S622U_RF_tap.jpg)
+<img src="assets/images/vhs/JVC-BR-S622U/R-S622U-20230113_173747.jpg  width="400" height="">B
+
+<img src="assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230108_185306.jpg"  width="400" height="">
+
+
+<img src="assets/images/vhs/JVC-BR-S622U/BR-S622U_RF_tap.jpg"  width="400" height="">
+
 
 ## JVC BR-S800U
 
@@ -374,6 +399,39 @@ ENV is on a flat touch test point pad, easily solderable onto.
 
 <img src="assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152636.jpg"  width="400" height="">
 
+
+## Samsung DVD-VR336
+
+Test Points are off to the left side of the VCR next to the power supply shield.
+
+Metal Chassis. 
+
+01. TP1 - V-Out (CVBS)
+02. TP2 - A-Out (HiFi??)
+03. TP3 - ENV   (Video FM RF)
+04. TP4 - H'D SW (Head Switching)
+05. TP5 - CTL (Control Track)
+06. TP6 - GND (Grouding) 
+
+<img src="assets/images/vhs/Samsung-DVD-VR336/Samsung-DVD-VR336-2023.03.17-17.45.50.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Samsung-DVD-VR336/Samsung-DVD-VR336-2023.03.17-18.06.00.jpg" width="400" height="">
+
+
+## Panasonic NV-VP30
+
+DVD VHS Combo VCR
+
+01. TW501 - FM Mix Out - HiFi FM
+
+02. TW4502 - FM-ENV  - Video FM 
+
+
+<img src="assets/images/vhs/Panasonic-NV-VP30/Panasonic-NV-VP30-2023.03.17-17.43.12.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-NV-VP30/Panasonic-NV-VP30-2023.03.17-17.43.18.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-NV-VP30/Video-FM-RF-Panasonic-NV-VP30-55.jpg" width="400" height="">
 
 
 # BetaMax Decks
@@ -433,9 +491,7 @@ http://www.palsite.com/slf1tech.html
 
 ## Sony Digital8 DCR-TRV840 (Video8 & Hi8) (NTSC)
 
-Jig Method 
-
-20pin Jig Used
+[Jig Method](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#jig-method) 20pin Jig Used
 
 <img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="">
 
@@ -446,18 +502,6 @@ At the back of the camcorder, battery area, there is a rubber gromit once remove
 1. Pin 5 - PB RF (Video/Audio)
 
 2. Pin 6 - Ground
-
-[20pin Jig (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?)
-
-[20pin Jig (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?)
-
-[DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?)
-
-[DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?)
-
-[20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
-
-[SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
 
 # Video 8 
 
@@ -474,6 +518,8 @@ Standard 2.54mm header pins used.
 03. PCM PB (Hi8 Models Only)
 
 
+<img src="assets/images/Video8-&-Hi8/Sony-Video8-EV-A60/Titan91-DSC_3183.JPG"  width="400" height="">
+
 <img src="assets/images/Video8-&-Hi8/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG"  width="400" height="">
 
 
@@ -481,9 +527,7 @@ Standard 2.54mm header pins used.
 
 ## Sony TVR318 Hi8
 
-Jig Method 
-
-16-pin Jig + Cap (Appears to require external amplification)
+[Jig Method](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#jig-method) 16pin Jig + Cap Used (Appears to require external amplification on inital testing)
 
 <img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.36.24.jpg"  width="400" height="">
 
@@ -516,7 +560,6 @@ RF Captures have been made without caps, more testing required.
 Test Point Tap
 
 <img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg"  width="400" height="">
-
 
 # SMPTE 1" Type B Decks
 
