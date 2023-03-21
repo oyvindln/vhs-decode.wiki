@@ -151,19 +151,56 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
 
-* Super Lube® Multi-Purpose Synthetic Grease (PTFE) (Plastics, Cogs) Loctite 399420
+* [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Plastics, Cogs) Loctite 399420
 
 * White Lithium Grease (Metal Track Guides Only)
 
 **Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
-# Step 00: Check the Model & Open the lid/top panel.
+# Step 00: Inspect Your VCR
 
-If you don't know what you're doing then first you need to, inspect your VCR before running a tape though, it is the best first action so you not only don't contaminant or break your tapes but your deck, if its in good working order and already been serviced just clean the heads, and remove the little head cleaner as they are just dirt spreaders and your ready to go.
+Firstly before you start check the model number on the top lid and back lable then & open the lid/top panel be careful around the edges on metal ones as it can cut though skin if run across the edge carelessly. 
 
-Check that tracks are lubricated, and rollers are all clean it does not hurt to give everything a once over with some alcohol and dry wipes. 
+### Colour Atlas of Hardware
 
-Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR.
+This varies based off year and type of deck but lower end has more all in one IC's and older higher end has more physical dedicated boards for each processing task.
+
+Numbered Markings 
+
+- This is the NV-HS650 test point locations for signals.
+
+Left Hand Side
+
+- Pink - TV Modulation & De-modualtion pack
+- Golden Yellow - Audio Processing
+- Bright Yellow - Video Processing
+
+Middle
+
+- Purple - Head Amplifyer Board
+- Blue Box - VCR Loading & Playback Mecanical System or "Mech"
+- Yellow Circle - VCR Head Drum & Connection Board
+- Green Circle - Tape Guides & Guide Path
+- Light Blue Left - Erase Head
+- Orange Circle - Linear Audio or Edge Track Audio Heads
+- Light Blue Right - Pinch Roller 
+
+Right Hand Side 
+
+- RED - AC Power Supply Stage 
+- Green - DC Power Supply Stage 
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Test-Points-Marked-Atlas-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg"  width="600" height="">
+
+Always Inspect & clean a VCR before running a tape though, it is the best first action, not only so you don't contaminant or break your tapes but your its self deck, if its in good working order and already been serviced just clean the heads.
+
+Always remove the little head cleaner off the the side of the drum if there is one, as they are just dirt spreaders and your ready to go.
+
+Check that tape guide tracks are well lubricated if it looks shiney then theres not enough. Pinch rollers barings can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
+
+Once cleaning has finished dubble check, if there is signal issues always good to check if there is cracked solder joints on the head drum from trasport.
+
+**NOTE!** Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR always service equipment after it has been un-plugged and discharged of power.
 
 ---
 
