@@ -289,6 +289,11 @@ Floating Bar Style
 <img src="assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG"  width="500" height="">
 
 
+### Pad Style 
+
+<img src="assets/images/Hardware-Guide/Pad-Style-TP-2023.01.02_14.58.58.jpg"  width="500" height="">
+
+
 ## Types of RF Connectors 
 
 ## **Full-BNC**  
