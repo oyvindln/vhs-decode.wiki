@@ -298,28 +298,32 @@ The RF Points can be acsessed via the top or underside, you can also adjust the 
 1. RF C TP TW3001 video RF (upper left behind luma/chroma pack when seen from the front)
 2. RF - TP4502(on head amp) / TL4519 on hi-fi pack - Hi-Fi RF (don't remember which one I used)
 
-## Panasonic NV-HD630B
+## Panasonic NV-HD630
 
-Z-Mech, Easily accessible test points without mech removal needed, 10uf caps recommended and tested.
-
-![Test Points Marked](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Test-Points-Marked-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg)
+Z-Mech, Mostly easily accessible test points without mech removal needed, 10uf caps recommended and tested.
 
 Marked in order
 
-01. TW26 CVBS Out - Composite Output (No caps required, full spec signal)
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-06.59.16.jpg"  width="800" height="">
 
-02. TW3 CVBS Input - Composite Input
 
-03. TW501 FM Mix Out - HiFi FM RF
+1. TW3001 RF C - Video FM 
 
-04. TW502 ENVE - Video FM RF
+2. TW501 FM Mix Out - HiFi FM RF
 
-![RF-Taps](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-HiFi-ENVE-Tap-Sony-ILCE-7RM3-2022.10.01-18.58.54.JPG)
+3. TW26 CVBS Out - Composite Video Output
+
+4. TW3 CVBS Input - Composite Video Input
+
+5. TW502 - ENVE (Unknown? not Video FM)
+   
+
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="400" height="">
 
 
-![Back-Ports](assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG)
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
+
 
 ## Panasonic NV-J30 HQ
 
