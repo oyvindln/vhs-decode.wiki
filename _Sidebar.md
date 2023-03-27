@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [For Press & Media](Press-&-Media)
+
 ## Starting & Contributing
 
 - [FAQ - Frequently Asked Questions](FAQ)
@@ -81,6 +82,7 @@
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
+- [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
 
 ## Support & Community
 
