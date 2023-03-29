@@ -12,7 +12,9 @@ Inside ld-analyse do <kbd>CTRL</kbd>+<kbd>S</kbd> to save the current frame as a
 
 This is achieved there are little to no errors in the top VBI area or the active picture area, and the lines are consistent with each other.
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_228_40msps-DdD-raw.tbc.png" width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Clean-Decoded-Macrovision_2023-03-25_04-43-09.tbc.png" width="400" height="">
+
+(Inspector Gadget 1999 - With Macrovison & Closed Captions)
 
 ## TBC Failure
 
@@ -35,6 +37,10 @@ Note the white line is harder than a normal dropout.
 These are dropouts or hard information loss on the physical tape, assuming there is no video head damage.
 
 Small
+
+<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_228_40msps-DdD-raw.tbc.png" width="400" height="">
+
+Medium
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/VHS-Dropout-Xmas-1989.png" width="400" height="">
 
