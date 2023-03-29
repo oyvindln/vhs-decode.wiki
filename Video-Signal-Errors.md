@@ -48,6 +48,12 @@ Large
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/VHS-Dropout-Large-Xmas-1989.png" width="400" height="">
 
+LaserDisc
+
+<img src="assets/images/example-media/Signal-&-Capture-Errors/LD-Dropouts-British_Garden_Birds_DD86-DS1_Side1.png" width="400" height="">
+
+Dropouts are normally due to disc rot and are normally hard black.
+
 ## Cross Hatch (Diamond)
 
 More common on NTSC Media
