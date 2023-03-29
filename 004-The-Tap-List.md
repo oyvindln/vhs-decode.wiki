@@ -280,7 +280,7 @@ The RF Points can be acsessed via the top or underside, you can also adjust the 
 
 2.  HiFi ENV TP5 (Top, the back side of the unit)
 
-![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
+![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panas*onic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
 
 ![Video ENV TP1](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG)
 
@@ -300,6 +300,8 @@ The RF Points can be acsessed via the top or underside, you can also adjust the 
 
 ## Panasonic NV-HD630
 
+NV-HD630, NV-HD630B etc
+
 Z-Mech, Mostly easily accessible test points without mech removal needed, 10uf caps recommended and tested.
 
 Marked in order
@@ -315,8 +317,10 @@ Marked in order
 
 4. TW3 CVBS Input - Composite Video Input
 
-5. TW502 - ENVE (Unknown? not Video FM)
+5. TW502 - ENVE (HiFi/Video FM)
    
+
+**Notes** After testing TW502 is normally HiFi but outher users have reported no hifi on FM Mix Out and Video on the test point the service manual needs futher investagation.
 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="400" height="">
@@ -344,7 +348,6 @@ There is enough space for 2 BNC bulkheads next to the right side of the TV Modul
 02. PB-FM TP106 - Video FM 
 
 <img src="assets/images/vhs/JVC-HR-S7500/JVC-HR-S7500-Overhead.jpeg"  width="400" height="">
-
 
 <img src="assets/images/vhs/JVC-HR-S7500/JVC-HR-S7500-PB-FM-TP106.jpeg"  width="400" height="">
 
@@ -437,6 +440,17 @@ DVD VHS Combo VCR
 
 <img src="assets/images/vhs/Panasonic-NV-VP30/Video-FM-RF-Panasonic-NV-VP30-55.jpg" width="400" height="">
 
+## Panasonic PV-7450-K
+
+1997 era unit.
+
+01. TP3002 - Video FM RF 
+
+HiFi Unknown
+
+<img src="assets/images/vhs/Panasonic-PV-7450-K/Panasonic-PV-7450-K-Video-RF-TP3002-2022.12.30_23.55.22.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-PV-7450-K/Panasonic-PV-7450-K-2022.12.30_16.07.14.jpg" width="400" height="">
 
 # BetaMax Decks
 
