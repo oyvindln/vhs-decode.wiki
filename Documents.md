@@ -1,6 +1,4 @@
-All Linked Documents are stored within the GitHub wiki assets/docs if you pull it down via a local clone.
-
-    git clone https://github.com/oyvindln/vhs-decode.wiki.git
+# Documents
 
 # Shared Drive Quick Links
 
@@ -32,12 +30,18 @@ Respectively it just means using -11 Db or LUFS normalization.
 
 # Timecode 
 
-[EBU Tech 3097 EBU Time-And-Control Code]()
+[EBU Tech 3097 EBU Time-And-Control Code](https://drive.google.com/open?id=1dNCxnFjvW62HG5eg_dt_QPekdQvtzTtx)
 
-[Ancillary Time Code (ATC) SMPTE 12M-2]() (Used by DV/MiniDV/Digital8/DVCam/HDV/DVCPro etc)
+[Ancillary Time Code (ATC) SMPTE 12M-2](https://drive.google.com/open?id=17A2stSUOPEnK7LBAMho-1dvB_zPCMhFc) (Used by DV/MiniDV/Digital8/DVCam/HDV/DVCPro etc)
 
-[LEITCH Longitudinal SMPTE Time Code]()
+[LEITCH Longitudinal SMPTE Time Code](https://drive.google.com/open?id=1fxyPU_ChWjWN6htGcVoo6QmdIVd-FhuO)
 
-[SMPTE Made Simple By Time Line Vista Inc]()
+[SMPTE Made Simple By Time Line Vista Inc](https://drive.google.com/open?id=17DqSSSIp1SrkffAW4QcgsLHqtFdJ2hYs)
 
-[Timecode Basics (1983)]()
+[Timecode Basics (1983)](https://drive.google.com/open?id=1f7AARef-gPmSrAwijvCxjzP3amYg7H2g)
+
+# The Wiki 
+
+To pull down the GitHub wiki assets/docs if you pull it down via a local clone, if re-using image assets and written guides please credit appropriately.
+
+    git clone https://github.com/oyvindln/vhs-decode.wiki.git
