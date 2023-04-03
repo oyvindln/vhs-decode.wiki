@@ -19,7 +19,7 @@ There are 4 types of RF taps you will observe
 - [Open Reel Formats](#open-reel-formats)
     - [EIAJ 1 & 2](#eiaj-12)
 
-- [Consumer "Colour-Under" Formats](#consumer-colour-under-formats)
+- [Colour-Under Formats](#consumer-colour-under-formats)
    -  [VHS / SVHS](#vhs--svhs-decks)
    -  [Umatic](#umatic-decks)
    -  [BetaMax](#betamax-decks)
@@ -35,7 +35,7 @@ There are 4 types of RF taps you will observe
    - [BetaCam](#betacam-decks)
    - [BetaCam SP](#betacam-sp-decks)
 
-# Consumer "Colour-Under" Formats
+# Colour-Under Formats
 
 # VHS & SVHS Decks
 
@@ -49,13 +49,13 @@ K-Deck HiFi VCR
 
 4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers by sliding them across the edge.
 
-![NV-HS950B-Overview](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.49.36.JPG)
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.49.36.JPG" width="800" height="">
 
-![NV-HS950B-ENV-Full](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG)
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG" width="400" height="">
 
-![NV-HS950B-ENVE-Macro](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG)
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG" width="400" height="">
 
-![NV-HS950B-Back-Ports](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG)
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG" width="400" height="">
 
 Standard test point tap this can fit a 25v 10uf cap nicely inside the removable TBC module easy access to a solder-able surface for grounding, then thread RG178 cable through the plastic mounting gap to a BNC.
 
@@ -81,15 +81,16 @@ K-Mech, the easiest tap point is the head amplifier, removal of the mainboard is
 
 ### Direct Head Amplifyer Tap Example 02
 
-![Head Amplifier Pin Tap 1](assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_2.jpg)
+<img src="assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_2.jpg" width="400" height="">
 
-![Head Amplifier Pin Tap 1](assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_0.jpg)
+<img src="assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_0.jpg" width="400" height="">
+
 
 From left to right:
 
-01. Pin 4 is HiFi Audio RF
+1.  Pin 4 is HiFi Audio RF
 
-02. Pin 13 is Video RF
+2.  Pin 13 is Video RF
 
 The pin tap method wedges the capacitor negative leg between the ribbon cable and the board connector, 3.3uf electrolytic tested and working well.
 
@@ -97,9 +98,11 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 01. TP1 ENV - Video RF 
 
-![](assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg)
 
-![](assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012208540.jpg)
+<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012208540.jpg" width="400" height="">
+
 
 ## Panasonic AG5700
 
@@ -119,7 +122,8 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
 
-![Samsung-SV623F](assets/images/vhs/Samsung-SV623F/samsung_SV623F_mech_out.JPG)
+<img src="assets/images/vhs/Samsung-SV623F/samsung_SV623F_mech_out.JPG" width="800" height="">
+
 
 Test points on Samsun SV-6213 with mechanical mechanism removed
 
@@ -127,17 +131,17 @@ Test points are typically wires with a hole underneath on the left side of the m
 
 With the Domesday duplicator at least, it seems the test point ground doesn't work very well. So far I got the best result by connecting to the vcr mechanism chassis rather than the test point ground and putting a 0.1 uf film capacitor between the env wire and wire for capturing. May still need some more adjustments to work optimally but not sure.
 
-01. TP301 ENV - Video RF
+1.  TP301 ENV - Video RF
 
-02. TP302 A-Out Audio Baseband
+2.  TP302 A-Out Audio Baseband
 
-03. TP303 V-Out Composite Video
+3.  TP303 V-Out Composite Video
 
-04. TP602 HD SW - Head Switching Signal
+4.  TP602 HD SW - Head Switching Signal
 
-05. TP601 CTL - Control Track Signals
+5.  TP601 CTL - Control Track Signals
 
-06. W022 GND - Grounding
+6.  W022 GND - Grounding
 
 HiFi RF Capture is not possible, due to the modern IC used.
 
@@ -145,7 +149,8 @@ HiFi RF Capture is not possible, due to the modern IC used.
 
 Sony late 90s/early 2000s
 
-![SLV-SE60](assets/images/vhs/Sony-SLV-SE60/Sony-SLV-SE60_Vcr_Test_Point.jpg)
+<img src="assets/images/vhs/Sony-SLV-SE60/Sony-SLV-SE60_Vcr_Test_Point.jpg" width="500" height="">
+
 
 Test points on connector with shielding around it behind head drum (CN262)
 
@@ -168,14 +173,19 @@ For the PAL variants at least, it seems these often have some capacitors in the 
 
 ## Sony SLV-677HF
 
-![Sony SLV-677HF](assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Papapishu3230.jpg)
+
+<img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg" width="500" height="">
+
 
 DuPont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
 
-01. REC CUR (Current)
-02. PB RF - Video RF
-03. RF SWP - Head switching signal
-04. GND - Ground
+1.  REC CUR (Current)
+2.  PB RF - Video RF
+3.  RF SWP - Head switching signal
+4.  GND - Ground
+
+<img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Close-Up-Papapishu3230.jpg" width="300" height="">
+
 
 ## Sony SVO-2100
 
@@ -185,11 +195,12 @@ J1261 ENV (Video RF)
 
 J1264 GND (Ground)
 
-![](assets/images/vhs/Sony-SVO2100/Sony-SVO2100-Front.jpg)
+<img src="assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Front.jpg" width="400" height="">
 
-![](assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View.jpg)
+<img src="assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View.jpg" width="400" height="">
 
-![](assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View-ENV.jpg)
+<img src="assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View-ENV.jpg" width="400" height="">
+
 
 ## Sony SVO-5800
 
@@ -202,15 +213,15 @@ Head Amplifyer board right to left order (based off expandtion probe board)
 5. RF Switching Pluse
 6. Ground
 
-![](assets/images/vhs/Sony-SVO-5800/Sony-SVO-5800-Head-Amp-2023.02.01_19.19.16.45.42.jpg)
+<img src="assets/images/vhs/Sony-SVO-5800/Sony-SVO-5800-Head-Amp-2023.02.01_19.19.16.45.42.jpg" width="400" height="">
 
 ## Sony SLV-E730
 
-![Sony SLV-E730](assets/images/vhs/Sony-SLV-E730/Sony_SLV-E730_IMG_3328.jpg)
+<img src="assets/images/vhs/Sony-SLV-E730/Sony_SLV-E730_IMG_3328.jpg" width="400" height="">
 
-![Sony SLV-E730](assets/images/vhs/Sony-SLV-E730/Sony_SLV-E730_IMG_3332.jpg)
+<img src="assets/images/vhs/Sony-SLV-E730/Sony_SLV-E730_IMG_3332.jpg" width="400" height="">
 
-![Sony SLV-E730](assets/images/vhs/Sony-SLV-E730/Sony_SLV-E730_IMG_3334.jpg)
+<img src="assets/images/vhs/Sony-SLV-E730/Sony_SLV-E730_IMG_3334.jpg" width="300" height="">
 
 
 ## Samsung SV-DVD (1E) line (DVD/VHS Combo Decks)
@@ -235,13 +246,16 @@ Test Points are left-hand side of the mainboard, using a floating bar style next
 03. V. ENV - Video RF (Requires cap 10uf & 100uf tested)
 04. Service (Unknown Need to Check Service Manual)
 
-![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg)
 
-![Bush-VCR925NSIL](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg)
+<img src="assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.24.38.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg" width="400" height="">
+
 
 Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
-![](assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg)
+<img src="assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg" width="400" height="">
+
 
 ## Thomson VP-4650
 
@@ -251,7 +265,7 @@ pal/secam/ntsc Thomson vp-4650
 
 ## Panasonic AG-MD830
 
-<img src="assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG"  width="400" height="">
 
 1.  Video PB TP6 (Test)
 2.  HiFi - Currently Unknown
@@ -260,15 +274,18 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
 ## Panasonic AG-7150 (Professional 3U Rackmount Player)
 
-![Overview Of Unit](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG)
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG" width="400" height="">
 
-01. Video board 1, TP4 ENV - Video RF (works with and without caps good signal) 
 
-02. HiFi - Audio board A2 TP707 (TP4707 In manual) underneath plastic retaning clamp.
+1.  Video board 1, TP4 ENV - Video RF (works with and without caps good signal) 
 
-![RF Tapped Video Board](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG)
+2.  HiFi - Audio board A2 TP707 (TP4707 In manual) underneath plastic retaning clamp.
 
-![RF Tapp Overview](assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG)
+
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG" width="400" height="">
+
 
 ## Panasonic AG-5260 (Compact K-Mech)
 
@@ -280,11 +297,14 @@ The RF Points can be acsessed via the top or underside, you can also adjust the 
 
 2.  HiFi ENV TP5 (Top, the back side of the unit)
 
-![Top Of Unit](assets/images/vhs/Panasonic-AG5620/Panas*onic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG)
 
-![Video ENV TP1](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG)
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="800" height="">
 
-![HiFi ENV TP5](assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG)
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG" width="800" height="">
+
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG" width="800" height="">
 
 ## Note for NV-HD/NV-SD models, the non-european and multi-system variants are sometimes closer to the next year's central europe variant with the same number (excl letter prefix)
 
@@ -551,7 +571,9 @@ Standard 2.54mm header pins used.
 
 <img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
 
-<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Jig-Cover_2023.03.17_15.41.09.jpg"  width="400" height=""> <img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="400" height="">
+<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Jig-Cover_2023.03.17_15.41.09.jpg"  width="400" height="">
+
+<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="400" height="">
 
 # Broadcast Tape Formats
 
@@ -595,11 +617,12 @@ Should apply to  NTSC / PAL / SECAM versions.
 
 Tap point is TP29 on board YD.
 
-![](assets/images/Umatic/Sony-BVU-800/Sony_BVU_800_Font.jpg)
 
-![](assets/images/Umatic/Sony-BVU-800/BVU-800P.jpeg)
+<img src="assets/images/Umatic/Sony-BVU-800/Sony_BVU_800_Font.jpg" width="400" height="">
 
-![](assets/images/Umatic/Sony-BVU-800/BVU-800_1.jpg)
+<img src="assets/images/Umatic/Sony-BVU-800/BVU-800P.jpeg" width="400" height="">
+
+<img src="assets/images/Umatic/Sony-BVU-800/BVU-800_1.jpg" width="400" height="">
 
 
 ## Sony VO-5630
@@ -608,12 +631,11 @@ Tri-standard Umatic Deck (NTSC / PAL / SECAM).
 
 Video RF tap point is TP18 on board RP-8B.
 
-![](assets/images/Umatic/Sony-VO-5630/VO-5630_Front.jpg)
+<img src="assets/images/Umatic/Sony-VO-5630/VO-5630_Front.jpg" width="400" height="">
 
-![](assets/images/Umatic/Sony-VO-5630/VO-5630_Top_Board.jpg)
+<img src="assets/images/Umatic/Sony-VO-5630/VO-5630_Top_Board.jpg" width="400" height="">
 
-![](assets/images/Umatic/Sony-VO-5630/VO-5630_Test-Point.jpg)
-
+<img src="assets/images/Umatic/Sony-VO-5630/VO-5630_Test-Point.jpg" width="400" height="">
 
 
 # BetaCam Decks
@@ -643,10 +665,10 @@ The point is located directly to the right of the text.
 
 Use a capacitor, especially if you want to monitor the composite output at the same time (otherwise, the RF level will collapse
 
-![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Top-Of-Unit.png)
+<img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Top-Of-Unit.png" width="400" height="">
 
-![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Back-Of-Unit.png)
+<img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Back-Of-Unit.png" width="400" height="">
 
-![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE_Electronics.jpg)
+<img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE_Electronics.jpg" width="400" height="">
 
-![](assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Video-RF-Point.jpg)
+<img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Video-RF-Point.jpg" width="400" height="">
