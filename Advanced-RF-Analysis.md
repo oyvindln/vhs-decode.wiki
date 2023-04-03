@@ -1,19 +1,65 @@
-The cool things you can do with full RF captures is take advantage of any SDR or Audio Processing tools on the market for refrance we will be using Audasity but you can use Adobe Audition if you like.
+# Advanced RF Analysis
 
-Its recomended to use 8/16bit FLAC comprssed or uncompressed 8/16bit captures for this task and set your cache directory to a location with enough space or you will possibly zero fill a drive.
+The cool thing you can do with full RF captures is taking advantage of any SDR or Audio Processing tools on the market for inspecting the waveforms.
+
+## Import Data
 
 Import -> RAW Data
 
-Set the frequncy to toyur smaple rate and little eiden  
+Byte Order -> Little Eiden
+
+Sample Rate -> 
+
+4000000 DdD  40MHz/16-bit
+
+2860000 cxadc 28.6 MHz/8-bit
+
+3580000 cxadc3 35.8 MHz/8-bit
+
+1430000 10cxadc 14.3 MHz/16-bit
+
+1790000 10cxadc3 17.9 MHz/16-bit
 
 
-Then you can use normal visual inspection to detirmen if its too low too high
+## Adobe Audition 
 
 View -> Show Spectral Frequency Display (Shift+D)
+
+<img src="assets/images/RF-Analysis/Adobe_Audition_Main_Window.png" width="400" height="">
+
+
+## Audacity
+
+<img src="assets/images/RF-Analysis/Audacity_Main_Window.png" width="400" height="">
+
+Right click on the left hand side to change settings and enable the spectrograph.
+
+<img src="assets/images/RF-Analysis/Audacity_Spectogram_Settings.png" width="400" height="">
+
+You can change the settings.
+
+
+It's recommended to use 8/16bit FLAC compressed or uncompressed 8/16bit captures for this task and set your cache directory to a location with enough space or you will possibly zero-fill a drive.
+
+
+Then you can use normal visual inspection to determine if it's too low too high
 
 
 # ld-analyse
 
-ld-analyse allows you to view the values of your .json with visual graphing.
+<img src="assets/images/Post-Processing/ld-analyse-line-ossiliscope-2022-11-30-08-27-47.png" width="400" height="">
 
-Black SNR is your basic quality indicator
+ld-analyse allows you to view the values of your `.json` metadata file with visually assisted graphing.
+
+Black SNR (Signal To Noise Ratio) is your basic quality indicator. 
+
+<img src="assets/images/Post-Processing/LD-Analyse-Black-SNR-202-11-13-18-46-18.png" width="400" height="">
+
+
+`40-50 dB` - Great Signal
+
+`30-40 dB` - Good Signal
+
+`20-30 dB` - Weak Signal
+
+`10-20 dB` - Poor Signal 
