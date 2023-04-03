@@ -34,6 +34,7 @@
 
 - [RF Capture Guide](RF-Capture-Guide)
    - [RF Compression Guide](RF-Compression-&-Decompression-Guide)
+   - [RF Analysis Guide](Advanced-RF-Analysis)
 - [Decode Basic Use](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
    - [ld-analyse Guide](ld-analyse-User-Guide)
    - [ld-tools Suite](ld-decode-tools)
