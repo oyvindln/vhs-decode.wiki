@@ -25,36 +25,33 @@ Sample Rate ->
 
 View -> Show Spectral Frequency Display (Shift+D)
 
-<img src="assets/images/RF-Analysis/Adobe_Audition_Main_Window.png" width="400" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Adobe_Audition_Main_Window.png" width="800" height="">
 
+# Inspect Data 
 
-## Audacity
-
-<img src="assets/images/RF-Analysis/Audacity_Main_Window.png" width="400" height="">
-
-Right click on the left hand side to change settings and enable the spectrograph.
-
-<img src="assets/images/RF-Analysis/Audacity_Spectogram_Settings.png" width="400" height="">
-
-You can change the settings.
-
+Then you can use normal visual inspection to determine if it's signal is too low or too high.
 
 It's recommended to use 8/16bit FLAC compressed or uncompressed 8/16bit captures for this task and set your cache directory to a location with enough space or you will possibly zero-fill a drive.
 
+## Audacity
 
-Then you can use normal visual inspection to determine if it's too low too high
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Audacity_Main_Window.png" width="800" height="">
 
+Right-click on the left-hand side to change settings and enable the spectrograph.
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Audacity_Spectogram_Settings.png" width="800" height="">
+
+You can change the settings according to the sample rate used for the capture.
 
 # ld-analyse
 
-<img src="assets/images/Post-Processing/ld-analyse-line-ossiliscope-2022-11-30-08-27-47.png" width="400" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Post-Processing/ld-analyse-line-ossiliscope-2022-11-30-08-27-47.png" width="800" height="">
 
 ld-analyse allows you to view the values of your `.json` metadata file with visually assisted graphing.
 
 Black SNR (Signal To Noise Ratio) is your basic quality indicator. 
 
-<img src="assets/images/Post-Processing/LD-Analyse-Black-SNR-202-11-13-18-46-18.png" width="400" height="">
-
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Post-Processing/LD-Analyse-Black-SNR-202-11-13-18-46-18.png" width="800" height="">
 
 `40-50 dB` - Great Signal
 
