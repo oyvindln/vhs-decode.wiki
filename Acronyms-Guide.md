@@ -4,7 +4,7 @@ This guide is something most projects forget, technical detail while needed to u
 
 ## RF Tap & Tap Point
 
-An RF Tap is a BNC or SMA (bulkhead type) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
+An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
 
@@ -13,6 +13,8 @@ An RF Tap is a BNC or SMA (bulkhead type) connector that's mounted to the back n
 (CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
 
 ## Tap Point 
+
+Normally via [Test Points](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-test-points)
 
 Is the location of a signal which can be tapped into to make an RF Tap.
 
@@ -56,18 +58,20 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 
 ## Baseband RF
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="200" height="">
+<img src="assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
+
+*EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator*
 
 This is an RF signal that has no modulation such as Linear audio that goes from a head to a pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
-<img src="assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
 
-EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
 ## Composite & S-Video
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Cables-&-Connectors/Sony-ILCE-6000-2023.02.22-23.52.23.jpg"  width="400" height="">
 
 ### Composite (CVBS)
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="200" height="">
 
 **C**omposite **V**ideo **B**aseband **S**ignal or **C**olour, **V**ideo, **B**lanking, & **S**ync.
 
@@ -77,7 +81,7 @@ The defacto baseband video signal standard with 1 signal (center) and 1 ground (
 
 Also called: **S**eprated **V**ideo, **Y**+**C**, **Y**/**C** **443**
 
-Commonly confused with SVHS which introduced the standard to consumer VCR's.
+**Commonly confused with SVHS which introduced the standard to consumer VCR's.**
 
 In simple terms video signals are carried over 2 pairs of shielded wires the Luminance is baseband composite video and Chrominance is Quadrature-modulated (QAM) to prevent RF interference such as dot-crawl and this signal is then de-modulated in hardware on the playback device.
 
@@ -98,9 +102,15 @@ There are three types of S-video:
 S-video-525, S-video-525-J (used in Japan), and S-video-625.
 S-video uses quadrature modulation. 
 
+# Time Base Correction
+
+Analouge video is stored in strips of information each strip is FM signals magntised as timing with such mecanical methods of recording.
+
+This can be on a line level, frame level, or entire signal level.
+
 ## TBC - Time Base Corrected File Format
 
-This is the processed file output of VHS-Decode (Colour-Under Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
+This is the processed file output of VHS-Decode (Colour-Under & Composite Modulated Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
 
 This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
 
@@ -141,7 +151,7 @@ In the context of this project, FM RF information is stored on the tape and tran
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/SDRPP_UK_FM-Radio-RTL-SDR.png" width="600" height="">
 
-Example of waterfall visualisation of the local FM radio waves and a tuned-in radio station on an RTL-SDR.
+Example of waterfall visualisation of the local FM radio waves and a tuned-in radio station on an RTL-SDR using the SDR++ application.
 
 ## FM RF
 
@@ -151,7 +161,7 @@ This is an audio or video signal but the information is compressed via modulatio
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/VHS-FM-RF-Waveform.png"  width="300" height="">
 
-VHS FM RF - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
+S-VHS FM RF - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
 
 ## MSPS
 
@@ -200,19 +210,25 @@ In simple terms the same system used for D2/D3 tape.
 
 ## DdD - DomesdayDuplicator
 
+
 <img src="https://user-images.githubusercontent.com/56382624/183899501-a1914f3f-0710-4095-8f0e-b84e6d266d1c.png"  width="300" height="">
 
 The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/Hi8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
 
 ## CX Card
 
+
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png"  width="300" height="">
+
+<img src="https://raw.githubusercontent.com/wiki/happycube/cxadc-linux3/assets/images/Diagrams/CXADC-Driver-Basic.png"  width="300" height="">
+
 
 This refers to a desktop card using the Conexant CX2388x series of PCI chips (where x = 0-3) these come in PCI, or PCIE 1x via a bridge chip).
 
 Warning: There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
 
 ## CXADC
+
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif"  width="400" height="">
 
@@ -221,6 +237,22 @@ This is a modified Linux driver that replaces the stock control & capture driver
 This allows via a testing mode called `RAW16` to output all signal information that's digitised directly to a file instead of just digitising and decoding TV Signals and Composite ones as it was originally made to do.
 
 # Secondary Acronyms You Will Encounter
+
+# Poynton 
+
+Lord Poynton, Saint Poynton, The God of standards Poynton.
+
+Its Charles A. Poynton the guy who wrote the bible that everyone in enginering or practical deployment and or development of analouge to HD systems has read his 2004/2012 books they are the gold refrance for hows whats and whys of analouge and current era HDTV digital systems.
+
+The books you need to get your hands on to undersand why are the following (PDFs avalible for free online from many instatutions)
+
+A Technical Introduction to Digital Video - 1996 
+
+Digital Video and HDTV: Algorithms and Interfaces - 2003
+
+Digital Video and HDTV: Algorithms and Interfaces - 2003
+
+Digital Video and HDTV: Algorithms and Interfaces 2nd Edition - 2012
 
 ## ADV / Analog Devices
 
@@ -293,13 +325,13 @@ There are some archival-grade disks that exist, but overall cost per GB it's mor
 
 BD or Blu-Ray Disks same physical size & mechanical operation as CD/DVD but a blue laser hence the name but the standard really means to the layman more storage per disk.
 
-* BD-R Single layer 25GB (23.3GiB)
+* BD-R-SL Single layer 25GB (23.3GiB)
 
 * BD-R-DL Dual layer 50GB (46.6GiB)
 
 * BDXL-TL Triple layer 100GB (93.1GiB)
 
-* BDXL Quadruple layer 128GB (119.2GiB)
+* BDXL-QL Quadruple layer 128GB (119.2GiB)
 
 There are also re-writable versions of note their usage in the Sony XDCAM cameras before the flash storage switchover.
 
@@ -311,13 +343,22 @@ These are used for SD/HD/UHD Video and Game delivery media today hence why all c
 
 ## M-Disk
 
-ISO/IEC 10995
-
 Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today)
+
+<img src="assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
+
+M-Discs have a black look when burned, shiney golden look whne non-burned, sliver looking discs are not M-Discs.
+
+<img src="assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
+
+M-Disc Logo on the current genaration [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/).
+
 
 It's just a normal DVD/BD/BD-DL/BDXL-TL in terms of use with a bit of data saying "hey use higher power mode to burn" and are slightly slower to burn than standard disks using the 2x speed.
 
-Using non-organic glassy carbon material that's neutral to temperature shifts and radiation instead of dyes and metals used on other media, its only weak point is the polycarbonate plastics which have a 1000+- year life the carbon holding the data could last longer M-Disk unlike normal discs have a high standard of validation for there plastics moulding and have perfectly smooth edges.
+
+One of the first ISO/IEC 10995 rated archival formats using non-organic glassy carbon material that's neutral to temperature shifts and radiation instead of dyes and metals used on other media, its only weak point is the polycarbonate plastics which have a 1000+- year life the carbon holding the data could last longer M-Disk unlike normal discs have a high standard of validation for there plastics moulding and have perfectly smooth edges.
+
 
 M-Disk only has 4 standard certified format versions.
 
@@ -334,6 +375,9 @@ All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 50GBP / 70USD per top-end BDXL reader/writers M-Disk wins in terms of future-proofing and cost of interface hardware with UDF disk formatting supported on all computer platforms from desktops and even IOS/Android based smartphones.
 
 ## DM Archive 
+
+<img src="assets/images/archival-hardware/DM-Archive-Disc-Reader.png"  width="300" height="">
+
 
 [Pioneer DM Archive](https://web.archive.org/web/20230303071045/https://www.cdrinfo.com/d7/content/pioneer-japan-releases-new-bdr-wx01dm-external-bddvdcd-writer-jis-x6257-standard-and-100) - Basically Japan Gov backed M-Disc
 
@@ -355,18 +399,39 @@ The real-world value however is little, unless you have endless money these are 
 
 ## Sony Optical Archive
 
-Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks, this scales from desktop units to rackmount scale in 7U boxes [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
+Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks.
 
-Using a platter of 12 disks in a cartridge at 200USD per 5.5TB is very cost-effective for large archives i.e 100+ 3-6 hour tapes, but at a cost of 4000-5000USD for the desktop reader/writer units these have a high entry adoption cost, the software suite is free and self-contained for Linux/macOS/Windows but not open source however, disks do use the UDF (Universal Disk Format) system so can be read easily later on rated for a 50-100+ year shelf life.
+<img src="assets/images/archival-hardware/sony-ods-d380u_front.png"  width="300" height="">
+
+Using a platter of 12 (500GB) duel sided disks in a cartridge at 200USD per 5.5TB 
+
+<img src="assets/images/archival-hardware/Sony-ODC-Optical-Disc-Cartrige-Open.png"  width="300" height="">
+
+A very cost-effective solution for large archives i.e 100+ 3-6 hour tapes, but at a cost of 4000-5000USD for the desktop reader/writer units these have a high entry adoption cost, the software suite is free and self-contained for Linux/macOS/Windows but not open source however, disks do use the UDF (Universal Disk Format) system so can be read easily later on rated for a 50-100+ year shelf life.
+
+<img src="assets/images/archival-hardware/ODA_Petasite_Library_Components.png"  width="300" height="">
+
+Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
+
 
 ## LTO Linear Tape-Open
 
-Current datacentres, broadcast groups, and small to large businesses will most likely have LTO tape for backup and or long-term archival, like with Sony's system this scales from desktop units to rackmount scale units with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
+IBM's 20-year tried and true digital tape archival.
 
-As it's in the name these use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life.
+18TB RAW / 45TB Compressed per cartridge at 150~220USD
 
-Currently, we are on Generation 9 (LTO9)
+Currently, we are on Generation 9 (LTO9), LTO8 and newer readers are still 3000USD or more however LTO 5-7 readers can be had for 100~500USD on average via the used market.
 
-18TB RAW / 45TB Compressed per cartridge at 150-220USD
+<img src="assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
-Current, LTO8 and newer readers are still 3000USD or more LTO6-7 readers can be had for 100's if not under 1000USD on average via the used market.
+Modern external desktop readers use Thunderblot 3 alongside SAS interfaces. 
+
+Like with Sony's system this scales from desktop units to rackmount scale units with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
+
+<img src="assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
+
+(Image credit benjojo blog [Live](https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds) / [Archive](https://web.archive.org/web/20220127113637/https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds))
+
+Current datacentres, broadcasters, production houses and small to large businesses will most likely have LTO tape for on-site and off-site backup and or long-term archival.
+
+LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable envirments but have a high media migration cost to consumers.
