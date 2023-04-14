@@ -18,9 +18,9 @@ VITS on LaserDisc (NTSC)
 
 ![VITS LaserDisc](assets/images/VBI/VITS-ld-ntsc.png)
 
-## Closed Captioning - Subtitling Data
+## Closed Captioning - NTSC/PAL Subtitling Data
 
-![Closed Captions](assets/images/VBI/Closed-Captions-pal.png)
+![Closed Captions](assets/images/VBI/Closed-Captions-Clean.png)
 
 ## SMPTE VITC - Vertical Interval Timecode "vitsee"
 
@@ -43,6 +43,9 @@ Teletext On VHS
 
 ![Macrovison-1](assets/images/VBI/macrovision1.png)
 
+![Macrovison-2](assets/images/VBI/Macro-Vision-CVBS-Cut.png)
+
+![Macrovison-3](assets/images/VBI/Macro-Vision-VHS.png)
 
 ## LaserDisc FM Code (NTSC)
 
@@ -51,3 +54,12 @@ Teletext On VHS
 ## Manchester bi-phase code
 
 ![bi-phase code](assets/images/VBI/ld-biphase-code.png)
+
+## Video ID
+
+![Video-ID-1](assets/images/VBI/VIDEO-ID-1-IEC-61880.png)
+
+With MacroVison
+
+![Video-ID-2](assets/images/VBI/VIDEO-ID-2-IEC-61880.png)
+
