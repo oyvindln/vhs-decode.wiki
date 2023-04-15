@@ -1,5 +1,9 @@
 # VIDEO ID (IEC 61880)
 
+<img src="assets/images/VBI/VIDEO-ID-1-IEC-61880.png"  width="600" height="">
+
+## Summary
+
 NTSC only. 
 
 PAL uses WSS to provide similar functionality.
@@ -14,6 +18,8 @@ Extraction is supported by `ld-process-vbi`.
 
 
 ## CGMS-A
+
+Copy Generation Management System – Analog (CGMS-A)
 
 - Copying is permitted without restriction
 - Condition not to be used
