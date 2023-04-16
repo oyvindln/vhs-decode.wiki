@@ -263,7 +263,7 @@ Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or 
 
 If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME as a capture and compressing drive and an 8~22TB (WD/Seagate Sucked Drives are cheep) working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD.
  
-Saving only the FM RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard in the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15~20c environment slightly less if 30~40c etc.
+Saving only the FM RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard in the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-20°C environment slightly less if 30-40°C etc.
 
 ### Compressed Captures Sizes & Quality
 
