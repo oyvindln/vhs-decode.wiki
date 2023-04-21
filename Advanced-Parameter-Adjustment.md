@@ -44,6 +44,30 @@ stock luma filter settings, chromaafc.py settings:
 
 and `--nld`
 
+## Changes chroma filtering
+
+[Discord Note](https://discord.com/channels/665557267189334046/665834485975351307/1070047012810137685)
+
+Modificaiton to `addons/chromaAFC.py`
+
+![](assets/images/Advanced-AdjustmentchromaAFC-Tweak.png)
+
+Top is:
+
+`(self.fsc_mhz - .84) / self.out_frequency_half,
+(self.fsc_mhz + .74) / self.out_frequency_half,`
+
+Middle is (stock values):
+
+`(self.fsc_mhz - .64) / self.out_frequency_half,
+(self.fsc_mhz + .54) / self.out_frequency_half,`
+
+Bottom is:
+
+`(self.fsc_mhz - .44) / self.out_frequency_half,
+(self.fsc_mhz + .34) / self.out_frequency_half,`
+
+
 # Deprecated Adjustments
 
 https://discord.com/channels/665557267189334046/665834485975351307/1030118081038655560
