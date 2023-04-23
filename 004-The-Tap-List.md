@@ -511,11 +511,13 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 E is europe model, UB is UK I think?
 CN3 on the underside of the video sub-board
 
-01. Pin1 RF SW(1)
-02. Pin2 Gnd
-03. Pin3 PB Y-RF  (video RF)
-04. Pin4 RF SW(2)
-05. PB CTL
+Note, The numbering in the schematic/block diagrams seems to be the inverse of the numbering on the pcb diagram and on the actual silkscreening on the pcb. Pin4 is clearly ground, not pin 2. 
+
+01. PB CTL
+02. RF SW(2)
+03. PB Y-RF  (video RF)
+04. GNG
+05. RF SW(1)
 
 <img src="assets/images/Beta/Sony-SL-F1_E-UB/Sony-SL-F1-Probe-Overhead-Cropped.jpg"  width="400" height="">
 
