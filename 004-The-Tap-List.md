@@ -516,7 +516,7 @@ Note, The numbering in the schematic/block diagrams seems to be the inverse of t
 01. PB CTL
 02. RF SW(2)
 03. PB Y-RF  (video RF)
-04. GNG
+04. GND
 05. RF SW(1)
 
 <img src="assets/images/Beta/Sony-SL-F1_E-UB/Sony-SL-F1-Probe-Overhead-Cropped.jpg"  width="400" height="">
