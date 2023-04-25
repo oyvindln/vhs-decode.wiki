@@ -28,7 +28,7 @@ What comes out of the VCR's normal video and audio connections in an absolute se
 
 **Instead of dealing with that mess, we skip past it all entirely so.**
 
-<img src="assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png"  width="" height="">
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png"  width="" height="">
 
 With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analogue and digital domains and every year of updates and provide better gains later down the line.
 
@@ -82,9 +82,11 @@ On non-SQPB decks, HiFi/Linear audio will work just fine but the video will have
 
 A: Analogue video is like paper put through a shredder each frame is a bunch of lines of analogue image information, each rotation of the head a new line gets written or read due to the mechanical nature and tolerance range these lines are almost never perfectly in sync on tape so a time base corrector looks at the signal and re-times the lines to be more even to each other.
 
-VHS-Decode features the world's first software-defined digital TBC for analogue video media and its **100% free** and **100% open-source developed**
+VHS-Decode features the world's first software-defined digital TBC for analogue video media and its **100% free** and **100% open-source developed**.
 
-Digital time base correctors typically feature manual but mostly hands-off automatic video level, black level, chroma level & chroma phase adjustment alongside dropout compensation based on reference RF input, and frame storing for stable constant output
+Digital time base correctors typically feature manual but mostly hands-off automatic video level, black level, chroma level & chroma phase adjustment alongside dropout compensation based on reference RF input, vhs-decode can provide this aswell.
+
+Note: VHS-Decode is not a frame-store.
 
 The Framerate in SD video is 25i (50i) PAL & 29.97i (59.94i) NTSC Interlaced (Typically the TBC format can handle progressive frames also) 
 
@@ -140,7 +142,7 @@ A: It costs 60-300USD* depending on the level of setup you wish to invest in and
 
 The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/) can cost upto 300USD* is each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away.
 
-## Q: Does VHS-Decode produce a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
+## Q: Does VHS-Decode output a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
 
 A: It does everything broadcast and consumer TBCs like the FA-310P and TBC-3000 can do and more down to frame or even RF sample-level control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` & `--ct` commands witch correct video colour phase errors and lower noise or the blotchy colour effect providing a very clean image.
 
@@ -203,7 +205,9 @@ However, this does not stop you from running multiple decodes at separate points
 
 ## Q: Will VHS-Decode ever be real-time?
 
-The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' real-time if not faster, if GPU support is implemented than faster then real-time would be easy, chroma-decoding is already realtime.
+The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' real-time if not faster, if GPU support is implemented than faster then real-time would be easy, 
+
+Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to video files is already realtime.
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
 
@@ -251,7 +255,7 @@ The TBC files can be deleted after decoding, just keep the `.json` and always no
 
 * FLAC Compressed RF 325MB-600MB per minute of permanent space.
 
-Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats.
+Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats more actual signal more data to store. 
 
 * .TBC PAL being 2.1GB/min CVBS 4.2GB/min S-Video (126GB/hour & 252GB/hour)
 
@@ -259,11 +263,11 @@ Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or 
 
 * .mkv FFV1 video files are around 70-80mbps 700/800MB per minute.
 
-## Recommended Setup
+## Storage Costs & Compressing Down Data 
 
 If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME as a capture and compressing drive and an 8~22TB (WD/Seagate Sucked Drives are cheep) working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD.
  
-Saving only the FM RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data so you are better off archiving the compressed and possibly down-sampled RF to M-Discs or if your rich GlassMasterDiscs, they both use the BD (Blu-Ray) standard in the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-20°C environment slightly less if 30-40°C etc.
+Saving only the FM RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data and can be expnaded on or edited via human or AI programming tools in the future, so you are better off focusing on archiving the compressed and possibly down-sampled FM RF captures to M-Discs, DM Archive, or even Sony Optical Archive etc they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment.
 
 ### Compressed Captures Sizes & Quality
 
