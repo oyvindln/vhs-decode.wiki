@@ -14,7 +14,7 @@ VHS-Decode is part of a family of software decoders sharing the same tools.
 
 *Capture today decode tomorrow!*
 
-Practically Any VCR --> [FM RF](Signal-Sampling.md) Capture --> RF File of Tape's FM Signal -> Software Demouldation & Timebase Correction --> Lossless TBC Files --> Video Files
+Practically Any VCR --> [FM RF](Signal-Sampling) Capture --> RF File of Tape's FM Signal -> Software Demouldation & Timebase Correction --> Lossless TBC Files --> Video Files
 
 ## Summary
 
@@ -24,7 +24,7 @@ Unlike baked-in standard S-Video/Composite and line-out audio capture, FM RF cap
 
 Software tape decoding provides anyone with a standard desktop or laptop a complete software-defined videotape player with a full suite of "after the fact" broadcast level processing & manipulation tools with a full-frame software-based time base corrector, and an extensive list of decoding options allowing for a hands-off copy-paste experience or endless tinkering if desired.
 
-Unlike consumer or prosumer methods software decoding provides not only the visual picture area but the entire signal including the vertical blanking area (VBI) so information such as [Closed Captions](NTSC-Closed-Captioning.md), [VITC Timecode](VITC-SMPTE-Timecode.md) and [Teletext](PAL-Teletext-Subtitles.md) can be visually inspected and digitally traslated manually by any 3rd party tools or automatically via `ld-process-vbi`.
+Unlike consumer or prosumer methods software decoding provides not only the visual picture area but the entire signal including the vertical blanking area (VBI) so information such as [Closed Captions](NTSC-Closed-Captioning), [VITC Timecode](VITC-SMPTE-Timecode) and [Teletext](PAL-Teletext-Subtitles) can be visually inspected and digitally traslated manually by any 3rd party tools or automatically via `ld-process-vbi`.
 
 ## Order Of Documentation
 
@@ -36,7 +36,7 @@ If you know what you are looking for on the right-hand side, the dropdown tab of
 
 [The Readme](https://github.com/oyvindln/vhs-decode#readme) The term RTFM does apply here as the readme has practical operation installation information.
 
-[The FAQ](FAQ.md) Frequently Asked Questions, this breaks down almost every segment of the project and should be read through no matter what you know.
+[The FAQ](FAQ) Frequently Asked Questions, this breaks down almost every segment of the project and should be read through no matter what you know.
 
 [The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals) There have been many documented workflows and processing chains at an overview level this is useful to reference if any part confuses you or you want an idea of how to build a workflow.
 
@@ -109,7 +109,7 @@ After decoding you can create a video with your 2 TBC files this will be always 
 
 ## Video Codec Options
 
-There are 4 basic codec choices, but if desired you can encode to anything FFMPEG supports.
+There are 4 basic codec choices, but if desired you can encode to anything FFmpeg supports.
 
 * Lossless Compressed FFV1 10-bit 4:2:2 in .mkv 70~100mbps. - Archival & Playback.
 
