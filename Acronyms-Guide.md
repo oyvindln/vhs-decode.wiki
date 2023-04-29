@@ -1,8 +1,10 @@
 # Acronyms Guide
 
+
 This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common short-hand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity.
 
 ## RF Tap & Tap Point
+
 
 An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
 
@@ -13,6 +15,7 @@ An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-deco
 (CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
 
 ## Tap Point 
+
 
 Normally via [Test Points](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-test-points)
 
@@ -25,6 +28,7 @@ This can also allow you to add a Composite output on for example SCART-only PAL 
 **Note:** Most current setups have a 3.3uf to 10uf cap on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
 
 ## Y+C, Luma + Chroma, Luminance/Chrominance
+
 
 Luma = Light, Black & White Image information
 
@@ -58,6 +62,7 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 
 ## Baseband RF
 
+
 <img src="assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
 
 *EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator*
@@ -67,9 +72,11 @@ This is an RF signal that has no modulation such as Linear audio that goes from 
 
 ## Composite & S-Video
 
+
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Cables-&-Connectors/Sony-ILCE-6000-2023.02.22-23.52.23.jpg"  width="400" height="">
 
 ### Composite (CVBS)
+
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="200" height="">
 
@@ -77,7 +84,8 @@ This is an RF signal that has no modulation such as Linear audio that goes from 
 
 The defacto baseband video signal standard with 1 signal (center) and 1 ground (outer) wire, used in all cameras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for physically interfacing with equipment.
 
-### S-Video 
+### S-Video
+
 
 Also called: **S**eprated **V**ideo, **Y**+**C**, **Y**/**C** **443**
 
@@ -104,13 +112,17 @@ S-video uses quadrature modulation.
 
 # Time Base Correction
 
-Analouge video is stored in strips of information each strip is FM signals magntised as timing with such mecanical methods of recording.
 
-This can be on a line level, frame level, or entire signal level.
+Analouge video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which containes parts of the video picture signal as timing with such mecanical methods of recording & reading of these signals can drift and never be 100% the same between recordings and VCRs, 
 
-## TBC - Time Base Corrected File Format
+The process of time base correction re-times the lines of analouge video to be even to eachouther without it alongside outher signal correction images can be off-colour or skewed or affected by copy protection methods like macrovision.
 
-This is the processed file output of VHS-Decode (Colour-Under & Composite Modulated Tapes), LD-Decode (LaserDiscs) & CVBS-Decode (RAW Composite Decoding).
+This can be on a line level, frame level, or entire signal level software decoding does this on an entire signal level.
+
+## TBC - Time Base Corrected (File Format)
+
+
+This `.tbc` is the processed file output of VHS-Decode (Colour-Under & Composite Modulated Tapes), LD-Decode (Composite Modulated LaserDiscs) & CVBS-Decode (RAW Composite Signal Decoding).
 
 This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
 
@@ -145,15 +157,17 @@ TBC Luma & Chroma Y + C (Via Chroma Decoder)
 
 ## RF
 
+
 **R**adio **F**requency
 
 In the context of this project, FM RF information is stored on the tape and transmitted via analogue electric signals over copper cable and or traces on the VCR'S PCB boards after being read by tiny magnetic heads in the head drum and amplified by 90s hardware.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/SDRPP_UK_FM-Radio-RTL-SDR.png" width="600" height="">
 
-Example of waterfall visualisation of the local FM radio waves and a tuned-in radio station on an RTL-SDR using the SDR++ application.
+Example of waterfall visualisation of the local FM radio waves and a tuned-in radio station on an RTL-SDR using the free [SDR++](https://www.sdrpp.org/) application.
 
 ## FM RF
+
 
 **F**requency **M**odulated **R**adio **F**requency
 
@@ -165,11 +179,13 @@ S-VHS FM RF - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
 
 ## MSPS
 
+
 **M**illion **S**amples **P**er **S**econd 
 
 2msps = 1mhz of effective information sampling of an analogue signal this is a basic concept of digitisation of analogue information called Nyquist sampling.
 
 ## SNR
+
 
 **S**ignal to **N**oise **R**atio
 
@@ -181,6 +197,8 @@ You can see this information in graphing form is under ld-analyse with the Black
 
 <img src="https://user-images.githubusercontent.com/56382624/215228239-d6aa11fe-e001-494c-9246-a4a9f95c180e.png"  width="400" height="">
 
+LD-Decode / VHS-Decode
+
 `40-50 dB` - Great Signal
 
 `30-40 dB` - Good Signal
@@ -189,8 +207,12 @@ You can see this information in graphing form is under ld-analyse with the Black
 
 `10-20 dB` - Poor Signal 
 
+CVBS-Decode 
+
+`38-60 dB` - Good Signal
 
 ## 4fsc
+
 
 Four times the frequency of sub-carrier, or actual signal within a range in simple terms. 
 
@@ -256,9 +278,11 @@ Digital Video and HDTV: Algorithms and Interfaces 2nd Edition - 2012
 
 ## ADV / Analog Devices
 
-Analog Devices, Inc. chips of note, i.e. ADV7842 used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment.
+
+Analog Devices, Inc. chips of note, i.e. [ADV7842](https://www.analog.com/media/en/technical-documentation/data-sheets/adv7842.pdf) used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment.
 
 ## PEC Pads / Cleaning Pads
+
 
 These are just lint-free same as generic high-quality wet wipes just dry and clean look-up nail wipes same stuff, you can get smaller "nail wipes" same exact thing.
 
@@ -266,9 +290,13 @@ There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a r
 
 # Storage Mediums HDD, SSHD, SSD, NVME.
 
-There is two interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express)
+
+There is two main interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express) 
+
+There is also SAS using an extended version of the SATA connector which has 12GB/s instead of SATA's 6GB/s speed used in the datacenter/server space, controller cards are avalible and work on consumer PC's this is note worthy if a good deal is found for HDD sales.
 
 ## HDD - Hard Disk Drive
+
 
 Affectionately called spinning rust this is a plater of magnetic disks in an airtight helium-filled box they go upto 22TB in storage capacity in the 3.5-inch desktop sizing form factor.
 
@@ -278,9 +306,11 @@ HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this
 
 ## SSHD - Solid State Hard Drive
 
+
 SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechnical drive.
 
 ## SSD - Solid State Drive,
+
 
 It's used in your phone it's used in all modern storage, provides lower heat and high shock resistance, 1000x faster access times but less durable in some regards mostly in their read/write cycles and how much data they can move onto/off of is limited, so they dont die from operation hours they die from operating.
 
@@ -290,13 +320,14 @@ Hardware speed is limited to 550MB/s (SATA 6Gbps) per drive due to interface lim
 
 ## NVME SSD (Non-Volatile Memory Express)
 
+
 Today becoming more commonly known as its been widly adopted in the "M.2 SSD" format NVME is a high-speed solid-state drive that directly connects to a system CPU (central processing unit) via PCIe lines which is how most secondary hardware is connected on computers such as video/graphics cards and HDMI/SDI capture cards and so on.
 
-Due to the direct high bandwidth connection consumer storage drives have gone in a few short years from 400MB's read and write directly to 2GB/s on the low end and 8GB/s on the higher end that's gigabyte per second not gigabits (Gbps) per second.
+Due to the direct high bandwidth connection consumer storage drives have gone in a few short years from 400MB's (Megabytes) top end read and write directly to 2GB/s on the low end and 8GB/s on the higher end that's gigabyte per second not gigabits (Gbps) per second.
 
 These are mainly used for Boot/Games/Recording & buffer/cache drives in more advanced use like 1PB array storage servers.
 
-As of 2023 NVME is widly adopted by camaras SD & CF cards are slowly being phased out by SD/CF Express as it's and more universally easier to implement in the mirrorless/cine market, CFexpress Type A/B and M.2 directly in caddies are taking over by storm.
+As of 2023 NVME is widly adopted by camaras SD & CF cards are slowly being phased out by SD/CF Express as it's and more universally easier to implement in the mirrorless/cine market, of note CFexpress Type B can use M.2 drives directly in caddies are taking over by storm, alongside CFexpress Type A with external enclosure adapters. 
 
 Currently, the max capacities are the following:
 
@@ -304,7 +335,7 @@ M.2 8TB
 
 U.2 16TB (2.5 Inch) (SATA Sized Connector with Extra Pins)
 
-Current fastest speed 
+Current fastest speed consumer drive:
 
 7,450 MB/s Read / 6,900 Write (SAMSUNG 990 PRO Gen 4 PCIe)
 
@@ -312,6 +343,7 @@ Current fastest speed
 # Non-Volatile Optical Storage Mediums
 
 ## DVD
+
 
 One of the most common but now legacy optical media formats, today dye based disks are cheep as anything, and metal based disks are still available.
 
@@ -322,6 +354,7 @@ One of the most common but now legacy optical media formats, today dye based dis
 There are some archival-grade disks that exist, but overall cost per GB it's more practical to go Blu-ray unless making legacy distros for testing or people are stuck on DVD.
 
 ## Blu-Ray: BD & BDXL
+
 
 BD or Blu-Ray Disks same physical size & mechanical operation as CD/DVD but a blue laser hence the name but the standard really means to the layman more storage per disk.
 
@@ -343,11 +376,12 @@ These are used for SD/HD/UHD Video and Game delivery media today hence why all c
 
 ## M-Disk
 
+
 Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today)
 
 <img src="assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
 
-M-Discs have a black look when burned, shiney golden look whne non-burned, sliver looking discs are not M-Discs.
+M-Discs have a black/grey look when burned, shiney golden look when non-burned, sliver looking discs are not M-Discs.
 
 <img src="assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
 
@@ -376,6 +410,7 @@ All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 
 ## DM Archive 
 
+
 <img src="assets/images/archival-hardware/DM-Archive-Disc-Reader.png"  width="300" height="">
 
 
@@ -393,11 +428,13 @@ Limited to 25GB Discs possible to see upto 128GB in the future.
 
 ## GlassMaserDisc
 
+
 While being the most rugged optical media on the market in terms of stress tests at 1000 Euros for a 25GB or 50GB disc, they are fabricated on-demand primarily used for archive and master copies for duplication of release media.
 
 The real-world value however is little, unless you have endless money these are just not as cost practical as M-Discs or even Sony Optical Archive for small or large-scale archival due to the 50GB limit compared to 100GB/128GB & 5.5TB on standard systems today.
 
 ## Sony Optical Archive
+
 
 Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks.
 
@@ -415,6 +452,7 @@ Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-d
 
 
 ## LTO Linear Tape-Open
+
 
 IBM's 20-year tried and true digital tape archival.
 
