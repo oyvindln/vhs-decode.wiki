@@ -77,17 +77,20 @@ Would recommend avoiding and going with one of the older models.
 
 # BetaMax NTSC
 
-# Video 8 PAL
+# Sony 8mm 
 
-# Video 8 NTSC
+## VCR's
 
-# High 8 (HI8) PAL
-
-# High 8 (HI8) NTSC
+Sony-Video8-EV-A60, Titan91, 
 
 ## Camcorders
 
-CCD-TRV328 - kaliohelix#5414, Due to the AGC (Automatic Gain Control IC) the signal output level of the Raw RF is very strong no capacitors or resistors are required in line for solid captures to be made on the CX or DdD.
+Sony-Hi8-TRV318
+
+Sony-Digital8-DCR-TRV840,
+
+Sony-Hi8-CCD-TRV328 - kaliohelix#5414, Direct solder to AGC pin, Due to the AGC (Automatic Gain Control IC) the signal output level of the Raw RF is very strong no capacitors or resistors are required in line for solid captures to be made on the CX or DdD.
+
 
 # Of Interest - harrypm
 
