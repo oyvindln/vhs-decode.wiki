@@ -6,7 +6,7 @@ Processing Chain Master Diagram
 
 # Detailed Workflow Breakdown
 
-![](assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png)
+![](assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png)
 
 # Full Decode Workflow Example
 
@@ -16,3 +16,6 @@ Processing Chain Master Diagram
 
 ![VHS-Decode-Continuous-Basic-Nov-2022](assets/images/graphics/VHS-Decode-Continuous-Basic-Jan-2023.png)
 
+# Teletext 
+
+![VHS-Decode-Teletext](assets/images/graphics/VHS-Decode-Teletext-Decode-Workflow.png)
