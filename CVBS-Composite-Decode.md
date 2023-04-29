@@ -1,3 +1,10 @@
+## CVBS Decode 
+
+
+This spin-off project uses RAW CVBS captures and uses the signal processing and time base correction code, from vhs-decode & ld-decode there is no de-modulation like FM media.
+
+![cvbs-decode-ld-tools](assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
+
 **CVBS** an abrevation,
 
 **C**omposite **V**ideo **B**aseband **S**ignal. (also lesser used: colour, video, blanking, and sync)
@@ -12,15 +19,17 @@ Composite analogue video signals have been used from the pre-digital era to earl
 
 ## CVBS Resolution Standards
 
-720x576i PAL
 
-720x480i NTSC
-
-240p / 288p PAL/NTSC
-
-960h CCTV (An non-standard use of the VBI area providing more image)
+| Signal Format | Resolution | Field System | TV System | Aspect Ratio | RF Capture Support | Decoding Support |
+|---------------|------------|--------------|-----------|--------------|--------------------|------------------|
+| CVBS          | 525 Lines  | Interlaced   | 525 NTSC  | 4:3 / 16:9   | Yes*               | Yes*             |
+| CVBS          | 625 Lines  | Interlaced   | 625 PAL   | 4:3 / 16:9   | Yes*               | Yes*             |
+| CVBS 240p     | 240 Lines  | Progressive  | NTSC      | 4:3 / 16:9   | Yes*               | Yes*             |
+| CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Yes*             |
+| 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested       |
 
 # Capturing RAW CVBS
+
 
 CX Cards can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, **however** if the card is in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
 
@@ -30,15 +39,17 @@ There is also using a T adaptor to feed a secondary signal via waveform generato
 
 ## Installation
 
-Install vhs-decode first.
 
-Might need to do:
+`cvbs-decode` is inside the vhs-decode install.
+
+However you might need to do:
 
     python3 setup.py build_ext --inplace
 
 That's it you are ready to use CVBS-Decode!
 
 # Usage
+
 
 Currently, this decoder will work just fine with <u>stable signals and live media</u>.
 
@@ -54,6 +65,7 @@ Extract VBI Data to .JSON:
 
 ## Output
 
+
 cvbs-decode outputs 3 files
 
 `filename.tbc`        - Luminance & Chrominance Image Data
@@ -66,13 +78,13 @@ cvbs-decode outputs 3 files
 
     ld-analyse composite-test.tbc
 
-![cvbs-decode-ld-tools](assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
-
 ## [Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
+
 
 Click the link for the full list, the below are just basic usage commands only.
 
 ## Set Input Frequency
+
 
 Just like vhs-decode & ld-decode the default is 40msps 8-bit/10-bit/16-bit input.
 
@@ -82,13 +94,14 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `--cxadc` 28.6 MHz/8-bit (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
 
-`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
+`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data (Not Recommeded for capture due to up-sampling)
 
 `--10cxadc` 14.3 MHz/16-bit (4fsc) Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit Filtered Vertical Blanking Interval Data
 
 ## Set TV System
+
 
 `-n` NTSC
 
@@ -99,6 +112,7 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 `--pm` PAL-M
 
 ## Decode Control
+
 
 `--debug` Enables debug detailed logging output.
 
@@ -118,13 +132,23 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 ## Time Base Corrected Output
 
+
 The Composite signal is stored in a single `.tbc`
 
-This is a lossless digital version of the entire baseband composite signal like a D2/D3 digital tape.
+This is a lossless digital file of the entire baseband composite signal like a D2/D3 digital tape.
 
 Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)
 
 Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
+
+## Issues 
+
+
+Chroma issues with NTSC VHS use `ntsc-phase-comp` with chroma-decoder.
+
+
+CVBS-Decode is not like ld-decode or vhs-decode so unstable scorces will most likey require tinkering.
+
 
 # Export to video file
 
@@ -134,8 +158,8 @@ CVBS-Decode is the same workflow as Laserdisc's in with LD-Decode (without audio
 
 `ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
 
-The chroma-decoder can use over 20GB of ram if available and can run in real-time on fairly modern systems.
-
+The chroma-decoder can use over 20~35GB of ram if available and can run faster then real-time on fairly modern systems.
+ 
 The decoder has lots of options that can be tweaked but the list of pre-made commands below will get you started with a good basic export with proper interlaced flagging.
 
 Use `ld-chroma-decoder -h` to list all the options available to the decoder.
