@@ -158,6 +158,8 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 ## TV Colour System Setting
 
+`--system` = `pal`, `pal-m`, `ntsc`, `ntsc-j`, `--mesecam`
+
 `-n` = NTSC Fully Supported.
 
 `-p` = PAL Fully Supported.
