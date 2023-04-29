@@ -10,7 +10,7 @@ Firstly see if your VCR or similar has been added to the list or just want real-
 
 While soldering is **encouraged and quite easy in practice** it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one.
 
-This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care like re-lubrication read more below for basic information on that.
+This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and cleaning read more below for basic information on that.
 
 ### DuPont Pin Method
 
@@ -81,8 +81,6 @@ You will need the following items
 
 * [Heat Shrink](https://www.aliexpress.com/item/1005004302202986.html?) / [Electrical Tape](https://www.aliexpress.com/item/1005002795219371.html?) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
 
-Note the RHAEGON comes in a kit with basic Solder/Flux/Tweezers/Cleaning Spouge
-
 Optional but worth it for anything related to electronic's work
 
 * [Automatic Wire Strippers](https://www.aliexpress.com/item/1005005066526041.html?)
@@ -93,13 +91,21 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.owon.com.hk/products_owon
 ## Building a Soldering Kit
 
 
-* [Sn 60/40 Pb Leaded Solder](https://www.aliexpress.com/item/1005004956625447.html?) (Lead Free can have issues)
+* [Sn 60/40 Pb Leaded Solder](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) (Good quality solder is key)
 
 * [Flux MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
 
 * [Metal Soldering Wireball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
 
 * [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
+
+Here's the PINECIL with a built-up kit.
+
+<img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG"  width="600" height="">
+
+Here's the Rhaegon RJ2090 iron with what comes in the box. (Solder/Flux/Tweezers/Cleaning Spouge)
+
+<img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg"  width="600" height="">
 
 ## Extra Soldering Iron Tips
 
@@ -140,7 +146,7 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 * [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
 
-## Jigs
+## Jigs (Sony Camcorders)
 
 * [20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
 
@@ -182,29 +188,23 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
 
-* [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Plastics, Cogs) Loctite 399420
-
-* White Lithium Grease (Metal Track Guides Only)
+* [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs) Loctite 399420
 
 **Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
-#### Components that are involved:
+## Components that are involved:
+
+- Capasitor
+- BNC Bulkhead
+- RG316 Cable
 
 Here is a £1 Coin & an AA Battery for size reference.
 
-100uf 16v, 10uf 50v, 10uf 25v, - Electrolytic Capacitors (Caps)
+100uf 16v, 10uf 50v, 10uf 25v, - Electrolyitic Capacitors (Caps) [(Ceramic Recommended)](https://www.aliexpress.com/item/1005002905008477.html?)
 
 BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 <img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG"  width="600" height="">
-
-Here's the PINECIL with a built-up kit.
-
-<img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG"  width="600" height="">
-
-Here's the Rhaegon RJ2090 iron with what comes in the box.
-
-<img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg"  width="600" height="">
 
 # Step 00: Inspect Your VCR
 
@@ -273,7 +273,9 @@ Once cleaning has finished dubble check, if there is signal issues always good t
 ---
 
 
-# Step 01: Find your Video FM RF and or HiFi FM RF test points:
+# Step 01: Find FM RF Test Points
+
+Video FM RF / HiFi FM RF
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's on board and on service manual wording.
 
@@ -354,7 +356,7 @@ Is the best for fixed backports with a locking and reliable connector used in ev
 
 ## **SMA**
 
-Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/Handset radio units small and versatile for internal use not the most physically strong for external use.
+Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/5G, Wifi Dongles, Handset radio units a small and versatile connector for internal use not the most physically strong for external use.
 
 **Note**
 
@@ -383,7 +385,21 @@ These are the most widely known connector technically called a 2.54mm Header Pin
 
 # Step 02: Planning your cabling route
 
+Metal decks will normally need a drill press, but plastics decks can be easily melted.
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.33.36.jpg"  width="500" height="">
+
+Cut away exsess and flush mount your BNC connectors.
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.57.02.jpg"  width="500" height="">
+
+After finding the best places for the BNC bulkheads and test fitting them you can then route your cable to the nesssaserry lenth.
+
 <img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg"  width="600" height="">
+
+## Step 04: Cabling
+
+If space permitting you can save some effort and just get a premade BNC bulkhead and cut the end off.
 
 There are 2 standardised cable types.
 
@@ -392,6 +408,7 @@ There are 2 standardised cable types.
 **Bottom** - RG178 cable is slightly smaller.
 
 **Both** have practically the same performance in terms of RF signal at 50~100cm of length.
+
 
 <img src="assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG"  width="700" height="">
 
@@ -433,6 +450,7 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 3. Double back your cable if using RG178, holding the connector the cable inside the connector, then add some more solder to your Iron and gently press into the open end of the connector this will in 1-2 sec flow solder correctly.
 
 4. Wipe excess flux off and insulate with hot glue and or heat shrink.
+
 
 
 ## Always Insulate your connectors
@@ -485,14 +503,7 @@ Run the outer shield to the ground or run a little extra cable for grounding.
 
 -----
 
-Metal decks will normally need a drill press, but plastics decks can be easily melted.
 
-
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.33.36.jpg"  width="500" height="">
-
-Cut away exsess and flush mount your BNC connectors.
-
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.57.02.jpg"  width="500" height="">
 
 
 ## Examples
