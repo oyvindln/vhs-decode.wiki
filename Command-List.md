@@ -76,6 +76,25 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy.
 
+`--params_file <filename>` Changes the decoder settings to use an external `.json` file with the correct formatting.
+
+Example:
+
+Create a new text file, use this template and then save it as a `custom-params.json` file.
+
+Note these values vary by tape format & TV System please read [Advanced Parameter Adjustment](https://github.com/oyvindln/vhs-decode/wiki/Advanced-Parameter-Adjustment/) for examples.
+
+````````
+{
+   "sys_params":{
+      "burst_abs_ref":5000
+   },
+   "rf_params":{
+      "video_lpf_freq":3000000
+   }
+}
+````````
+
 ## Debug & Statistics Data Output
 
 `--debug` Outputs full debug loging with timestamps, helpful for damaged tapes or keeping track of decode time, costs a small but reltivly negligible amount of extra processing time.
