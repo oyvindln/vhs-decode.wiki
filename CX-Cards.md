@@ -62,3 +62,5 @@ This simple modification is just replacing the stock crystal with a soldering ir
 **Note:** adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of data.
 
 The Crystal: `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sorced from most vendors)
+
+Heat Sync & Fan [Aliexpress Link](https://www.aliexpress.com/item/32370780805.html?)
