@@ -2,9 +2,7 @@
 
 ## Downloads
 
-The RF Decoders [Download Here](https://github.com/oyvindln/vhs-decode/releases/tag/vhsdecode_0.1)
-
-The ld-tools suite [Download Here](https://github.com/oyvindln/vhs-decode/releases/tag/tools_prerelease_7)
+The RF Decoders & Tools Suite [Download Here](https://github.com/oyvindln/vhs-decode/releases/)
 
 ## Dependencys
 
