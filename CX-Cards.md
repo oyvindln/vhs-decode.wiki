@@ -14,19 +14,19 @@ This page has overview information for in-depth information on the driver and ca
 
 [Wiki](https://github.com/happycube/cxadc-linux3/wiki/) - General Information and hardware information
 
-# Why PCIe 1x Cards and not any old PCI card?
-
-Standardised PCB layout and predictable and dependably similar performance, allowing for easy modification and standardised guides and sample caparisons.
-
 # Ware do I buy a CX Card?
 
 Recommended card type: [White CX23883-39](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX2388x-Cards#cx-white-card-rca-s-video) 
 
 AliExpress is currently the best supplier of the [CX White Card](https://www.aliexpress.com/item/1005003461248897.html) at 20~30 USD.
 
+## Why PCIe 1x Cards and not any old PCI card?
+
+Standardised PCB layout and predictable and dependably similar performance, allowing for easy modification and standardised guides and sample comparison.
+
 ## Should I buy more than one card?
 
-If you wish to do HiFi capture, capture off multiple VCRs or capture Betacam formats you should consider getting as many as you need, but you probably won't need more than two cards in most setups but as the CXADC driver now supports upto 256 cards you can scale as much as you need.
+If you wish to do Video & HiFi capture 2 cards or one + an [RTLSDR](RTLSDR) is ideal, or if you want to capture off multiple VCRs or capture Betacam formats you should consider getting as many as you need, but you probably won't need more than 2 cards in most setups but as the CXADC driver now supports upto 256 cards you can scale as much as you need.
 
 ## External Amplification
 
@@ -46,21 +46,32 @@ On the white card without physical modification, it's recommended to use the **S
 
 [RCA to BNC](https://www.aliexpress.com/item/4000552892790.html)
 
-# RCA to BNC Replacement
+# Mods to Improve CX Cards
 
-With 3 easy de-soldering taps, you can replace the RCA connector and or add another input with BNC which is a lot more reliable and flexible than RCA.
+## C31 Removal 
+
+Note lable on the white card picture above the white cards, have a capasitor on C31 this bridges the 2 inputs, and causes worse captures, its best to remove with a iron tap both sides then lightly pressure from one side to kock it off the 2 pads its soldered to.
+
+## RCA to BNC Replacement
+
+With 3 de-soldering taps and a pair of flush cutters, you can replace the RCA connector and or add another input with BNC which is a lot more reliable and flexible than RCA.
 
 [AliExpress](https://www.aliexpress.com/item/32872810479.html) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [eBay](https://www.ebay.com/itm/324731878335) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU)
-# Modification & Improvements
-
-[Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
 
 ## 40mhz Crystal Mod - (5-25USD)
 
-This simple modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to 40msps 8-bit capture or 20msps 16-bit capture, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips.
-
-**Note:** adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of data.
+This simple modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to 40msps 8-bit capture or 20msps 16-bit capture, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips, this mod makes the cards ideal for SVHS/ED-Beta/SMPTE 1" Type-C & LaserDisc capture on a budget.
 
 The Crystal: `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sorced from most vendors)
 
-Heat Sync & Fan [Aliexpress Link](https://www.aliexpress.com/item/32370780805.html?)
+**Note:** adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of data.
+
+## Cooling Mod 
+
+File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad.
+
+Requirements: [40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) / [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?) / [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
+
+## Advanced & LaserDisc Usage Modification
+
+[Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
