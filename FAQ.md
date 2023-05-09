@@ -273,7 +273,9 @@ Saving only the FM RF data is actually more practical than video considering the
 
 FLAC Compression alongside resampling has been employed for space saving.
 
-54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC) for example has a negligible visible difference unperceivable in motion only distinguishable on a modern display imperceivable level of difference on a CRT display for example.
+54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC VHS) for example has a negligible visible difference unperceivable in motion only distinguishable on a modern display imperceivable level of difference on a CRT display for example.
+
+Important: This is for VHS, 16 Mhz won't be enough bandwidth for most other formats.
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
 
