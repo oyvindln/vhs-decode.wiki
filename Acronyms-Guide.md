@@ -3,6 +3,7 @@
 
 This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common short-hand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity.
 
+
 ## RF Tap & Tap Point
 
 
@@ -106,9 +107,9 @@ connector.
 S-video is not exactly component video, and not
 exactly a composite video signal. 
 
-There are three types of S-video:
-S-video-525, S-video-525-J (used in Japan), and S-video-625.
-S-video uses quadrature modulation. 
+There are three versions of S-video:
+
+S-video-525 (NTSC), S-video-525-J (used in Japan), and S-video-625 (PAL).
 
 # Time Base Correction
 
@@ -175,7 +176,21 @@ This is an audio or video signal but the information is compressed via modulatio
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/VHS-FM-RF-Waveform.png"  width="300" height="">
 
-S-VHS FM RF - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
+S-VHS FM RF - Via ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
+
+## ADC & DAC
+
+**A**nalouge to **D**igital **C**onverter / **D**igital to **A**nalouge **C**onverter (also called AD/DA)
+
+Depth Range: 8/10/16 
+
+Sampling Rate: Hz, Khz, Mhz, Hz
+
+This is a device that converts electrical values such as sound or video signals into digital data this is binary 0 & 1 values with bit depth such as 8 & 10 defining the range or "depth" of information on each sample 10-bit is industry standard as its within margin of error for accuracy but higher depths can be used, data however is formatted only in 8-bit or 16-bit on hardware level, software can then convert this to formats like 10-bit packed used by the DomesDayDuplicator.
+
+The rate at which these devices can convert signals is normally in SPS - Samples Per Second and MSPS - Million Samples Per Second, you may also hear the term Mhz of bandwith used semi-interchangably.
+
+Example the human hearing range is around 20hz to 20khz to sample this range of sounds we record an analouge microphones signal at 48khz today which covers over the standard range and compensates ideally for person to person diffrances but minimum sampling for example is 44.1khz used for CD audio, but ware vast points of sound are needed to be captured for expanded example an orcrestra you would use somthing like 192khz more information more range of signals to be captured.
 
 ## MSPS
 
@@ -237,6 +252,8 @@ In simple terms the same system used for D2/D3 tape.
 
 The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/Hi8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
 
+[How to Order a Domesday Duplicator (DdD) for Dummies](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY)
+
 ## CX Card
 
 
@@ -244,8 +261,9 @@ The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built
 
 <img src="https://raw.githubusercontent.com/wiki/happycube/cxadc-linux3/assets/images/Diagrams/CXADC-Driver-Basic.png"  width="300" height="">
 
+[Wiki Page](CX-Cards)
 
-This refers to a desktop card using the Conexant CX2388x series of PCI chips (where x = 0-3) these come in PCI, or PCIE 1x via a bridge chip).
+This refers to a desktop card using the Conexant CX2388x series of PCI chips (where x = 0-3) these come in PCI, or PCIE 1x via a Asmedia or ITE bridge chip.
 
 Warning: There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
 
@@ -264,7 +282,7 @@ This allows via a testing mode called `RAW16` to output all signal information t
 
 Lord Poynton, Saint Poynton, The God of standards Poynton.
 
-Its Charles A. Poynton the guy who wrote the bible that everyone in enginering or practical deployment and or development of analouge to HD systems has read his 2004/2012 books they are the gold refrance for hows whats and whys of analouge and current era HDTV digital systems.
+Its Charles A. Poynton the guy who wrote the bible that everyone in enginering or practical deployment and or development of analouge to HD video systems has read his 2004/2012 books they are the gold refrance for hows whats and whys of analouge and current era HDTV digital systems.
 
 The books you need to get your hands on to undersand why are the following (PDFs avalible for free online from many instatutions)
 
@@ -279,7 +297,7 @@ Digital Video and HDTV: Algorithms and Interfaces 2nd Edition - 2012
 ## ADV / Analog Devices
 
 
-Analog Devices, Inc. chips of note, i.e. [ADV7842](https://www.analog.com/media/en/technical-documentation/data-sheets/adv7842.pdf) used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment.
+Analog Devices, Inc. chips of note, i.e. [ADV7842](https://www.analog.com/media/en/technical-documentation/data-sheets/adv7842.pdf) used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment, lower end devices do not levrage this chips TBC abbilitys and will not work well with unstable signals. 
 
 ## PEC Pads / Cleaning Pads
 
@@ -288,7 +306,7 @@ These are just lint-free same as generic high-quality wet wipes just dry and cle
 
 There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a ripoff for camera sensor and VCR cleaning but are useful.
 
-# Storage Mediums HDD, SSHD, SSD, NVME.
+# Magnetic Storage Mediums HDD, SSHD, SSD, NVME.
 
 
 There is two main interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express) 
