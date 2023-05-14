@@ -326,7 +326,9 @@ Z-Mech, Mostly easily accessible test points without mech removal needed, 10uf c
 
 Marked in order
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-06.59.16.jpg"  width="800" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-06.59.16.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B-Sony-ILCE-6000-2023.04.07-07.57.44-2.jpg"  width="600" height="">
 
 
 1. TW3001 RF C - Video FM 
@@ -341,6 +343,8 @@ Marked in order
    
 
 **Notes** After testing TW502 is normally HiFi but outher users have reported no hifi on FM Mix Out and Video on the test point the service manual needs futher investagation.
+
+This unit used for the tap photos is the 3rd revision of testing, having duel hifi taps and a external ground added for testing in most cases you will only need one hifi point and chassis ground will work fine but in edge cases you might need external grounding.
 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="400" height="">
@@ -525,6 +529,31 @@ The SL-2000 is the US version of this, may or may not have the same connector.
 See also notes on betamax palsite about unit for servicing notes (important to replace caps in TT-F1 tuner/timer/power supply module if not done already and that is used.)
 http://www.palsite.com/slf1tech.html
 
+
+## JVC-HR3800U
+
+TP2253 A.PB.FM
+
+TP106 PB.FM
+
+<img src="assets/images/vhs/JVC-HR3800U/JVC-HR3800U-Overview.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/JVC-HR3800U/JVC-HR3800U-FM-Test-Points.jpg"  width="600" height="">
+
+
+<img src="assets/images/vhs/JVC-HR3800U/JVC-HR3800U-Grounding"  width="600" height="">
+
+## Panasonic AW1 
+
+World Wide System VCR, Simmaler layout to NV-HS1000
+
+<img src="assets/images/vhs/Panasonic-AW1/Panasonic-AW1-Overview.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Panasonic-AW1/Panasonic-AW1-RF-Tap-3.jpg"  width="600" height="">
+
+
+## 
+
 # Sony 8mm
 
 # Digital8
@@ -665,7 +694,7 @@ Take the VTR out of its wooden box, Board V3 is located at the front of the mach
 Test point TP207 is located in the middle of the board. It's called TP207 in the manual, though on the board it may just be called "TP7".
 The point is located directly to the right of the text.
 
-Use a capacitor, especially if you want to monitor the composite output at the same time (otherwise, the RF level will collapse
+Use a capacitor, especially if you want to monitor the composite output at the same time otherwise, the RF level will collapse.
 
 <img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Top-Of-Unit.png" width="400" height="">
 
