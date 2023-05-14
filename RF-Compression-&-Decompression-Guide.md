@@ -6,19 +6,28 @@ Sub-Page [Speed & Decoding Testing](https://github.com/oyvindln/vhs-decode/wiki/
 
 Next Page [RF Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide)
 
-## RF Compresson & Resampling Commands - Linux & Windows Users
 
-FM RF data is just like audio data same electrical values digitised, handling just more information in a different pattern than normal sound data, as such we can use lossless audio codecs like FLAC to compress this RF data down A LOT or lossy ones to just break the files in fun ways too! 
+## What is RF Compresson & Down-Sampling?
 
-Re-sampling is practical with 40msps 8-bit and 40msps 16-bit captures from the DomesDayDuplicator or CX Cards Modified/Stock ideal in some use cases like using limited size optical discs for archival the commands can be easily tweaked on an as-needed basis however and for unstable media it's advised to keep just normal FLAC compressed RF not re-sampling it. 
+FM RF data is just like audio data just electrical signal values digitised into bits of information, but this is just more information in a different waveform pattern than normal sound waves, as such we can use lossless audio codecs like FLAC to compress captured FM RF data down A LOT or lossy ones to just break the files in fun ways too! 
 
-# Linux Scripts (40msps DomesDayDuplicator Captures)
+Now **D**own-**S**ampling is a method of cutting file size down with controled loss of data this can be done for low bandwith formats like HiFi FM signals without much care as only 5msps or less is needed but for video formats its more a stricter practice and the bandwith also changes between PAL/NTSC systems on a per format basis.
 
-Copy the scripts below into a text document, save and then add .sh extention to the end, you can use these in any directory witch the script file is put inside of, you can name the scripts however you like but the below example is clear enough.
+Downsampling can be practical with 40msps 8-bit and 40msps 16-bit captures from the Modified CX Cards or DomesDay Duplicator.
 
-`40msps-DdD-16msps-8bit.sh DdD-capture.lds`
+Very useful when using limited size optical discs for archival the commands can be easily tweaked on an as-needed basis for example VHS NTSC has been resampled down to 325MB/Minute without issue. 
 
-Will make a `DdD-capture.flac`
+However and for unstable media it's advised to keep just a normal FLAC compressed RF without re-sampling it. 
+
+# Linux Scripts (DomesDayDuplicator 10-bit Packed 40msps Captures)
+
+Copy the scripts below into a text document, save and then add .sh extention to the end of the file, you can use these in any directory witch the script file is put inside of, you can name the scripts however you like but the below example is clear enough.
+
+`./40msps-DdD-16msps-8bit.sh DdD-capture.lds`
+
+Will make `DdD-capture_NTSC_16msps_8-bit.flac`
+
+The scripts below autoamtically apend the samplerate/bit-depth/TV System accordingly.
 
 ## DomesDayDuplicator FLAC
 
@@ -58,9 +67,9 @@ Down-sampling is ideal for maximum space saving of stable media, however this is
 
     #!/bin/bash
 
-    echo "Conversion of 10-bit 40msps .lds to 8-bit 10msps .flac has started"
+    echo "Conversion of 10-bit 40msps .lds to 8-bit 5msps .flac has started"
 
-    ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=10000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_VHS_HiFi.flac
+    ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 5000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=5000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_VHS_HiFi_5msps_8-bit.flac
 
 ## Note
 
@@ -69,6 +78,8 @@ Video8/Hi8 hifi is in the same modulated signal as video just on different carri
 There will be WSL2 passthough scripts for windows made soon.
 
 ## RF Compression & Resampling Commands - Windows Users
+
+Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases) rename the folder to `ld-tools-suite-windows` and place it in the `C:/` directory or your boot drives main directory.
 
 Open PowerShell as an administrator
 
@@ -92,28 +103,29 @@ Install SoX
 
 Manual .exe downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
 
-## Make a spectrum graph with SoX
-
-   sox input.u8 -n spectrogram
-
-# FLAC Compression with FFmepg
-
-Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases) rename the folder to `ld-tools-suite-windows` and place it in the `C:/` directory or your boot drives main directory.
-
 ## DomesDayDuplicator
 
 You can capture in 16-bit uncompresed or 10-bit packed
 
+## 16-bit Signed to FLAC 
+
+Since this is uncompressed data it is reasy to handle 
+
+`ffmpeg INPUT.s16 -i -f s16le -ar 40k -ac 1 -acodec flac -compression_level 11 -f ogg OUTPUT.flac`
+
+## 10-bit packed to FLAC
+
+This outputs a unpacked file in `.flac` (Not Actually "Compressed")
+
 2.8GB/Min 10-bit packed to 625MB/Min 16-bit FLAC 
 
-    C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 -f ogg OUTPUT.flac
-
-This outputs a unpacked file in FLAC (Not Actually Compressed)
+    C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 -f ogg OUTPUT.ldf 
 
 You can then compress this file to a FLAC compresed file.
 
-    ffmpeg INPUT.flac -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 11 -f ogg OUTPUT.flac
-# Rename & Format Your Files
+    ffmpeg -i INPUT.flac -f s16le -ar 40k -ac 1 -acodec flac -compression_level 11 -f ogg OUTPUT.flac
+
+# Naming & Formating Your Files
 
 Rename the .flac to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
 
