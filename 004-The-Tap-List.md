@@ -552,7 +552,14 @@ World Wide System VCR, Simmaler layout to NV-HS1000
 <img src="assets/images/vhs/Panasonic-AW1/Panasonic-AW1-RF-Tap-3.jpg"  width="600" height="">
 
 
-## 
+## Mitsubishi-HS-U780
+
+
+
+<img src="assets/images/vhs/Mitsubishi-HS-U780/Mitsubishi-HS-U780_IMG_6933.jpg"  width="600" height="">
+
+
+<img src="assets/images/vhs/Mitsubishi-HS-U780/Mitsubishi-HS-U780_Test Points.jpg"  width="600" height="">
 
 # Sony 8mm
 

@@ -12,6 +12,10 @@ While soldering is **encouraged and quite easy in practice** it can be scary to 
 
 This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and cleaning read more below for basic information on that.
 
+*(Not always the best methods, but better than nothing if soldering is not physically possible)*
+
+---------
+
 ### DuPont Pin Method
 
 Sony/Sanyo decks normally have 2.54mm pin-header test points
@@ -40,14 +44,12 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 ## Jig Method
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="500">
+<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/20230504_145447.jpg"  width="400" height="">
 
-At the back of some Sony camcorders, the battery area, there is a rubber grommet once removed exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors.
+At the back of some Sony camcorders, the battery area, there is a rubber grommet once removed exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch readily avalible. 
 
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?)
 
-
-*(Not always the best methods, but better than nothing if soldering is not physically possible)*
 
 # Helpful Videos for Absolute Beginners
 
@@ -295,7 +297,7 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 **HiFi Audio FM Signal:**
 
-`HiFi`, `A.PB`, `A FM`, `Audio FM`, `A-Out`, `A ENV`, `HIFI Envelope`, `FM Mix Out`
+`HiFi`, `A.PB`, `A FM`, `A.PB.FM`, `Audio FM`, `A-Out`, `A ENV`, `HIFI Envelope`, `FM Mix Out`
 
 ## How to read service manuals
 
