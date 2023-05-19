@@ -52,6 +52,10 @@ Always Inspect & clean a VCR before running a tape though, it is the best first 
 
 Always remove the little head cleaner off the the side of the drum if there is one, as they are just dirt spreaders and can cause contamination.
 
+
+<img src="assets/images/Hardware/Head-Cleaners-Sony-ILCE-6000-2023.05.19-06.42.46.jpg" width="300" height="">
+
+
 Check that tape guide tracks are well lubricated if it looks shiney then theres not enough. Pinch rollers barings can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
 
 Once cleaning has finished dubble check, if there is signal issues always good to check if there is cracked solder joints on the head drum from trasport.
