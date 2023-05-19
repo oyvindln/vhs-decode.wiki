@@ -65,7 +65,7 @@
 
 ## Full Guides (Comming soon...) 
 
-- [Cleaning & Servicing Guide]()
+- [Cleaning & Servicing Guide](Cleaning-&-Servicing-Guide)
 - [Materials Handling Guide]()
 - [Harry's Tool Guide]()
 - [De-interlacing]()
