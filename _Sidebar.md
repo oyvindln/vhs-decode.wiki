@@ -63,12 +63,12 @@
 - [DomesDay Duplicator Utilities](DomesDayDuplicator-Utils)
 - [ld-decode Utilities](ld-decode-utilities)
 
-## Full Guides (Comming soon...) 
+## Guides
 
 - [Cleaning & Servicing Guide](Cleaning-&-Servicing-Guide)
 - [Materials Handling Guide]()
 - [Harry's Tool Guide]()
-- [De-interlacing]()
+- [Deinterlacing Basics](Deinterlacing)
 - [Archiving RF Data Properly]()
 
 ## Technical
