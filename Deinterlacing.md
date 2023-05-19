@@ -96,7 +96,7 @@ Topaz - Just uses BWDIF.
 
 **NOTE** Weave Mode is Interlaced or Interlacing depending on context (i.g recording or encoding) & [tinterlace filter](http://underpop.online.fr/f/ffmpeg/help/tinterlace.htm.gz) in FFmpeg encodes 50p to 25i interlaced for example.
 
-Shout out ot Andrew Swan Who started me down the QTGMC rabbit hole 3 years ago http://macilatthefront.blogspot.com/2021/05/which-deinterlacing-algorithm-is-best.html
+Shout out to Andrew Swan's [posts about QTGMC with Avisynth](http://macilatthefront.blogspot.com/2021/05/which-deinterlacing-algorithm-is-best.html) Who started me down the QTGMC rabbit hole 3 years ago before StaxRip - Harry
 
 
 ## Film Frame Rates 
