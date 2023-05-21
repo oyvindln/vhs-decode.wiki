@@ -43,14 +43,14 @@
 - [Exporting to Video Files](Video-Exporting-&-Gen-Chroma-Scripts)
 - [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
 
-## VBI Data Extraction 
+## VBI Data Extraction & Decoding
 
 - [Visual VBI Data Guide](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data)
-- [WSS Signals](Wide-Screen-Signalling)
+- [Closed Captioning](NTSC-Closed-Captioning)
+- [Teletext](Teletext)
+- [WSS Wide - Screen Signalling](Wide-Screen-Signalling)
 - [VITC Timecode](VITC-SMPTE-Timecode)
 - [VITS Signals](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) 
-- [Closed Captioning](NTSC-Closed-Captioning)
-- [Teletext](PAL-Teletext-Subtitles)
 - [XDS Data (PBS)](XDS-VBI-Data)
 - [Video ID IEC 61880](VIDEO-ID-VBI-IEC-61880)
 
