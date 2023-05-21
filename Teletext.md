@@ -15,13 +15,13 @@ Teletext data packets were embedded into the top VBI picture area on live broadc
 <img src="assets/images/Teletext/BBC-Shares-Teletext.png"  width="400" height=""><img src="https://user-images.githubusercontent.com/56382624/210111287-442291da-c253-4cdf-b82e-481ccf7a2ed7.png"  width="400" height="">
 
 
-# PAL Teletext Extraction 
+# Teletext Decoding
 
 <img src="assets/images/graphics/VHS-Decode-Teletext-Decode-Workflow.png"  width="800" height="">
 
 Thanks to [Ali1234](https://github.com/ali1234/) for the R&D into this.
 
-Teletext decoding documentation of setup is currently being worked on, however decoding is limited to Nvida Cuda/OpenGL rather then CPU based like the rest of the decoding suite.
+Teletext decoding has Nvida Cuda/OpenGL acceleration avalible alongside CPU if no GPU is avalible.
 
 * [Teletext Decoder](https://github.com/ali1234/vhs-teletext/wiki)
 * [Interactive Datadump](https://al.zerostem.io/~al/teletext/bbc1/1982-12-19-0027.0/)
