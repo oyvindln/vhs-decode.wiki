@@ -4,6 +4,17 @@
 
 If any words or terms are confusing and or completely unknown to you read the above document first it covers all the little things and more.
 
+In order to correctly understand this project you will need practical information for setup/usage and a little theory helps for correct handling, its generally no more than 1-2 hours of reading, 
+
+If you know what you are looking for on the right-hand side, the dropdown tab of indexed pages will help you.
+
+
+[The Readme](https://github.com/oyvindln/vhs-decode#readme) The term RTFM does apply here as the readme has practical operation installation information.
+
+[The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals) There have been many documented workflows and processing chains at an overview level this is useful to reference if any part confuses you or you want an idea of how to build a workflow.
+
+[The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution Consumer/Prosumer/Professional VCR's of different tape formats that have been modified for daily RF capture usage.
+
 ## Q: Does xyz deck matter?
 
 It's universal in terms of the hardware side!
@@ -184,15 +195,15 @@ Solution: VCR solder joints can weaken over time this is called a "dry joint" ch
 
 A: It's pulling too much signal, either add a capacitor 10uf to 100uf 16v in-line with your RF tap point is common practice or just disconnect all but the RF capture hardware.
 
-## Q: What about VITC Timecode & Subtitles like Closed-Captions/Teletext?
+## Q: What about VITC Timecode, Closed-Captions & Teletext?
+
+Under the "VBI Data Extraction & Decoding" tab there is sevrel pages dedicated to this including a [Visual VBI Guide](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) showing all the types.
 
 <img src="assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i.mkv_snapshot_00.00.000.jpg"  width="" height="">
 
-A: If the signal portion is intact, almost any data in the vertical blanking area (VBI) can be inspected via `ld-analyse` and extracted with `ld-process-vbi` after decoding.
+A: If the signal portion is intact, almost any data in the vertical blanking area (VBI) can be inspected via `ld-analyse` and extracted with `ld-process-vbi` after decoding like this [VITC Timecode](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) shown above. 
 
 You can also manually use the full signal 1135x625 PAL & 910x525 NTSC .tbc (not the _chroma.tbc) with software like FFmpeg as its just standard `GREY16` raw video data.
-
-[There are wiki pages for this subject](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles)
 
 
 ## Q: Why does decode only run at 2-10fps on x86 hardware and 7-8fps on an M1 / M1 Max?
@@ -205,9 +216,9 @@ However, this does not stop you from running multiple decodes at separate points
 
 ## Q: Will VHS-Decode ever be real-time?
 
-The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' real-time if not faster, if GPU support is implemented than faster then real-time would be easy, 
+The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' real-time if not faster, if GPU support is implemented than faster then real-time would be easy.
 
-Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to video files is already realtime.
+Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to video streams or encoding them to files is already realtime on most modern CPUs. 
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
 
@@ -249,25 +260,25 @@ Welcome to the digital era.
 
 The final and ongoing cost will be data storage, which is relative to the amount of media, so if you know how long your media runs for you can get a comprehensive cost calculation + 10-20% for overhead, with current standards expect around:
 
-The TBC files can be deleted after decoding, just keep the `.json` and always note the command/version used to decode allowing you to recreate it again later.
+The decoded TBC files can be deleted after decoding, but keep the `.json` and always note the command/version used to decode allowing you to 100% recreate those TBC files later if need be, and dont forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [anything VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) wise.
 
-* FM RF 800MB~4.5GB per minute of real-time capture space. (Dependent on capture device & sample rate used*)
+* RAW FM RF 800MB~4.5GB per minute of real-time capture space. (Dependent on capture device & sample rate used*)
 
-* FLAC Compressed RF 325MB-600MB per minute of permanent space.
+* FLAC Compressed RF 325MB-600MB per minute of permanent space. (16msps 8-bit to 40msps 10-bit)
 
 Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats more actual signal more data to store. 
 
-* .TBC PAL being 2.1GB/min CVBS 4.2GB/min S-Video (126GB/hour & 252GB/hour)
+* .TBC PAL being `2.1GB/min CVBS` & `4.2GB/min S-Video` (126GB/hour & 252GB/hour)
 
-* .TBC NTSC being 1.7GB CVBS 3.4GB/min S-Video  (102GB/hour & 204GB/hour)
+* .TBC NTSC being `1.7GB/min CVBS` & `3.4GB/min S-Video`  (102GB/hour & 204GB/hour)
 
 * .mkv FFV1 video files are around 70-80mbps 700/800MB per minute.
 
-## Storage Costs & Compressing Down Data 
+## Q: Whats the Storage Costs & Compression rates?
 
-If you have a lot of tapes over 100+ hours worth, an 2TB M.2 NVME as a capture and compressing drive and an 8~22TB (WD/Seagate Sucked Drives are cheep) working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD.
+If you have a lot of tapes over 100+ hours worth, an 2~4TB M.2 NVME drives are ideal for capture and compressing  and an 8~22TB (WD/Seagate Sucked Drives are a cheep and good option) for working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space. 
  
-Saving only the FM RF data is actually more practical than video considering the decoders and their dependencies are all under 1GB of data and can be expnaded on or edited via human or AI programming tools in the future, so you are better off focusing on archiving the compressed and possibly down-sampled FM RF captures to M-Discs, DM Archive, or even Sony Optical Archive etc they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment.
+`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data and can be expnaded on or edited via human or AI programming tools in the future, so you are better off focusing on archiving the compressed and possibly down-sampled FM RF captures to M-Discs, DM Archive, or even Sony Optical Archive etc they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment.
 
 ### Compressed Captures Sizes & Quality
 
