@@ -47,6 +47,23 @@ Down-sampling is ideal for maximum space saving of stable media, however this is
 
     ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-7650000 | flac -8 --sample-rate=16000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_NTSC_16msps_8-bit.flac
 
+[Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
+
+16msps 8-bit with FLAC compression for **VHS NTSC**
+
+| Runtime | File Size |             Storage Medium Note             |
+|---------|-----------|---------------------------------------------|
+| 45min   |  15 GB    |                                             |
+| 60min   |  19.44GB  |                                             |
+| 75min   |  24.30GB  | 25GB M-Disk/GlassMasterDisc                 |
+| 90min   |  29.16GB  | S-VHS/VHS-C tape max                        |
+| 120min  |  38.88GB  |                                             |
+| 150min  |  48.6GB   | 50GB M-Disk / 50GB GlassMasterDisc Max      |
+| 3-hour  |  58.32GB  | VHS SP Max                                  |
+| 240min  |  77.76GB  |                                             |
+| 5-hour  |  97.2GB   | 100GB M-Disk Max                            |
+| 6-hour  |  116.64GB | 128GB Sony Quad Layer BDXL Max / VHS LP Max |
+
 ### PAL - VHS/BetaMax (18msps 8-bit)
 
     #!/bin/bash
@@ -70,6 +87,7 @@ Down-sampling is ideal for maximum space saving of stable media, however this is
     echo "Conversion of 10-bit 40msps .lds to 8-bit 5msps .flac has started"
 
     ld-lds-converter -i $1 | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 5000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-3050000 | flac -8 --sample-rate=5000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o $1_VHS_HiFi_5msps_8-bit.flac
+
 
 ## Note
 

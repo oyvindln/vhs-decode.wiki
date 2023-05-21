@@ -64,6 +64,24 @@ Decoding takes the 2 channels chrominance and luminance (C & Y) and creates sepa
 
 Originally developed for LD-Decode, the TBC format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values or `GREY16`, however the chrominance (colour data) and luminance (image data) are separated for tape decoding as these are seprated signals on the [colour-under-tape formats] this allows more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the two TBC files in real time for FFMPEG to take and encode to a normal video file.
 
+## Full-Frame
+
+1135x624 PAL
+
+910x524 NTSC
+
+#### Active Image Area (Default)
+
+928x576 PAL SD
+
+760x488 NTSC SD
+
+##### Full Vertical (VBI Area)
+
+928x624 PAL SD
+
+760x528 NTSC SD
+
 VITC/Closed Captions are extracted with `ld-process-vbi` and test signal readout and white SNR is obtained with `ld-process-vits` (if VITS is present)
 
 ## Technical Data Stream Information
