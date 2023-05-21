@@ -26,7 +26,7 @@ fps = Frames Per Second
 
 Hz = Rate of update of frames per second e.g 50hz is 50fps etc etc
 
-## What is interlacing?
+## What is Interlacing?
 
 
 Analouge video on tape is a buch of lines like a paper shreader in laymans terms, ware as interlaced video is like a printing press making exact cuts of the paper, this is called a field and you need 2 of them to make a single frame of image information on your display.
@@ -59,16 +59,16 @@ Digital Video and HD Algorithms and Interfaces 2nd Edition (Charles Poynton 2012
 <img src="assets/images/refrance-media/Charles-Poynton/Digital-Video-And-HD-Algorithems-and-interfaces-2nd-Edition-2012/Page-173.png" width="" height="">
 
 
-## What is a de-interlacer?
+## What is a Deinterlacer?
 
 
-Its a processing mode or ''filter'' that combines the half frames to make whole progressive video frames.
+Its a processing mode or ''filter'' that combines the half frames to make whole progressive video frames de-interlacing the media to progressive.
 
 This is done via combining both fields together, and for motion accurate de-interlacing this also interlpolates the frames dubbling the framerate this is how you get smooth 50p and 59.97p images.
 
 But for film content you want to get an 24fps motion accurate image or 12fps 
 
-## What decides the de-interlacer I use?
+## What decides the Deinterlacer I use?
 
 
 Consumer Video is 25i PAL (50i) 29.97i NTSC (59.94i)
@@ -81,7 +81,7 @@ Anime Falls between 12-24fps wraped in 25i/29.97i etc
 
 Movies are always 24fps wraped in 25i/29.97i (Edge cases of modern 48fps etc)
 
-## What de-intleracers are there today?
+## What Deintleracers are there today?
 
 
 QTGMC via StaxRip or Avisynth+ tools. (to 50p/59.94p)
