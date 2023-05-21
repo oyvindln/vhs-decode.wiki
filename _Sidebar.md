@@ -50,7 +50,7 @@
 - [VITC Timecode](VITC-SMPTE-Timecode)
 - [VITS Signals](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) 
 - [Closed Captioning](NTSC-Closed-Captioning)
-- [PAL Teletext](PAL-Teletext-Subtitles)
+- [Teletext](PAL-Teletext-Subtitles)
 - [XDS Data (PBS)](XDS-VBI-Data)
 - [Video ID IEC 61880](VIDEO-ID-VBI-IEC-61880)
 
