@@ -1,8 +1,8 @@
 # RF Capture Guide
 
-Previous Page [Hardware Installation Guide](Hardware-Installation-Guide.md)
+### Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
-Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide.md)
+### Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
 This guide go's over what options you have for [FM RF](Acronyms-Guide.md) (Frequency Modulated Radio Frequency) capture and best practices.
 
@@ -24,9 +24,9 @@ Its recommended to first clean around the drum the whole cylinder, including its
 
 # Before You Start 
 
-CVBS can be only captured with SDRs and CX Cards not the DdD
+CVBS can be only captured with SDRs and CX Cards not the DdD Rev 3.
 
-Tape/HiFi/LaserDiscs can be captured with the CX Cards or DdD
+Tape/HiFi/LaserDisc FM can be captured with the CX Cards or DdD
 
 # Hardware
 
@@ -129,7 +129,7 @@ To use this on different cards
 
 Decode the first 10 sec to see if all is working correctly, re-wind and start full capture.
 
-If an RMS amplifier is employed set your gain level manually between 0~10 for best results.
+If an RMS amplifier is employed set your gain level manually between `0~10` for best results and `sixdb off`. 
 
 ## GUI Capture (Alpha)
 
@@ -137,7 +137,7 @@ If an RMS amplifier is employed set your gain level manually between 0~10 for be
 
 [Harry's Docs Fork](https://github.com/harrypm/CX-Card-GUI-Capture-App)
 
-<img src="assets/images/hardware/CXADC-GUI-Alpha-002.png"  width="400" height="500">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="400" height="500">
 
 ## FLAC Compress Capture
 
@@ -297,6 +297,6 @@ There has yet to be full docs for Intel & Apple Silicone hardware.
 
 # Page End
 
-Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide.md)
+Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
-Previous Page [Hardware Installation Guide](Hardware-Installation-Guide.md)
+Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
