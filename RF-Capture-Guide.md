@@ -32,15 +32,20 @@ Tape/HiFi/LaserDisc FM can be captured with the CX Cards or DdD
 
 ![](assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png)
 
+![](assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg)
+
+
 [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) USB 3.0 Card
 
 [CX Card White](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) PCIe 1x Card
 
 [Analogue Devices AD8367](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification)  RMS Amplifier with SMA Connectors.
 
+[RTLSDR](RTLSDR) is an affordable SDR radio that can capture HiFi signals for realtime decoding and saving to file. 
+
 # Example Setup & Workflow
 
-![](assets/images/graphics/VHS-Decode-Jan-2023-Consumer-Workflow.png)
+![](assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png)
 
 # Cabling
 
