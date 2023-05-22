@@ -18,6 +18,27 @@ As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guid
 
 PAL Transform 2D for VHS and 3D for CVBS sources for example.
 
+### Export To Video File VHS-Decode 
+
+Basic Use:
+
+    ./gen_chroma_vid.sh INPUT (.tbc file name without .tbc)
+
+Command Examples:
+
+    ./gen_chroma_vid.sh -v -s <skip number of frames> -l <number of frames long> -i <.tbc filename without .tbc extension>
+
+The `-a` option can embed an audio file, such as audio decoded via [HiFi Decode](https://github.com/VideoMem/ld-decode/tree/hifi-decode)
+
+    ./gen_chroma_vid.sh -v -s <skip n frames> -l <n frames long> -a <capture>.flac -i <.tbc filename without .tbc extension>
+
+So for example open terminal in the directory of target TBC/Metadata files and run
+
+    ./gen_chroma_vid.sh -v -s <skip n frames> -l <number of frames long> -a <capture>.flac -i <.tbc filename without .tbc extension>
+
+
+**NOTE** The Chroma-Decoder can have issues with low memory (RAM) systems (less then 32GB) as it can consume upto 35GB and somtimes crash.
+
 [VHS-decode windows build](https://github.com/oyvindln/vhs-decode/releases)
 
 
