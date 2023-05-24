@@ -20,9 +20,9 @@ We can safely say that analogue capture has hit its end in terms of tehcnologica
 
 It should be clearly stated that this is not just a single project, in fact it's a highly accessible media-preserving toolset with a family of projects and developers and tinkers working together to improve on digital archival and preservation of analogue media, entirely replacing ineffective old and cost inflated methods, allowing anyone with standard computing hardware to get better then restoration house results at home.
 
-The [RF Capture projects & hardware](https://github.com/oyvindln/vhs-decode/wiki/Press-&-Media#the-rf-capture-hardware) in order of development is CXADC (Driver for PCI/PCIe 1x CX Cards) & DomesDayDuplicator (USB 3.0 based solution)
+The [RF Capture projects & hardware](https://github.com/oyvindln/vhs-decode/wiki/Press-&-Media#the-rf-capture-hardware) in order of development is CXADC (Driver for PCI/PCIe 1x CX Cards) & DomesDayDuplicator (USB 3.0 based solution), The [RTLSDR](RTLSDR)has also been added for use in HiFi Audio capture and realtime decoding.
 
-The Decoding projects are in order of development [LD-Decode](https://github.com/happycube/ld-decode/wiki), [VHS-Decode](https://github.com/oyvindln/vhs-decode#readme), [CVBS-Decode](https://github.com/oyvindln/wiki/CVBS-Composite-Decode), [HiFi-Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage) & [TBC-To-Analogue-FL2K](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue).
+The Decoding projects are in order of development [LD-Decode](https://github.com/happycube/ld-decode/wiki), [VHS-Decode](https://github.com/oyvindln/vhs-decode#readme), [CVBS-Decode](https://github.com/oyvindln/wiki/CVBS-Composite-Decode), [HiFi-Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage) & [TBC-To-Analogue-FL2K](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue), [RTLSDR-Decode](RTLSDR)
 
 The projects are all under the DomesDay86 community umbrella with members sharing code, sample data and generally assisting and advancing each others work, with core members and developers in the United Kingdom, United States, Scandinavia & Mainland Europe.
 
