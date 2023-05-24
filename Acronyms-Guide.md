@@ -9,9 +9,9 @@ This guide is something most projects forget, technical detail while needed to u
 
 An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
 
 (CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
 
@@ -64,7 +64,7 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 ## Baseband RF
 
 
-<img src="assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
 
 *EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator*
 
@@ -397,11 +397,11 @@ These are used for SD/HD/UHD Video and Game delivery media today hence why all c
 
 Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today)
 
-<img src="assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
 
 M-Discs have a black/grey look when burned, shiney golden look when non-burned, sliver looking discs are not M-Discs.
 
-<img src="assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
 
 M-Disc Logo on the current genaration [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/).
 
@@ -429,7 +429,7 @@ All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 ## DM Archive 
 
 
-<img src="assets/images/archival-hardware/DM-Archive-Disc-Reader.png"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/DM-Archive-Disc-Reader.png"  width="300" height="">
 
 
 [Pioneer DM Archive](https://web.archive.org/web/20230303071045/https://www.cdrinfo.com/d7/content/pioneer-japan-releases-new-bdr-wx01dm-external-bddvdcd-writer-jis-x6257-standard-and-100) - Basically Japan Gov backed M-Disc
@@ -456,15 +456,15 @@ The real-world value however is little, unless you have endless money these are 
 
 Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks.
 
-<img src="assets/images/archival-hardware/sony-ods-d380u_front.png"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/sony-ods-d380u_front.png"  width="300" height="">
 
 Using a platter of 12 (500GB) duel sided disks in a cartridge at 200USD per 5.5TB 
 
-<img src="assets/images/archival-hardware/Sony-ODC-Optical-Disc-Cartrige-Open.png"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Sony-ODC-Optical-Disc-Cartrige-Open.png"  width="300" height="">
 
 A very cost-effective solution for large archives i.e 100+ 3-6 hour tapes, but at a cost of 4000-5000USD for the desktop reader/writer units these have a high entry adoption cost, the software suite is free and self-contained for Linux/macOS/Windows but not open source however, disks do use the UDF (Universal Disk Format) system so can be read easily later on rated for a 50-100+ year shelf life.
 
-<img src="assets/images/archival-hardware/ODA_Petasite_Library_Components.png"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/ODA_Petasite_Library_Components.png"  width="300" height="">
 
 Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
 
@@ -478,13 +478,13 @@ IBM's 20-year tried and true digital tape archival.
 
 Currently, we are on Generation 9 (LTO9), LTO8 and newer readers are still 3000USD or more however LTO 5-7 readers can be had for 100~500USD on average via the used market.
 
-<img src="assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
 Modern external desktop readers use Thunderblot 3 alongside SAS interfaces. 
 
 Like with Sony's system this scales from desktop units to rackmount scale units with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
 
-<img src="assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
 
 (Image credit benjojo blog [Live](https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds) / [Archive](https://web.archive.org/web/20220127113637/https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds))
 
