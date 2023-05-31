@@ -18,6 +18,7 @@
      - [Video8](#video8)
      - [HI8](#hi8)
    - [Umatic](#umatic)
+   - [VCR](#vcr)
    - [Video2000](#video-2000)
 
 
@@ -206,8 +207,20 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 | Type B      | 300 Lines  | 525 NTSC  | Yes                | Not implemented  |
 | Type B      | 300 Lines  | 625 SECAM | Yes                | Not implemented  |
 
+# Philips VCR 
 
-# Video 2000
+<img src="assets/images/logos/Philips_Video_Cassette_Recording_VCR_Logo.png" width="150" height="">
+
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+|-------------|------------|-----------|--------------------|------------------|
+| Philips VCR | 200 Lines? | 625 PAL   | Yes                | Plimanary        |
+
+# Philips N1500
+
+# Philips N1700
+
+# Philips Video 2000
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
