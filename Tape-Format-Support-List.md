@@ -58,7 +58,7 @@ SECAM / MUSECAM
 | CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Yes*             |
 | 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested       |
 
-*Capture is currently only possible by CX Cards and CXADC currently.
+*Capture is currently only viable via CX Cards and CXADC currently (Outher SDR units can work)
 
 *Decoding is currently **Experimental**
 
