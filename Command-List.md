@@ -68,7 +68,7 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 (**Note:** Decoding is primarily single-core & cache speed biased)
 
-`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC` (default is VHS)
+`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR` (default is VHS) [Tape Formats List](Tape-Format-Support-List)
 
 Note: `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
 
@@ -428,8 +428,8 @@ NTSC
 
 
 
-
 # CVBS Composite Decode
+
 
 # Usage
 
@@ -461,7 +461,9 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit Filtered Vertical Blanking Interval Data
 
+
 ## Set TV System
+
 
 `-n` NTSC
 
@@ -471,7 +473,9 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 
 `--pm` PAL-M
 
+
 ## Decode Control
+
 
 `--debug` Enables debug detailed logging output.
 
@@ -547,20 +551,8 @@ Example:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 # LD-Decode
+
 
 `-h`, `--help`    show this help message and exit
 
@@ -657,25 +649,8 @@ Example: mkfifo link.u8
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # ld-chroma-decoder Export Commands 
+
 
 `ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
 
