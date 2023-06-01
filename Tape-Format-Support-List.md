@@ -144,8 +144,8 @@ More Samples & Testing Required!
 
 | Tape Format | Resolution | Tape Mode | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|-----------|--------------------|------------------|
-| Sony Umatic | 340 lines  | HiBand SP | 525 NTSC  | Yes (Not Tested)   | Not implemented  |
-| Sony Umatic | 340 lines  | HiBand SP | 625 PAL   | Yes (Not Tested)   | Not implemented  |
+| Sony Umatic | 340 lines  | HiBand SP | 525 NTSC  | Yes                | Implemented      |
+| Sony Umatic | 340 lines  | HiBand SP | 625 PAL   | Yes                | Implemented      |
 
 
 # Sony 8mm
@@ -214,7 +214,9 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| Philips VCR | 200 Lines? | 625 PAL   | Yes                | Plimanary        |
+| VCR SP      | 200 Lines? | 625 PAL   | Yes                | Plimanary        |
+| VCR LP      | 200 Lines? | 625 PAL   | Yes                | Plimanary        |
+
 
 # Philips N1500
 
@@ -252,7 +254,6 @@ RF capture requires duel cards for Luma / Chroma signals this will most likey be
 
 
 More Samples are Required!
-
 
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
