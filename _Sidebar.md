@@ -46,7 +46,7 @@
 ## VBI Data Extraction & Decoding
 
 - [Visual VBI Data Guide](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data)
-- [Closed Captioning](NTSC-Closed-Captioning)
+- [Closed Captioning](Closed-Captioning)
 - [Teletext](Teletext)
 - [WSS Wide - Screen Signalling](Wide-Screen-Signalling)
 - [VITC Timecode](VITC-SMPTE-Timecode)
