@@ -1,15 +1,15 @@
 # Digital Tape Guide
 
 
-Why? becouse while digital tapes are the least complex for injest they still require care in post, and people have asked enough to warrent adding such a guide that covers it all.
+Why? because while digital tapes are the least complex for ingest they still require care in post, and people have asked enough to warrant adding such a guide that covers it all.
 
 
 ## Idiot Proofing 
 
 
-**Please use the "Save" tab when handling tapes** in camcorders as its too easy to wipe and or break segments with overwriting timecode can be gone forever.
+**Please use the "Save" tab when handling tapes** in camcorders as it's too easy to wipe and or break segments with overwriting timecode can be gone forever.
 
-**NEVER hot plug DV camaras** this means always power them off before hooking up to a PCI/PCIe/Native FireWire port, this is not an issue with Thunderblot adapters that are current limited, but full spec ports can send 12V 5A the wrong way so be careful...
+**NEVER hot plug DV cameras** This means always power them off before hooking up to a PCI/PCIe/Native FireWire port, this is not an issue with Thunderbolt adapters that are current limited, but full spec ports can send 12V 5A the wrong way so be careful...
 
 
 ## Formats 
@@ -19,16 +19,16 @@ DV & MiniDV: `DV`/`DVCam`/`HDV`/`DVC`/`DVCPro`/`DVCProHD`
 
 Sony 8mm: `Video8`/`HI8`/`Digital8`
 
-VHS: `D-VHS` (There is Encrypted & Un-Encrypted tapes)
+VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 
 ## Format Notes
 
 
-Interlaced Field Order: Is always BFF with digital tape formats, normally TFF with analouge tape formats.
+Interlaced Field Order: Is always BFF with digital tape formats, normally TFF with analogue tape formats.
 
-Timecode is always "Sub-Code Timecode" unless Final Cut is used or it is run though Adobe Media Encoder then its muxed to "QuickTime Timecode" which is clear to all editors and metadata tools.
+Timecode is always "Sub-Code Timecode" unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to "QuickTime Timecode" which is clear to all editors and metadata tools.
 
-Audio is always `12-bit` or `16-bit` and in `32khz` or `48khz` modes this is normally in Stereo but the spec has 4 PCM digital channels like analouge tape could have with Linear+HiFi.
+Audio is always `12-bit` or `16-bit` and in `32khz` or `48khz` modes this is normally in Stereo but the spec has 4 PCM digital channels like analog tape could have with Linear+HiFi.
 
 (You may wonder why was it always not just 48khz I dont know either)
 
@@ -48,9 +48,9 @@ Its that simple, how the file is handled either to a untouched or muxed state is
 
 It all goes though the FireWire (IEEE 1394) "DV" interface.
 
-Mac: USB Type-C Thunderblot 3 to Thunderblot 2 --> Thunderblot 2 to Firewire 800 --> Firewire 800 to 400.
+Mac: USB Type-C Thunderbolt 3 to Thunderbolt 2 --> Thunderbolt 2 to Firewire 800 --> Firewire 800 to 400.
 
-PC: Pinical Studio USB 2.0 to Firewire (Windows XP Only), StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 400 for laptops, 800 cards can also work. 
+PC: Pinnacle Studio USB 2.0 to Firewire (Windows XP Only), StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 400 for laptops, 800 cards can also work. 
 
 Linux: StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 800 for laptops.
 
@@ -60,11 +60,11 @@ Linux: StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also Exp
 
 Linux: 
 
-`DVgrab` this will capture streams directly to `.dv` files with orignal metadata, it can also record from live or "camara" mode from camcorders! 
+`DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camara" mode from camcorders! 
 
 Windows: 
 
-`WinDV`, `Scanterliser`, `Adobe Premier Pro`, `Sony Vagas`
+`WinDV`, `Scanterliser`, `Adobe Premiere Pro`, `Sony Vegas`
 
 Mac: 
 
@@ -111,15 +111,15 @@ AMCDX Video Patcher - Metadata Correction
 
 There is 3 things you can do, `deinterlace`, `upscale` & `de-noising`.
 
-De-noising is a matter of personal prefrence as its already digital with digital noise, so perservation wise it should be left alone unless upscaling for a 2160p timeline etc.
+Denoising is a matter of personal preference as its already digital with digital noise, so preservation wise it should be left alone unless upscaling for a 2160p timeline etc.
 
-Its recommended when re-encoding to always encode to to 4:2:2 chroma sampled codecs like ProRes HQ or FFV1 to prevent any chroma scaling issues.
+It is recommended when re-encoding to always encode to a 4:2:2 chroma sampled codec like ProRes HQ or FFV1 to prevent any chroma scaling issues.
 
-Its recommended to break files by date cuts, and save each files metadata with `Media Info`.
+It's recommended to break files by date cuts, and save each file's metadata with `Media Info` to a .TXT file so the original metadata is human readable.
 
 ## Deinterlacing
 
-There is 2 options today QTGMC & BWDIF unless your stuck to FFmpeg only then QTGMC is always recommded. 
+There is 2 options today QTGMC & BWDIF unless your stuck to FFmpeg only then QTGMC is always recommended. 
 
 Deinterlacing with Avisynth/Vapoursynth - [StaxRip Is here with a range of templates](https://drive.google.com/file/d/1ewhcYjIPZByM6CP9sMlvMm2mrULN7ei3/view?usp=sharing).
 
@@ -127,7 +127,7 @@ Deinterlacing with FFmpeg only via [BWDIF](https://ffmpeg.org/ffmpeg-filters.htm
 
 Replace `INPUT.xxx` and `OUTPUT.mov` with your input file type and your output file name.
 
-If your not editing the files or playing them on limted hardware use the archival `FFV1` codec & `.mkv` output container format option.
+If your not editing the files or playing them on limited hardware use the archival `FFV1` codec & `.mkv` output container format option.
 
 ## BDWIF with ProRes HQ (Ready to Edit)
 
@@ -154,14 +154,14 @@ NTSC:
 
 ## Using FFmpeg with digital tapes 
 
-Confrom all audio to `48khz 16-bit` with `-c:a pcm_s16le -ar 48000` if `32khz 16-bit` files are found etc
+Conform all audio to `48khz 16-bit` with `-c:a pcm_s16le -ar 48000` if `32khz 16-bit` files are found etc
 
-Copy Anciliray Timecode Data with `-map 1 -map_metadata 0 -c copy -movflags use_metadata_tags -y` (also works on modern XAVC files from Sony A7/A6000 line etc)
+Copy Ancillary Timecode Data with `-map 1 -map_metadata 0 -c copy -movflags use_metadata_tags -y` (also works on modern XAVC files from Sony A7/A6000 line etc)
 
 Define the TV System and what its going to be used on `-color_range tv` defines 16-255 TV Levels then `-color_primaries bt470bg -colorspace bt470bg` Defines PAL colourspace and `-color_primaries smpte170m -colorspace smpte170m` defines NTSC colourspace for HDV this is all `-color_primaries bt709 -colorspace bt709`.
 
 
-## Presverving Timecode & Flagging 
+## Preserving Timecode & Flagging 
 
 Ancillary Data can be a pain so `AMCDX Video Patcher` allows us to manually take the metadata values we can read from files with tools like `Media Info` and update the values in our final processed file. 
 
