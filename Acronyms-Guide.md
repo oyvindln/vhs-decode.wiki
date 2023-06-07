@@ -134,15 +134,15 @@ This is the lossless Luminance & Chrominance image data that's been de-modulated
 | NTSC      | 910x524         | 760x488        | 760x528                  |
 
 
-Colour-Under or consumer tape media is two files or digital S-Video.
+Colour-Under tape media is 2 files or in simple terms digital S-Video.
 
 `media-name.tbc` & `media-name_chroma.tbc`
 
-Composite/LaserDisc is just 1 single combined TBC file used directly with chroma-decoder to make video files.
+Composite/LaserDisc/1" Type C media is just 1 single Composite TBC file used directly with chroma-decoder to make video files.
 
 `media-name.tbc`
 
-There is also a `media-name.tbc.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files without this file the tools do not know what the TBC data is.
+There is also a `media-name.tbc.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files without this file the tools do not know what the TBC data is alongside a `media-name.log` file for log data the decoder/tbc might output.
 
 TBC Luma or Y 
 
@@ -263,7 +263,7 @@ The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built
 
 [Wiki Page](CX-Cards)
 
-This refers to a desktop card using the Conexant CX2388x series of PCI chips (where x = 0-3) these come in PCI, or PCIE 1x via a Asmedia or ITE bridge chip.
+This refers to a desktop card using the Conexant CX2388x series of PCI chips (where x = 0-3) these come in PCI, or PCIE 1x via a Asmedia or ITE bridge chip, which we use with the CXADC Driver.
 
 Warning: There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
 
@@ -274,7 +274,7 @@ Warning: There is a later series (CX23884 - CX23889) that will not work as they 
 
 This is a modified Linux driver that replaces the stock control & capture driver for CX Cards onboard hardware.
 
-This allows via a testing mode called `RAW16` to output all signal information that's digitised directly to a file instead of just digitising and decoding TV Signals and Composite ones as it was originally made to do.
+This allows via a testing mode called `RAW16` to output all signal information that's digitised directly to a RAW file `.u8` & `.u16` instead of just digitising and decoding TV Signals and Composite ones to video streams as it was originally made to do.
 
 # Secondary Acronyms You Will Encounter
 
@@ -282,7 +282,7 @@ This allows via a testing mode called `RAW16` to output all signal information t
 
 Lord Poynton, Saint Poynton, The God of standards Poynton.
 
-Its Charles A. Poynton the guy who wrote the bible that everyone in enginering or practical deployment and or development of analouge to HD video systems has read his 2004/2012 books they are the gold refrance for hows whats and whys of analouge and current era HDTV digital systems.
+Its Charles A. Poynton the guy who wrote the bible that everyone in enginering or practical deployment and or development of analouge to HD era video systems has read his 2004/2012 books they are the gold refrance for hows whats and whys of analouge and current era HDTV digital systems.
 
 The books you need to get your hands on to undersand why are the following (PDFs avalible for free online from many instatutions)
 
@@ -327,7 +327,7 @@ HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this
 
 SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechnical drive.
 
-## SSD - Solid State Drive,
+## SSD - Solid State Drive
 
 
 It's used in your phone it's used in all modern storage, provides lower heat and high shock resistance, 1000x faster access times but less durable in some regards mostly in their read/write cycles and how much data they can move onto/off of is limited, so they dont die from operation hours they die from operating.
@@ -360,6 +360,7 @@ Current fastest speed consumer drive:
 
 # Non-Volatile Optical Storage Mediums
 
+
 ## DVD
 
 
@@ -370,6 +371,7 @@ One of the most common but now legacy optical media formats, today dye based dis
 * DVD-R Duel layer 8.5GB (7.95GiB)
 
 There are some archival-grade disks that exist, but overall cost per GB it's more practical to go Blu-ray unless making legacy distros for testing or people are stuck on DVD.
+
 
 ## Blu-Ray: BD & BDXL
 
@@ -462,7 +464,7 @@ Using a platter of 12 (500GB) duel sided disks in a cartridge at 200USD per 5.5T
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Sony-ODC-Optical-Disc-Cartrige-Open.png"  width="300" height="">
 
-A very cost-effective solution for large archives i.e 100+ 3-6 hour tapes, but at a cost of 4000-5000USD for the desktop reader/writer units these have a high entry adoption cost, the software suite is free and self-contained for Linux/macOS/Windows but not open source however, disks do use the UDF (Universal Disk Format) system so can be read easily later on rated for a 50-100+ year shelf life.
+A very cost-effective solution for large archives i.e 100+ 3-6 hour tapes, but at a cost of 4000-5000USD for the desktop reader/writer units these have a high entry adoption cost, the software suite is free and self-contained for Linux/MacOS/Windows but not open source however, disks do use the UDF (Universal Disk Format) system so can be read easily later on rated for a 50-100+ year shelf life.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/ODA_Petasite_Library_Components.png"  width="300" height="">
 
