@@ -1,6 +1,6 @@
-The NTSC format in brodcast and release media tyipyically contained Closed Caption data that allowed various consumer equipment to super-impose dialog subtitles over video.
+The orignally used for the NTSC format in broadcast and release media, closed captions or subtitling data that allowed various consumer equipment to super-impose dialog subtitles over video.
 
-It should be noted that only NTSC media will have Closed Caption data PAL uses [Teltext](PAL-Teltext-Subtitles)
+It should be noted that while it was orignally for NTSC, PAL release media also has it, however PAL broadcast mainly used [Teletext](https://github.com/oyvindln/vhs-decode/wiki/Teletext) for subtitle data and on LaserDiscs of course.
 
 ## Genarating Closed Caption Signals
 
@@ -8,13 +8,13 @@ It should be noted that only NTSC media will have Closed Caption data PAL uses [
 
 ## Reading Closed Caption Data
 
-ld-process-vbi can read the Closed Caption data that is encoded into the visible frame area of the picture.
+`ld-process-vbi` can read the Closed Caption data anyware in the VBI space.
 
 Simply run the command on your .tbc file:
 
-    ld-process-vbi my_ntsc_source.tbc
+    ld-process-vbi my_media_source.tbc
 
-This will generate the NTSC Closed Caption fields data in the JSON metadata file.
+This will generate the Closed Caption fields data in the JSON metadata file.
 
 ## Generating a SCC file
 
@@ -43,24 +43,3 @@ This tool is available from [the ttconv github](https://github.com/sandflow/ttco
 https://github.com/amiaopensource/sccyou
 
 sccyou is a bash script that allows easy generation of standard .srt files
-
-
-## PBS Time and XDS
-
-<https://discordapp.com/channels/665557267189334046/687532251868823553/1065906289173082112>
-
-<https://discordapp.com/channels/665557267189334046/687532251868823553/1066031886159327363>
-
-
-<https://discordapp.com/channels/665557267189334046/687532251868823553/1066057549037699082>
-
-drfsupercenter — 20/01/2023 18:12
-XDS Channel Station Call-Sign:
-XDS Current Scheduled Start Time: 21:00 on Day 30 of Month 09
-XDS Current Program Name: VOTE 2004 PRESIDENTIAL DEBATES
-XDS Rating: N/A
-XDS Channel Name: ABC
-XDS Channel Station Call-Sign:
-XDS Current Length of Show: 02:00 XDS Current Elapsed time: 00:02:15
-
-<https://discordapp.com/channels/665557267189334046/687532251868823553/1066067285674037369>
