@@ -17,9 +17,22 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 DV & MiniDV: `DV`/`DVCam`/`HDV`/`DVC`/`DVCPro`/`DVCProHD`
 
-Sony 8mm: `Video8`/`HI8`/`Digital8`
+Sony 8mm: `Digital8` (`Video8`/`HI8` will be converted to a DV stream inside a Digital8 deck with support)
 
 VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
+
+
+## Format Standards
+
+
+PAL: 720x576i 25i (50i) (576/i25 - EBU)
+
+NTSC: 720x480i 29.97i (59.94i commonly called 60i) 
+
+HDV: 1280x720p (50p/59.94p) / 1440x1080i / 1440x1080p (25i/29.97i/25p/29.94p)
+
+Full-HD: 1920x1080i / 1920x1080p (25i/29.97i/50p/59.94p)
+
 
 ## Format Notes
 
@@ -28,7 +41,7 @@ Interlaced Field Order: Is always BFF with digital tape formats, normally TFF wi
 
 Timecode is always "Sub-Code Timecode" unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to "QuickTime Timecode" which is clear to all editors and metadata tools.
 
-Audio is always `12-bit` or `16-bit` and in `32khz` or `48khz` modes this is normally in Stereo but the spec has 4 PCM digital channels like analog tape could have with Linear+HiFi.
+Audio is always `12-bit` or `16-bit` and in `32khz` or `48khz` modes this is normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
 
 (You may wonder why was it always not just 48khz I dont know either)
 
@@ -58,15 +71,15 @@ Linux: StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also Exp
 ## Capture Software 
 
 
-Linux: 
+Linux:
 
 `DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camara" mode from camcorders! 
 
-Windows: 
+Windows:
 
 `WinDV`, `Scanterliser`, `Adobe Premiere Pro`, `Sony Vegas`
 
-Mac: 
+Mac:
 
 `Final Cut Pro`
 
@@ -95,7 +108,7 @@ AMCDX Video Patcher - Metadata Correction
 
 <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="400" height="">
 
-## Software Links 
+## Software Links
 
 
 [Media Info](https://mediaarea.net/en/MediaInfo) / [Archive Download]() (PC/MacOS/Linux)
@@ -105,6 +118,7 @@ AMCDX Video Patcher - Metadata Correction
 [FFmpeg](https://ffmpeg.org/) (PC/MacOS/Linux/ARM)
 
 [StaxRip](https://github.com/staxrip/staxrip) Which is a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/)/ [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool. (Windows Only Currently)
+
 
 # How to Process Tapes?
 
