@@ -24,7 +24,7 @@ Unlike baked-in standard S-Video/Composite and line-out audio capture, FM RF cap
 
 Software tape decoding provides anyone with a standard desktop or laptop a complete software-defined videotape player with a full suite of "after the fact" broadcast level processing & manipulation tools with a full-frame software-based time base corrector, and an extensive list of decoding options allowing for a hands-off copy-paste experience or endless tinkering if desired.
 
-Unlike consumer or prosumer methods software decoding provides not only the visual picture area but the entire signal including the vertical blanking area (VBI) so information such as [Closed Captions](NTSC-Closed-Captioning), [VITC Timecode](VITC-SMPTE-Timecode) and [Teletext](PAL-Teletext-Subtitles) can be visually inspected and digitally traslated manually by any 3rd party tools or automatically via `ld-process-vbi`.
+Unlike consumer or prosumer methods software decoding provides not only the visual picture area but the entire signal including the vertical blanking area (VBI) so information such as [Closed Captions](Closed-Captioning), [VITC Timecode](VITC-SMPTE-Timecode) and [Teletext](Teletext) can be visually inspected and digitally traslated manually by any 3rd party tools or automatically via `ld-process-vbi`.
 
 ## Order Of Documentation
 
@@ -109,7 +109,7 @@ After decoding you can create a video with your 2 TBC files this will be always 
 
 ## Video Codec Options
 
-There are 4 basic codec choices, but if desired you can encode to anything FFmpeg supports.
+After decoding you can encode to anything FFmpeg supports below is 4 standard codecs to pick for example.
 
 * Lossless Compressed FFV1 10-bit 4:2:2 in .mkv 70~100mbps. - Archival & Playback.
 
@@ -141,7 +141,7 @@ VHS-Decode supports decoding both stable and especially unstable media incredibl
 
 ## Limitations
   
-Your VCR needs to be mechanically stable and able to track the tape this means decks that are dramatically out of spec will have to be adjusted that's about it, standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies.
+Your VCR needs to be mechanically stable and able to track the tape this means decks that are dramatically out of spec will have to be adjusted that's about it, standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies, TLDR; if the deck plays it you can capture it.
 
 ## Future Ideas & Plans
 
