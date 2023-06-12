@@ -33,6 +33,7 @@
 - [Full Command List](Command-List)
 
 - [RF Capture Guide](RF-Capture-Guide)
+   - [Capture Naming Guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
    - [RF Compression Guide](RF-Compression-&-Decompression-Guide)
    - [RF Analysis Guide](Advanced-RF-Analysis)
 - [Decode Basic Use](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
