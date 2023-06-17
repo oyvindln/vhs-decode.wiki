@@ -11,13 +11,14 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 **NEVER hot plug DV cameras** This means always power them off before hooking up to a PCI/PCIe/Native FireWire port, this is not an issue with Thunderbolt adapters that are current limited, but full spec ports can send 12V 5A the wrong way so be careful...
 
+The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units anything thats just a generic chinese cable could damage your device. 
 
 ## Formats 
 
 
 DV & MiniDV: `DV`/`DVCam`/`HDV`/`DVC`/`DVCPro`/`DVCProHD`
 
-Sony 8mm: `Digital8` (`Video8`/`HI8` will be converted to a DV stream inside a Digital8 deck with support)
+Sony 8mm: `Digital8` (`Video8`/`HI8` will be converted to a DV stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for these formats)
 
 VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 
@@ -29,7 +30,9 @@ PAL: 720x576i 25i (50i) (576/i25 - EBU)
 
 NTSC: 720x480i 29.97i (59.94i commonly called 60i) 
 
-HDV: 1280x720p (50p/59.94p) / 1440x1080i / 1440x1080p (25i/29.97i/25p/29.94p)
+HDV 1080: / 1440x1080i / 1440x1080p (25i/29.97i/25p/29.94p Sony)
+
+HDV 720p: 1280x720p (25p/29.94p/50p/59.94p Panasonic/Cannon) 
 
 Full-HD: 1920x1080i / 1920x1080p (25i/29.97i/50p/59.94p)
 
@@ -39,7 +42,7 @@ Full-HD: 1920x1080i / 1920x1080p (25i/29.97i/50p/59.94p)
 
 Interlaced Field Order: Is always BFF with digital tape formats, normally TFF with analogue tape formats.
 
-Timecode is always "Sub-Code Timecode" unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to "QuickTime Timecode" which is clear to all editors and metadata tools.
+Timecode is always `Sub-Code Timecode` unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to `QuickTime Timecode` which is clear to all editors and metadata tools.
 
 Audio is always `12-bit` or `16-bit` and in `32khz` or `48khz` modes this is normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
 
@@ -54,19 +57,25 @@ Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc 
 
 Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer --> Digital File.
 
-Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv` & `.avi` being lossless orignal untouched streams with `.mov` & `.mkv` being muxed the best example is Final Cut which breaks each file by date and muxs the timecode to QuickTime TC.
+Digital File --> Errors Analsys --> De-Interlace --> Copy Metadata to Final File
+
+Mux Audio/Video/Timecode to `.mkv` or `.mov`
+
+Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV is `.m2t` for lossless orignal untouched streams with `.mov` & `.mkv` being muxed, the best example is files trasfered with Final Cut which breaks each recording into a seprate file by date and muxes the orignal date an timecode to QuickTime TC.
 
 ## Capture Hardware 
 
 
-It all goes though the FireWire (IEEE 1394) "DV" interface.
+It all goes though the FireWire (IEEE 1394) "DV" interface which can do 800mbps & 400mbps. 
+
+800 - 9 pin / 400 - 6 pin / 400 Mini - 4 pin 
 
 Mac: USB Type-C Thunderbolt 3 to Thunderbolt 2 --> Thunderbolt 2 to Firewire 800 --> Firewire 800 to 400.
 
-PC: Pinnacle Studio USB 2.0 to Firewire (Windows XP Only), StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 400 for laptops, 800 cards can also work. 
+Windows: Pinnacle Studio USB 2.0 to Firewire (Windows XP Only), StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 400 for laptops, 800 cards can also work. 
 
 Linux: StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 800 for laptops.
-
+ 
 
 ## Capture Software 
 
@@ -90,11 +99,12 @@ Universal:
 
 ## Handling Software 
 
+FFmpeg - Direct Muxing & Encoding
+
 DVRescue - Analysis & Error Fixing
    
 <img src="assets/images/Post-Processing/dvrescue-gui_damaged_digital8_tape.png"  width="400" height="">
 
-FFmpeg - Muxing & Encoding
 
 StaxRip (Avisynth/Vapoursynth/FFmpeg) - Easy Windows QTGMC Deinterlacing.
 
@@ -143,7 +153,7 @@ Replace `INPUT.xxx` and `OUTPUT.mov` with your input file type and your output f
 
 If your not editing the files or playing them on limited hardware use the archival `FFV1` codec & `.mkv` output container format option.
 
-## BDWIF with ProRes HQ (Ready to Edit)
+## BDWIF with ProRes HQ (.mov) (Ready to Edit)
 
 PAL:
 
@@ -154,34 +164,59 @@ NTSC:
 
     ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
 
-## BDWIF with FFV1 (Ready to Archive)
+## BDWIF with FFV1 (.mkv)) (Ready to Archive)
 
 PAL:
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
 NTSC: 
 
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 30 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 30 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
 
 ## Using FFmpeg with digital tapes 
 
-Conform all audio to `48khz 16-bit` with `-c:a pcm_s16le -ar 48000` if `32khz 16-bit` files are found etc
+Conform all audio to 
 
-Copy Ancillary Timecode Data with `-map 1 -map_metadata 0 -c copy -movflags use_metadata_tags -y` (also works on modern XAVC files from Sony A7/A6000 line etc)
+Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompressed. 
 
-Define the TV System and what its going to be used on `-color_range tv` defines 16-255 TV Levels then `-color_primaries bt470bg -colorspace bt470bg` Defines PAL colourspace and `-color_primaries smpte170m -colorspace smpte170m` defines NTSC colourspace for HDV this is all `-color_primaries bt709 -colorspace bt709`.
+`-c:a pcm_s16le -ar 48000` Conforms audio to 48khz
+
+`c:a flac -sample_fmt s16 -ar 48000` Conforms audio to 48khz FLAC
+
+`-c:v copy` Copys a video stream
+
+`-c:a copy` Copys all audio streams
+
+`-c:a flac` Re-encodes PCM audio to [lossless compressed FLAC](https://en.wikipedia.org/wiki/FLAC)
+
+`-color_range tv` defines 16-255 TV Display Levels (Black Range)
+
+`-color_range pc` defines 0-255 Desktop Monitor Levels (Black Range)
+
+`-color_primaries bt470bg -colorspace bt470bg` Defines PAL colourspace 
+
+`-color_primaries smpte170m -colorspace smpte170m`  Defines NTSC colourspace 
+
+`-color_primaries bt709 -colorspace bt709` for HDV or HD tapes.
 
 
 ## Preserving Timecode & Flagging 
 
-Ancillary Data can be a pain so `AMCDX Video Patcher` allows us to manually take the metadata values we can read from files with tools like `Media Info` and update the values in our final processed file. 
+Ancillary Data can be a pain so `AMCDX Video Patcher` allows us to manually take the metadata values we can read from files with tools like `Media Info` and update the values in our final processed file if its an `.mov`, `.mp4` or `.mxf`.
+
 
 The value to read and copy is `subcode timecode` It looks like this:
 
     Time code of first frame    : 00:02:38:16
     Time code source            : Subcode time code
 
-This timecode is time of day code normally with DV/DVCam with HDV it can be fully accurate SMPTE HH:MM:SS:FF timecode.
+This timecode is time of day code normally with DV/DVCam with HDV it can be fully accurate SMPTE HH:MM:SS:FF timecode
+
+To copy Ancillary Timecode Data use `-map 1 -map_metadata 0 -c copy -movflags use_metadata_tags -y` this mainly works on modern MOV or MP4 XAVC files from Sony A7/A6000 line etc.
+
+To manually set the timecode with ffmpeg use the flag like so `-timecode 01:20:10:00`
+
+You can also set creation date manually if need be `-metadata creation_time="2001-04-29T11:27:04Z"` 
