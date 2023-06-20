@@ -13,28 +13,43 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units anything thats just a generic chinese cable could damage your device. 
 
-## Formats 
+
+## Formats
 
 
-DV & MiniDV: `DV`/`DVCam`/`HDV`/`DVC`/`DVCPro`/`DVCProHD`
+[DV & MiniDV](https://encyclopedia2.thefreedictionary.com/DV+tape): `DV`/`DVCam`/`HDV`
 
-Sony 8mm: `Digital8` (`Video8`/`HI8` will be converted to a DV stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for these formats)
+DVC: `DVC`/`DVCPro`/`DVCProHD`
+
+Sony 8mm: `Digital8` 
+
+(`Video8`/`HI8` will be converted to a DV stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for these formats)
 
 VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
+
+Beta: `Digital BetaCam`, `BetaCam SX`
+
+HDCam: `HDCAM`, `HDCAM SR`
 
 
 ## Format Standards
 
 
-PAL: 720x576i 25i (50i) (576/i25 - EBU)
+PAL SD: 720x576i 25i (50i) (576/i25 - EBU)
 
-NTSC: 720x480i 29.97i (59.94i commonly called 60i) 
+NTSC SD: 720x480i 29.97i (59.94i commonly called 60i) 
 
-HDV 1080: / 1440x1080i / 1440x1080p (25i/29.97i/25p/29.94p Sony)
+HDV 1080: 1440x1080i / 1440x1080p (25i/29.97i/25p/29.94p Sony/Cannon) (24p Pulldown)
 
-HDV 720p: 1280x720p (25p/29.94p/50p/59.94p Panasonic/Cannon) 
+HDV 720p: 1280x720p (25p/29.94p/50p/59.94p Panasonic/JVC/Cannon) 
 
-Full-HD: 1920x1080i / 1920x1080p (25i/29.97i/50p/59.94p)
+Full-HD: 1920x1080i / 1920x1080p (25i/29.97i/50p/59.94p) (24p Pulldown)
+
+The Bitrate of DV/HDV is 25~30mbps only thing that changes is DV/DVCam codec is the chroma-subampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 and of note DVCPro50 uses 4:2:2. 
+
+Sony, Sharp, JVC, Cannon - Adopted DV/DVCam/HDV
+
+Pansonic - Created DVC/DVCPro/DVCPro50/DVCPro100/DVCProHD
 
 
 ## Format Notes
@@ -44,41 +59,78 @@ Interlaced Field Order: Is always BFF with digital tape formats, normally TFF wi
 
 Timecode is always `Sub-Code Timecode` unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to `QuickTime Timecode` which is clear to all editors and metadata tools.
 
-Audio is always `12-bit` or `16-bit` and in `32khz` or `48khz` modes this is normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
+Audio is always `12-bit 32khz` or `16-bit 48khz` modes this is normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
 
-(You may wonder why was it always not just 48khz I dont know either)
+(You may wonder why 48khz 16-bit, was not the only option on kit with both, I dont know either...)
 
 Colour Space: NTSC `smpte170m` / PAL `bt470bg` / HDTV `bt709`
 
 Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc per tape with a full suite of tools included.
 
-
-## Capture Workflow 
-
-Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer --> Digital File.
-
-Digital File --> Errors Analsys --> De-Interlace --> Copy Metadata to Final File
-
-Mux Audio/Video/Timecode to `.mkv` or `.mov`
-
-Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV is `.m2t` for lossless orignal untouched streams with `.mov` & `.mkv` being muxed, the best example is files trasfered with Final Cut which breaks each recording into a seprate file by date and muxes the orignal date an timecode to QuickTime TC.
-
-## Capture Hardware 
+HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not orignal steam data for recorded media as such camaras lack timecode over HDMI which was standerdised around 2010 and all newer equipment started to support it.,
 
 
-It all goes though the FireWire (IEEE 1394) "DV" interface which can do 800mbps & 400mbps. 
+# Capture Workflow
 
-800 - 9 pin / 400 - 6 pin / 400 Mini - 4 pin 
 
-Mac: USB Type-C Thunderbolt 3 to Thunderbolt 2 --> Thunderbolt 2 to Firewire 800 --> Firewire 800 to 400.
+Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/Recorder --> Orginal Digital File --> DVrescue Dropout & Error Analsys `.xml` --> De-Interlace --> Copy Metadata to Final File.
 
-Windows: Pinnacle Studio USB 2.0 to Firewire (Windows XP Only), StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 400 for laptops, 800 cards can also work. 
+Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/PCM File (.avi or .mov) --> Lossless Compress to FFV1/FLAC (.mkv)
 
-Linux: StarTec Firewire 400 cards, Generic TI based Firewire 400 cards, also ExpressCard slot to Firewire 800 for laptops.
- 
+
+Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV uses `.m2t` for orignal untouched audio and video streams.
+
+If files are saved to `.mov` & `.mkv` they are being muxed, the best example is files trasfered with Final Cut which breaks each recording into a seprate file by date and muxes the orignal date an timecode to QuickTime TC in the `.mov` container. 
+
+
+# Capture Hardware 
+
+
+## DV, DVCAM, HDV, DVC, DVCPro, DVCProHD - Firewire
+
+The formats all use FireWire (IEEE 1394) "DV" interface which can do 800mbps & 400mbps. 
+
+`800 - 9 pin` / `400 - 6 pin` / `400 Mini - 4 pin` 
+
+### Mac: 
+
+`USB Type-C Thunderbolt 3 to Thunderbolt 2` --> `Thunderbolt 2 to Firewire 800` --> `Firewire 800 to 400 Cable`.
+
+### Windows, Linux & Hackintosh: 
+
+`Pinnacle Studio USB 2.0 to Firewire (Windows XP Only)`, `StarTec Firewire 400 cards`, `Generic TI based Firewire 400 cards`, `ExpressCard to Firewire 800 or 400 for laptops.`
+
+### External Recorders:
+
+
+Firewire interface is like HDMI/SDI its a constant video stream in simple user terms, this allows you to record its live output or recorded media with data externally via a computer or via an recorder intended to make a camara a "tape-less" system, like the HVR-MRC1 from Sony taking CompactFlash cards outhers took CFast which was cable adapted to 2.5" SATA SSD's directly like most current era recorders.
+
+Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high compared to the affordable interface cards and adapters for computer systems.
+
+
+### DigiBeta, BetaCam SX, HDCAM, HDCAM SR - SDI 
+
+Later Genration/Pro digital formats like SDI capture teritory
+
+Mac:
+
+`Blackmagic Ultra Studio (Thunderblot 3)`, `Blackmagic Decklink`
+
+Windows, Linux & Hackintosh: 
+
+`Blackmagic SDI, Decklink Cards`, `AJA Kono 3 (New and older lines)`, `Magewell Desktop`, `Magewell USB 3.0, & AIO USB 3.0`.
+
+External/Dedicated:
+
+`AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however, V210 capture via a PC is more practical.
+
 
 ## Capture Software 
 
+
+SDI:
+
+This normally falls native capture applications from the hardware makers, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like Vrecord or commandline.
 
 Linux:
 
@@ -86,60 +138,58 @@ Linux:
 
 Windows:
 
-`WinDV`, `Scanterliser`, `Adobe Premiere Pro`, `Sony Vegas`
+`WinDV`, `Scenalyzer Live 4.0`, `Adobe Premiere Pro`, `Sony Vegas`
+
+`HDV Split`, `HDV Data Monitor`
 
 Mac:
 
-`Final Cut Pro`
+`Final Cut Pro` - Muxes the DV/HDV stream into the `.mov` container with Quicktime TC.
 
 Universal:
 
-`DVRescue` (Hit and miss for "working out of box")
+`DVRescue` - Hit and miss for "working out of box" its ment to have a full suit of tools but as of writing this guide only analsys features have worked.
+
 
 
 ## Handling Software 
 
-FFmpeg - Direct Muxing & Encoding
+
+[FFmpeg](https://ffmpeg.org/) - Direct Muxing & Encoding
 
 DVRescue - Analysis & Error Fixing
    
 <img src="assets/images/Post-Processing/dvrescue-gui_damaged_digital8_tape.png"  width="400" height="">
 
-
-StaxRip (Avisynth/Vapoursynth/FFmpeg) - Easy Windows QTGMC Deinterlacing.
+[StaxRip](https://github.com/staxrip/staxrip) a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/) / [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool. (Windows Only Currently) - Easy QTGMC Deinterlacing for windows users.
 
 <img src="assets/images/Post-Processing/StaxRip_Digital8_Job_Demo.png"  width="400" height="">
 
-Media Info - Metadata Reading
+[Media Info](https://mediaarea.net/en/MediaInfo) - Metadata Reading
 
 <img src="assets/images/Post-Processing/Mediainfo_Digital_Tape_Guide.png"  width="400" height="">
 
-AMCDX Video Patcher - Metadata Correction 
+[AMCDX Video Patcher](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Download](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) (PC/MacOS/Linux) - Metadata Correction 
 
 <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="400" height="">
 
-## Software Links
+DV Date
 
+<img src="assets/images/Post-Processing/dvdate_dvcam.png"  width="400" height="">
 
-[Media Info](https://mediaarea.net/en/MediaInfo) / [Archive Download]() (PC/MacOS/Linux)
-
-[AMCDX Video Patcher](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Download](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) (PC/MacOS/Linux)
-
-[FFmpeg](https://ffmpeg.org/) (PC/MacOS/Linux/ARM)
-
-[StaxRip](https://github.com/staxrip/staxrip) Which is a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/)/ [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool. (Windows Only Currently)
-
-
-# How to Process Tapes?
+## How to Process Tapes?
 
 
 There is 3 things you can do, `deinterlace`, `upscale` & `de-noising`.
 
 Denoising is a matter of personal preference as its already digital with digital noise, so preservation wise it should be left alone unless upscaling for a 2160p timeline etc.
 
-It is recommended when re-encoding to always encode to a 4:2:2 chroma sampled codec like ProRes HQ or FFV1 to prevent any chroma scaling issues.
+It is recommended when re-encoding lossy codecs like DV/HDV etc to always encode to a 4:2:2 chroma sampled codec like ProRes HQ or FFV1 to prevent any chroma scaling issues.
 
 It's recommended to break files by date cuts, and save each file's metadata with `Media Info` to a .TXT file so the original metadata is human readable.
+
+For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC compressed audio.
+
 
 ## Deinterlacing
 
@@ -164,7 +214,7 @@ NTSC:
 
     ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
 
-## BDWIF with FFV1 (.mkv)) (Ready to Archive)
+## BDWIF with FFV1 (.mkv) (Ready to Archive)
 
 PAL:
 
