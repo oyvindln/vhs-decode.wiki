@@ -18,13 +18,13 @@ Apple also has support for this and modes like inverse telecine for basic hardwa
 
 ## Acronyms 
 
-i = Interlaced
+`i` = Interlaced
 
-p = Progressive
+`p` = Progressive
 
-fps = Frames Per Second
+`fps` = Frames Per Second
 
-Hz = Rate of update of frames per second e.g 50hz is 50fps etc etc
+`Hz` = Rate of update of frames per second e.g 50hz is 50fps etc etc
 
 ## What is Interlacing?
 
@@ -110,5 +110,4 @@ Silent films - 16fps
 
 35mm film - 24fps 
 
-70mm film - 24fps 
-
+70mm film - 24fps
