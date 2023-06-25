@@ -66,12 +66,13 @@
 
 ## Guides
 
+- [Archiving Data & Tapes Properly](Media-Archival-Guide)
+
 - [Digital Tape Transfer Guide](Digital-Tape-Guide)
 - [Cleaning & Servicing Guide](Cleaning-&-Servicing-Guide)
 - [Materials Handling Guide]()
 - [Harry's Tool Guide]()
 - [Deinterlacing Basics](Deinterlacing)
-- [Archiving RF Data Properly]()
 
 ## Technical
 
