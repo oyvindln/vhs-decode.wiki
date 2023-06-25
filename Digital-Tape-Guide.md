@@ -13,43 +13,72 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units anything thats just a generic chinese cable could damage your device. 
 
+`i` = Interlaced 
 
-## Formats
+`p` = Progressive 
 
+## Digital Tape Format Types
 
-[DV & MiniDV](https://encyclopedia2.thefreedictionary.com/DV+tape): `DV`/`DVCam`/`HDV`
+DV & MiniDV: `DV`/`DVCam`/`HDV`
 
-DVC: `DVC`/`DVCPro`/`DVCProHD`
+Panasonic DVC: `DVC`/`DVCPro`/`DVCProHD`
 
-Sony 8mm: `Digital8` 
+<img src="assets/images/meterials-handling-guide/DV_Cassettes.gif"  width="200" height="">
 
-(`Video8`/`HI8` will be converted to a DV stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for these formats)
+Sony 8mm: `Digital8` (Same as DV)
+
+<img src="assets/images/meterials-handling-guide/Sony_8mm_Format.jpg"  width="400" height="">
+
 
 VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 
-Beta: `Digital BetaCam`, `BetaCam SX`
+<img src="assets/images/meterials-handling-guide/D_VHS.webp"  width="300" height="">
 
-HDCam: `HDCAM`, `HDCAM SR`
-
-
-## Format Standards
+-----------------
 
 
-PAL SD: 720x576i 25i (50i) (576/i25 - EBU)
 
-NTSC SD: 720x480i 29.97i (59.94i commonly called 60i) 
 
-HDV 1080: 1440x1080i / 1440x1080p (25i/29.97i/25p/29.94p Sony/Cannon) (24p Pulldown)
+Sony Beta: `Digital BetaCam`, `BetaCam SX`, `MPEG IMX`
 
-HDV 720p: 1280x720p (25p/29.94p/50p/59.94p Panasonic/JVC/Cannon) 
+<img src="assets/images/meterials-handling-guide/Sony_Beta_Type-Lineup.PNG"  width="300" height="">
 
-Full-HD: 1920x1080i / 1920x1080p (25i/29.97i/50p/59.94p) (24p Pulldown)
 
-The Bitrate of DV/HDV is 25~30mbps only thing that changes is DV/DVCam codec is the chroma-subampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 and of note DVCPro50 uses 4:2:2. 
+Sony: `D1` (4:2:2 Digital Component SD Video)
 
-Sony, Sharp, JVC, Cannon - Adopted DV/DVCam/HDV
+<img src="assets/images/meterials-handling-guide/Sony_D1_Tape.jpg"  width="300" height="">
 
-Pansonic - Created DVC/DVCPro/DVCPro50/DVCPro100/DVCProHD
+Ampex/Sony `D2` (4:2:2 Digital Component SD Video)
+
+<img src="assets/images/meterials-handling-guide/Sony_D2L208M_D2L_208M_Digital_D2_Tape.jpg"  width="300" height="">
+
+Panasonic/NHK: `D3` (4:2:2 Digital SD) &  `D5` (HD tape with SD support)  
+
+
+<img src="assets/images/meterials-handling-guide/D5_Tape.jpg"  width="200" height="">
+
+
+Sony `HDCAM`
+
+<img src="assets/images/meterials-handling-guide/HDCAM_Tape.jpg"  width="200" height="">
+
+Sony `HDCAM SR` 
+
+<img src="assets/images/meterials-handling-guide/HDCAM_SR_Tape_459x343.jpg"  width="200" height="">
+
+
+
+## Format Resolution & Framerate Standards
+
+PAL SD: 720x576  (576i25) (25fps in 50 fields or 50i)
+
+NTSC SD: 720x480 (525i29.97i) (29.97fps in 59.94 fields or 59.94i)
+
+HDV 1080: 1440x1080i / 1440x1080p (25i/29.97i & 25p/29.94p Sony/Cannon) (24p Pulldown)
+
+HDV 720p: 1280x720p (25p/29.94p & 50p/59.94p Panasonic/JVC/Cannon) 
+
+Full-HD: 1920x1080i / 1920x1080p (25i/29.97i) (25p/29.97p/50p/59.94p/60p) (24p Pulldown)
 
 
 ## Format Notes
@@ -61,6 +90,8 @@ Timecode is always `Sub-Code Timecode` unless Final Cut is used or it is run thr
 
 Audio is always `12-bit 32khz` or `16-bit 48khz` modes this is normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
 
+Pro Audio is normally `16-bit 48khz` / `20-bit 48khz` / `24-bit 48khz`.
+
 (You may wonder why 48khz 16-bit, was not the only option on kit with both, I dont know either...)
 
 Colour Space: NTSC `smpte170m` / PAL `bt470bg` / HDTV `bt709`
@@ -69,18 +100,27 @@ Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc 
 
 HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not orignal steam data for recorded media as such camaras lack timecode over HDMI which was standerdised around 2010 and all newer equipment started to support it.,
 
+`Video8`/`HI8` will be converted to a DV stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats.
 
-# Capture Workflow
+The Bitrate of DV/HDV is 25~30mbps only thing that changes is DV/DVCam codec is the chroma-subampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 uses 4:2:2. 
+
+**Sony, Sharp, JVC, Cannon** - Adopted `DV`/`DVCam`/`HDV`
+
+**Pansonic** - Created & Adopted `DVC`/`DVCPro`/`DVCPro50`/`DVCPro100`/`DVCProHD` (Slightly bigger then MiniDV tapes)
+
+
+# Capture Workflows
 
 
 Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/Recorder --> Orginal Digital File --> DVrescue Dropout & Error Analsys `.xml` --> De-Interlace --> Copy Metadata to Final File.
 
-Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/PCM File (.avi or .mov) --> Lossless Compress to FFV1/FLAC (.mkv)
+&
 
+Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/PCM File (.avi or .mov) --> Lossless Compress to FFV1/FLAC (.mkv)
 
 Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV uses `.m2t` for orignal untouched audio and video streams.
 
-If files are saved to `.mov` & `.mkv` they are being muxed, the best example is files trasfered with Final Cut which breaks each recording into a seprate file by date and muxes the orignal date an timecode to QuickTime TC in the `.mov` container. 
+With DV/HDV if files are saved to `.mov` & `.mkv` they are being muxed, the best example is files trasfered with Final Cut which breaks each recording into a seprate file by date and muxes the orignal date an timecode to QuickTime TC in the `.mov` container and audio saved in `32-bit` rather then original.
 
 
 # Capture Hardware 
@@ -108,9 +148,9 @@ Firewire interface is like HDMI/SDI its a constant video stream in simple user t
 Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high compared to the affordable interface cards and adapters for computer systems.
 
 
-### DigiBeta, BetaCam SX, HDCAM, HDCAM SR - SDI 
+### D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
 
-Later Genration/Pro digital formats like SDI capture teritory
+Digital pro formats without a direct to file interfacem, fall into SDI capture teritory
 
 Mac:
 
@@ -122,7 +162,15 @@ Windows, Linux & Hackintosh:
 
 External/Dedicated:
 
-`AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however, V210 capture via a PC is more practical.
+`AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however capture via a PC is more practical.
+
+### What to caputre types of tapes to? 
+
+V210 4:2:2 - All formats
+
+V410/R410 4:4:4 - HDCAM/HDCAM SR (Master RAW Tapes)
+
+Audio: PCM 24-bit (48khz)
 
 
 ## Capture Software 
