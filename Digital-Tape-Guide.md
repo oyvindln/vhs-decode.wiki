@@ -21,11 +21,13 @@ The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units any
 
 DV & MiniDV: `DV`/`DVCam`/`HDV`
 
-Panasonic DVC: `DVC`/`DVCPro`/`DVCProHD`
-
 <img src="assets/images/meterials-handling-guide/DV_Cassettes.gif"  width="200" height="">
 
-Sony 8mm: `Digital8` (Same as DV)
+Panasonic DVC: `DVCPro`/`DVCPro50`/`DVCProHD`
+
+<img src="assets/images/meterials-handling-guide/DVC_Cassetes.png"  width="400" height="">
+
+Sony 8mm: `Digital8` (DV Codec)
 
 <img src="assets/images/meterials-handling-guide/Sony_8mm_Format.jpg"  width="400" height="">
 
@@ -33,11 +35,6 @@ Sony 8mm: `Digital8` (Same as DV)
 VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 
 <img src="assets/images/meterials-handling-guide/D_VHS.webp"  width="300" height="">
-
------------------
-
-
-
 
 Sony Beta: `Digital BetaCam`, `BetaCam SX`, `MPEG IMX`
 
@@ -72,7 +69,7 @@ Sony `HDCAM SR`
 
 PAL SD: 720x576  (576i25) (25fps in 50 fields or 50i)
 
-NTSC SD: 720x480 (525i29.97i) (29.97fps in 59.94 fields or 59.94i)
+NTSC SD: 720x480 (525i29.97) (29.97fps in 59.94 fields or 59.94i)
 
 HDV 1080: 1440x1080i / 1440x1080p (25i/29.97i & 25p/29.94p Sony/Cannon) (24p Pulldown)
 
@@ -112,9 +109,7 @@ The Bitrate of DV/HDV is 25~30mbps only thing that changes is DV/DVCam codec is 
 # Capture Workflows
 
 
-Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/Recorder --> Orginal Digital File --> DVrescue Dropout & Error Analsys `.xml` --> De-Interlace --> Copy Metadata to Final File.
-
-&
+Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/Recorder --> Orginal Digital File --> DVrescue Dropout & Error Analsys `.xml` --> Notes logbook.txt --> Archival To Optical.
 
 Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/PCM File (.avi or .mov) --> Lossless Compress to FFV1/FLAC (.mkv)
 
@@ -122,6 +117,13 @@ Its that simple, how the file is handled either to a untouched or muxed state is
 
 With DV/HDV if files are saved to `.mov` & `.mkv` they are being muxed, the best example is files trasfered with Final Cut which breaks each recording into a seprate file by date and muxes the orignal date an timecode to QuickTime TC in the `.mov` container and audio saved in `32-bit` rather then original.
 
+## Data Sizes
+
+DV-Large - (29.7GB) - 50GB Optical Disc
+
+DV-Medium - (16GB) - 25GB Optical Disc
+
+MiniDV/Digital8 (14GB SP / 21.3GB LP) - 25GB Optical Disc
 
 # Capture Hardware 
 
@@ -251,6 +253,8 @@ Replace `INPUT.xxx` and `OUTPUT.mov` with your input file type and your output f
 
 If your not editing the files or playing them on limited hardware use the archival `FFV1` codec & `.mkv` output container format option.
 
+Replace `bwdif` with `bwdif_cuda` if you want to use Nvida GPU accelrated encoding. 
+
 ## BDWIF with ProRes HQ (.mov) (Ready to Edit)
 
 PAL:
@@ -262,17 +266,27 @@ NTSC:
 
     ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
 
+HD:
+
+
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
+
+
 ## BDWIF with FFV1 (.mkv) (Ready to Archive)
 
 PAL:
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
 NTSC: 
 
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 30 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
+HD:
+
+
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
 ## Using FFmpeg with digital tapes 
 
@@ -300,6 +314,7 @@ Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompress
 
 `-color_primaries bt709 -colorspace bt709` for HDV or HD tapes.
 
+`-bottom 1` & `-top 1` sets bottom interlaced field first or top field first for interlaced.
 
 ## Preserving Timecode & Flagging 
 
