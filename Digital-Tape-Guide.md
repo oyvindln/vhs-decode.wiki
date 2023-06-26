@@ -67,7 +67,7 @@ Sony `HDCAM SR`
 
 ## Format Resolution & Framerate Standards
 
-PAL SD: 720x576  (576i25) (25fps in 50 fields or 50i)
+PAL SD: 720x576  (625i25) (25fps in 50 fields or 50i)
 
 NTSC SD: 720x480 (525i29.97) (29.97fps in 59.94 fields or 59.94i)
 
