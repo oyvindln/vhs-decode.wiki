@@ -7,7 +7,7 @@ There is a deep confusion between archives and copies of media this guide goes o
 
 - Digital Archival, this includes storage and indexing of captured and decoded data.
 
-- Physical Archival, this includes storage and indexing of physical tapes.
+- Physical Archival, this includes storage and indexing of physical media tapes, data discs, data tapes.
 
 
 # What is an archive?
@@ -146,7 +146,9 @@ This is the newest system standardised by Japan for Blu-Ray based discs using th
 Limited to 25GB Discs possible to see upto 128GB in the future.
 
 
-## Commercial Solutions
+## Commercial Scale Solutions
+
+These solutions are at the 30~100TB of data point in terms of raw practical cost effectiveness.
 
 ### [Sony Optical Archive & PetaSite](https://pro.sony/en_GB/products/optical-disc) 
 
@@ -165,29 +167,64 @@ A very cost-effective solution for large archives i.e 100+ 3-6 hour tapes, but a
 
 Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
 
+| Product	| Capacity (GB)	| Write Type | Genaration |
+|-----------|---------------|------------|------------|
+| ODC300R	| 300	        | Write-Once | 1          |
+| ODC300RE	| 300	        | Rewritable | 1          |
+| ODC600R	| 600	        | Write-Once | 1          |
+| ODC600RE	| 600	        | Rewritable | 1          |
+| ODC1200RE	| 1200	        | Rewritable | 2          |
+| ODC1500R	| 1500          | Write-Once | 2          |
+| ODC3300R	| 3300	        | Write-Once | 2          |
+| ODC5500R	| 5500	        | Write-Once | 3          |
+
+The Interface is `SAS`, or `Fiber Channel`, however desktop units are `USB 3.0 Type-B`, `USB 3.2 (20Gbps) Type-C` or `Fiber` & `MiniSAS` with 19.5V power.
 
 ## LTO Linear Tape-Open
 
 
-IBM's 20-year tried and true digital tape archival.
+IBM's 20-year tried and true digital tape archival medium adopted by everyone.
 
-18TB RAW / 45TB Compressed per cartridge at 150~220USD
+LTO is a linear tape based data system, while the move away from tape in the consumer to brodcast world has been fluid for inital capture and ingest alongside masters, LTO tape remains a industry standard for backup and physical site to site data migration of large projects or libarys.
 
-Currently, we are on Generation 9 (LTO9), LTO8 and newer readers are still 3000USD or more however LTO 5-7 readers can be had for 100~500USD on average via the used market.
+LTO 1~4 has now been phased out of common use, with LTO5~6 being widly avalible to consumers from the ex-buisness and enterprise users
+
+Newer tape drives are still 1000~3000USD or more however LTO 5-6 readers can be had for 100~500USD on average via the used market in working conditions, LTO readers however have a limited head life and do require mantainace like any tape based system.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
-Modern external desktop readers use Thunderblot 3 alongside SAS interfaces. 
+The Interface is `SAS`, or `Fiber Channel`, however desktop units can have `ThunderBlot 3` and or `MiniSAS` interfaces today, older LTO 1~4 hardware also had `SCSI` interfaces.
 
-Like with Sony's system this scales from desktop units to rackmount scale units with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
+The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Duel 5.25" Bay Full Height`
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
 
-(Image credit benjojo blog [Live](https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds) / [Archive](https://web.archive.org/web/20220127113637/https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds))
+(Image credit Ben Cartwright Cox [Live](https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds) / [Archive](https://web.archive.org/web/20220127113637/https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds))
+
+Tapes are barcoded for indexing with there own ID names on each tape.
+
+
+| Media ID | Cartridge Type | Native Capacity      | Compressed Capacity  | LTFS Capacity     |  Year Introduced | Backwards Support | Transfer Rate |
+|----------|----------------|----------------------|----------------------|-------------------|------------------|-------------------|---------------|
+| L1	   | LTO-1	        | 100GB  (93.1323 GiB) | 200GB  (186.264 GiB) | Not Compatible    | 2000             | None              | 20MB/s        |
+| L2	   | LTO-2	        | 200GB  (186.265 GiB) | 400GB  (372.529 GiB) | Not Compatible    | 2003             | LTO-1             | 40MB/s        |
+| L3	   | LTO-3	        | 400GB  (372.53 GiB)  | 800GB  (745.06 GiB)  | Not Compatible    | 2005             | LTO-2             | 80MB/s        |
+| L4	   | LTO-4	        | 800GB  (745.06 GiB)  | 1.6TB  (1.49 TiB)    | Not Compatible    | 2007             | LTO-3, LTO-2      | 120MB/s       |
+| L5	   | LTO-5	        | 1.5TB  (1.36 TiB)    | 3TB    (2.73 TiB)    | 1.25TB (1.13 TiB) | 2010             | LTO-4, LTO-3      | 140MB/s       |
+| L6	   | LTO-6	        | 2.5TB  (2.27 TiB)	   | 6.25TB (5.68 TiB)    | 2.3TB  (2.09 TiB) | 2012             | LTO-5, LTO-4      | 160MB/s       |
+| L7	   | LTO-7	        | 15TB   (5.45 TiB)    | 15TB   (13.32 TiB)   | 5.6TB  (5.09 TiB) | 2015             | LTO-6, LTO-5      | 300MB/s       |
+| L8       | LTO-8          | 12TB   (10.91 TiB)   | 30TB   (27.93 TiB)   | 11.3TB (10.2 TiB) | 2017             | LTO-7             | 360MB/s       |
+| L9       | LTO-9          | 18TB   (16.37 TiB)   | 45TB   (40.92 TiB)   | 17.4TB (15.8 TiB) | 2021             | LTO-8             | 400MB/s       |
+
+Like with Sony's system this scales from desktop units to rackmount scale units 1U to 4U to 42U with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
 
 Current datacentres, broadcasters, production houses and small to large businesses will most likely have LTO tape for on-site and off-site backup and or long-term archival.
 
 LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable envirments but have a high media migration cost to consumers.
+
+The benfits is clear however, kenetic stablity you can pack these in a fight case and air-drop them the tape wont move there is no micro gearing to be damaged like an HDD. 
+
+There is a great blog about the tape format and how to use the more affordable yet less acessable "FC" Fiber Channel based loaders.
 
 ## Checksums & Verifying
 
