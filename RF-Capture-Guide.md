@@ -4,15 +4,20 @@
 
 ### Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
+
 This guide go's over what options you have for [FM RF](Acronyms-Guide.md) (Frequency Modulated Radio Frequency) capture and best practices.
 
 RF Capture in practice is very simple.
 
+
 ## This guide assumes 2 things
 
-You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server.
+
+You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server chassis.
+
 
 # Cleaning
+
 
 Its a complex concept involving (C6H1O5)n & C3H8O
 
@@ -22,13 +27,25 @@ Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, 
 
 Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads the fibres will tare them off they are fine however for linear audio heads, that's it really clean heads and lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
 
-# Before You Start 
 
-CVBS can be only captured with SDRs and CX Cards not the DdD Rev 3.
+# Capture Device Support
 
-Tape/HiFi/LaserDisc FM can be captured with the CX Cards or DdD
+
+| Media RF Type    | DdD Support | CX Card Support | RTLSDR Support |
+|------------------|-------------|-----------------|----------------|
+| Video FM RF      | Yes         | Yes             | No             |
+| HiFi FM RF       | Yes         | Yes             | Yes            |
+| CVBS RF          | No          | Yes*            | No             |
+
+CX Cards support CVBS capture with `sixdb` off and `level` set to 0. 
+
+The RTLSDR does not have enough bandwith for video.
+
+The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
+
 
 # Hardware
+
 
 ![](assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png)
 
@@ -47,7 +64,9 @@ Tape/HiFi/LaserDisc FM can be captured with the CX Cards or DdD
 
 ![](assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png)
 
+
 # Cabling
+
 
 If possible direct coupling is the best method with the DdD, but 1m of 50Ohm cable is normally fine but less cable = more signal.
 
@@ -70,6 +89,8 @@ Many people don't know or care about checksums but they are used every signal da
 [GTK Hash (Linux / Universal)](https://github.com/tristanheaven/gtkhash/releases)
 
 ## CX Cards & CXADC
+
+[Copy Paste install setup](https://github.com/happycube/cxadc-linux3#readme)
 
 Currently there are no modified Windows drivers so this is limited to a [Linux live install](https://www.youtube.com/watch?v=pwWfJwlZLWg) on a USB drive or a full install on a local drive in your system If you want to stick to windows and WSL2 for most stuff then the live USB option is your best bet with a internal drive formatted in exFat for captures allowing you to hop back and forth between systems without issues,
 
@@ -97,10 +118,17 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 
 ![CXADC-CLI](assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif)
 
+
 ## Driver Config
 
-List Current Configueration Settings
 
+List current configuration setting
+
+Short Command
+
+    cxvalues
+
+Direct Command
 
     ls /dev |grep cxadc |sed -e's/dev//g'|xargs -I % bash -c 'find /sys/class/cxadc/%/device/parameters|grep -v parameters$'|xargs -I % bash -c 'echo -n "% "  && cat %'
 
@@ -116,7 +144,13 @@ This will look like
     /sys/class/cxadc/cxadc0/device/parameters/tenxfsc 0
     /sys/class/cxadc/cxadc0/device/parameters/vmux 1
 
+`/sys/class/cxadc/cxadc0/` will change to `/sys/class/cxadc/cxadc1/` and so on for multible installed cards.
+
+
 ## Config
+
+
+`sudo echo x` - Is the part you edit.
 
 `sudo echo 1 >/sys/class/cxadc/cxadc0/device/parameters/vmux`  - Physical Input (0-2)
 
@@ -236,11 +270,15 @@ We use 10-bit packed as its the most space effective before FLAC compression, de
 
 Straight Forward GUI capture
 
+
 ## DdD FLAC Compression Linux 
+
 
 To compress RF data on Linux use `ld-compress input.lds`
 
+
 # Windows 7~11 Usage
+
 
 ## Install basic tools inside windows
 
@@ -290,7 +328,9 @@ For FLAC compression simply rename `INPUT` & `OUTPUT` then rename .flac to .ldf
 
 This allows you to record in the space saving 10-bit packed mode and convert it to the lossless FLAC compressed format.
 
+
 ## MacOS Usage?
+
 
 Currently DdD is the only directly usable device on MacOS systems unless you have a desktop based mac with duel boot with Linux or thunderbolt 3/4 to PCIe Docks for laptops and AIO desktop units running Linux natively.
 
@@ -300,7 +340,15 @@ There has yet to be full docs for Intel & Apple Silicone hardware.
 
 *Unless someone wants to donate a few units to the dev/hardware team :)*
 
+## Issues 
+
+The CX Cards can drop samples if they over heat, with active fans and or headsynks this is a easy physical fix.
+
+The DomesDayDuplicator can have issues with 
+
+
 # Page End
+
 
 Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
