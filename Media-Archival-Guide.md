@@ -185,23 +185,25 @@ The Interface is `SAS`, or `Fiber Channel`, however desktop units are `USB 3.0 T
 
 IBM's 20-year tried and true digital tape archival medium adopted by everyone.
 
-LTO is a linear tape based data system, while the move away from tape in the consumer to brodcast world has been fluid for inital capture and ingest alongside masters, LTO tape remains a industry standard for backup and physical site to site data migration of large projects or libarys.
+LTO is a linear tape based data system, while the move away from tape in the consumer to brodcast world has been fluid for inital capture and ingest alongside masters, LTO tape remains a industry standard for backup and physical site to site data migration of large projects or libarys, and long-term archival across the small the large scale busisness and consumer.
 
-LTO 1~4 has now been phased out of common use, with LTO5~6 being widly avalible to consumers from the ex-buisness and enterprise users
+Like with Sony's system this scales from desktop units to rackmount scale units 1U to 4U to 42U with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
 
-Newer tape drives are still 1000~3000USD or more however LTO 5-6 readers can be had for 100~500USD on average via the used market in working conditions, LTO readers however have a limited head life and do require mantainace like any tape based system.
+LTO 1~4 has now been phased out of common use, with LTO5-6 being widly avalible to consumers from the ex-buisness and enterprise users
+
+Newer tape drives are still 1000-3000USD or more however LTO 5-6 readers can be had for 100-500USD on average via the used market in working conditions, LTO readers however have a limited head life and do require mantainace like any tape based system.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
 The Interface is `SAS`, or `Fiber Channel`, however desktop units can have `ThunderBlot 3` and or `MiniSAS` interfaces today, older LTO 1~4 hardware also had `SCSI` interfaces.
 
-The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Duel 5.25" Bay Full Height`
+The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Duel 5.25" Bay Full Height`, `Fiber Channel Autoloader`
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
 
 (Image credit Ben Cartwright Cox [Live](https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds) / [Archive](https://web.archive.org/web/20220127113637/https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds))
 
-Tapes are barcoded for indexing with there own ID names on each tape.
+Tapes are barcoded for indexing with there own ID names on each tape, but also small memory modules. 
 
 
 | Media ID | Cartridge Type | Native Capacity      | Compressed Capacity  | LTFS Capacity     |  Year Introduced | Backwards Support | Transfer Rate |
@@ -216,9 +218,7 @@ Tapes are barcoded for indexing with there own ID names on each tape.
 | L8       | LTO-8          | 12TB   (10.91 TiB)   | 30TB   (27.93 TiB)   | 11.3TB (10.2 TiB) | 2017             | LTO-7             | 360MB/s       |
 | L9       | LTO-9          | 18TB   (16.37 TiB)   | 45TB   (40.92 TiB)   | 17.4TB (15.8 TiB) | 2021             | LTO-8             | 400MB/s       |
 
-Like with Sony's system this scales from desktop units to rackmount scale units 1U to 4U to 42U with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
 
-Current datacentres, broadcasters, production houses and small to large businesses will most likely have LTO tape for on-site and off-site backup and or long-term archival.
 
 LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable envirments but have a high media migration cost to consumers.
 
