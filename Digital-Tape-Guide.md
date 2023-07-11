@@ -11,7 +11,7 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 **NEVER hot plug DV cameras** This means always power them off before hooking up to a PCI/PCIe/Native FireWire port, this is not an issue with Thunderbolt adapters that are current limited, but full spec ports can send 12V 5A the wrong way so be careful...
 
-The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units anything thats just a generic chinese cable could damage your device. 
+The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units anything that's just a generic Chinese cable could damage your device. 
 
 `i` = Interlaced 
 
@@ -65,9 +65,9 @@ Sony `HDCAM SR`
 
 ------------------
 
-# Data Cartrages 
+# Data Cartridges
 
-There is 3 types here Tape, Optical, Soild State, these hold data in a file system manner rather then video/audio only.
+There is 3 types here Tape, Optical, Solid State, these hold data in a file system manner rather then video/audio only.
 
 Ampex: DST Large/Medium/Small 
 
@@ -101,9 +101,9 @@ Interlaced Field Order: Is always BFF with digital tape formats, normally TFF wi
 
 Timecode is always `Sub-Code Timecode` unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to `QuickTime Timecode` which is clear to all editors and metadata tools.
 
-With DV/MiniDV Audio is either `12-bit 32khz` or `16-bit 48khz` normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
+With DV/MiniDV Audio is either `12-bit 32khz` or `16-bit 48khz` normally in Stereo but most formats has 4 PCM digital channels like analogue tape could have with Linear+HiFi.
 
-(32khz 16-bit is an very annoying standard when 16-bit 48khz is avalible)
+(32khz 16-bit is an very annoying standard when 16-bit 48khz is available)
 
 Pro Audio is normally `16-bit 48khz` / `20-bit 48khz` / `24-bit 48khz`.
 
@@ -111,9 +111,9 @@ Colour Space: NTSC `smpte170m` / PAL `bt470bg` / HDTV `bt709`
 
 Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc per tape with a full suite of tools included.
 
-HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not orignal steam data for recorded media as such camaras lack timecode over HDMI which was standerdised around 2010 and all newer equipment started to support it.,
+HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not original steam data for recorded media as such camera's lack timecode over HDMI which was standardised around 2010 and all newer equipment started to support it.,
 
-`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats.
+`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture.
 
 The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is the chroma-subampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 (50-60mbps) uses 4:2:2. 
 
@@ -125,13 +125,13 @@ The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is 
 # Capture Workflows
 
 
-Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/Recorder --> Orginal Digital File --> DVrescue Dropout & Error Analsys `.xml` --> Notes logbook.txt --> Archival To Optical.
+Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/Recorder --> Original Digital File --> DVrescue Dropout & Error Analysis `.xml` --> Notes logbook.txt --> Archival To Optical.
 
 Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/PCM File (.avi or .mov) --> Lossless Compress to FFV1/FLAC (.mkv)
 
-Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV uses `.m2t` for orignal untouched audio and video streams.
+Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV uses `.m2t` for original untouched audio and video streams.
 
-With DV/HDV if files are saved to `.mov` & `.mkv` they are being muxed, the best example is files trasfered with Final Cut which breaks each recording into a seprate file by date and muxes the orignal date an timecode to QuickTime TC in the `.mov` container and audio saved in `32-bit` rather then original.
+With DV/HDV if files are saved to `.mov` & `.mkv` they are being muxed, the best example is files transferred with Final Cut which breaks each recording into a separate file by date and muxes the original date an timecode to QuickTime TC in the `.mov` container and audio saved in `32-bit` rather then original.
 
 ## Data Sizes
 
@@ -162,14 +162,14 @@ The formats all use FireWire (IEEE 1394) "DV" interface which can do 800mbps & 4
 ### External Recorders:
 
 
-Firewire interface is like HDMI/SDI its a constant video stream in simple user terms, this allows you to record its live output or recorded media with data externally via a computer or via an recorder intended to make a camara a "tape-less" system, like the HVR-MRC1 from Sony taking CompactFlash cards outhers took CFast which was cable adapted to 2.5" SATA SSD's directly like most current era recorders.
+Firewire interface is like HDMI/SDI its a constant video stream in simple user terms, this allows you to record its live output or recorded media with data externally via a computer or via an recorder intended to make a camera a "tape-less" system, like the HVR-MRC1 from Sony taking CompactFlash cards others took CFast which was cable adapted to 2.5" SATA SSD's directly like most current era recorders.
 
 Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high (200-300 USD/GBP/EUR+) compared to the affordable interface cards and adapters for computer systems.
 
 
 ### D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
 
-Digital pro formats without a direct to file interfacem, fall into SDI capture teritory
+Digital pro formats without a direct to file interface, fall into SDI capture territory.
 
 Mac:
 
@@ -183,7 +183,7 @@ Dedicated External:
 
 `AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however capture via a PC is more practical.
 
-### What to caputre types of tapes to? 
+### What to capture types of tapes to? 
 
 V210 4:2:2 - All formats
 
@@ -201,7 +201,7 @@ This normally falls native capture applications from the hardware makers, or Vir
 
 Linux:
 
-`DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camara" mode from camcorders! 
+`DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camera" mode from camcorders! 
 
 Windows:
 
@@ -211,11 +211,11 @@ Windows:
 
 Mac:
 
-`Final Cut Pro` - Muxes the DV/HDV stream into the `.mov` container with Quicktime TC.
+`Final Cut Pro` - Muxes the DV/HDV stream into the `.mov` container with QuickTime TC.
 
 Universal:
 
-`DVRescue` - Hit and miss for "working out of box" its ment to have a full suit of tools but as of writing this guide only analsys features have worked.
+`DVRescue` - Hit and miss for "working out of box" its meant to have a full suit of tools but as of writing this guide only analysis features have worked.
 
 
 
@@ -259,7 +259,7 @@ For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC 
 
 ## Splitting DV Files
 
-With DV files depending on capture you may want to keep these as one single file or split by sub-clip or scenes, genreally you want to split by each date change to avoid metadata issues.
+With DV files depending on capture you may want to keep these as one single file or split by sub-clip or scenes, generally you want to split by each date change to avoid metadata issues.
 
 The example here is an Adobe Premier Pro `.avi` capture which only breaks files up if the audio settings get changed.
 
@@ -303,7 +303,7 @@ Replace `INPUT.xxx` and `OUTPUT.mov` with your input file type and your output f
 
 If your not editing the files or playing them on limited hardware use the archival `FFV1` codec & `.mkv` output container format option.
 
-Replace `bwdif` with `bwdif_cuda` if you want to use Nvida GPU accelrated encoding. 
+Replace `bwdif` with `bwdif_cuda` if you want to use NVidia GPU accelerated encoding. 
 
 ## BDWIF with ProRes HQ (.mov) (Ready to Edit)
 
@@ -348,9 +348,9 @@ Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompress
 
 `c:a flac -sample_fmt s16 -ar 48000` Conforms audio to 48khz FLAC
 
-`-c:v copy` Copys a video stream
+`-c:v copy` Copy's a video stream
 
-`-c:a copy` Copys all audio streams
+`-c:a copy` Copy's all audio streams
 
 `-c:a flac` Re-encodes PCM audio to [lossless compressed FLAC](https://en.wikipedia.org/wiki/FLAC)
 
@@ -383,3 +383,9 @@ To copy Ancillary Timecode Data use `-map 1 -map_metadata 0 -c copy -movflags us
 To manually set the timecode with ffmpeg use the flag like so `-timecode 01:20:10:00`
 
 You can also set creation date manually if need be `-metadata creation_time="2001-04-29T11:27:04Z"` 
+
+---------
+
+Sub-Page [Deinterlacing](Deinterlacing)
+
+Next Page [Media Archival Guide](Media-Archival-Guide)
