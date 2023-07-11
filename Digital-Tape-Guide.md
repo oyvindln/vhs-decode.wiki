@@ -63,9 +63,25 @@ Sony `HDCAM SR`
 
 <img src="assets/images/meterials-handling-guide/HDCAM_SR_Tape_459x343.jpg"  width="200" height="">
 
+------------------
+
+# Data Cartrages 
+
+There is 3 types here Tape, Optical, Soild State, these hold data in a file system manner rather then video/audio only.
+
+Ampex: DST Large/Medium/Small 
+
+Sony: DAT, DLT, SDLT, DTF, AIT, SAIT, SAIT-2
+
+Sony: XDCAM (Optical), Sony Optical Disc Archive
+
+IBM: LTO 1~9+ (LTO8 Current) (Most common for the last 20 years)
+
+Tandberg: RDX (SSD Hot Swap desktop system)
 
 
 ## Format Resolution & Framerate Standards
+
 
 PAL SD: 720x576  (625i25) (25fps in 50 fields or 50i)
 
@@ -85,11 +101,11 @@ Interlaced Field Order: Is always BFF with digital tape formats, normally TFF wi
 
 Timecode is always `Sub-Code Timecode` unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to `QuickTime Timecode` which is clear to all editors and metadata tools.
 
-Audio is always `12-bit 32khz` or `16-bit 48khz` modes this is normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
+With DV/MiniDV Audio is either `12-bit 32khz` or `16-bit 48khz` normally in Stereo but most formats has 4 PCM digital channels like analog tape could have with Linear+HiFi.
+
+(32khz 16-bit is an very annoying standard when 16-bit 48khz is avalible)
 
 Pro Audio is normally `16-bit 48khz` / `20-bit 48khz` / `24-bit 48khz`.
-
-(You may wonder why 48khz 16-bit, was not the only option on kit with both, I dont know either...)
 
 Colour Space: NTSC `smpte170m` / PAL `bt470bg` / HDTV `bt709`
 
@@ -97,9 +113,9 @@ Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc 
 
 HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not orignal steam data for recorded media as such camaras lack timecode over HDMI which was standerdised around 2010 and all newer equipment started to support it.,
 
-`Video8`/`HI8` will be converted to a DV stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats.
+`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats.
 
-The Bitrate of DV/HDV is 25~30mbps only thing that changes is DV/DVCam codec is the chroma-subampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 uses 4:2:2. 
+The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is the chroma-subampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 (50-60mbps) uses 4:2:2. 
 
 **Sony, Sharp, JVC, Cannon** - Adopted `DV`/`DVCam`/`HDV`
 
@@ -142,12 +158,13 @@ The formats all use FireWire (IEEE 1394) "DV" interface which can do 800mbps & 4
 
 `Pinnacle Studio USB 2.0 to Firewire (Windows XP Only)`, `StarTec Firewire 400 cards`, `Generic TI based Firewire 400 cards`, `ExpressCard to Firewire 800 or 400 for laptops.`
 
+
 ### External Recorders:
 
 
 Firewire interface is like HDMI/SDI its a constant video stream in simple user terms, this allows you to record its live output or recorded media with data externally via a computer or via an recorder intended to make a camara a "tape-less" system, like the HVR-MRC1 from Sony taking CompactFlash cards outhers took CFast which was cable adapted to 2.5" SATA SSD's directly like most current era recorders.
 
-Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high compared to the affordable interface cards and adapters for computer systems.
+Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high (200-300 USD/GBP/EUR+) compared to the affordable interface cards and adapters for computer systems.
 
 
 ### D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
@@ -160,9 +177,9 @@ Mac:
 
 Windows, Linux & Hackintosh: 
 
-`Blackmagic SDI, Decklink Cards`, `AJA Kono 3 (New and older lines)`, `Magewell Desktop`, `Magewell USB 3.0, & AIO USB 3.0`.
+`Blackmagic SDI, Decklink Cards`, `AJA Kono 3 (New and older lines)`, `Magewell Desktop`, `Magewell USB 3.0, & AIO USB 3.0`, `Magewell & Blackmagic M.2/mPCIe Laptop Size SDI cards`
 
-External/Dedicated:
+Dedicated External: 
 
 `AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however capture via a PC is more practical.
 
@@ -238,10 +255,43 @@ It is recommended when re-encoding lossy codecs like DV/HDV etc to always encode
 
 It's recommended to break files by date cuts, and save each file's metadata with `Media Info` to a .TXT file so the original metadata is human readable.
 
-For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC compressed audio.
+For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC compressed audio, unless you have vrecord setup then directly capture lossless compressed to save time.
 
+## Splitting DV Files
+
+With DV files depending on capture you may want to keep these as one single file or split by sub-clip or scenes, genreally you want to split by each date change to avoid metadata issues.
+
+The example here is an Adobe Premier Pro `.avi` capture which only breaks files up if the audio settings get changed.
+
+With the old but still useful and developed is DVDate, 
+
+<img src="assets/images/Post-Processing/dvdate_imported.png"  width="600" height="">
+
+Drag and drop your file into the tool then do `Scenes` --> `Create a scn file by datecode`
+
+<img src="assets/images/Post-Processing/dvdate_create_scn_by_datecode.png"  width="600" height="">
+
+Export this data to text with `Scenes` --> `Export the scences as text` or press `CTRL` + `X`
+
+<img src="assets/images/Post-Processing/dvdate_processing.gif"  width="600" height="">
+
+
+Export each sub-clip as its own file with `Scenes` --> `Split in Scenes` 
+
+
+<img src="assets/images/Post-Processing/dvdate_split_files.PNG"  width="600" height="">
+
+The result is all sub-clips are exported by date code.
+
+<img src="assets/images/Post-Processing/Mediainfo_DV_Date.PNG"  width="600" height="">
+
+`Recorded date: 2002-01-05 11:35:36.000`
+
+And so rename the files in this case `Cats_Test_Tape_2002-01-05_11-35-36.avi`
 
 ## Deinterlacing
+
+There is a [dedicated sub-doc](Deinterlacing) on the subject of interlaced & de-interlacing
 
 There is 2 options today QTGMC & BWDIF unless your stuck to FFmpeg only then QTGMC is always recommended. 
 
