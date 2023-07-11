@@ -42,13 +42,17 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG"  width="500" height="400">
 
-## Jig Method
+## Jig Method (Video8 & High8)
 
 <img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/20230504_145447.jpg"  width="400" height="">
 
-At the back of some Sony camcorders, the battery area, there is a rubber grommet once removed exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch readily avalible. 
+On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily avalible and generic interface this is the go-to method for Video8/High8 tape formats.
 
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?)
+Simply visually check your pin amount and buy the correct jig with the links below.
+
+Check the service manual to see what pins have the RF signal, and your ready to go, however a cap may be needed in-line like any RF capture method. 
+
+[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
 
 # Helpful Videos for Absolute Beginners
@@ -530,7 +534,7 @@ Panasonic NV-HS950B TBC Card Video ENV Tap
 [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)
 
 
-For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable.
+For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable, or [BNC if modifyed](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
 
 
 <img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG"  width="500" height="">
