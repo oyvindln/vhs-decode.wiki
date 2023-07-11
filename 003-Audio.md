@@ -40,9 +40,11 @@ These formats are all digital audio.
 
 ## Types of Audio on Video8 & Hi8
 
-HiFi Stereo (CH1/CH2) - Carrier Modualted with TimeCode/Video
+HiFi FM Stereo (CH1/CH2) - Carrier Modualted with TimeCode/Video (Video8/Hi8)
 
-PCM Stereo (CH1/CH2) - Carrier Modualted with TimeCode/Video
+PCM Stereo (CH1/CH2) - Carrier Modualted with TimeCode/Video (Hi8)
+
+Video/Audio/Timecode is one one signal RF point.
 
 # HiFi Decode
 
@@ -94,7 +96,7 @@ Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extension at 
 
 ## Example Usage Command
 
-    ./hifi-decode -t 8 -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.flac
+    ./hifi-decode -t 8 -p -f 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
 ## TV System
 
