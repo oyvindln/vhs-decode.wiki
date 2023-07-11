@@ -37,7 +37,7 @@ Now interlaced media is normally 25 fps PAL and 29.97 fps NTSC but commonly you 
 
 29.97 frames a second, displayed at 59.97 interlaced fields per second.
 
-## Example 1080i to 625i Composite
+## Example 1080i to 576i Composite
 
 Interlaced Image (4:3 Anamorphic - White lines are [WSS](https://github.com/oyvindln/vhs-decode/wiki/Wide-Screen-Signalling))
 
