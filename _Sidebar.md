@@ -8,7 +8,7 @@
 - [FAQ - Frequently Asked Questions](FAQ)
 - [Diagram Breakdowns](Diagram-Visuals) 
 - [VCR Reports](VCR-reports) / [RF Tap Examples](004-The-Tap-List)
-- [Download & Contribute Test Samples](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing)
+- [Download & Contribute Test Samples](Submitting-Sample-Data)
 
 ## Software Installation
 
