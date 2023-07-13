@@ -40,21 +40,23 @@ Install SoX
 
 Giving ld-analyse.exe an Icon
 
-Setting ld-analyse.exe to always open .tbc files.
+Setting `.tbc` files to always open with ld-analyse via `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode or ld-tools folder `always use this app to open .tbc files` and your done!
 
-Giving .tbc files an Icon
+Giving .tbc files an Icon, this can be done system wide via 
 
 ## Usage
 
-Ideally, you should use windows terminal, to have it always open as CMD go into settings --> default profile --> Command prompt.
+Windows terminal is the quickest way, to have it always open as CMD go into `settings --> default profile --> command prompt.` then right click and `open in terminal` inside the decode directory.
 
-Then you can open the `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
+You can also use `CMD` Command Prompt / `Powershell` directly and just `cd` to the directory.
+
+One your `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
 
     Options are vhs, ld, cvbs
 
 Example:
 
-    C:\Users\harry\Desktop\decode>decode.exe vhs -f 16 -p family-cut-16msps-8bit.vhs Windows-Test-Decode-2023
+    decode.exe vhs -f 16 -p family-cut-16msps-8bit.vhs Windows-Test-Decode-2023
 
 **NOTE**
 
@@ -64,27 +66,27 @@ Commands are all the same as Linux all normal docs apply for usage and handling.
 
 To export a full colour video for duel tbc file formats you will need a WSL2 install, vertual machine or linux live install to run compression and the `ld-compress` & `gen_chroma_vid.sh` properly.
 
-This takes the TBC passes it though to WSL2 and combines the files and then encodes the final video file to the same directory.
+This takes the TBC passes it though to WSL2 and combines the files and then encodes the final video stream to a video file to the same directory.
 
 `gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 /mnt/c/decode/video-file-name.tbc`
 
-## Compressing FM RF Data (DdD)
+## Compressing FM RF Data (DomesDayDuplicator)
 
 **NOTE** - WSL2 has a 250GB disk limit unless manually expanded.
 
-ld-compress script 
+There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu`
 
 This takes 10-bit packed 40msps captures and encodes them to loessless FLAC files for 2.8GB to 625MB per min compression.
+
+## Compressing via WSL2
 
 `ld-compress /mnt/j/RF-Data/EXAMPLE-CAPTURE_VHS_PAL_DdD_Gain_8.5_2023-03-01_15-29-18.lds`
 
 `/mnt/j/` is your drive path based on the windows side drive letter. 
 
-Pipe does not work on windows so compression is a bit of a data intensive task with 10-bit packed needing to be unpacked to 16-bit then compressed to FLAC unless the capture is small enough to fit inside WSL2 or you use a live linux install.
-
 ## Issues & Level of Support
 
-Windows builds are in the alpha phase but fully working to actually `decode`, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue).
+Windows builds are in the alpha phase but fully working to actually `decode`, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue) however full workflow requires some level of WSL2.
 
 ### ld-decode (LaserDiscs)
 
