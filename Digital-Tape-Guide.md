@@ -115,11 +115,11 @@ HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scal
 
 `Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture.
 
-The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is the chroma-subampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 (50-60mbps) uses 4:2:2. 
+The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is the chroma-subsampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 (50-60mbps) uses 4:2:2. 
 
 **Sony, Sharp, JVC, Cannon** - Adopted `DV`/`DVCam`/`HDV`
 
-**Pansonic** - Created & Adopted `DVC`/`DVCPro`/`DVCPro50`/`DVCPro100`/`DVCProHD` (Slightly bigger then MiniDV tapes)
+**Panasonic** - Created & Adopted `DVC`/`DVCPro`/`DVCPro50`/`DVCPro100`/`DVCProHD` (Slightly bigger then MiniDV tapes)
 
 
 # Capture Workflows
@@ -289,6 +289,47 @@ The result is all sub-clips are exported by date code.
 
 And so rename the files in this case `Cats_Test_Tape_2002-01-05_11-35-36.avi`
 
+## Muxing to MKV (Windows)
+
+These scripts will take your MiniDV Files and convert them for archive use, copy to a text file and save it as a `.bat` and drag and drop the files you wish yo process onto the script file.
+
+Video is 1:1 copy, audio is re-encoded to 16-bit FLAC 48khz. 
+
+PAL:
+
+``````
+:: Create MKV file from PAL SD AVI/DV/MOV files (Muxes TC / Creation Time Data to MKV)
+pushd %~dp0
+echo Muxing Input to MKV... 
+ffmpeg.exe -i "%~1" -c:v copy -c:a flac -sample_fmt s16 -ar 48000 -c:d copy -color_range tv -color_primaries bt470bg -colorspace bt470bg "%~n1.mkv"
+echo Done. 
+PAUSE
+``````
+
+NTSC:
+
+``````
+:: Create MKV file from NTSC SD AVI/DV/MOV files (Muxes TC / Creation Time Data to MKV)
+pushd %~dp0
+echo Muxing Input to MKV... 
+ffmpeg.exe -i "%~1" -c:v copy -c:a flac -sample_fmt s16 -ar 48000 -c:d copy -color_range tv -color_primaries smpte170m -colorspace smpte170m "%~n1.mkv"
+echo Done. 
+PAUSE
+``````
+
+HDV:
+
+``````
+:: Create MKV file from HDV HD AVI/DV/MOV files (Muxes TC / Creation Time Data to MKV)
+pushd %~dp0
+echo Muxing Input to MKV... 
+ffmpeg.exe -i "%~1" -c:v copy -c:a flac -sample_fmt s16 -ar 48000 -c:d copy -color_range tv -color_primaries bt709 -colorspace bt709 "%~n1.mkv"
+echo Done. 
+PAUSE
+``````
+
+
+
 ## Deinterlacing
 
 There is a [dedicated sub-doc](Deinterlacing) on the subject of interlaced & de-interlacing
@@ -346,11 +387,13 @@ Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompress
 
 `-c:a pcm_s16le -ar 48000` Conforms audio to 48khz
 
-`c:a flac -sample_fmt s16 -ar 48000` Conforms audio to 48khz FLAC
+`-c:a flac -sample_fmt s16 -ar 48000` Conforms audio to 48khz FLAC
 
 `-c:v copy` Copy's a video stream
 
 `-c:a copy` Copy's all audio streams
+
+`-c:d copy` Copy's all data streams (If standard)
 
 `-c:a flac` Re-encodes PCM audio to [lossless compressed FLAC](https://en.wikipedia.org/wiki/FLAC)
 
@@ -358,13 +401,15 @@ Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompress
 
 `-color_range pc` defines 0-255 Desktop Monitor Levels (Black Range)
 
-`-color_primaries bt470bg -colorspace bt470bg` Defines PAL colourspace 
+`-color_primaries bt470bg -colorspace bt470bg` Defines PAL colour space.
 
-`-color_primaries smpte170m -colorspace smpte170m`  Defines NTSC colourspace 
+`-color_primaries smpte170m -colorspace smpte170m`  Defines NTSC colour space. 
 
 `-color_primaries bt709 -colorspace bt709` for HDV or HD tapes.
 
-`-bottom 1` & `-top 1` sets bottom interlaced field first or top field first for interlaced.
+`-bottom 1` & `-top 1` sets bottom interlaced field first or top field first, interlaced frame order flagging.
+
+`-map 1 -map_metadata 0 -c copy -movflags use_metadata_tags` maps mov metadata flags.
 
 ## Preserving Timecode & Flagging 
 
@@ -376,13 +421,24 @@ The value to read and copy is `subcode timecode` It looks like this:
     Time code of first frame    : 00:02:38:16
     Time code source            : Subcode time code
 
-This timecode is time of day code normally with DV/DVCam with HDV it can be fully accurate SMPTE HH:MM:SS:FF timecode
+For DV/DVCam its normally either running time or based of internal time of day clock for HDV however is normally accurate SMPTE HH:MM:SS:FF timecode.
 
-To copy Ancillary Timecode Data use `-map 1 -map_metadata 0 -c copy -movflags use_metadata_tags -y` this mainly works on modern MOV or MP4 XAVC files from Sony A7/A6000 line etc.
+To copy Ancillary Timecode Data use `-c:d copy`
 
-To manually set the timecode with ffmpeg use the flag like so `-timecode 01:20:10:00`
+To manually set information with FFmpeg use the following examples
 
-You can also set creation date manually if need be `-metadata creation_time="2001-04-29T11:27:04Z"` 
+Timecode: `-timecode 01:20:10:00`
+
+Creation Date: `-metadata creation_time="2001-04-29T11:27:04Z"` 
+
+--------
+
+Note this handy `.bat` convert all in a directory script for modern MP4/MOV files like XAVC files from Sony A7/A6000 line etc this will transcode PCM audio to FLAC and also copy standard ancillary timecode.
+
+
+    for %%a in ("*.MP4") do ffmpeg -i "%%a" -c:v copy -c:a flac -c:d copy -map_metadata 0:s:2 -map_metadata 0:s:1 -map_metadata 0:s:0 -y "%%~na.mkv"
+    pause
+
 
 ---------
 

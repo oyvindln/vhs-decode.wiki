@@ -33,7 +33,7 @@ This can also allow you to add a Composite output on for example SCART-only PAL 
 
 Luma = Light, Black & White Image information
 
-Chroma = Colour, Coloring of Image information
+Chroma = Colour, Colouring of Image information
 
 Example:
 
@@ -66,7 +66,7 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
 
-*EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator*
+*EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Genarator*
 
 This is an RF signal that has no modulation such as Linear audio that goes from a head to a pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
@@ -75,6 +75,8 @@ This is an RF signal that has no modulation such as Linear audio that goes from 
 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Cables-&-Connectors/Sony-ILCE-6000-2023.02.22-23.52.23.jpg"  width="400" height="">
+
+S-Video (Black), RCA Video (Yellow), RCA Left Audio (White), RCA Right Audio (Red)
 
 ### Composite (CVBS)
 
@@ -114,11 +116,20 @@ S-video-525 (NTSC), S-video-525-J (used in Japan), and S-video-625 (PAL).
 # Time Base Correction
 
 
-Analouge video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which containes parts of the video picture signal as timing with such mecanical methods of recording & reading of these signals can drift and never be 100% the same between recordings and VCRs, 
+Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal as timing with such mechanical methods of recording & reading of these signals can drift and never be 100% the same between recordings and VCRs. 
 
-The process of time base correction re-times the lines of analouge video to be even to eachouther without it alongside outher signal correction images can be off-colour or skewed or affected by copy protection methods like macrovision.
+The process of time base correction re-times the lines of analogue video as its read to be even to the previous lines without it alongside other signal correction images can be off-colour or skewed or affected by copy protection methods like macrovision.
 
 This can be on a line level, frame level, or entire signal level software decoding does this on an entire signal level.
+
+Frame With Bad TBC
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg"  width="400" height="">
+
+Frame With Good TBC
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg"  width="400" height="">
+
 
 ## TBC - Time Base Corrected (File Format)
 
@@ -155,6 +166,7 @@ TBC Chroma or C
 TBC Luma & Chroma Y + C (Via Chroma Decoder)
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_ar43_114_Munday-Walking-Around-Garden-y-&-c-tbc.png"  width="300" height="">
+
 
 ## RF
 
@@ -282,9 +294,9 @@ This allows via a testing mode called `RAW16` to output all signal information t
 
 Lord Poynton, Saint Poynton, The God of standards Poynton.
 
-Its Charles A. Poynton the guy who wrote the bible that everyone in enginering or practical deployment and or development of analouge to HD era video systems has read his 2004/2012 books they are the gold refrance for hows whats and whys of analouge and current era HDTV digital systems.
+Its Charles A. Poynton the guy who wrote the bible that everyone in engineering or practical deployment and or development of analogue to HD era video systems has read his 2004/2012 books they are the gold reference for how's what's and whys of analogue and current era HDTV digital systems.
 
-The books you need to get your hands on to undersand why are the following (PDFs avalible for free online from many instatutions)
+The books you need to get your hands on to understand why are the following (PDFs available for free online from many institutions)
 
 A Technical Introduction to Digital Video - 1996 
 
@@ -297,7 +309,7 @@ Digital Video and HDTV: Algorithms and Interfaces 2nd Edition - 2012
 ## ADV / Analog Devices
 
 
-Analog Devices, Inc. chips of note, i.e. [ADV7842](https://www.analog.com/media/en/technical-documentation/data-sheets/adv7842.pdf) used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment, lower end devices do not levrage this chips TBC abbilitys and will not work well with unstable signals. 
+Analog Devices, Inc. chips of note, i.e. [ADV7842](https://www.analog.com/media/en/technical-documentation/data-sheets/adv7842.pdf) used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment, lower end devices do not leverage this chips TBC abilities and will not work well with unstable signals. 
 
 ## PEC Pads / Cleaning Pads
 
@@ -306,8 +318,35 @@ These are just lint-free same as generic high-quality wet wipes just dry and cle
 
 There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a ripoff for camera sensor and VCR cleaning but are useful.
 
+
+# Codecs & Containers 
+
+
+Codecs fall into pretty clear types
+
+`Lossless`, `Lossless Compressed`, `Visually Lossless`, `Lossy`. 
+
+For example `V210` is lossless video, `ProRes HQ` is visually lossless, and `FFV1` is lossless compressed, with `FLAC` notably being 2:1 ratio lossless compressed for audio files (and RF!), and lossy `AVC/H.264` and the newer `HEVC/H.265`.
+
+Containers are the `.xxx` extension of media like `.avi`, `.mp4`, `.mov`, `.DV`, `.mxf`, `.mkv`
+
+When people talk about a mp4 they generally are probably encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video this has been an issue with lossy codecs.
+
+Containers however like `mkv` are a lot better then `mp4`/`mov` for good reason, its headerless which means if a frame or chunk of data gets damaged the entire file is not lost which makes it a far more practical container for archives ware as the former have a header/atom which if damaged makes the video stream non-usable without recovery so muxing files to such containers is standard practice.
+
+There is key terms here in standard video world, Mux is to change a format without altering its content, Encode is to generate, Re-encode is to take somthing that has been genarted, Decode is to playback. 
+
+(Also hardware ones but thats a whole subject)
+
 # Magnetic Storage Mediums HDD, SSHD, SSD, NVME.
 
+Interfaces: SAS, SATA, SCSI, PCIe, Fiber Channel
+
+NVME uses PCIe in direct, M.2, U.2 interfaces 
+
+HDDs in consumer world use SATA. (SAS is more common for comierical)
+
+SAS & Fiber Channel is used by HDDs, SSDs, LTO Tape, Sony ODA and direct server to server storage.
 
 There is two main interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express) 
 
@@ -320,12 +359,12 @@ Affectionately called spinning rust this is a plater of magnetic disks in an air
 
 1-2TB (7mm depth) (7200rpm) and 2-5TB (15mm depth) (5400rpm) in the laptop 2.5 inch form factor
 
-HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this is due ot the physical speed of actuators, however current genration HDDs can reach 500MB/s.
+HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this is due ot the physical speed of actuators, however current generation HDDs can reach 500MB/s.
 
 ## SSHD - Solid State Hard Drive
 
 
-SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechnical drive.
+SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechanical drive.
 
 ## SSD - Solid State Drive
 
@@ -339,13 +378,13 @@ Hardware speed is limited to 550MB/s (SATA 6Gbps) per drive due to interface lim
 ## NVME SSD (Non-Volatile Memory Express)
 
 
-Today becoming more commonly known as its been widly adopted in the "M.2 SSD" format NVME is a high-speed solid-state drive that directly connects to a system CPU (central processing unit) via PCIe lines which is how most secondary hardware is connected on computers such as video/graphics cards and HDMI/SDI capture cards and so on.
+Today becoming more commonly known as its been widely adopted in the "M.2 SSD" format NVME is a high-speed solid-state drive that directly connects to a system CPU (central processing unit) via PCIe lines which is how most secondary hardware is connected on computers such as video/graphics cards and HDMI/SDI capture cards and so on.
 
 Due to the direct high bandwidth connection consumer storage drives have gone in a few short years from 400MB's (Megabytes) top end read and write directly to 2GB/s on the low end and 8GB/s on the higher end that's gigabyte per second not gigabits (Gbps) per second.
 
 These are mainly used for Boot/Games/Recording & buffer/cache drives in more advanced use like 1PB array storage servers.
 
-As of 2023 NVME is widly adopted by camaras SD & CF cards are slowly being phased out by SD/CF Express as it's and more universally easier to implement in the mirrorless/cine market, of note CFexpress Type B can use M.2 drives directly in caddies are taking over by storm, alongside CFexpress Type A with external enclosure adapters. 
+As of 2023 NVME is widely adopted by cameras SD & CF cards are slowly being phased out by SD/CF Express as it's and more universally easier to implement in the mirrorless/cine market, of note CFexpress Type B can use M.2 drives directly in caddies are taking over by storm, alongside CFexpress Type A with external enclosure adapters. 
 
 Currently, the max capacities are the following:
 
@@ -401,11 +440,11 @@ Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
 
-M-Discs have a black/grey look when burned, shiney golden look when non-burned, sliver looking discs are not M-Discs.
+M-Discs have a black/grey look when burned, shiny golden look when non-burned, sliver looking discs are not M-Discs.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
 
-M-Disc Logo on the current genaration [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/).
+M-Disc Logo on the current generation [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/).
 
 
 It's just a normal DVD/BD/BD-DL/BDXL-TL in terms of use with a bit of data saying "hey use higher power mode to burn" and are slightly slower to burn than standard disks using the 2x speed.
@@ -438,7 +477,7 @@ All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 
 JIIMA Standard / JIS X6257 / ISO/IEC 16963
 
-This is the newest system standardised by Japan for Blu-Ray based discs using the "DM Archive" or defect managment stanard simmaler to M-Disc but with "certified" players.
+This is the newest system standardised by Japan for Blu-Ray based discs using the "DM Archive" or defect management standard similar to M-Disc but with "certified" players.
 
 [BDR-WX01DM](https://www.amazon.co.jp/-/en/gp/product/B0BS6F1TRV/ref=ox_sc_act_title_1?smid=AN1VRQENFRJN5&psc=1) - BDXL Player/Reader/Burner
 
@@ -492,4 +531,4 @@ Like with Sony's system this scales from desktop units to rackmount scale units 
 
 Current datacentres, broadcasters, production houses and small to large businesses will most likely have LTO tape for on-site and off-site backup and or long-term archival.
 
-LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable envirments but have a high media migration cost to consumers.
+LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable environments but have a high media migration cost to consumers.
