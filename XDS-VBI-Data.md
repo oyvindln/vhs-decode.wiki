@@ -58,6 +58,8 @@ Unfortunately the Local Time Zone field appears to be wrong. It's saying -16 day
 
 ## Refrances 
 
+Closed Caption Disassembly Documentation: XDS [Live](http://www.theneitherworld.com/mcpoodle/SCC_TOOLS/DOCS/CC_XDS.HTML) / [Archive](https://web.archive.org/web/20230627074532/http://www.theneitherworld.com/mcpoodle/SCC_TOOLS/DOCS/CC_XDS.HTML)
+
 [PBS XDS Google Groups](https://web.archive.org/web/20230213063604/https://groups.google.com/g/sci.electronics/c/FAbzaGNk_Cc/m/_jqXJDz1CyMJ?pli=1%2A)
 
 [Brad MSGoham - DD86](https://discord.com/channels/665557267189334046/687532251868823553/1066067285674037369)
