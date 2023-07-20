@@ -3,7 +3,7 @@
 
 There is a deep confusion between archives and copies of media this guide goes over what an archive is and the process of making archives which has three stages.
 
-- Physical Handling, this includes cleaning, baking and pakcing tapes before capture if needed.
+- Physical Handling, this includes cleaning, baking and packing tapes before capture if needed.
 
 - Digital Archival, this includes storage and indexing of captured and decoded data.
 
@@ -20,8 +20,54 @@ In historical context an compiled collection of information duplicated over and 
 Best common historical example of this practice is religious scriptures the youth would make a exact copy so each generation would have a copy.
 
 
-# Why Optical Discs in the 2020s
+# Workflow 
+ 
 
+This guide is agnostic for both digital and analogue tape formats, and even covers standard digital data and production workflows the main difference is digital formats take less initial ingest effort.
+
+The scope of this guide is intended to cover the archival of
+
+RF Data, Logging Data, Decoded Data, Audio/Visual Data
+
+Tapes, LTO Tapes, Optical Archives
+
+Storage Mediums, there is a few options but it all boils down to HDD short term, LTO long term Optical very long term in real world terms, there is emerging quartz/liquid/biological tech but like with all storage systems redundancy is as critical as well actually being able to obtain and maintain, HDD has the highest maintained cost with fixed life of a decade +- while LTO tape is 20~35 year cold store format that requires a controlled storage condition, ware as optical keep it in a cool dry place and it will last as long as the plastics remain stable so 100s of years if you got a good mould.
+
+HDD goes upto 22TB per 3.5inch drive, SSD goes upto 100TB per 3.5inch drive, LTO goes upto 17.4TB per tape
+
+
+# Digital File Systems & Formats
+
+Today there is two long term file system formats, alongside exFat, NTFS, ext4 used for recording media, windows, and Linux respectively.
+
+## UDF - Universal Disc Format
+
+
+This format is used by all optical media in the digital era starting in 1995 this allows for universal reading support by practically any past or current operating system or interface such as desktops to phones if you can find a reader or sample the pits you can extract the data off discs. 
+
+## LTFS - Linear Tape File System
+
+This file system is meant to be universal standard for Linear Open Tape starting from generation 5 released in 2010 allowing for a easy and universal format between desktop station and autoloader mounted archives.
+
+However support is mostly orientated around MacOS/Windows Linux is iffy.
+
+# The Optical Archive
+
+
+What do I "just buy" to get started? is a common question it boils down to workflow and cost.
+
+If money is no object then build a NAS, and clone/backup everything twice and burn 2 optical sets in two physically different locations. 
+
+
+Blu-Ray BDXL Reader/Writer recommendation wise falls on [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/) 60~100USD (Global Price) for dedicated stations this is the end in terms of covering the CD/DVD/BD specs as they currently stand and has been firmware unlocked by the community [Firmware Unlocking Tools](https://drive.google.com/file/d/1DPhvUK8FwGMxg65oOtrPyoMc_bj0284J/) allowing for UHD ripping support and full control over burning speed modes.
+
+If making a fixed archive I would recommend buying 
+
+For a fixed archive having 2-3 units and vacuum packing 1~2 readers with your archive media is recommended this can be alongside an basic computing system with an optical archival disc and a flash based memory storage, there is many ways to go about it but bare in mind simple and redundant is the key, but being able to migrate to other systems is essential.
+
+Note Blu-Ray (BD) units can do 25/50GB discs but BDXL can do 100/128GB discs.
+
+You can flash the firmware with one that allows UHD ripping and full manual overrides such as speed control.
 
 Unlike Laserdisc's today proper air/water tight moulding and forever adhesives with inert materials are common have been for a decade now.
 
@@ -33,65 +79,60 @@ Laser technology of the level required to read media is considered primitive and
 
 SSDs have limited life without power all flash memory degrades this can be 1 year or 25 years.
 
-HDDs need mechanical replacements and are not immune from magnetic radation and thermal shifts, bit rot, bit flips etc and have 6-10 year rated life 
+HDDs need mechanical replacements and are not immune from magnetic radiation and thermal shifts, bit rot, bit flips, cosmic rays etc and have 6-10 year rated life.
 
-Optical just needs a crush proof box, and a 405nm laser to read it in 100+ years which is today mass fabricated for many uses.
+Optical just needs a crush proof box, and a 405nm laser to read it in 100+ years which is today mass fabricated for many uses once written and verified its a solid medium.
 
 
 ## What are archival grade optical discs?
 
 
+Optical Discs are 2 things polycarbonate and some form of manipulatable material to store pits of information.
+
 In simple terms, its just an in-organic substrate with proper moulding around the writable material.
 
-This means no contaminate from air to water etc gets in so nothing can damage it just sitting in a box thermally cycling or in the event of floods etc polycarbonate is netrual to most chemicals. 
-
-
-## UDF - Universal Disc Format
-
-
-This format is used by all optical media in the digital era this allows for universal reading support by practically any operating system or interface.
-
-# What do I "just buy" to get started?
-
-
-## Blu-Ray Reader/Writer
-
-[Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/) 60~100USD (Global Price)
-
-If making a fixed archive I would recommend buying 2-3 units and vacuum packing 1~2 readers with your archive.
-
-Note BD units can do 25/50GB discs but BDXL can do 100/128GB discs.
-
-You can flash the firmware with one that allows UHD ripping and full manual overrides such as speed control.
-
-[Firmware Unlocking Tools](https://drive.google.com/file/d/1DPhvUK8FwGMxg65oOtrPyoMc_bj0284J/)
-
-
-## Vacuum Sealer
-
-
-Suck Air Out, Melt Tight Seal 
-
-Vacuum Sealer's these are generic peaces of hardware with an air pump and a hot strip to melt the plastic, though these are also very handy for food prep/pantry storage the generic units can be found globally for 10-15USD in local markets.
-
-[Aliexpress - Decent Unit](https://www.aliexpress.com/item/1005005113978062.html?) / [Aliexpress - Generic Unit](https://www.aliexpress.com/item/1005004984259063.html?)
+This means no contaminate from air to water etc gets in so nothing can damage it just sitting in a box thermally cycling or in the event of floods etc polycarbonate is natural to most chemicals. 
 
 
 # Optical Disc Options
 
+- M-Disc
+- DM Archive
+- Sony Optical Disc Archive (ODA)
 
-## Consumer Scale 
+&
 
-- SL - Single Layer 
-- DL - Duel Layer
-- TL - Tripple Layer
-- QL - Quad Layer
+- Standard BDXL (DataLifePlus or better grade)
+- Glass Master Discs (Extreme Cost)
+
+## Basics of Blu-Ray Disc Sizes  
 
 BD   is 1-2 layer discs only.
 
 BDXL is 3-4 layer discs only.
 
 Sony BDXL 128GB is the largest consumer format disc you can buy.
+
+---------
+
+- SL - Single Layer 
+- DL - Duel Layer
+- TL - Triple Layer
+- QL - Quad Layer
+
+---------
+
+- DVD-R Single layer 4.7GB (4.37GiB)
+
+- BD-R Single layer 25GB (23.3GiB)
+
+- BD-R-DL Dual layer 50GB (46.6GiB)
+
+- BDXL-TL Triple layer 66GB (61.4GiB) (Release & game media - non off-shelf)
+
+- BDXL-TL Triple layer 100GB (93.1GiB)
+
+---------
 
 ## M-Disk
 
@@ -100,18 +141,16 @@ Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
 
-M-Discs have a black/grey look when burned, shiney golden look when non-burned, sliver looking discs are not M-Discs.
+M-Discs have a black/grey look when burned, shiny golden look when non-burned.
+
+(Note: sliver looking discs are not genuine M-Discs)
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
 
-M-Disc Logo on the current genaration [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/).
+M-Disc Logo on the current generation [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/).
 
 
-It's just a normal DVD/BD/BD-DL/BDXL-TL in terms of use with a bit of data saying "hey use higher power mode to burn" and are slightly slower to burn than standard disks using the 2x speed.
-
-
-One of the first ISO/IEC 10995 rated archival formats using non-organic glassy carbon material that's neutral to temperature shifts and radiation instead of dyes and metals used on other media, its only weak point is the polycarbonate plastics which have a 1000+- year life the carbon holding the data could last longer M-Disk unlike normal discs have a high standard of validation for there plastics moulding and have perfectly smooth edges.
-
+All Current (2016-Present) DVD, BD, and BDXL burners support their respective M-Disk versions.
 
 M-Disk only has 4 standard certified format versions.
 
@@ -123,9 +162,15 @@ M-Disk only has 4 standard certified format versions.
 
 * BDXL-TL Triple layer 100GB (93.1GiB)
 
-All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 
-50GBP / 70USD per top-end BDXL reader/writers M-Disk wins in terms of future-proofing and cost of interface hardware with UDF disk formatting supported on all computer platforms from desktops and even IOS/Android based smartphones.
+What makes the M-Disc different, is its of the first ISO/IEC 10995 rated archival formats, using non-organic glassy carbon material, that's neutral to temperature shifts and radiation, instead of dyes and metals used on other media, its only weak point is the polycarbonate plastics which have a 1000+- year life the carbon holding the data could last longer, unlike normal discs M-Discs have a high standard of validation for there plastics moulding and have perfectly smooth edges so no air/moisture can get into the disc layers.
+
+In use it's exactly like a normal DVD/BD/BD-DL/BDXL-TL in terms of read/write process with a bit of data saying "hey use higher power mode to burn" and are slightly slower to burn than standard disks using only the 2x speed.
+
+The cost is reasonable to adopt with modern units like the [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/) as its a 3 in one, DVD/BD/UHD-BD ripping, standard disc burning, and M-Disc burning.
+
+So the cost of adoption is 50GBP / 70USD for top-end BDXL reader/writers M-Disk wins in terms of future-proofing and cost of interface hardware with UDF disk formatting supported on all computer platforms from desktops and even IOS/Android based smartphones.
+
 
 ## DM Archive 
 
@@ -137,7 +182,7 @@ All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 
 JIIMA Standard / JIS X6257 / ISO/IEC 16963
 
-This is the newest system standardised by Japan for Blu-Ray based discs using the "DM Archive" or defect managment stanard simmaler to M-Disc but with "certified" players.
+This is the newest system standardised by Japan for Blu-Ray based discs using the "DM Archive" or defect management, similar to M-Disc with high standard of disc fabrication but with an extra layer being "certified" players with long life builds and low mechanical failure potential.
 
 [BDR-WX01DM](https://www.amazon.co.jp/-/en/gp/product/B0BS6F1TRV/ref=ox_sc_act_title_1?smid=AN1VRQENFRJN5&psc=1) - BDXL Player/Reader/Burner
 
@@ -145,15 +190,13 @@ This is the newest system standardised by Japan for Blu-Ray based discs using th
 
 Limited to 25GB Discs possible to see upto 128GB in the future.
 
-
-## Commercial Scale Solutions
-
 These solutions are at the 30~100TB of data point in terms of raw practical cost effectiveness.
 
-### [Sony Optical Archive & PetaSite](https://pro.sony/en_GB/products/optical-disc) 
+## [Sony Optical Archive & PetaSite](https://pro.sony/en_GB/products/optical-disc) 
 
+* Discontinued support as of May 2023, (Will update if changes occur as this was quite popular as a one time migration workflow from LTO)
 
-Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks.
+Sony has there own in-house version of M-Disk starting from 2006 with XDCAM discs to today with there Archive Disc, a translucent high-density duel sided write once disc.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/sony-ods-d380u_front.png"  width="300" height="">
 
@@ -167,7 +210,7 @@ A very cost-effective solution for large archives i.e 100+ 3-6 hour tapes, but a
 
 Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
 
-| Product	| Capacity (GB)	| Write Type | Genaration |
+| Product	| Capacity (GB)	| Write Type | Generation |
 |-----------|---------------|------------|------------|
 | ODC300R	| 300	        | Write-Once | 1          |
 | ODC300RE	| 300	        | Rewritable | 1          |
@@ -180,24 +223,29 @@ Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-d
 
 The Interface is `SAS`, or `Fiber Channel`, however desktop units are `USB 3.0 Type-B`, `USB 3.2 (20Gbps) Type-C` or `Fiber` & `MiniSAS` with 19.5V power.
 
+
+
 ## LTO Linear Tape-Open
 
 
+<img src="assets/images/archival-hardware/SpectraStack-Top-OFF-LF-Angle-2MB.png" width="300" height="">
+
 IBM's 20-year tried and true digital tape archival medium adopted by everyone.
 
-LTO is a linear tape based data system, while the move away from tape in the consumer to brodcast world has been fluid for inital capture and ingest alongside masters, LTO tape remains a industry standard for backup and physical site to site data migration of large projects or libarys, and long-term archival across the small the large scale busisness and consumer.
+LTO is a linear tape based data system, while the move away from tape in the consumer to broadcast world has been fluid for initial capture and ingest alongside masters, LTO tape remains a industry standard for backup and physical site to site data migration of large projects or library's, and long-term archival across the small the large scale business and consumers with high data loads.
 
-Like with Sony's system this scales from desktop units to rackmount scale units 1U to 4U to 42U with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
+This scales from desktop/external desktop to rackmount scale units 1U to 4U to 42U with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
 
-LTO 1~4 has now been phased out of common use, with LTO5-6 being widly avalible to consumers from the ex-buisness and enterprise users
+LTO 1~4 has now been phased out of common use, with LTO5-6 being widely available to consumers from the ex-business and enterprise users
 
-Newer tape drives are still 1000-3000USD or more however LTO 5-6 readers can be had for 100-500USD on average via the used market in working conditions, LTO readers however have a limited head life and do require mantainace like any tape based system.
+Newer tape drives are still 1000-3000USD or more however LTO 5-6 readers can be had for 100-500USD on average via the used market in working conditions, LTO readers however have a limited head life and do require cleaning like any tape based system.
+
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
 The Interface is `SAS`, or `Fiber Channel`, however desktop units can have `ThunderBlot 3` and or `MiniSAS` interfaces today, older LTO 1~4 hardware also had `SCSI` interfaces.
 
-The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Duel 5.25" Bay Full Height`, `Fiber Channel Autoloader`
+The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Duel 5.25" Bay Full Height`, `Fiber Channel Autoloader` & `Duel 5.25" Bay Full Height Mounted inside a Fiber Autoloader`
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
 
@@ -214,19 +262,19 @@ Tapes are barcoded for indexing with there own ID names on each tape, but also s
 | L4	   | LTO-4	        | 800GB  (745.06 GiB)  | 1.6TB  (1.49 TiB)    | Not Compatible    | 2007             | LTO-3, LTO-2      | 120MB/s       |
 | L5	   | LTO-5	        | 1.5TB  (1.36 TiB)    | 3TB    (2.73 TiB)    | 1.25TB (1.13 TiB) | 2010             | LTO-4, LTO-3      | 140MB/s       |
 | L6	   | LTO-6	        | 2.5TB  (2.27 TiB)	   | 6.25TB (5.68 TiB)    | 2.3TB  (2.09 TiB) | 2012             | LTO-5, LTO-4      | 160MB/s       |
-| L7	   | LTO-7	        | 15TB   (5.45 TiB)    | 15TB   (13.32 TiB)   | 5.6TB  (5.09 TiB) | 2015             | LTO-6, LTO-5      | 300MB/s       |
+| L7	   | LTO-7	        | 6TB    (5.45 TiB)    | 15TB   (13.32 TiB)   | 5.6TB  (5.09 TiB) | 2015             | LTO-6, LTO-5      | 300MB/s       |
 | L8       | LTO-8          | 12TB   (10.91 TiB)   | 30TB   (27.93 TiB)   | 11.3TB (10.2 TiB) | 2017             | LTO-7             | 360MB/s       |
 | L9       | LTO-9          | 18TB   (16.37 TiB)   | 45TB   (40.92 TiB)   | 17.4TB (15.8 TiB) | 2021             | LTO-8             | 400MB/s       |
 
 
 
-LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable envirments but have a high media migration cost to consumers.
+LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable climates but have a high media migration cost to consumers.
 
-The benfits is clear however, kenetic stablity you can pack these in a fight case and air-drop them the tape wont move there is no micro gearing to be damaged like an HDD. 
+The benefits is clear however, kinetic stability you can pack these in a fight case and air-drop them the tape wont move there is no micro gearing, platters or lubricants to be damaged like an hard drive.
 
-There is a great blog about the tape format and how to use the more affordable yet less acessable "FC" Fiber Channel based loaders.
+There is a great blog about the tape format and how to use the more affordable yet less accessible "FC" Fibre Channel based loaders.
 
-## Checksums & Verifying
+## Checksums & Verifying Archives
 
 
 Physical print sheets should always be stored with archives internally and or externally.
@@ -255,30 +303,69 @@ SHA3-512:
 
 -------
 
-CRC/CRC32 is used internally by NTFS and most applications for data trasit.
+CRC/CRC32 is used internally by NTFS and most applications for data transit like Google Drive.
 
-MD5 is small enough to embed into most file names and is standard for most checksum use.
+MD5 is small enough to embed into most file names and is standard for most checksum use, with databases and torrents for example.
 
-Sha3-512 is current archival standard for large datsets ware 1 bit of error cant go unnoticed.
+Sha3-512 is current archival standard for large datasets ware 1 bit of error cant go unnoticed.
 
 An combination of CRC/MD5 & Sha3-512 is recommended for data integrity validation although it should be noted CRC32 can be embedded into files stored on NTFS systems like what windows uses.
 
 Although FLAC/RAW files have an degree of redundancy and the time base corrected files are header-less so a few bit flips wont destroy captures easily this process is more about ensuring the `.json` & supporting files remain in tact.
 
+FFV1 has checksums on the frame level for example. 
+
 
 ## Packing Tapes 
 
+<img src="assets/images/meterials-handling-guide/Betamax-VAC-Packed-Sony-ILCE-6000-2023.03.09-22.07.11.jpg"  width="500" height="">
+
+The Vacuum Sealer
+
+Suck Air Out, Melt Tight, Store Cold. 
+
+Vacuum Sealer's are amazing generic hardware with an air pump and a hot strip element to melt the plastic, though these are also very handy for food prep/pantry storage the generic units can be found globally for 10-15USD in local markets and like wise for small to large sized bags.
+
+[Aliexpress - Decent Unit](https://www.aliexpress.com/item/1005005113978062.html?) / [Aliexpress - Generic Unit](https://www.aliexpress.com/item/1005004984259063.html?)
 
 Ensure the plastic bag is long enough for the given tape format. 
 
-8 MiniDV, 1x Beta, 2x (S)VHS-C type tapes tyipically fit in normal bags that come with your avarage cheep vacuum sealer.
-
-![](assets/images/meterials-handling-guide/Betamax-VAC-Packed-Sony-ILCE-6000-2023.03.09-22.07.11.jpg)
-
-![](assets/images/meterials-handling-guide/VHS-C-VAC-Packed-Sony-ILCE-6000-2023.03.11-00.51.10.jpg)
+8 MiniDV, 1x Beta, 2x (S)VHS-C type tapes typically fit in normal bags that come with your average cheep vacuum sealer.
 
 
-## Archival Sheet 
+<img src="assets/images/meterials-handling-guide/VHS-C-VAC-Packed-Sony-ILCE-6000-2023.03.11-00.51.10.jpg"  width="400" height="">
+
+<img src="assets/images/archival-hardware/Embossing-Vacuum-Bag-B2D-3.jpg"  width="600" height="">
+
+
+## Storing Media
+
+
+Light Exposure: None 
+
+Humidity: 40% or less (Vac Packed = None) (Humidity = air water content level)
+
+Temperature should be 10°C to 15°C (40~50°F)
+
+If you cant vac pack your media its recommended to get de-humifying CaCl2 boxes or Silica bags.
+
+<img src="assets/images/archival-hardware/500ml-Desiccant-Moisture-Absorber-Box.jpg"  width="300" height="">
+
+Silica can be thermally cooked off to bake the water contents out o f them.
+
+<img src="assets/images/archival-hardware/Silica-Gel-Desicant.jpg"  width="300" height="">
+
+If your in a high humidity situation using a dry chamber is a good idea in some cases.
+
+<img src="assets/images/archival-hardware/forspark-camera-dry-cabinet-dehumidifier.jpg"  width="400" height="">
+
+
+Storing media inside a pelican case is a good idea for short term or in-home archival, broken deep freezers are also handy for making archival boxes as they keep most thermal radiation out alongside being airtight enough to prevent humidity rises, metal lined units also act as faraday cages to some extent.
+
+Affordable archival is storing material below the permafrost line depth 1-6 meters this varies based on your geographic location.
+
+
+## Archival Sheet Layout
 
 
 Tape Name:
@@ -291,7 +378,10 @@ Tape TV System:
 
 QR Code / Digital File Name & Location: 
 
+Checksum List:
+
 
 ## Useful Links
 
 https://archive.ph/20130205161529/http://www.videointerchange.com/tape.htm
+
