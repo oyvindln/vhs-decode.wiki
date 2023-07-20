@@ -13,8 +13,9 @@
 ## Software Installation
 
 - [Linux Installation](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian) **/** [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
-- [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
 - [Windows Native Builds (Alpha)](Windows-Build)
+- [Windows 10/11 WSL2 Setup Guide](WSL2-Setup)
+- [MacOS Installation](MacOS-Build)
 
 ## Capture Hardware
 
