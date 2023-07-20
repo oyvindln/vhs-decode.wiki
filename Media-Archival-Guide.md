@@ -224,7 +224,6 @@ Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-d
 The Interface is `SAS`, or `Fiber Channel`, however desktop units are `USB 3.0 Type-B`, `USB 3.2 (20Gbps) Type-C` or `Fiber` & `MiniSAS` with 19.5V power.
 
 
-
 ## LTO Linear Tape-Open
 
 
@@ -240,14 +239,33 @@ LTO 1~4 has now been phased out of common use, with LTO5-6 being widely availabl
 
 Newer tape drives are still 1000-3000USD or more however LTO 5-6 readers can be had for 100-500USD on average via the used market in working conditions, LTO readers however have a limited head life and do require cleaning like any tape based system.
 
+----------
+
+Example of a modern external unit from [UNITEX](https://www.unitex.co.jp/en/products/hardware/lto/lto-tapedrive/) (4-7k USD with LTO7-9 readers)
+
+<img src="assets/images/archival-hardware/UNITEX-LTO-External-2022-product11-34.png"  width="300" height="">
+
+While external USB 3.0 and Thunderblot 3 units may seem expensive you can make your own for around 300USD using existing off shelf adapters, and using generic SAS cards available on the used market for 15-50USD.
+
+[USB 3.0 to SAS](https://www.amazon.co.uk/Adapter-Reader-Enclosure-Docking-Station-SAS/dp/B09HXKYHRG?)
+
+[Thunderblot 3 to PCIe 16x](https://www.aliexpress.com/item/1005001386115401.html) / [Intel Dev Board Thunderbolt 3 to PCIe 8x](https://www.amazon.in/Type-C-Express-M-Key-Convert-Cable/dp/B06XSBGDN4)
+
+
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
-The Interface is `SAS`, or `Fiber Channel`, however desktop units can have `ThunderBlot 3` and or `MiniSAS` interfaces today, older LTO 1~4 hardware also had `SCSI` interfaces.
+The drives use the `SAS`, or `Fiber Channel` interfaces natively however bay type units are adapted for desktop use, with housing that provides a power supply and internal fan offering, `USB 3.0`, `ThunderBlot 3` and `MiniSAS` interfaces in either single or multi port offerings.
+
+(Note: express card to SAS adapters also exist.)
+
+(Note: some older LTO 1~4 hardware has `SCSI` interfaces only on there drive units, then the modern `SAS`)
 
 The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Duel 5.25" Bay Full Height`, `Fiber Channel Autoloader` & `Duel 5.25" Bay Full Height Mounted inside a Fiber Autoloader`
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
+
+
 
 (Image credit Ben Cartwright Cox [Live](https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds) / [Archive](https://web.archive.org/web/20220127113637/https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds))
 
@@ -273,6 +291,7 @@ LTO tapes use high partial density magnetic tape, with current data storage enco
 The benefits is clear however, kinetic stability you can pack these in a fight case and air-drop them the tape wont move there is no micro gearing, platters or lubricants to be damaged like an hard drive.
 
 There is a great blog about the tape format and how to use the more affordable yet less accessible "FC" Fibre Channel based loaders.
+
 
 ## Checksums & Verifying Archives
 
