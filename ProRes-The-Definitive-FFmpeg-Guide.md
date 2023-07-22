@@ -17,6 +17,15 @@ Just watch this YouTube video:
 
 https://www.youtube.com/watch?v=-4NXxY4maYc
 
+# What is ProRes
+
+An capture format for cameras (Mostly External Recorders as it requires a licence)
+
+Used widely in editing and professional distribution of masters or proxies of media.
+
+It goes from lossy compressed to visually lossless compressed to 4444XQ / ProRes RAW / ProRes RAW HQ
+
+ProRes Raw is not supported by FFmpeg for encoding as of writing this - July 2023 
 
 ## Tools You Need
 
@@ -25,9 +34,27 @@ https://www.youtube.com/watch?v=-4NXxY4maYc
 
 [AMCDX Video Patcher](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Download](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC)
 
-[FFmpeg](https://ffmpeg.org/)
+[FFmpeg](https://ffmpeg.org/) (Best Installed as path by apt get / )
 
 [StaxRip](https://github.com/staxrip/staxrip) Which is a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/)/ [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool.
+
+## Getting FFmpeg 
+
+You want it installed via path (i.e system wide on any terminal, also makes scripts just work)
+
+- Linux `apt get ffmpeg`
+- MacOS `brew install ffmpeg`
+- Windows `choco install ffmpeg`
+
+Brew on MacOS [follow your applicable install guide here](https://brew.sh/)
+
+How to install choco on windows?
+
+Open a PowerShell Terminal as administrator.
+
+Install Choco (chocolatey package manager)
+
+    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 
 
 ## FFMPEG ProRes HQ Encoding (Interlaced)
