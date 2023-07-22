@@ -36,7 +36,7 @@ ProRes Raw is not supported by FFmpeg for encoding as of writing this - July 202
 
 [FFmpeg](https://ffmpeg.org/) (Best Installed as path by apt get / )
 
-[StaxRip](https://github.com/staxrip/staxrip) Which is a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/)/ [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool.
+[StaxRip](https://github.com/staxrip/staxrip) Which is a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/) / [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool.
 
 ## Getting FFmpeg 
 
