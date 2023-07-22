@@ -85,7 +85,7 @@ VCR/VTR Player --> FM Test Points --> Capacitor (0.1uf to 10uf) --> Cabling 50Oh
 
 RF Tap --> RF Capture Hardware (CX Card or DdD) -> 8-bit or 16-bit RF Samples --> RF Data File --> Software Chain.
 
-**Note** Sony's Video8 & High8 is only 1 RF signal point that contains Video/FM HiFI/RCTC-Timecode
+**Note** Sony's Video8 & Hi8 is only 1 RF signal point that contains Video/FM HiFI/RCTC-Timecode
 
 ## The Software Side
 
