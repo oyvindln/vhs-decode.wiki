@@ -15,6 +15,8 @@ If you know what you are looking for on the right-hand side, the dropdown tab of
 
 [The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution Consumer/Prosumer/Professional VCR's of different tape formats that have been modified for daily RF capture usage.
 
+[Supported Tape Formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) - Decoding supports more then just vhs! 
+
 ## Q: Does xyz deck matter?
 
 It's universal in terms of the hardware side!
