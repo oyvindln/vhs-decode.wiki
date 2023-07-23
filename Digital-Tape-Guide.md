@@ -228,6 +228,10 @@ DVRescue - Analysis & Error Fixing
    
 <img src="assets/images/Post-Processing/dvrescue-gui_damaged_digital8_tape.png"  width="400" height="">
 
+[DVAnalyse](https://mediaarea.net/DVAnalyzer) - Timecode & Date by sub-clip.
+
+<img src="assets/images/Post-Processing/DV_Analyzer_File_Summary.png"  width="400" height="">
+
 [StaxRip](https://github.com/staxrip/staxrip) a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/) / [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool. (Windows Only Currently) - Easy QTGMC Deinterlacing for windows users.
 
 <img src="assets/images/Post-Processing/StaxRip_Digital8_Job_Demo.png"  width="400" height="">
@@ -240,7 +244,7 @@ DVRescue - Analysis & Error Fixing
 
 <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="400" height="">
 
-DV Date
+[DV Date](https://www.videohelp.com/software/DVdate)
 
 <img src="assets/images/Post-Processing/dvdate_dvcam.png"  width="400" height="">
 
@@ -259,11 +263,17 @@ For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC 
 
 ## Splitting DV Files
 
-With DV files depending on capture you may want to keep these as one single file or split by sub-clip or scenes, generally you want to split by each date change to avoid metadata issues.
+With DV files depending on capture you may want to keep these as one single file or split by sub-clip or scenes, generally you want to split by each date change to avoid metadata issues, such as loss of date or timecode information.
 
 The example here is an Adobe Premier Pro `.avi` capture which only breaks files up if the audio settings get changed.
 
-With the old but still useful and developed is DVDate, 
+This data can be read with [DVAnalyse](https://mediaarea.net/DVAnalyzer)
+
+<img src="assets/images/Post-Processing/DV_Analyzer_File_Summary.png"  width="800" height="">
+
+
+With the old but still useful and developed is [DV Date](https://www.videohelp.com/software/DVdate):
+
 
 <img src="assets/images/Post-Processing/dvdate_imported.png"  width="600" height="">
 
@@ -288,6 +298,8 @@ The result is all sub-clips are exported by date code.
 `Recorded date: 2002-01-05 11:35:36.000`
 
 And so rename the files in this case `Cats_Test_Tape_2002-01-05_11-35-36.avi`
+
+
 
 ## Muxing to MKV (Windows)
 
