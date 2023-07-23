@@ -191,7 +191,7 @@ Center - Resolution & Aspect ratio control
 
 Bottom - First 2 Audio tracks (4 Channels in 2 stereo tracks is all analogue has anyways)
 
-## Basic Usage 
+## Basic Usage
 
 Crop - This lets you crop using a mouse wheel or dragging margin (to the pixel level of control)
 
@@ -203,6 +203,8 @@ Cut - Preview --> Set your playing position -- HOME for the start point and END 
 There are templates for drag and drop but also encoding profiles suited for FFV1/ProRes/V210/V410 
 
 ![StaxRip-Munday](assets/images/Post-Processing/StaxRip-Main-Window.png)
+
+[Pre-Made StaxRip Bundle V0.1](https://drive.google.com/open?id=18e_uJGx4rZYR2y0NyayvgFrktoGILWmo)
 
 
 ## Always Check and Set Aspect Ratio
