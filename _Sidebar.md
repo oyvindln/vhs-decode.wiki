@@ -68,11 +68,10 @@
 ## Guides
 
 - [Archiving Data & Tapes Properly](Media-Archival-Guide)
-
 - [Digital Tape Transfer Guide](Digital-Tape-Guide)
 - [Cleaning & Servicing Guide](Cleaning-&-Servicing-Guide)
 - [Materials Handling Guide]()
-- [Harry's Tool Guide]()
+- [Harry's ProRes Encoding Guide](https://github.com/oyvindln/vhs-decode/wiki/ProRes-The-Definitive-FFmpeg-Guide)
 - [Deinterlacing Basics](Deinterlacing)
 
 ## Technical
