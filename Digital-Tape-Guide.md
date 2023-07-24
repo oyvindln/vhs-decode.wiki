@@ -7,11 +7,17 @@ Why? because while digital tapes are the least complex for ingest they still req
 ## Idiot Proofing 
 
 
-**Please use the "Save" tab when handling tapes** in camcorders as it's too easy to wipe and or break segments with overwriting timecode can be gone forever.
+**Please use the "Save" tab when handling tapes** in camcorders as it's too easy to wipe and or break segments by overwriting timecode/datecode information that will be gone forever.
+
+<img src="assets/images/meterials-handling-guide/Sony_ILCE-6000_2023.07.24_13.46.14.JPG"  width="300" height="">
+
 
 **NEVER hot plug DV cameras** This means always power them off before hooking up to a PCI/PCIe/Native FireWire port, this is not an issue with Thunderbolt adapters that are current limited, but full spec ports can send 12V 5A the wrong way so be careful...
 
-The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units anything that's just a generic Chinese cable could damage your device. 
+**`The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units`** anything that's just a generic Chinese cable could damage your device, some select Panasonic models could use USB Mini-B transfer but never used the firewire port in that manner and the `Sony DCR-TRV75E` is the only exception... 
+
+<img src="assets/images/meterials-handling-guide/USB-FireWire-Cable.png"  width="200" height="">
+
 
 `i` = Interlaced 
 
@@ -31,7 +37,6 @@ Sony 8mm: `Digital8` (DV Codec)
 
 <img src="assets/images/meterials-handling-guide/Sony_8mm_Format.jpg"  width="400" height="">
 
-
 VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 
 <img src="assets/images/meterials-handling-guide/D_VHS.webp"  width="300" height="">
@@ -39,7 +44,6 @@ VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 Sony Beta: `Digital BetaCam`, `BetaCam SX`, `MPEG IMX`
 
 <img src="assets/images/meterials-handling-guide/Sony_Beta_Type-Lineup.PNG"  width="300" height="">
-
 
 Sony: `D1` (4:2:2 Digital Component SD Video)
 
@@ -51,9 +55,7 @@ Ampex/Sony `D2` (4:2:2 Digital Component SD Video)
 
 Panasonic/NHK: `D3` (4:2:2 Digital SD) &  `D5` (HD tape with SD support)  
 
-
 <img src="assets/images/meterials-handling-guide/D5_Tape.jpg"  width="200" height="">
-
 
 Sony `HDCAM`
 

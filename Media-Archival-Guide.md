@@ -98,10 +98,6 @@ This means no contaminate from air to water etc gets in so nothing can damage it
 
 - M-Disc
 - DM Archive
-- Sony Optical Disc Archive (ODA)
-
-&
-
 - Standard BDXL (DataLifePlus or better grade)
 - Glass Master Discs (Extreme Cost)
 
@@ -122,7 +118,24 @@ Sony BDXL 128GB is the largest consumer format disc you can buy.
 
 ---------
 
+| Format     | Sides   | Layers | Size GB | Size GiB | M-Disc | DM Archive | GlassMasterDisc |
+|------------|---------|--------|---------|----------|--------|------------|-----------------|
+| DVD-R      | Single  | 1      | 4.7GB   | 4.37GiB  | Yes    | No         | No              |
+| DVD-R-DL   | Single  | 2      | 7.5GB   | 7.96GiB  | No     | No         | No              |
+| BD-R       | Single  | 1      | 25GB    | 23.3GiB  | Yes    | Yes        | Yes             |
+| BD-R-DL    | Single  | 2      | 50GB    | 46.6GiB  | Yes    | N/A        | Yes             |
+| BDXL-TL    | Single  | 3      | 66GB    | 61.4GiB  | No     | N/A        | No              |
+| BDXL-TL    | Single  | 3      | 100GB   | 93.1GiB  | Yes    | N/A        | No              |
+| BDXL-QL    | Single  | 4      | 128GB   | 119.2GiB | No     | N/A        | No              |
+
+| Format       | Sides   | Layers | Size GB | Size GiB  | Sony ODA Cartridge |
+|--------------|---------|--------|---------|-----------|--------------------|
+| Archive Disc | Duel    | 8      | 500GB   | 465.66GiB | 5.5TB - 12 Discs   |
+
+
 - DVD-R Single layer 4.7GB (4.37GiB)
+
+- DVD-R Duel layer 8.5GB (7.96GiB)
 
 - BD-R Single layer 25GB (23.3GiB)
 
@@ -131,6 +144,9 @@ Sony BDXL 128GB is the largest consumer format disc you can buy.
 - BDXL-TL Triple layer 66GB (61.4GiB) (Release & game media - non off-shelf)
 
 - BDXL-TL Triple layer 100GB (93.1GiB)
+
+- BDXL-QL Quad Layer 128GB (119.2GiB)
+
 
 ---------
 
@@ -247,10 +263,9 @@ Example of a modern external unit from [UNITEX](https://www.unitex.co.jp/en/prod
 
 While external USB 3.0 and Thunderblot 3 units may seem expensive you can make your own for around 300USD using existing off shelf adapters, and using generic SAS cards available on the used market for 15-50USD.
 
-[USB 3.0 to SAS](https://www.amazon.co.uk/Adapter-Reader-Enclosure-Docking-Station-SAS/dp/B09HXKYHRG?)
+[USB 3.0 to SAS](https://www.amazon.co.uk/Adapter-Reader-Enclosure-Docking-Station-SAS/dp/B09HXKYHRG?) - These docs might support LTO though these have not been tested.
 
 [Thunderblot 3 to PCIe 16x](https://www.aliexpress.com/item/1005001386115401.html) / [Intel Dev Board Thunderbolt 3 to PCIe 8x](https://www.amazon.in/Type-C-Express-M-Key-Convert-Cable/dp/B06XSBGDN4)
-
 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
@@ -404,3 +419,12 @@ Checksum List:
 
 https://archive.ph/20130205161529/http://www.videointerchange.com/tape.htm
 
+
+## Mobile Phone / Network Terminal Use 
+
+
+You can read CD/DVD/BD/BDXL UDF formatted discs via USB OTG with many apps.
+
+Android [DISC LINK Platinum by Hitachi-LG Data Storage](https://play.google.com/store/apps/details?id=kr.co.hlds.disclink.platinum&hl=en&gl=US) (Can also burn discs)
+
+IOS [File Browser Professional](https://apps.apple.com/us/app/id854618029?app=itunes&cn=00)
