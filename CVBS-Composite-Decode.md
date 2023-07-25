@@ -31,7 +31,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 # Capturing RAW CVBS
 
 
-CX Cards can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, **however** if the card is in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
+[CX Cards](CX-Cards) can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, **however** if the card is in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
 
 The DomesDayDuplicator's input filtering is not suited for said signal range, the input filtering stage needs to be modified currently, this does not work well as it captures the signal improperly.
 
