@@ -1,20 +1,20 @@
-# The Joy of Analouge Commpression
+# The Joy of Analogue Compression
 
 
-Interlacing was orignally intended and is to this still to this day of writing the first edition, still used for analouge & digital TV transmission systems as it takes half the signal and data bandwith to trasmit or encode interlaced then full progressive video frames this is why 1080i is still common even in the 2020s with HDTV 1440x1080i for example.
+Interlacing was originally intended and is to this still to this day of writing the first edition, still used for analogue & digital TV transmission systems as it takes half the signal and data bandwidth to transmit or encode interlaced then full progressive video frames this is why 1080i is still common even in the 2020s with HDTV 1440x1080i for example.
 
-## Is there somthing I'm missing?
+## Is there something I'm missing?
 
 
-In proper editing and mastering suits you need to set your display to NTSC/PAL correctly even in PAL land any pannel you buy will be 60hz in the digital era.
+In proper editing and mastering suits you need to set your display to NTSC/PAL correctly even in PAL land any panel you buy will be 60hz in the digital era.
 
 So ensure your display is set to 50hz PAL and 60hz NTSC (100hz/120hz for high refresh rate monitors) to have accurate playback of media this goes for progressive content too.
 
 If you cant do this on your computer display you need to use a TV or a CRT display ideally for checking as all modern TV's have support for native interlaced signals and progressive ones.
 
-PC you need to adjust this on Nvida/AMD or Intels control pannel. 
+PC you need to adjust this on NVidia/AMD or Intel's graphics control panel. 
 
-Apple also has support for this and modes like inverse telecine for basic hardware de-interlacing there new Macbook Pro models support standard displayrate modes.
+Apple also has support for this and modes like inverse telecine for basic hardware de-interlacing there new MacBook Pro models support standard display rate modes.
 
 ## Acronyms 
 
@@ -29,13 +29,15 @@ Apple also has support for this and modes like inverse telecine for basic hardwa
 ## What is Interlacing?
 
 
-Analouge video on tape is a buch of lines like a paper shreader in laymans terms, ware as interlaced video is like a printing press making exact cuts of the paper, this is called a field and you need 2 of them to make a single frame of image information on your display.
+Analogue video on tape is a bunch of lines like a paper shredder in layman's terms, ware as interlaced video is like a printing press making exact cuts of the paper, this is called a field and you need 2 of them to make a single frame of image information on your display.
 
-Now interlaced media is normally 25 fps PAL and 29.97 fps NTSC but commonly you will read it as 50i & 59.97i this is confusing becouse you have consumer naming and broadcast naming.
+Now interlaced media is normally 25 fps PAL and 29.97 fps NTSC but commonly you will read it as 50i & 59.97i this is confusing because you have consumer naming and broadcast naming.
 
 25 frames a second, displayed at 50 interlaced fields per second.
 
 29.97 frames a second, displayed at 59.97 interlaced fields per second.
+
+But you now will say "It looks off if I just deinterlace to 25/30p" with your home video tapes fore example it will be because the motion rate is wrong. 
 
 ## Example 1080i to 576i Composite
 
@@ -43,11 +45,11 @@ Interlaced Image (4:3 Anamorphic - White lines are [WSS](https://github.com/oyvi
 
 <img src="assets/images/Post-Processing/Interlaced-Frame-00.30.778.png"  width="400" height="">
 
-De-Interlaced (De-Squeesed 16:9)
+De-Interlaced (De-Squeezed 16:9)
 
 <img src="assets/images/Post-Processing/Progressive-Frame-00.30.488.jpg"  width="600" height="">
 
-1920x1080i (HDMI Output from HDV 1440x1080 Tape Scorce)
+1920x1080i (HDMI Output from HDV 1440x1080 Tape Source)
 
 <img src="assets/images/Post-Processing/ProRes-Complient-Test-Tape.MOV_snapshot_09.07.026.png"  width="600" height="">
 
@@ -62,11 +64,12 @@ Digital Video and HD Algorithms and Interfaces 2nd Edition (Charles Poynton 2012
 ## What is a Deinterlacer?
 
 
-Its a processing mode or ''filter'' that combines the half frames to make whole progressive video frames de-interlacing the media to progressive.
+Its a processing method or ''filter'' that combines the half frames to make whole progressive video frames de-interlacing the media to progressive.
 
-This is done via combining both fields together, and for motion accurate de-interlacing this also interlpolates the frames dubbling the framerate this is how you get smooth 50p and 59.97p images.
+This is done via combining both fields together, and for motion accurate de-interlacing this also interpolates the frames dubbing the framerate this is how you get smooth 50p and 59.97p images.
 
 But for film content you want to get an 24fps motion accurate image or 12fps 
+
 
 ## What decides the Deinterlacer I use?
 
@@ -75,22 +78,30 @@ Consumer Video is 25i PAL (50i) 29.97i NTSC (59.94i)
 
 Broadcast Airing is 25i PAL (50i) 29.97i NTSC (59.94i)
 
-Film Content 24p wraped in 25i/29.97i etc
+Film Content 24p wrapped in 25i/29.97i etc
 
-Anime Falls between 12-24fps wraped in 25i/29.97i etc
+Anime Falls between 12-24fps wrapped in 25i/29.97i etc
 
-Movies are always 24fps wraped in 25i/29.97i (Edge cases of modern 48fps etc)
-
-## What Deintleracers are there today?
+Movies are always 24fps wrapped in 25i/29.97i (Edge cases of modern 48fps etc)
 
 
-QTGMC via StaxRip or Avisynth+ tools. (to 50p/59.94p)
+## What deinterlacer filters are there today?
+
+A filter is a scripted processing method in basic terms this tells a processing software toolset like FFmpeg or Avisynth for example do x thing to y stored frame and so on. 
+
+You have FFmpeg, Avisynth, Avisynth+, AviSynth Neo, Vapoursynth.
+
+(Note: AviSynth Neo has KTGMC which is Nvidia GPU Accelerated QTGMC)
+
+-------------
+
+QTGMC - via StaxRip or Avisynth+ tools. (50p/59.94p)
 
 IVTC / AnimeIVTC via StaxRip or Avisynth+ tools (to 24p/18p etc)
 
-BWDIF/W3DIF via FFmpeg or any FFmpeg based tool. (to 50p/59.94p)
+BWDIF/W3DIF via FFmpeg or any FFmpeg, based tool. (to 50p/59.94p)
 
-Davinchi Resolves "Nueral Engine" de-interlacer. (still causes vertical artifacts)
+DaVinci Resolves "Neural Engine" de-interlacer. (Still causes vertical artefacts)
 
 Topaz - Just uses BWDIF.
 
