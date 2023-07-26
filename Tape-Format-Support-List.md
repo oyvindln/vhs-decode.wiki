@@ -58,7 +58,7 @@ SECAM / MUSECAM
 | CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Yes*             |
 | 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested       |
 
-*Capture is currently only viable via CX Cards and CXADC currently (Outher SDR units can work)
+*Capture is currently only viable via CX Cards and CXADC currently (Other SDR units can work)
 
 *Decoding is currently **Experimental**
 
@@ -68,21 +68,21 @@ SECAM / MUSECAM
 
 | Tape Format | Resolution | Tape Speed | TV System   | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-------------|--------------------|------------------|
-| JVC VHS     | 200 Lines  | SP         | 625 PAL     | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | LP         | 625 PAL     | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | EP         | 625 PAL     | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | SP         | 625 PAL-M   | Yes                | Experimental     |
-| JVC VHS     | 200 Lines  | LP         | 625 PAL-M   | Yes                | Experimental     |
-| JVC VHS     | 200 Lines  | EP         | 625 PAL-M   | Yes                | Experimental     |
-| JVC VHS     | 200 Lines  | SP         | 625 MUSECAM | Yes                | Experimental     |
-| JVC VHS     | 200 Lines  | LP         | 625 MUSECAM | Yes                | Experimental     |
-| JVC VHS     | 200 Lines  | EP         | 625 MUSECAM | Yes                | Experimental     |
-| JVC VHS     | 200 Lines  | SP         | 525 NTSC    | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | LP         | 525 NTSC    | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | EP         | 525 NTSC    | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | SP         | 525 NTSCJ   | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | LP         | 525 NTSCJ   | Yes                | Yes              |
-| JVC VHS     | 200 Lines  | EP         | 525 NTSCJ   | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | SP         | 625 PAL     | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | LP         | 625 PAL     | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | EP         | 625 PAL     | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | SP         | 625 PAL-M   | Yes                | Experimental     |
+| JVC VHS     | 240 Lines  | LP         | 625 PAL-M   | Yes                | Experimental     |
+| JVC VHS     | 240 Lines  | EP         | 625 PAL-M   | Yes                | Experimental     |
+| JVC VHS     | 240 Lines  | SP         | 625 MUSECAM | Yes                | Experimental     |
+| JVC VHS     | 240 Lines  | LP         | 625 MUSECAM | Yes                | Experimental     |
+| JVC VHS     | 240 Lines  | EP         | 625 MUSECAM | Yes                | Experimental     |
+| JVC VHS     | 240 Lines  | SP         | 525 NTSC    | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | LP         | 525 NTSC    | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | EP         | 525 NTSC    | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | SP         | 525 NTSCJ   | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | LP         | 525 NTSCJ   | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | EP         | 525 NTSCJ   | Yes                | Yes              |
 
 Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvindln/vhs-decode/blob/695d7d7afff524883c71c5d3ebedd0765fab6de8/tools/ruxpin-decode/readme.pdf) / [Lost Media Link](https://www.lostmediawiki.com/The_New_World_of_Teddy_Ruxpin_(partially_lost_animatronic_voiceovers_for_VHS_and_TV_content;_1998))
 
@@ -92,12 +92,12 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
-| JVC SVHS    | 420 Lines  | SP         | 625 PAL   | Yes                | Yes              |
-| JVC SVHS    | 420 Lines  | LP         | 625 PAL   | Yes                | Yes*             |
-| JVC SVHS    | 420 Lines  | EP         | 625 PAL   | Yes                | Yes              |
-| JVC SVHS    | 420 Lines  | SP         | 525 NTSC  | Yes                | Yes              |
-| JVC SVHS    | 420 Lines  | LP         | 525 NTSC  | Yes                | Yes              |
-| JVC SVHS    | 420 Lines  | EP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | SP         | 625 PAL   | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | LP         | 625 PAL   | Yes                | Yes*             |
+| JVC SVHS    | 400 Lines  | EP         | 625 PAL   | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | SP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | LP         | 525 NTSC  | Yes                | Yes              |
+| JVC SVHS    | 400 Lines  | EP         | 525 NTSC  | Yes                | Yes              |
 
 *Filtering needs improvement, missing correct sub-deemphasis.
 
@@ -136,16 +136,16 @@ More Samples & Testing Required!
 
 | Tape Format | Resolution | Tape Mode | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|-----------|--------------------|------------------|
-| Sony Umatic | 240 lines  | LoBand    | 525 NTSC  | Yes                | Yes              |
-| Sony Umatic | 240 lines  | LoBand    | 625 PAL   | Yes                | Yes              |
-| Sony Umatic | 240 lines  | HiBand    | 625 PAL   | Yes                | Yes              |
+| Sony Umatic | 250 lines  | LoBand    | 525 NTSC  | Yes                | Yes              |
+| Sony Umatic | 250 lines  | LoBand    | 625 PAL   | Yes                | Yes              |
+| Sony Umatic | 250 lines  | HiBand    | 625 PAL   | Yes                | Yes              |
 
 <img src="assets/images/logos/Umatic_SP_Scaled.png" width="250" height="">
 
 | Tape Format | Resolution | Tape Mode | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|-----------|--------------------|------------------|
-| Sony Umatic | 340 lines  | HiBand SP | 525 NTSC  | Yes                | Implemented      |
-| Sony Umatic | 340 lines  | HiBand SP | 625 PAL   | Yes                | Implemented      |
+| Sony Umatic | 320 lines  | HiBand SP | 525 NTSC  | Yes                | Implemented      |
+| Sony Umatic | 320 lines  | HiBand SP | 625 PAL   | Yes                | Implemented      |
 
 
 # Sony 8mm
@@ -159,8 +159,8 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
-| Sony Video8 | 255 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
-| Sony Video8 | 255 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
+| Sony Video8 | 280 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
+| Sony Video8 | 280 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
 
 ## HI8
 
@@ -169,8 +169,8 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
-| Sony HI8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
-| Sony HI8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
+| Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
+| Sony Hi8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
 
 *Colour (chorma) decoding needs improvements.
 
@@ -193,9 +193,9 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| Type C      | 300 Lines  | 525 NTSC  | Yes                | Preliminary*     |
-| Type C      | 300 Lines  | 625 PAL   | Yes                | Preliminary*     |
-| Type C      | 300 Lines  | 625 SECAM | Yes                | Not implemented  |
+| Type C      | 430 Lines  | 525 NTSC  | Yes                | Preliminary*     |
+| Type C      | 430 Lines  | 625 PAL   | Yes                | Preliminary*     |
+| Type C      | 430 Lines  | 625 SECAM | Yes                | Not implemented  |
 
 *Requires --fallback_vsync currently
 
@@ -203,9 +203,9 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| Type B      | 300 Lines  | 625 PAL   | Yes                | Not implemented  |
-| Type B      | 300 Lines  | 525 NTSC  | Yes                | Not implemented  |
-| Type B      | 300 Lines  | 625 SECAM | Yes                | Not implemented  |
+| Type B      | 430 Lines  | 625 PAL   | Yes                | Not implemented  |
+| Type B      | 430 Lines  | 525 NTSC  | Yes                | Not implemented  |
+| Type B      | 430 Lines  | 625 SECAM | Yes                | Not implemented  |
 
 # Philips VCR 
 
@@ -214,8 +214,8 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| VCR SP      | 200 Lines? | 625 PAL   | Yes                | Plimanary        |
-| VCR LP      | 200 Lines? | 625 PAL   | Yes                | Plimanary        |
+| VCR SP      | 200 Lines? | 625 PAL   | Yes                | Preliminary      |
+| VCR LP      | 200 Lines? | 625 PAL   | Yes                | Preliminary      |
 
 
 # Philips N1500
@@ -241,11 +241,11 @@ More Samples are Required!
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| PAL         | 300 Lines  | 625 PAL   | Yes*               | Not implemented  |
-| NTSC        | 300 Lines  | 525 NTSC  | Yes*               | Not implemented  |
+| PAL         | 320 Lines  | 625 PAL   | Yes*               | Not implemented  |
+| NTSC        | 320 Lines  | 525 NTSC  | Yes*               | Not implemented  |
 
 
-RF capture requires duel cards for Luma / Chroma signals this will most likey be standerdised to 2x 40mhz crystal CX Cards.
+RF capture requires duel cards for Luma / Chroma signals this will most likely be standardised to 2x 40mhz crystal CX Cards.
 
 
 # BetaCam SP
@@ -258,10 +258,10 @@ More Samples are Required!
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| PAL         | 340 Lines  | 625 PAL   | Yes*               | Not implemented  |
-| NTSC        | 340 Lines  | 525 NTSC  | Yes*               | Not implemented  |
+| PAL         | 360 Lines  | 625 PAL   | Yes*               | Not implemented  |
+| NTSC        | 360 Lines  | 525 NTSC  | Yes*               | Not implemented  |
 
-RF capture requires duel cards for Luma / Chroma signals this will most likey be standerdised to 2x 40mhz crystal CX Cards.
+RF capture requires duel cards for Luma / Chroma signals this will most likely be standardised to 2x 40mhz crystal CX Cards.
 
 # PXL-2000
 
