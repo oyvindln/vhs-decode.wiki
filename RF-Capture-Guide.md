@@ -37,9 +37,9 @@ Its recommended to first clean around the drum the whole cylinder, including its
 | HiFi FM RF       | Yes         | Yes             | Yes            |
 | CVBS RF          | No          | Yes*            | No             |
 
-CX Cards support CVBS capture with `sixdb` off and `level` set to 0. 
+*CX Cards support CVBS capture with `sixdb` off and `level` set to 0. 
 
-The RTLSDR does not have enough bandwith for video.
+The RTLSDR does not have enough bandwidth for FM video.
 
 The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
 
@@ -47,16 +47,15 @@ The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
 # Hardware
 
 
-![](assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png)
-
-![](assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg)
-
+<img src="assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png"  width="600" height="">
 
 [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) USB 3.0 Card
 
 [CX Card White](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) PCIe 1x Card
 
 [Analogue Devices AD8367](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification)  RMS Amplifier with SMA Connectors.
+
+<img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg"  width="600" height="">
 
 [RTLSDR](RTLSDR) is an affordable SDR radio that can capture HiFi signals for realtime decoding and saving to file. 
 
@@ -87,6 +86,31 @@ Many people don't know or care about checksums but they are used every signal da
 [Rapid CRC (Windows)](https://www.ov2.eu/programs/rapidcrc-unicode) & [Tera Copy (Windows & MacOS)](https://www.codesector.com/teracopy)
 
 [GTK Hash (Linux / Universal)](https://github.com/tristanheaven/gtkhash/releases)
+
+## Sampling Rates to use 
+
+| **Type PAL/NTSC** | **Minimum ADC Required** |
+|-------------------|--------------------------|
+| VHS               | 18msps / 20msps Safe     |
+| SVHS              | 24msps / 28msps Safe     |
+| Video 8           | 16msps / 24msps Safe     |
+| Hi8               | 20msps / 28msps Safe     |
+| UMatic            | 24msps / 28msps Safe     |
+| UMatic SP         | 28msps Safe              |
+| EIAJ              | 16msps / 20msps Safe     |
+| Philips VCR       | 18msps / 20msps Safe     |
+| Philips V2000     | 18msps / 20msps Safe     |
+| 1’’ Type C        | 28msps / 40msps Safe     |
+| Beta 1            | 18msps / 20msps Safe     |
+| Beta 2/3          | 18msps / 20msps Safe     |
+| Super Beta        | 24msps / 40msps Safe     |
+| BetaCam           | 28msps / 40msps Safe     |
+| BetaCam SP        | 28msps / 40msps Safe     |
+| ED Beta           | 28msps / 40msps Safe     |
+| DigiBeta SX       | SDI - Does not apply     |
+| D1                | SDI - Does not apply     |
+| D2                | SDI - Does not apply     |
+| D3                | SDI - Does not apply     |
 
 ## CX Cards & CXADC
 
@@ -180,7 +204,9 @@ If an RMS amplifier is employed set your gain level manually between `0~10` for 
 
 ## FLAC Compress Capture
 
-    flac --best --sample-rate=28636 --sign=unsigned --channels=1 --endian=little --bps=8 -f Tape_Name_CX_Card_8-bit_28msps.u8 -o "Tape_Name_CX_Card_8-bit_28msps.flac"
+See the CXADC FLAC Compression Doc [here](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
+
+Windows scripts for CXADC Captures can be found [here](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
 ## CX Card - Duel Capture
 
@@ -271,16 +297,18 @@ We use 10-bit packed as its the most space effective before FLAC compression, de
 Straight Forward GUI capture
 
 
-## DdD FLAC Compression Linux 
+## FLAC Compression of RF Captures - DomesDayDuplicator
 
 
-To compress RF data on Linux use `ld-compress input.lds`
+To compress your 10-bit packed captures on Linux use this command
+
+`ld-compress input.lds`
+
+There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu` with the ld-tools windows suite.
 
 
-# Windows 7~11 Usage
+# Windows 7~11 Usage - DomesDayDuplicator
 
-
-## Install basic tools inside windows
 
 [Download ld-tools Suite For Windows](https://github.com/oyvindln/vhs-decode/releases)
 
@@ -296,9 +324,9 @@ If this is a secondary drive it will be `cd /d J:\vhs-decode` for example.
 
 **If you ran though the WSL2 setup guide you already should have this installed**
 
-Open PowerShell as an administrator
+Open PowerShell as an administrator. 
 
-Install Choco (chocolatey package manager)
+Install Choco Via (chocolatey package manager)
 
     Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 
@@ -315,19 +343,6 @@ Install FLAC
 Install SoX
 
     choco install sox.portable
-
-## Compression & Resampling
-
-### FLAC Compression
-
-RF Data for maximum space saving
-
-For FLAC compression simply rename `INPUT` & `OUTPUT` then rename .flac to .ldf
-
-`C:\ld-tools-suite-windows\ld-lds-converter.exe -u -i INPUT.lds | ffmpeg -f s16le -ar 40k -ac 1 -i - -acodec flac -compression_level 12 -f ogg OUTPUT.flac`
-
-This allows you to record in the space saving 10-bit packed mode and convert it to the lossless FLAC compressed format.
-
 
 ## MacOS Usage?
 
