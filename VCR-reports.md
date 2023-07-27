@@ -81,15 +81,19 @@ Would recommend avoiding and going with one of the older models.
 
 ## VCR's
 
-Sony-Video8-EV-A60, Titan91, 
+Sony Video8 EV-A60, Titan91, 
 
 ## Camcorders
 
-Sony-Hi8-TRV318
+Sony HI8 CCD-TRV318 (to be added)
 
-Sony-Digital8-DCR-TRV840,
+Sony Digital8 DCR-TRV315 (to be added )
 
-Sony-Hi8-CCD-TRV328 - kaliohelix#5414, Direct solder to AGC pin, Due to the AGC (Automatic Gain Control IC) the signal output level of the Raw RF is very strong no capacitors or resistors are required in line for solid captures to be made on the CX or DdD.
+Sony Digital8 DCR-TRV840 (to be added)
+
+Sony Digital8 DCR-TRV250E (to be added - Harry)
+
+Sony HI8 CCD-TRV328 - kaliohelix#5414, Direct solder to AGC pin, Due to the AGC (Automatic Gain Control IC) the signal output level of the Raw RF is very strong no capacitors or resistors are required in line for solid captures to be made on the CX or DdD.
 
 
 # Of Interest - harrypm

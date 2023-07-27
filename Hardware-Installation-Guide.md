@@ -351,6 +351,12 @@ Floating Bar Style
 
 <img src="assets/images/Hardware-Guide/Pad-Style-TP-2023.01.02_14.58.58.jpg"  width="500" height="">
 
+### Header Pin (2.25mm) "DuPont"
+
+<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png"  width="300" height="">
+
+<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_1.png"  width="300" height="">
+
 
 ## Types of RF Connectors
 
@@ -358,7 +364,7 @@ Floating Bar Style
 
 Is the best for fixed backports with a locking and reliable connector used in everything from 1960's communications gear to current-day cine cameras, this is the most preferred connector due to reliability.
 
-<img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg"  width="400" height="200">
+<img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg"  width="400" height="">
 
 ## **SMA**
 
@@ -368,19 +374,19 @@ Is a flat external-sided, threaded locking connector found in almost all common 
 
 RP stands for reversed polarity so the signal is on the ground and the ground is internal these pins are respectively also re-versed for these connectors.
 
-<img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg"  width="400" height="400">
+<img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg"  width="400" height="">
 
 ## **SMB**
 
 Is the lesser-known sibling of SMA but it's a tighter than TS-9 style non-locking connector.
 
-<img src="assets/images/Cables-&-Connectors/SMB-Connectors-Set.png"  width="500" height="400">
+<img src="assets/images/Cables-&-Connectors/SMB-Connectors-Set.png"  width="500" height="">
 
 ## **Micro-BNC**
 
 Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on portable equipment like PCIe cards and field recorders (Reference Part Number: 45K201-400L5)
 
-<img src="assets/images/Cables-&-Connectors/BNC-Connectors-Set.jpg"  width="500" height="300">
+<img src="assets/images/Cables-&-Connectors/BNC-Connectors-Set.jpg"  width="500" height="">
 
 ## DuPont Connector "Header Pins"
 
@@ -473,6 +479,11 @@ once you know you have a good weld on the signal and ground solder joints this s
 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg"  width="500" height="">
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg"  width="500" height="">
+
+
+
 
 (Note this photo is before flux is cleaned off, you should always clean your area with 99.9% IPA after soldering is finished)
 

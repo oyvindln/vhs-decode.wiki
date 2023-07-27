@@ -155,7 +155,7 @@ Composite formats like SMPTE 1" Type C are 1 TBC file however.
 
 
 - [x] Capture (DdD/RTL-SDR)
-- [x] Decoding to Audio (GNU Radio Only Currntly)
+- [x] Decoding to Audio (GNU Radio Only Currently)
 
 Full HiFi-Decode is not yet ported to the windows builds currently, however decoding and capture can be done with GNU Radio and hifi-decode can be used in WSL2.
 

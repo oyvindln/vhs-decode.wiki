@@ -172,13 +172,27 @@ For standard output this list of export commands is provided you only need to ch
 
 ## Pre-Made Command List
 
+- [Capturing RAW CVBS](#capturing-raw-cvbs)
+  - [Installation](#installation)
+- [Usage](#usage)
+  - [Output](#output)
+    - [Inspect TBC and adjust inside ld-analyse](#inspect-tbc-and-adjust-inside-ld-analyse)
+  - [Command List](#command-list)
+  - [Set Input Frequency](#set-input-frequency)
+  - [Set TV System](#set-tv-system)
+  - [Decode Control](#decode-control)
+  - [Time Base Corrected Output](#time-base-corrected-output)
+  - [Issues](#issues)
+- [Export to video file](#export-to-video-file)
+  - [Note](#note)
+  - [Pre-Made Command List](#pre-made-command-list)
   - [Active + VBI Area](#active--vbi-area)
   - [FFV1 (4:2:2) (Lossless Compressed)](#ffv1-422-lossless-compressed)
   - [V210 (4:2:2) (Uncompressed)](#v210-422-uncompressed)
   - [ProRes HQ (4:2:2) (Visually Lossless)](#prores-hq-422-visually-lossless)
   - [Y4M (4:4:4) (Uncompressed)](#y4m-444-uncompressed)
   - [V410 (4:4:4) (Uncompressed)](#v410-444-uncompressed)
-  - [ProRes 4444QX (4:4:4) (Visually Lossless)](#prores-4444qx-444-visually-lossless)
+  - [ProRes 4444XQ (4:4:4) (Visually Lossless)](#prores-4444xq-444-visually-lossless)
 
 ## [Active + VBI Area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment)
 
@@ -247,15 +261,15 @@ NTSC
 
 PAL
 
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
-## ProRes 4444QX (4:4:4) (Visually Lossless)
+## ProRes 4444XQ (4:4:4) (Visually Lossless)
 
 
 NTSC
 
-    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
 PAL
 
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf -vf setdar=4/3,setfield=tff OUTPUT.mov
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
