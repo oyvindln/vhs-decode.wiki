@@ -1,6 +1,8 @@
 ## Sony 8mm Formats
 
+
 This is Video8, Hi8 and its transition/phase out format Digital8.
+
 
 ## Service Jig Support 
 
@@ -28,10 +30,15 @@ Check the service manual to see what pins have the RF signal, and your ready to 
 
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
-# Camcorder List
+
+# Digital8 Camcorder List 
 
 
-Thanks to [Bob Hennessey](https://transfervideotapes.com/digital8-camcorders-with-8mm-and-hi8-playback/) & [Frank Hirsinger](http://www.1ivanka.de/) for there charts, materials and collected manuals.
+Digital8 Camcorders had backwards Support for Video8 and Hi8 and could digitise them to a DV25 stream. 
+
+
+DV25 is 25-30mbps in DV 720x480 4:1:1 i29.97 & 720x576 i25 4:2:0 - Both are lossy compressed and S-Video capture is recommended for both formats in terms of standard capture, however RTC Timecode and native PCM can be used over firewire so DV25 captures are not worthless for reference use.
+
 
 
 ## NTSC (29.97i)
@@ -161,3 +168,6 @@ Sound recordings can also be made without a picture `6 track` refers to the `6 t
 
 With the O-drive, the tape is wound counter clockwise around the head drum with a pin. With the U drive, 2 pins loop the tape around the head drum from both sides and "write" a "U". The F drive is a further development of the U drive. It has a more stable capstan shaft and also offers the option of very fast tape rewinding of just 1 minute (90s cassette) without wrapping around the head drum (tape protection). Some other weaknesses of the U drive have also been skilfully improved!                                                 
 
+## References 
+
+Thanks to [Bob Hennessey](https://transfervideotapes.com/digital8-camcorders-with-8mm-and-hi8-playback/) & [Frank Hirsinger](http://www.1ivanka.de/) for there charts, materials and collected manuals.
