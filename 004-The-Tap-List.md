@@ -489,16 +489,16 @@ RF Tap: TP3002 (10uf/50v)
 HIFI Tap: TP4207 (10uf/50v)
 
 
-<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_184110.jpg" width="400" height="">
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs-4577-20230421_184110.jpg" width="400" height="">
 
 
-<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_183648.jpg" width="400" height="">
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs-4577-20230421_183648.jpg" width="400" height="">
 
 
-<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_183757.jpg" width="400" height="">
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs-4577-20230421_183757.jpg" width="400" height="">
 
 
-<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_184130.jpg" width="400" height="">
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs-4577-20230421_184130.jpg" width="400" height="">
 
 
 # BetaMax Decks
