@@ -1,16 +1,6 @@
 ## Sony 8mm Formats
 
-
 This is Video8, Hi8 and its transition/phase out format Digital8.
-
-
-## Digital8 Camcorders With Analogue Support 
-
-
-Sony Digital8 Camcorders That Play 8mm and Hi8 Tapes (NTSC/US)
-Here is the full list of all NTSC/US Sony Digital8 camcorders that can play 8mm (Video8) and Hi8 tapes, which are analog video formats that are backward compatible with these camcorders.
-
-Below are links to each model’s user manuals. Also included are links to each camcorder on eBay. Amazon does have some Digital8 Camcorders but it’s limited so best to search for Digital 8 Camcorders on Amazon.
 
 ## Service Jig Support 
 
@@ -38,7 +28,7 @@ Check the service manual to see what pins have the RF signal, and your ready to 
 
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
-# Camcorder List 
+# Camcorder List
 
 
 Thanks to [Bob Hennessey](https://transfervideotapes.com/digital8-camcorders-with-8mm-and-hi8-playback/) & [Frank Hirsinger](http://www.1ivanka.de/) for there charts, materials and collected manuals.
