@@ -123,13 +123,13 @@ Here's the Rhaegon RJ2090 iron with what comes in the box. (Solder/Flux/Tweezers
 
 * [More T12 Type Tips](https://www.aliexpress.com/item/1005003952276176.html?) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
 
-**NOTE** You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin), get a cleaner ball and some proper flux/solder and they will work okay for basic useage.
+**NOTE** You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin), get a cleaner ball and some proper flux/solder and they will work okay for basic usage.
 
 ## Basic Parts for making an RF Tap
 
 Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this can be modified for a BNC if desired.
 
-* 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solderable thread mounted](https://www.aliexpress.com/item/4000639816847.html).
+* 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solder able thread mounted](https://www.aliexpress.com/item/4000639816847.html).
 
 * 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50Ohm coaxial cable.
 
@@ -186,7 +186,7 @@ This is all you need for cleaning the head drum & VCR tracks boards and plastics
 
 For initial board cleaning and removal of dust and other surface contaminants also recommended is:
 
-* WD40 Electronics Cleaner (Arsol Liquid Version of WD40 basically)
+* WD40 Electronics Cleaner (Aerosol Liquid Version of WD40 basically)
 
 * Assortment of Brushes
 
@@ -200,13 +200,13 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 ## Components that are involved:
 
-- Capasitor
+- Capacitor
 - BNC Bulkhead
 - RG316 Cable
 
 Here is a £1 Coin & an AA Battery for size reference.
 
-100uf 16v, 10uf 50v, 10uf 25v, - Electrolyitic Capacitors (Caps) [(Ceramic Recommended)](https://www.aliexpress.com/item/1005002905008477.html?)
+100uf 16v, 10uf 50v, 10uf 25v, - Electrolytic Capacitors (Caps) [(Ceramic Recommended)](https://www.aliexpress.com/item/1005002905008477.html?)
 
 BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
@@ -214,11 +214,13 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 # Step 00: Inspect Your VCR
 
-Firstly before you start doing anything, check the model number on the top lid and back lable use this to find the service manual, then open the lid/top panel be careful around the edges on metal ones as it can cut though skin if run across the edge carelessly but should slide off upwards from the back of most standard VCR units.
+Firstly before you start doing anything, check the model number on the top lid and back label use this to find the service manual.
+
+Then disconnect power wait a few seconds and then remove the lid/top panel be careful around the edges on metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
 
 ### Colour Atlas of VCR Hardware
 
-This varies based off year and market of the VCR modern later decks use more multiroll IC's, ware as prosumer to rackmount units will have core parts for each processing task on dedicated boards and be majority though hole parts
+This varies based off year and market of the VCR modern later decks use more multirole IC's, ware as prosumer to rackmount units will have core parts for each processing task on dedicated boards and be majority though hole parts
 
 Panasonic NV-HD630 For Example
 
@@ -238,20 +240,20 @@ Numbered Boxes <span style="color:RED">In RED</span> test point locations for si
 
 Left Hand Side
 
-- <span style="color:Pink">Pink</span> - TV Modulation & De-modualtion pack
+- <span style="color:Pink">Pink</span> - TV Modulation & De-modulation pack
 - <span style="color:Gold">Golden Yellow</span>  - Audio Processing (Nicam)
 - <span style="color:Yellow">Bright Yellow</span>  - Video Processing
 
 Middle
 
-- <span style="color:Purple">Purple</span> - Head Amplifyer Board
-- <span style="color:Blue">Blue Box</span> - VCR Loading & Playback Mecanical System or "Mech"
+- <span style="color:Purple">Purple</span> - Head Amplifier Board
+- <span style="color:Blue">Blue Box</span> - VCR Loading & Playback Mechanical System or "Mech"
 - <span style="color:Yellow">Yellow Circle</span> - VCR Head Drum & Connection Board
 - <span style="color:Green ">Green Circle</span> - Tape Guides & Guide Path
 - <span style="color:Blue">Light Blue Left</span> - Erase Head
 - <span style="color:Orange">Orange Circle</span> - Linear Audio or Edge Track Audio Heads
 - <span style="color:Blue">Light Blue Right</span> - Rubber Pinch Roller
-- <span style="color:Brown">Brown Boxs Center/Right</span> - Head Drum RF Ribbion
+- <span style="color:Brown">Brown Boxs Center/Right</span> - Head Drum RF Ribbon
 
 
 Right Hand Side
@@ -264,9 +266,13 @@ Always Inspect & clean a VCR before running a tape though, it is the best first 
 
 Always remove the little head cleaner off the the side of the drum if there is one, as they are just dirt spreaders and can cause contamination.
 
-Check that tape guide tracks are well lubricated if it looks shiney then theres not enough. Pinch rollers barings can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
 
-Once cleaning has finished dubble check, if there is signal issues always good to check if there is cracked solder joints on the head drum from trasport.
+
+Check that tape guide tracks are well lubricated if it looks shiny/bare then there's probably not enough. 
+
+Pinch rollers baring's can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
+
+Once cleaning has finished double check, if there is signal issues always good to check if there is cracked solder joints on the head drum from transport.
 
 **NOTE!** Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR always service equipment after it has been un-plugged and discharged of power.
 
@@ -464,25 +470,24 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 4. Wipe excess flux off and insulate with hot glue and or heat shrink.
 
 
-
 ## Always Insulate your connectors
 
 
-You can do this with electric tape, heat-shrink, hot glue, silicone scealent 
-once you know you have a good weld on the signal and ground solder joints this stops stray contact with dust and outher wires.
+You can do this with electric tape, heat-shrink, hot glue, silicone sealant 
+once you know you have a good weld on the signal and ground solder joints this stops stray contact with dust and other wires.
 
 <img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.02.28.jpg"  width="500" height="">
 
 <img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.28.00.jpg"  width="500" height="">
 
-# Step 03: Installing your RF Tap
+
+# Step 03: Installing a capacitor on your RF tap
 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg"  width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg"  width="500" height="">
 
-
+<img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg"  width="300" height="">
 
 
 (Note this photo is before flux is cleaned off, you should always clean your area with 99.9% IPA after soldering is finished)
@@ -500,9 +505,6 @@ Take your soldering iron that's heated to `280~320°C`
 Lay your capacitor next to for bar style or wrap half around for poll style
 
 
-
-
-
 **NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify.
 
 Using an easy example here, as the rackmount decks have removable Audio/Video cards.
@@ -516,18 +518,16 @@ Once the capacitor is added then solder your cable to the positive end.
 Run the outer shield to the ground or run a little extra cable for grounding.
 
 
-
-
 -----
-
-
 
 
 ## Examples
 
 -----
 
-Panasonic AG7150 Video Processing Card Tap
+
+
+Panasonic AG7150 Video Processing Card Tap to BNC routed though a vent. 
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG"  width="500" height="">
 
@@ -535,23 +535,33 @@ Panasonic AG7150 Video Processing Card Tap
 
 -----
 
-Panasonic NV-HS950B TBC Card Video ENV Tap
+Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame. 
 
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG"  width="500" height="">
+
+------
+
+Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads. 
+
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg"  width="500" height="">
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="" height="">
 
 
 ## Hookup your capture device & Capture!
 
+
 [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)
 
 
-For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable, or [BNC if modifyed](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
+For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable, or [BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
 
 
 <img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG"  width="500" height="">
 
 
-Use 50Ohm cables or a [direct doupler](https://www.aliexpress.com/item/32530974771.html?) for DdD.
+Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for DomesDayDuplicator or other USB based SDRs.
 
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG"  width="500" height="">
