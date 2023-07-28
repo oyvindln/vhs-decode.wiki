@@ -486,6 +486,7 @@ Panasonic PV-V4612S( Tested), PV-V402, PV-V4022, PV-V4522, PV-V4612
 
 
 RF Tap: TP3002 (10uf/50v)
+
 HIFI Tap: TP4207 (10uf/50v)
 
 
@@ -501,11 +502,45 @@ HIFI Tap: TP4207 (10uf/50v)
 <img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs-4577-20230421_184130.jpg" width="400" height="">
 
 
+## JVC-HR-S2912I
+
+Video RF: TP106 PB FM 
+
+HiFi RF: TP2253 A.PB
+
+
+<img src="assets/images/vhs/JVC-HR-S2912I/SkinnyV-2739_Front_IMG_9180.jpg" width="400" height="">
+
+
+<img src="assets/images/vhs/JVC-HR-S2912I/SkinnyV-2739_Back_IMG_9181.jpg" width="400" height="">
+
+
+<img src="assets/images/vhs/JVC-HR-S2912I/SkinnyV-2739_Overview_IMG_8077.jpg" width="400" height="">
+
+
+<img src="assets/images/vhs/JVC-HR-S2912I/SkinnyV-2739_Test_Points_IMG_8078.jpg" width="400" height="">
+
+
+## Samsung-DVD-V5450
+
+CVBS Test Point: V.OUT W326
+
+Audio Test Point: A.OUT W325
+
+Video FM: ENV W324
+
+Ground: W321
+
+<img src="assets/images/vhs/Samsung-DVD-V5450/Samsung-DVD-V5450_2023.03.30_20.16.08.jpg" width="400" height="">
+
+
+<img src="assets/images/vhs/Samsung-DVD-V5450/Samsung-DVD-V5450_2023.03.30_20.59.09.jpg" width="400" height="">
+
+
 # BetaMax Decks
 
 
 Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide.md)
-
 
 ## Sanyo VTC5000
 
