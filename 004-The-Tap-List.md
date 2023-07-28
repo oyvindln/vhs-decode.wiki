@@ -1,8 +1,11 @@
 # The Tap List 
 
-This list contains a large libary of images and details on RF taps community members have done.
+
+This list contains a large library of images and details on RF taps community members have done to get signals out of there VCRs, VTRs, Camcorders & Open-Reel systems for FM RF capture.
+
 
 ## Please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) for step by step instructions.
+
 
 There are 4 types of RF taps you will observe
 
@@ -12,7 +15,7 @@ There are 4 types of RF taps you will observe
 
 * Jig-Hookup for some camcorders Video8/Hi8/Digital8 there is a 0.5mm pitch (16/18/20 Pin) ribbon cable slot as observed with the [Sony DCR-TRV840](#sony-digital8-dcr-trv840-video8--Hi8-ntsc) camcorder.
 
-* Head Amplifyer Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000) & [NV-HS950B](#panasonic-nv-hs950b) for examples for this.
+* Head Amplifier Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000) & [NV-HS950B](#panasonic-nv-hs950b) for examples for this.
 
 ## Index 
 
@@ -61,11 +64,11 @@ Standard test point tap this can fit a 25v 10uf cap nicely inside the removable 
 
 ### Direct Head Amplifier Tap Example 01
 
-![](assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg)
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg" width="600" height="">
 
-01. Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working VHS issues with SVHS) (Pin 11 does not work)
+1.  Head Amplifier Board (Green Connector) Pin 10 Direct RF C (Tested Working VHS issues with SVHS) (Pin 11 does not work)
 
-02. Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
+2.  Head Amplifier Board (Green Connector) Pin 16 Direct Audio RF
 
 Requires a 10uf capacitor in-line for SVHS RF captures on direct taps the signal is just too low otherwise.
 
@@ -79,7 +82,7 @@ Requires a 10uf capacitor in-line for SVHS RF captures on direct taps the signal
 
 K-Mech, the easiest tap point is the head amplifier, removal of the mainboard is ideal for adding BNCs for RF taps, but is quite a tight case.
 
-### Direct Head Amplifyer Tap Example 02
+### Direct Head Amplifier Tap Example 02
 
 <img src="assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_2.jpg" width="400" height="">
 
@@ -204,13 +207,13 @@ J1264 GND (Ground)
 
 ## Sony SVO-5800
 
-Head Amplifyer board right to left order (based off expandtion probe board)
+Head Amplifier board right to left order (based off expantion probe board)
 
 1. AFM PB RF 
 2. Video CH-1 REC Current
 3. Video CH-2 REC Current
 4. Video PB RF Output
-5. RF Switching Pluse
+5. RF Switching Pulse
 6. Ground
 
 <img src="assets/images/vhs/Sony-SVO-5800/Sony-SVO-5800-Head-Amp-2023.02.01_19.19.16.45.42.jpg" width="400" height="">
@@ -279,7 +282,7 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
 1.  Video board 1, TP4 ENV - Video RF (works with and without caps good signal) 
 
-2.  HiFi - Audio board A2 TP707 (TP4707 In manual) underneath plastic retaning clamp.
+2.  HiFi - Audio board A2 TP707 (TP4707 In manual) underneath plastic retaining clamp.
 
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
@@ -291,7 +294,7 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
 All test points are accessible on the top board or underside of the board, 10uf cap on Video test point clean and stable both RF and conventional, good SVHS LP playback.
 
-The RF Points can be acsessed via the top or underside, you can also adjust the head switching position with ease during playback on this unit.
+The RF Points can be accessed via the top or underside, you can also adjust the head switching position with ease during playback on this unit.
 
 1.  Video ENV TP1 (Top, the front side of the unit)
 
@@ -342,7 +345,7 @@ Marked in order
 5. TW502 - ENVE (HiFi/Video FM)
    
 
-**Notes** After testing TW502 is normally HiFi but outher users have reported no hifi on FM Mix Out and Video on the test point the service manual needs futher investagation.
+**Notes** After testing TW502 is normally HiFi but other users have reported no hifi on FM Mix Out and Video on the test point the service manual needs further investigation.
 
 This unit used for the tap photos is the 3rd revision of testing, having duel hifi taps and a external ground added for testing in most cases you will only need one hifi point and chassis ground will work fine but in edge cases you might need external grounding.
 
@@ -420,7 +423,7 @@ TP851 - PB ENV Directly On Head Amplifier Board
 
 ## LG-V280
 
-ENV is on a flat touch test point pad, easily solderable onto. 
+ENV is on a flat touch test point pad, easily solder able onto. 
 
 <img src="assets/images/vhs/LG-V280/LG-V280_IMG_20200120_152621.jpg"  width="400" height="">
 
@@ -442,7 +445,7 @@ Metal Chassis.
 03. TP3 - ENV   (Video FM RF)
 04. TP4 - H'D SW (Head Switching)
 05. TP5 - CTL (Control Track)
-06. TP6 - GND (Grouding) 
+06. TP6 - GND (Grounding) 
 
 <img src="assets/images/vhs/Samsung-DVD-VR336/Samsung-DVD-VR336-2023.03.17-17.45.50.jpg" width="600" height="">
 
@@ -476,10 +479,32 @@ HiFi Unknown
 
 <img src="assets/images/vhs/Panasonic-PV-7450-K/Panasonic-PV-7450-K-2022.12.30_16.07.14.jpg" width="400" height="">
 
+
+## Panasonic-PV-4612S
+
+Panasonic PV-V4612S( Tested), PV-V402, PV-V4022, PV-V4522, PV-V4612
+
+
+RF Tap: TP3002 (10uf/50v)
+HIFI Tap: TP4207 (10uf/50v)
+
+
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_184110.jpg" width="400" height="">
+
+
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_183648.jpg" width="400" height="">
+
+
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_183757.jpg" width="400" height="">
+
+
+<img src="assets/images/vhs/Panasonic-PV-4612S/luisvhs#4577-20230421_184130.jpg" width="400" height="">
+
+
 # BetaMax Decks
 
-Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide.md)
 
+Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide.md)
 
 
 ## Sanyo VTC5000
@@ -512,10 +537,10 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 
 ## Sony SL-F1 E/UB
 
-E is europe model, UB is UK I think?
+E is Europe model, UB is UK I think?
 CN3 on the underside of the video sub-board
 
-Note, The numbering in the schematic/block diagrams seems to be the inverse of the numbering on the pcb diagram and on the actual silkscreening on the pcb. Pin4 is clearly ground, not pin 2. 
+Note, The numbering in the schematic/block diagrams seems to be the inverse of the numbering on the pcb diagram and on the actual silk-screening on the pcb. Pin4 is clearly ground, not pin 2. 
 
 01. PB CTL
 02. RF SW(2)
@@ -571,7 +596,7 @@ World Wide System VCR, Simmaler layout to NV-HS1000
 
 <img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="">
 
-At the back of the camcorder, battery area, there is a rubber gromit once removed exposes the Jig connection point for testing.
+At the back of the camcorder, battery area, there is a rubber or plastic grommet once removed exposes the Jig connection point for testing.
 
 <img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="">
 
@@ -646,7 +671,7 @@ Widly found in Germany/Mainland Europe
 
 # Umatic Decks
 
-There is two types of Umatic decks standard Umatic with Lo-Band PAL/NTSC and Hi-Band PAL and then the later to last genaration decks with Umatic SP with HiBand PAL/NTSC.
+There is two types of Umatic decks standard Umatic with Lo-Band PAL/NTSC and Hi-Band PAL and then the later to last generation decks with Umatic SP with HiBand PAL/NTSC.
 
 
 ## Sony BVU-800
@@ -681,8 +706,6 @@ Video RF tap point is TP18 on board RP-8B.
 
 
 # BetaCam SP Decks
-
-
 
 
 
