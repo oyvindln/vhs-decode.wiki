@@ -8,7 +8,7 @@ If possible include VCR/Player/Camera used and or original source of generation 
 
 [Google Shared Drive Public Samples Folder](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6)
 
-You can also upload to [The Internet Archive](https://archive.org/)
+[Decode Team - The Internet Archive](https://archive.org/details/@decode_team_fm_rf_archives)
 
 
 ## Submitting Context
