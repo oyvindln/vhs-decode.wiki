@@ -8,7 +8,8 @@
 - [FAQ - Frequently Asked Questions](FAQ)
 - [Diagram Breakdowns](Diagram-Visuals) 
 - [VCR Reports](VCR-reports) / [RF Tap Examples](004-The-Tap-List)
-- [Download & Contribute Test Samples](Submitting-Sample-Data) / [Speed Testing](Speed-Testing)
+- [Download & Contribute Test Samples](Submitting-Sample-Data)
+- [Speed Testing](Speed-Testing)
 
 ## Software Installation
 
