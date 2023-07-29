@@ -36,21 +36,34 @@ Check the service manual to see what pins have the RF signal, and your ready to 
 
 Digital8 Camcorders had backwards Support for Video8 and Hi8 and could digitise them to a DV25 stream which it natively uses for recording.
 
-| Format     | Sub Sampling | Resolution    | Frame Rate | Bitrate       | Audio         | Date Code | Timecode  | Interface | Analogue Outputs    | 
-|------------|--------------|---------------|------------|---------------|---------------|-----------|-----------|-----------|---------------------|
-| DV25 NTSC  | 4:1:1        | 720x480       | i29.97     | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 525-Line NTSC 4.43  |
-| DV25 PAL   | 4:2:0        | 720x576       | i25        | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 625-Line PAL        |
+| Format     | Sub Sampling | Resolution    | Frame Rate | Bitrate       | Audio         | Date Code | Timecode  | Interface | Analogue Outputs    | Cross Support     |
+|------------|--------------|---------------|------------|---------------|---------------|-----------|-----------|-----------|---------------------|-------------------|
+| DV25 NTSC  | 4:1:1        | 720x480       | i29.97     | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 525-Line NTSC 3.58  | PAL               |
+| DV25 PAL   | 4:2:0        | 720x576       | i25        | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 625-Line PAL        | NTSC 4.43 / PAL60 |
 
+Digital8 NTSC also had a 25i mode. 
 
 Both NTSC/PAL are `lossy compressed` so for analogue Video8 and Hi8 tapes S-Video capture is recommended in terms of video capture, however RTC Timecode and native PCM can be used over firewire so DV25 captures are not worthless for reference use.
 
+# Field Player/Recorders 
+
+
+| Model	     | Type      | TV System    | User Manual  | Service Manual | Video8 / Hi8 Support | Service Jig Point | Tapped & Tested      |
+|------------|-----------|--------------|--------------|----------------|----------------------|-------------------|----------------------|
+| GV-D800    | Digital 8 | PAL          | Not Indexed  | Not Indexed    | Yes                  | Unknown           | None Documented      |
+| GV-D200    | Digital 8 | PAL          | Not Indexed  | Not Indexed    | Yes                  | Unknown           | None Documented      |
+| GV-A500    | Hi8       | NTSC         | Not Indexed  | Not Indexed    | Yes?                 | Unknown           | None Documented      |
+| GV-500     | Video8    | NTSC         | Not Indexed  | Not Indexed    | Video8               | Unknown           | None Documented      |
+| EV-DT1     | Video8    | NTSC         | Not Indexed  | Not Indexed    | Video8               | Unknown           | None Documented      | 
+| GV-8       | Video8    | PAL          | Not Indexed  | Not Indexed    | Video8               | Unknown           | None Documented      | 
 
 
 ## NTSC (29.97i)
 
+
 | Model	     | User Manual  | Service Manual | Video8 / Hi8 Support | Service Jig Point | Tapped & Tested      |
 |------------|--------------|----------------|----------------------|-------------------|----------------------|
-| DCR-TR7000 | Not Indexed  | Not Indexed    | Yes                  | Unknown           | None Documented      |        
+| DCR-TR7000 | Not Indexed  | Not Indexed    | Yes                  | Unknown           | None Documented      |
 | DCR-TRV103 | Not Indexed  | Not Indexed    | Yes                  | Unknown           | None Documented      |
 | DCR-TRV110 | Not Indexed  | Not Indexed    | Yes                  | Unknown           | None Documented      |
 | DCR-TRV120 | Not Indexed  | Not Indexed    | Yes                  | Unknown           | None Documented      |
