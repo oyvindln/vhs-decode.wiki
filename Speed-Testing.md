@@ -2,7 +2,20 @@
 
 This guide is for testing processing speed on hardware configurations with new or old code in the vhs/ld/cvbs decode suits. 
 
-`hifi-decode` is excluded due to faster than real-time being possible with 10msps sampling.
+`hifi-decode` is excluded due to faster than real-time being possible with 1-10msps sampling.
+
+
+## Current Records 
+
+
+7.95 fps - Ryzen 9 7950x (x86) DDR5-4400 128GB config using `super-mario-all-stars-video-pal-crosshatch-sample-1m.flac.ldf`
+
+14.9FPS - Ryzen 9 7950x (x86) DDR5-4400 128GB config using `16msps 09_wnbc_friends_1997` with `--no_resample`
+
+16fps   - Apple M2 Mac Mini 16GB DDR5 config using `16msps 09_wnbc_friends_1997`
+
+8fps    - Apple M2 Mac Mini 16GB DDR5 config using `Wrapscallion_SMPTEbars_VHS_NTSC_SVO-5800_DdD_gain8.5.ldf` with `vhs-decode -l 500 --level_detect_divisor 6 --no_resample --use_saved_levels --threads 8`
+
 
 ## Logging Commands & Info 
 
