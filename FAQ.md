@@ -49,7 +49,7 @@ With VHS-Decode the saying ''we'll fix it in post'' has never been more true bec
 
 <img src="assets/images/Hardware/vhs-decode-usage-windows-2023.PNG"  width="" height="">
 
-Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and processes at around 2~5fps. 
+Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and processes at around 2~5fps on current Ryzen 9 7950x thats 14.9fps, and 16fps M2 Apple Macs using 16msps down-sampled captures that are FLAC compressed.
 
 The Chroma-Decoder can run faster than real-time and use up to 35GB of ram if available, this is the heaviest processing task but it will be limited by system resources in terms of speed, this also limits scrubbing speed inside `ld-analyse`
 
@@ -129,7 +129,7 @@ But in practical terms, if you can get your hands on a CRT, especially something
 
 ## Q: What about Audio!? 
 
-VHS has 2 modulated signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio this is why reference conventional captures are recommended during your RF capture to save on tape re-runs.
+VHS has 2 modulated signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a refrance for any drift.
 
 Linear Audio Capture, 
 
@@ -208,17 +208,15 @@ A: If the signal portion is intact, almost any data in the vertical blanking are
 You can also manually use the full signal 1135x625 PAL & 910x525 NTSC .tbc (not the _chroma.tbc) with software like FFmpeg as its just standard `GREY16` raw video data.
 
 
-## Q: Why does decode only run at 2-10fps on x86 hardware and 7-8fps on an M1 / M1 Max?
+## Q: Why does decode only run at 2-14.9fps on x86 hardware and 7-16fps on an M1 Max and M2 Apple Silicone
 
 A: CPU & Cache speed are the main bias in terms of frame processing speed, the vbi processing and chroma decoder can run in real-time but the de-modulation and time base correction phase is limited due to a lack of multi-threading.
 
-Ryzen 7000 & DDR5 Ram, has hit 10fps on x86 with NVME, M1/M1 Max has hit 8fps today (confirmed numbers M1 is probably faster needs new tests)
-
-However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this may interest you.
+However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this option may interest you however we do not have scripted tools to automate this yet.
 
 ## Q: Will VHS-Decode ever be real-time?
 
-The software is nowhere near-complete nor extremely optimised for multi-threading past 6-8 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' real-time if not faster, if GPU support is implemented than faster then real-time would be easy.
+The software is nowhere near-complete nor extremely optimised for multi-threading past 1-4 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' faster then real-time, if GPU support is implemented than faster then real-time would be easy.
 
 Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to video streams or encoding them to files is already realtime on most modern CPUs. 
 
