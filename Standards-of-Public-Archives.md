@@ -137,6 +137,14 @@ Please visit the project GitHub if you wish to obtain newer versions of the deco
 https://github.com/oyvindln/vhs-decode/wiki/ 
 
 
+## Release Media 
+
+
+For lost or fallen into obscurity media, IMDB and other metadata providers can provide basic synopsis etc
+
+If possible scan the cover and or any artwork for the media saving it as lossless DNG or Uncompressed TIFF.
+
+
 ## Indexing Keywords
 
 
