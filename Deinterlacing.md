@@ -39,6 +39,16 @@ Now interlaced media is normally 25 fps PAL and 29.97 fps NTSC but commonly you 
 
 But you now will say "It looks off if I just deinterlace to 25/30p" with your home video tapes fore example it will be because the motion rate is wrong. 
 
+
+### Rule of Thumb
+
+
+p25=25p, i25=50i - all are 25fps
+p29.97=29.97p, i29.97=59.94i - all are 29.97fps
+
+letter first = frame rate, letter second = frame rate for progressive, field rate for interlaced.  fps always stands for frames per second
+
+
 ## Example 1080i to 576i Composite
 
 Interlaced Image (4:3 Anamorphic - White lines are [WSS](https://github.com/oyvindln/vhs-decode/wiki/Wide-Screen-Signalling))
@@ -66,7 +76,7 @@ Digital Video and HD Algorithms and Interfaces 2nd Edition (Charles Poynton 2012
 
 Its a processing method or ''filter'' that combines the half frames to make whole progressive video frames de-interlacing the media to progressive.
 
-This is done via combining both fields together, and for motion accurate de-interlacing this also interpolates the frames dubbing the framerate this is how you get smooth 50p and 59.97p images.
+This is done via combining both fields together, and for motion accurate de-interlacing this also interpolates the frames doubling the framerate this is how you get smooth 50p and 59.97p images.
 
 But for film content you want to get an 24fps motion accurate image or 12fps 
 
