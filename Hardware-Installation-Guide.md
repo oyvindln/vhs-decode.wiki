@@ -52,7 +52,7 @@ Simply visually check your pin amount and buy the correct jig with the links bel
 
 Check the service manual to see what pins have the RF signal, and your ready to go, however a cap may be needed in-line like any RF capture method. 
 
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [Type 2 USB Power Adapter](https://www.aliexpress.com/item/1005005548802645.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
 
 # Helpful Videos for Absolute Beginners
