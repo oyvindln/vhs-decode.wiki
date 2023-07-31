@@ -81,9 +81,9 @@ vhs-decode (colour under formats) - Limited export.
 
 To export a full colour video for duel tbc file formats which vhs-decode produces for most formats (excluding SMPTE 1" Type-C)
 
-You will need a WSL2 install, virtual machine or Linux live install to run compression and the `ld-compress` & `gen_chroma_vid.sh` properly.
+You will need a WSL2 install, virtual machine or Linux live install to run the `gen_chroma_vid.sh` export script properly.
 
-This takes the TBC passes it though to WSL2 and combines the files and then encodes the final video stream to a video file to the same directory.
+This comammand for example takes the TBC files and passes it though to WSL2 and combines the files and then encodes the final video stream to a video file to the same directory, you will have to change the path based on your setup. 
 
 `gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 /mnt/c/decode/video-file-name.tbc`
 
@@ -95,9 +95,10 @@ This takes the TBC passes it though to WSL2 and combines the files and then enco
 
 There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu`
 
-This takes 10-bit packed 40msps captures and encodes them to lossless FLAC files for 2.8GB to 625MB per min compression.
+This takes 10-bit packed 40msps captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a couple MB.
 
 There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
+
 
 ## Compressing via WSL2
 
@@ -110,7 +111,7 @@ There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-lin
 ## Issues & Level of Support
 
 
-Windows builds are in the alpha phase but fully working to actually `decode`, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue) however full workflow requires some level of WSL2.
+Windows builds are in the beta phase but fully working to actually `decode`, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue) however full fluid workflow for all tape formats requires some level of WSL2.
 
 
 ### ld-decode (LaserDiscs)
@@ -126,7 +127,7 @@ Windows builds are in the alpha phase but fully working to actually `decode`, ex
 ### cvbs-decode (Composite Video)
 
 
-- [ ] Capture (Linux Live Install / CXADC)
+- [x] Capture (CXADC - Linux USB Live Install)
 - [x] Decoding
 - [x] Video Export
 
@@ -140,7 +141,7 @@ Same as ld-decode in terms of one signal to one TBC file, however capture is onl
 
 - [x] Capture (Via DdD)
 - [x] Decoding
-- [ ] Video Export (Via WSL2/Virtual Machine)
+- [x] Video Export (Via WSL2/Virtual Machine)
 
 Colour video export is limited via `gen_chroma_vid.sh` script to decode the chroma signal and combine the files to a colour video stream being a linux only script requring [WSL2](WSL2-Setup) / Live USB Install / Full Install to fully take advantage of it.
 
