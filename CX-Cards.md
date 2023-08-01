@@ -39,7 +39,7 @@ If you wish to do Video & HiFi capture 2 cards or one + an [RTLSDR](RTLSDR) is i
 
 Due to the limited abilities and additional noise from the internal digital gain amplifier on the CX chips, using an external RMS amplifier is an affordable way to negate the issue.
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/HardwareCX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12.jpg" width="400" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
 The go to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) / [AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
 
@@ -67,7 +67,7 @@ On the white card without physical modification, it's recommended to use the **S
 ## C31 Removal 
 
 
-<img src="assets/images/CX-Cards/CX-Card-White-C31-Removed-Sony-ILCE-7RM3-2023.05.13-13.23.54.jpg"  width="400" height="">
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-C31-Removed-Sony-ILCE-7RM3-2023.05.13-13.23.54.jpg"  width="400" height="">
 
 
 Note lable on the white card picture above the white cards, have a capasitor on C31 this bridges the 2 inputs, and causes worse captures, its best to remove with a iron tap both sides then lightly pressure from one side to kock it off the 2 pads its soldered to.
@@ -82,7 +82,7 @@ With 3 de-soldering taps and a pair of flush cutters, you can replace the RCA co
 ## 40mhz Crystal Mod - (5-25USD)
 
 
-<img src="assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
 
 
 This simple modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to 40msps 8-bit capture or 20msps 16-bit capture, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips, this mod makes the cards ideal for SVHS/ED-Beta/SMPTE 1" Type-C & LaserDisc capture on a budget.
@@ -93,7 +93,7 @@ The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004
 
 ## Cooling Mod 
 
-<img src="assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height="">
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height="">
 
 File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad.
 
