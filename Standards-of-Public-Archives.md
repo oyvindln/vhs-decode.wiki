@@ -3,6 +3,9 @@
 
 This doc is for presentation of preservation standards for public archives.
 
+## Notes on using The Internet Archive
+
+[Editing Proxy or Derivatives](https://archive.org/help/derivatives.php)
 
 # IA Standard #001 
 
@@ -145,9 +148,38 @@ For lost or fallen into obscurity media, IMDB and other metadata providers can p
 If possible scan the cover and or any artwork for the media saving it as lossless DNG or Uncompressed TIFF.
 
 
-## Indexing Keywords
+## Indexing Keywords & Tags
 
 
 Copy this set of keywords `;` is the legal separator if you wish to add your own.
 
-`VHS;VHS-Decode;ld-decode;ld-analyse;hifi-decode;cvbs-decode;vhs decode;analogue;composite;s-video;.tbc;tbc;time base correction;timebase corrector;timebase corrected;time base corrected format;FM RF; FM RF Capture; FM RF Archive;FFV1;sdr;software defined video decoding;software defined audio decoding`
+`VHS;VHS-Decode;ld-decode;ld-analyse;hifi-decode;cvbs-decode;vhs decode;analogue;analog;composite;s-video;.tbc;tbc;time base correction;timebase corrector;timebase corrected;time base corrected format;FM RF;FM RF Capture; FM RF Archive;FFV1;sdr;software defined video decoding;software defined audio decoding;teletxt;vbi data;media archives;tv archives`
+
+
+`VHS;VHS-Decode;teletxt;vbi data;media archives;tv archives;software defined video decoding;FM RF Capture`
+
+
+`#vhs #supervhs #beta #betamax #video8 #hi8 #tapes #tape #vhsdecode #laserdisc #lddecode #fm #rf #tbc #timebasecorrector #timebasecorrection #analogue #analog #archives #archiving #software #softwaredevelopment #softwaredeveloper #sdr #radio #gnuradio #opensource #opensourcehardware #opensourcesoftware`
+
+## YouTube or Odysee Description
+
+
+Decoded videos can be presented in various ways, however de-interlaced and upscaled to 4k or 8k brackets is the best way to go for best quality outcomes.
+
+Currently this is with ProRes 4444XQ but codecs like ProRes HQ also work.
+
+
+Description Example:
+
+Software: VHS-Decode commit 9bb38e46
+Deinterlacer: QTGMC faster w/bob TR2=2
+VCR: Panasonic NV-HD630
+RF Capture Device: CX23883-39 w/40msps crystal mod (20mhz/10bit)
+RF Amplifier: AD8367
+Tape: E180 SP
+Date of Recording:
+Date of Capture: 
+
+VHS-Decode Wiki: https://github.com/oyvindln/vhs-decode/wiki/
+VHS-Decode Reddit: https://www.reddit.com/r/vhsdecode/
+Domesday86 discord: https://discord.gg/pVVrrxd
