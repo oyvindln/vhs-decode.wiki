@@ -2,6 +2,12 @@
 
 This document visually goes over the types of VBI data found in analouge video signals.
 
+
+## What is in a 4fsc frame?
+
+![4fsc VBI](assets/ld-analyse-rev7/ld-analyse_Annotated_video_areas.png)
+
+
 ## WSS - Wide Screen Signaling 
 
 WSS Anmophic
