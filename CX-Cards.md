@@ -29,7 +29,9 @@ AliExpress is currently the best supplier of the [CX White Card](https://www.ali
 
 Standardised PCB layout and predictable and dependably similar performance, allowing for easy modification and standardised guides and sample comparison.
 
+
 ## Should I buy more than one card?
+
 
 If you wish to do Video & HiFi capture 2 cards or one + an [RTLSDR](RTLSDR) is ideal, or if you want to capture off multiple VCRs or capture Betacam formats you should consider getting as many as you need, but you probably won't need more than 2 cards in most setups but as the CXADC driver now supports upto 256 cards you can scale as much as you need.
 
@@ -72,7 +74,9 @@ On the white card without physical modification, it's recommended to use the **S
 
 Note lable on the white card picture above the white cards, have a capasitor on C31 this bridges the 2 inputs, and causes worse captures, its best to remove with a iron tap both sides then lightly pressure from one side to kock it off the 2 pads its soldered to.
 
+
 ## RCA to BNC Replacement
+
 
 With 3 de-soldering taps and a pair of flush cutters, you can replace the RCA connector and or add another input with BNC which is a lot more reliable and flexible than RCA.
 
@@ -91,7 +95,9 @@ The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004
 
 **Note:** adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of data.
 
+
 ## Cooling Mod 
+
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height="">
 
@@ -99,6 +105,8 @@ File the standard mounts down as not to touch board compoents and glue heatsync/
 
 Requirements: [40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) / [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?) / [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
 
+
 ## Advanced & LaserDisc Usage Modification
+
 
 [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
