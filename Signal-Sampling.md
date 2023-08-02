@@ -83,6 +83,6 @@ The 4fsc frequency sample rate is typically:
 
 In simple terms the same system used for D2/D3 tape.
 
-![Page 171](assets\docs\Book-Extracts\Poynton\Book-02\Page-171.png)
+![Page 171](https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-171.png)
 
-![Page 172](assets\docs\Book-Extracts\Poynton\Book-02\Page-172.png)
+![Page 172](https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png)
