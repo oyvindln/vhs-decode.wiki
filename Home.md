@@ -13,6 +13,14 @@ Don't know half the words used or things are?
 
 [Acronyms-Guide](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide) alongside the [The Frequently Asked Questions](FAQ) page will help.
 
+## VHS-Decode Example Videos
+
+Odysee [Offical VHS-Decode](https://odysee.com/@vhs-decode:7) - TheRealHarrypm
+
+Odysee [The Rewinding](https://odysee.com/@therewinding:4) - MrCarter
+
+YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - Jitterbug
+
 ## Concept of VHS-Decode
 
 *Bypass all non-essential hardware, and process it all in software directly.* 
