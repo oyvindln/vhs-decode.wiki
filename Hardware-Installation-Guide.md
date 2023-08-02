@@ -1,12 +1,17 @@
 # RF Tap Installation Guide
 
+
 Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
+
 
 ## First please look at [The Tap list Example VCR's](004-The-Tap-List)
 
+
 Firstly see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, the method you wish to go is upto you but soldering is recommended!  
 
+
 ## Soldering-Free Setups
+
 
 While soldering is **encouraged and quite easy in practice** it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one.
 
@@ -16,7 +21,9 @@ This **does not mean** however you can neglect the basics of cleaning your VCR h
 
 ---------
 
+
 ### DuPont Pin Method
+
 
 Sony/Sanyo decks normally have 2.54mm pin-header test points
 
@@ -34,6 +41,7 @@ If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to 
 
 ### BNC Probe Method
 
+
 BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap.
 
 [BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
@@ -42,9 +50,11 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG"  width="500" height="400">
 
+
 ## Jig Method (Video8 & Hi8)
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/20230504_145447.jpg"  width="400" height="">
+
+<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
 
 On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily avalible and generic interface this is the go-to method for Video8/Hi8 tape formats.
 
@@ -56,6 +66,7 @@ Check the service manual to see what pins have the RF signal, and your ready to 
 
 
 # Helpful Videos for Absolute Beginners
+
 
 [The NASA Standard of Soldering](https://www.youtube.com/watch?v=_RXugDd0xik)
 
@@ -71,11 +82,15 @@ How to use a Digital Multi Meter (DMM):
 
 [Resistance & Continuity](https://www.youtube.com/watch?v=InJhgwmj2So)
 
+
 # Tooling & Equipment
+
 
 You will need the following items
 
+
 ## Essentials
+
 
 * Philips & Flathead Standard Screwdrivers
 
@@ -113,7 +128,9 @@ Here's the Rhaegon RJ2090 iron with what comes in the box. (Solder/Flux/Tweezers
 
 <img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg"  width="600" height="">
 
+
 ## Extra Soldering Iron Tips
+
 
 * [More TS100 Type Tips](https://www.aliexpress.com/item/1005004444193347.html) - For PINCEL/TS100/TS101 (Hotswap self heating tips)
 
@@ -138,13 +155,16 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 ### Connection Cables
 
+
 * [Direct BNC to BNC](https://www.aliexpress.com/item/32530974771.html?)
 
 * [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
 
 * [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
 
+
 ## DuPont Cables
+
 
 * [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?)
 
@@ -161,8 +181,8 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 * [20pin Jig (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?)
 
 
-
 ## Notes
+
 
 **Note** Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
 
@@ -172,7 +192,9 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 **Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax decks.
 
+
 ## Cleaning Supplies
+
 
 This is all you need for cleaning the head drum & VCR tracks boards and plastics even a light servicing can make a world of difference in reliability of a VCR.
 
@@ -198,7 +220,9 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 **Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
+
 ## Components that are involved:
+
 
 - Capacitor
 - BNC Bulkhead
@@ -212,13 +236,17 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 <img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG"  width="600" height="">
 
+
 # Step 00: Inspect Your VCR
+
 
 Firstly before you start doing anything, check the model number on the top lid and back label use this to find the service manual.
 
 Then disconnect power wait a few seconds and then remove the lid/top panel be careful around the edges on metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
 
+
 ### Colour Atlas of VCR Hardware
+
 
 This varies based off year and market of the VCR modern later decks use more multirole IC's, ware as prosumer to rackmount units will have core parts for each processing task on dedicated boards and be majority though hole parts
 
@@ -266,8 +294,6 @@ Always Inspect & clean a VCR before running a tape though, it is the best first 
 
 Always remove the little head cleaner off the the side of the drum if there is one, as they are just dirt spreaders and can cause contamination.
 
-
-
 Check that tape guide tracks are well lubricated if it looks shiny/bare then there's probably not enough. 
 
 Pinch rollers baring's can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
@@ -287,6 +313,7 @@ Once cleaning has finished double check, if there is signal issues always good t
 
 # Step 01: Find FM RF Test Points
 
+
 Video FM RF / HiFi FM RF
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's on board and on service manual wording.
@@ -299,7 +326,9 @@ Most decks will also have a composite test point which can be useful for adding 
 
 If your VCR was serviced likely there are some pen marks on the board at test point locations.
 
+
 ## Test Point Names
+
 
 **Video FM RF Signal:**
 
@@ -309,7 +338,9 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 `HiFi`, `A.PB`, `A FM`, `A.PB.FM`, `Audio FM`, `A-Out`, `A ENV`, `HIFI Envelope`, `FM Mix Out`
 
+
 ## How to read service manuals
+
 
 **Follow the yellow brick road (The Contrasting Line Indicators)**
 
@@ -326,7 +357,9 @@ There is always contrasting arrows showing the signal path on service manual dia
 
 **Note:** Sometimes both test points can be called ENV.
 
+
 ## Types of Test Points
+
 
 Test points vary in type generally all are through-hole.
 
@@ -348,6 +381,7 @@ Floating Bar Style
 
 <img src="assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG"  width="500" height="">
 
+
 ### Loop Style
 
 <img src="assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG"  width="500" height="">
@@ -355,9 +389,12 @@ Floating Bar Style
 
 ### Pad Style
 
+
 <img src="assets/images/Hardware-Guide/Pad-Style-TP-2023.01.02_14.58.58.jpg"  width="500" height="">
 
+
 ### Header Pin (2.25mm) "DuPont"
+
 
 <img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png"  width="300" height="">
 
@@ -366,35 +403,47 @@ Floating Bar Style
 
 ## Types of RF Connectors
 
+
 ## **Full-BNC**  
+
 
 Is the best for fixed backports with a locking and reliable connector used in everything from 1960's communications gear to current-day cine cameras, this is the most preferred connector due to reliability.
 
 <img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg"  width="400" height="">
 
+
 ## **SMA**
+
 
 Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/5G, Wifi Dongles, Handset radio units a small and versatile connector for internal use not the most physically strong for external use.
 
+
 **Note**
+
 
 RP stands for reversed polarity so the signal is on the ground and the ground is internal these pins are respectively also re-versed for these connectors.
 
 <img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg"  width="400" height="">
 
+
 ## **SMB**
+
 
 Is the lesser-known sibling of SMA but it's a tighter than TS-9 style non-locking connector.
 
 <img src="assets/images/Cables-&-Connectors/SMB-Connectors-Set.png"  width="500" height="">
 
+
 ## **Micro-BNC**
+
 
 Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on portable equipment like PCIe cards and field recorders (Reference Part Number: 45K201-400L5)
 
 <img src="assets/images/Cables-&-Connectors/BNC-Connectors-Set.jpg"  width="500" height="">
 
+
 ## DuPont Connector "Header Pins"
+
 
 These are the most widely known connector technically called a 2.54mm Header Pin these are used for kid's kits to diagnostic test points or low-power/data connectors for computer hardware such as fans or Molex power, these normally use 26AGW wire.
 
@@ -402,6 +451,7 @@ These are the most widely known connector technically called a 2.54mm Header Pin
 
 
 # Step 02: Planning your cabling route
+
 
 Metal decks will normally need a drill press, but plastics decks can be easily melted.
 
@@ -415,7 +465,9 @@ After finding the best places for the BNC bulkheads and test fitting them you ca
 
 <img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg"  width="600" height="">
 
+
 ## Step 04: Cabling
+
 
 If space permitting you can save some effort and just get a premade BNC bulkhead and cut the end off.
 
