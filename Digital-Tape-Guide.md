@@ -23,6 +23,7 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 `p` = Progressive 
 
+
 ## Digital Tape Format Types
 
 DV & MiniDV: `DV`/`DVCam`/`HDV`
@@ -79,7 +80,15 @@ Sony: XDCAM (Optical), Sony Optical Disc Archive
 
 IBM: LTO 1~9+ (LTO8 Current) (Most common for the last 20 years)
 
+IBM: IBM 3592 (There own version of LTO currently upto 20TB)
+
 Tandberg: RDX (SSD Hot Swap desktop system)
+
+## Workflow Overview 
+
+Capture (Ingest) --> File On System --> Analyse --> Split By Date Information --> Mux or Transcode to MKV Archive.
+
+
 
 
 ## Format Resolution & Framerate Standards
@@ -226,8 +235,19 @@ Universal:
 
 [FFmpeg](https://ffmpeg.org/) - Direct Muxing & Encoding
 
-DVRescue - Analysis & Error Fixing
-   
+Command Line & Bash Scripts
+
+<img src="assets/images/Post-Processing/g"  width="400" height="">
+
+[LossLess Cut](https://github.com/mifi/lossless-cut)
+
+Cutting, Splitting, Splitting by Date Code
+
+<img src="assets/images/Post-Processing/"  width="400" height="">
+
+
+[DVRescue](https://mediaarea.net/DVRescue) - Analysis & Error Fixing
+
 <img src="assets/images/Post-Processing/dvrescue-gui_damaged_digital8_tape.png"  width="400" height="">
 
 [DVAnalyse](https://mediaarea.net/DVAnalyzer) - Timecode & Date by sub-clip.
@@ -249,6 +269,7 @@ DVRescue - Analysis & Error Fixing
 [DV Date](https://www.videohelp.com/software/DVdate)
 
 <img src="assets/images/Post-Processing/dvdate_dvcam.png"  width="400" height="">
+
 
 ## How to Process Tapes?
 
