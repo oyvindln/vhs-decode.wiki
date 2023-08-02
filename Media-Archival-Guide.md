@@ -270,7 +270,7 @@ While external USB 3.0 and Thunderblot 3 units may seem expensive you can make y
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
-The drives use the `SAS`, or `Fiber Channel` interfaces natively however bay type units are adapted for desktop use, with housing that provides a power supply and internal fan offering, `USB 3.0`, `ThunderBlot 3` and `MiniSAS` interfaces in either single or multi port offerings.
+The drives use the `SAS` interfaces natively or housed for `Fiber Channel` or `FC` use however bay type units are adapted for desktop use, with housing that provides a power supply and internal fan offering, `USB 3.0`, `ThunderBlot 3` and `MiniSAS` interfaces in either single or multi port offerings.
 
 (Note: express card to SAS adapters also exist.)
 
