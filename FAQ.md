@@ -364,19 +364,3 @@ A standard BD-R 25GB M-Disk for example costs around 5USD cost (25USD per 5 pack
 8TB 3.5inch drives costing only 90-130USD a unit for server-grade or NAS-grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers prices are based off SATA drives)
 
 BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Disk Blu-Ray)
-
-
-## Lordsmurf / kpmedia / DigitalFAQ
-
-
-Kevin Piper is banned from many community's and has no part or influence outside of his meaningless ramblings on his websites, and has been a toxic and sad undermining influence towards the project over the last few years, unlike respectful members of the digitisation community such as Collin ([video99](https://youtu.be/lb5MqLtze7o?t=1820)) who we have interacted with and he has talked about the project in good faith without any false representation.  
-
-Has has done nothing but....
-
-- Promote Misinformation
-- Commits fraudulent "TBC" sales & international wire fraud...
-- Abuse of new members & existing ones.
-
-[This thread archive sums it all up!](https://web.archive.org/web/20230731140343/https://www.digitalfaq.com/forum/video-capture/12725-tbc-required-rf-2.html)
-
-He also likes to ban, edit messages, quote out of context and silence anyone who disagrees with him, it does not take more then 5min to find people who have been ripped off, misled or outright lied to, this project kills his hopes of selling hardware worth less then 50USD for 1000s to un-technologically informed people who want to do bulk digitisation or small scope digitisation.
