@@ -118,6 +118,8 @@ Again if you are outside the US these are the camcorders for you, and if you can
 | DCR-TR7000E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
 | DCR-TR7100E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
 | DCR-TRV738E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
+| DCR-TRV320E | [User Manual](https://www.manualslib.com/manual/157846/Sony-Handycam-Dcr-Trv320e.html)  | Not Indexed    | Yes                  | Yes                | Unknown           | No              |
+| DCR-TRV330E | Not Indexed  | Not Indexed    | Yes                  | Yes                | Unknown           | No              |
 | DCR-TRV340E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
 | DCR-TRV460E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
 | DCR-TRV461E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
@@ -135,7 +137,6 @@ Not confirmed.
 | DCR-TRV230E | Not Indexed  | Not Indexed    | Unknown              | Yes                | Unknown           | No              |
 | DCR-TRV235E | Not Indexed  | Not Indexed    | Unknown              | Yes                | Unknown           | No              |
 | DCR-TRV325E | Not Indexed  | Not Indexed    | Unknown              | Yes                | Unknown           | No              |
-| DCR-TRV330E | Not Indexed  | Not Indexed    | Unknown              | Yes                | Unknown           | No              |
 | DCR-TVR250E | Not Indexed  | Not Indexed    | No                   | Yes                | Known             | No              | 
 | DCR-TRV255E | Not Indexed  | Not Indexed    | No                   | Yes                | Unknown           | No              |
 | DCR-TRV265E | Not Indexed  | Not Indexed    | No                   | Yes                |                   | No              |
