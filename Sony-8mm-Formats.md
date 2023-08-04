@@ -5,7 +5,9 @@ This is Video8, Hi8 and its transition/phase out format Digital8.
 
 ## FM RF Capture 
 
-## Service Jig Support 
+
+<img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-1.png"  width="800" height="">
+
 
 ### What is a Jig?
 
@@ -18,7 +20,7 @@ Copper traces wrapped in plastic with exposed connection ends normally coated in
 The Pitch is the thickness of the flex ribbon cable Sony use 0.5mm pitch cables.
 
 
-## RF Capture Jig Setup 
+## RF Capture Jig Setup (Camcorder/Portable Players)
 
 
 <img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
