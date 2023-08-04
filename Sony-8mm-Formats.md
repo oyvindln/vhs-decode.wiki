@@ -29,22 +29,22 @@ Simply visually check your pin amount and buy the correct jig with the links bel
 
 Check the service manual to see what pins have the RF signal, and your ready to go, however a cap may be needed in-line like any RF capture method. 
 
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cable 0.5mm Pitch](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
 
-# Digital8 Camcorder List 
+# Digital8
 
 
-Digital8 Camcorders had backwards Support for Video8 and Hi8 and could digitise them to a DV25 stream which it natively uses for recording.
+Digital8 Camcorders had backwards Support for Video8 and Hi8 and could digitise them to a DV25 stream via firewire which it natively uses for recording.
+
+Note it is a very `Lossy Compressed` codec the minimum for no artefacts is considered DVCPro50 which is SD at 50-60mbps with 4:2:2 colour sampling and FFV1 10-bit 4:2:2 at 70-90mbps `Lossless Compressed`.
 
 | Format     | Sub Sampling | Resolution    | Frame Rate | Bitrate       | Audio         | Date Code | Timecode  | Interface | Analogue Outputs    | Cross Support     |
 |------------|--------------|---------------|------------|---------------|---------------|-----------|-----------|-----------|---------------------|-------------------|
-| DV25 NTSC  | 4:1:1        | 720x480       | i29.97     | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 525-Line NTSC 3.58  | PAL               |
-| DV25 PAL   | 4:2:0        | 720x576       | i25        | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 625-Line PAL        | NTSC 4.43 / PAL60 |
+| DV25 NTSC  | 4:1:1 8-bit  | 720x480       | i29.97     | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 525-Line NTSC 3.58  | PAL               |
+| DV25 PAL   | 4:2:0 8-bit  | 720x576       | i25        | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 625-Line PAL        | NTSC 4.43 / PAL60 |
 
-Digital8 NTSC also had a 25i mode. 
 
-Both NTSC/PAL are `lossy compressed` so for analogue Video8 and Hi8 tapes S-Video capture is recommended in terms of video capture, however RTC Timecode and native PCM can be used over firewire so DV25 captures are not worthless for reference use.
 
 # Field Player/Recorders 
 
@@ -184,15 +184,25 @@ Model / Format / Sound / PCM / DCF / Year / € / Drive Comments
 ## Explanations:
 
 
+
 `o  ` = HiFi Mono via FM head signal   
+
 `oo ` = Stereo via PCM; Mono over FM head signal  
+
 `st ` = Stereo sound over polarized FM head signal  
+
 `PCM` = Pulse Code Modulation. Here analogue signals are converted into binary signals. With this method, the carrier signal is in pulse form, the modulation signal is digital. 
+
 `1Tr` = 1 Audio Track. 
+
 `6tr` = 6 Audio Track.
+
 `RTC` = Sony Re-Writable Consumer Timecode
+
 `DNR` = Dynamic Noise Reduction = electronic noise reduction: The Dolby noise reduction system is well-known for audio cassette recorders.                                                    
+
 `DCF` = Digital Comb Filter: Enables clean separation of interleaved colour and B/W signals. This prevents colour streaks and unsteady colour edges and enables crystal-clear and precise images.
+
 
 PCM technology samples the analogue signal 8,000 times per second and converts it into an 8-bit signal, resulting in a sample every 125 µs. The resulting transmission speed is 64 kbit/s.      
 1 Track is the 1 track PCM method that uses an additional track to dub V8 tapes. 
@@ -206,3 +216,6 @@ With the U drive, 2 pins loop the tape around the head drum from both sides and 
 ## References 
 
 Thanks to [Bob Hennessey](https://transfervideotapes.com/digital8-camcorders-with-8mm-and-hi8-playback/) & [Frank Hirsinger](http://www.1ivanka.de/) for there charts, materials and collected manuals.
+
+https://forum.videohelp.com/threads/355121-List-of-Sony-Handycam-Digital8-camcorders-with-analog-digital-passthru
+
