@@ -1,5 +1,11 @@
 # Experimental "Gooey" - graphical user interface (partially broken at the moment)
 
+
+![GUI](assets/images/vhs-decode-gui/vhs-decode_gui_test_2022.jpg)
+
+
+## Installation
+
 Until there is an update to wxPython this is going to be a bit tricky to get running due to this issue:
 https://github.com/wxWidgets/Phoenix/issues/2296
 
