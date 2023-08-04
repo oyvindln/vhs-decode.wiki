@@ -1,5 +1,6 @@
 # Identifying VBI Data
 
+
 This document visually goes over the types of VBI data found in analouge video signals.
 
 

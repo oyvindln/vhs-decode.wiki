@@ -111,21 +111,33 @@ On non-SQPB decks, HiFi/Linear audio will work just fine but the video will have
 ## Q: What is a TBC? (Time Base Corrector) & What level of TBC can decode provide?
 
 
-A: Analogue video is like paper put through a shredder each frame is a bunch of lines of analogue image information, each rotation of the head a new line gets written or read due to the mechanical nature and tolerance range these lines are almost never perfectly in sync on tape so a time base corrector looks at the signal and re-times the lines to be more even to each other.
+A: Analogue video is like paper put through a shredder each frame is a bunch of lines of analogue image information, each rotation of the head a new line gets written or read, as such due to the mechanical nature and tolerance range these lines of information are almost never perfectly in sync on tape so a time base corrector looks at the signal and re-times the lines to be more even to each other.
 
 VHS-Decode features the world's first software-defined digital TBC for analogue video media and its **100% free** and **100% open-source developed** jointly with the [ld-decode project](https://github.com/happycube/ld-decode/wiki).
 
 Digital time base correctors typically feature manual but mostly hands-off automatic `video level`, `black level`, `chroma level` & `chroma phase` adjustment alongside `dropout compensation` based on reference RF input, vhs-decode can provide this as well.
 
-Note: VHS-Decode is not a frame-store.
+Note: VHS-Decode is not a frame-store. (Typically the TBC format can handle progressive frames also)
 
-The Framerate in SD video is 25i (50i) PAL & 29.97i (59.94i) NTSC Interlaced (Typically the TBC format can handle progressive frames also) 
-
-Automatic signal correction and drop-out detection are built into the decoding process alongside the hands-off TBC that applies to the entire signal a `full-frame TBC in simple conventional terms` with decoded information to a single composite `.tbc` for laserdisc or s-video makes a separate `_chroma.tbc` allowing them to be combined later to a [video file]().
+Automatic signal correction and drop-out detection are built into the decoding process alongside the hands-off TBC that applies to the entire signal a `full-frame TBC in simple conventional terms` with decoded information to a single composite `.tbc` for laserdisc or s-video makes a separate `_chroma.tbc` allowing them to be combined later to a [video file](https://github.com/oyvindln/vhs-decode/wiki/Video-Exporting-&-Gen-Chroma-Scripts).
 
 The Time Base Corrected format (TBC) supports stacking, dropout correction, and fixed framerate output after initial decoding and signal correction processing, via `ld-dropout-correct` or even Avisynth manually.
 
 For those who know what a TBC or spent too much on one, It beats the FA-310P and TBC-1000/3000, DMR-ES10/15 handling LP and unstable media incredibly well.
+
+
+## What is 25i & 29.97i?
+
+
+The framerate in SD video is miss-represented such as 30i and 60i so we use accurate `frames interlaced` common broadcast wording.
+
+PAL: 25i (50i) 
+
+NTSC: 29.97i (59.94i)
+
+Frames are interlaced into 2 fields for each frame this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate, (Although for Anime/TV/Telecinie which is 12-24fps its using pull-down de-interlacing)
+
+Analog tape is always Interlaced, in Top Field First, Digital interlacing is Bottom Field First.
 
 
 ## Q: How do I get started is there a quick setup guide?
@@ -136,7 +148,8 @@ A: Yes we have a [Quick Setup Guide](https://github.com/oyvindln/vhs-decode/wiki
 
 ## Q: Why does the colour sometimes look weird in ld-analyse?
 
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking but make a short video export with `./gen_chroma_vid.sh` script to see the actual quality.
+
+As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking but make a short video export with `./gen_chroma_vid.sh` script to see the actual quality.
 
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`
 
@@ -154,7 +167,7 @@ But in practical terms, if you can get your hands on a CRT, especially something
 ## Q: What about Audio!? 
 
 
-VHS has 2 modulated signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference for any drift.
+VHS has 2 modulated signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift.
 
 Linear Audio Capture, 
 
@@ -242,7 +255,7 @@ Under the "VBI Data Extraction & Decoding" tab there is several pages dedicated 
 
 A: If the signal portion is intact, almost any data in the vertical blanking area (VBI) can be inspected via `ld-analyse` and extracted with `ld-process-vbi` after decoding like this [VITC Timecode](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) shown above. 
 
-You can also manually use the full signal 1135x625 PAL & 910x525 NTSC .tbc (not the _chroma.tbc) with software like FFmpeg as its just standard `GREY16` raw video data.
+You can also manually use the full signal 1135x625 PAL & 910x525 NTSC `.tbc` (not the _chroma.tbc) with software like FFmpeg as its just standard `GREY16` raw video data.
 
 
 ## Q: Why does decode only run at 2-14.9fps on x86 hardware and 7-16fps on an M1 Max and M2 Apple Silicone
@@ -258,7 +271,7 @@ However, this does not stop you from running multiple decodes at separate points
 
 The software is nowhere near-complete nor extremely optimised for multi-threading past 1-4 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' faster then real-time, if GPU support is implemented than faster then real-time would be easy.
 
-Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to video streams or encoding them to files is already realtime on most modern CPUs. 
+Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to video streams or encoding them to files is already Realtime on most modern CPUs.
 
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
@@ -310,34 +323,34 @@ Welcome to the digital era.
 
 The final and ongoing cost will be data storage, which is relative to the amount of media, so if you know how long your media runs for you can get a comprehensive cost calculation + 10-20% for overhead, with current standards expect around:
 
-The decoded TBC files can be deleted after decoding, but keep the `.json` and always note the command/version used to decode allowing you to 100% recreate those TBC files later if need be, and dont forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [anything VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) wise.
+The decoded TBC files can be deleted after decoding, but keep the `.json` and always note the command/version used to decode allowing you to 100% recreate those TBC files later if need be, and don't forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [Any VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) wise.
 
-* RAW FM RF 800MB~4.5GB per minute of real-time capture space. (Dependent on capture device & sample rate used*)
+- RAW FM RF 800MB~4.5GB per minute of real-time capture space. (Dependent on capture device & sample rate used*)
 
-* FLAC Compressed RF 325MB-600MB per minute of permanent space. (16msps 8-bit to 40msps 10-bit)
+- FLAC Compressed RF 325MB-600MB per minute of permanent space. (16msps 8-bit to 40msps 10-bit)
 
 Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats more actual signal more data to store. 
 
-* .TBC PAL being `2.1GB/min CVBS` & `4.2GB/min S-Video` (126GB/hour & 252GB/hour)
+- `.tbc` PAL being `2.1GB/min CVBS` & `4.2GB/min S-Video` (126GB/hour & 252GB/hour)
 
-* .TBC NTSC being `1.7GB/min CVBS` & `3.4GB/min S-Video`  (102GB/hour & 204GB/hour)
+- `.tbc` NTSC being `1.7GB/min CVBS` & `3.4GB/min S-Video` (102GB/hour & 204GB/hour)
 
-* .mkv FFV1 video files are around 70-80mbps 700/800MB per minute.
-
-
-## Q: Whats the Storage Costs & Compression rates?
+- `.mkv` FFV1 video files are around 70-80mbps 700/800MB per minute.
 
 
-If you have a lot of tapes over 100+ hours worth, an 2~4TB M.2 NVME drives are ideal for capture and compressing  and an 8~22TB (WD/Seagate Sucked Drives are a cheep and good option) for working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space. 
+## Q: What's the Storage Costs & Compression rates?
+
+
+If you have a lot of tapes over 100+ hours worth, an 2-4TB M.2 NVME drives are ideal for capture and compressing and an 8-22TB (WD/Seagate Sucked Drives are a cheep and good option) for working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space.
  
-`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data and can be expnaded on or edited via human or AI programming tools in the future, so you are better off focusing on archiving the compressed and possibly down-sampled FM RF captures to M-Discs, DM Archive, or even Sony Optical Archive etc they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment.
+`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data and can be expanded on or edited via human or AI programming tools in the future, so you are better off focusing on archiving the compressed and possibly down-sampled FM RF captures to M-Discs, DM Archive, or even Sony Optical Archive etc they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more in [Media Archival Guide](Media-Archival-Guide)
 
 
 ### Compressed Captures Sizes & Quality
 
 FLAC Compression alongside resampling has been employed for space saving.
 
-54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC VHS) for example has a negligible visible difference unperceivable in motion only distinguishable on a modern display imperceivable level of difference on a CRT display for example.
+54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC VHS) for example has a negligible visible difference unperceivable in motion only distinguishable on a modern display imperceivably level of difference on a CRT display for example.
 
 Important: This is for VHS, 16 Mhz won't be enough bandwidth for most other formats.
 
