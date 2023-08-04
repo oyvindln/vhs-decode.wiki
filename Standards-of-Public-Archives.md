@@ -153,13 +153,19 @@ If possible scan the cover and or any artwork for the media saving it as lossles
 
 Copy this set of keywords `;` is the legal separator if you wish to add your own.
 
-`VHS;VHS-Decode;ld-decode;ld-analyse;hifi-decode;cvbs-decode;vhs decode;analogue;analog;composite;s-video;.tbc;tbc;time base correction;timebase corrector;timebase corrected;time base corrected format;FM RF;FM RF Capture; FM RF Archive;FFV1;sdr;software defined video decoding;software defined audio decoding;teletxt;vbi data;media archives;tv archives`
+Internet Archive:
 
+`VHS;VHS-Decode;ld-decode;ld-analyse;hifi-decode;cvbs-decode;vhs decode;analogue;analog;composite;s-video;.tbc;tbc;time base correction;timebase corrector;timebase corrected;time base corrected format;FM RF;FM RF Capture; FM RF Archive;FFV1;sdr;software defined video decoding;software defined audio decoding;teletext;vbi data;media archives;tv archives`
 
 `VHS;VHS-Decode;teletxt;vbi data;media archives;tv archives;software defined video decoding;FM RF Capture`
 
+Instagram:
 
 `#vhs #supervhs #beta #betamax #video8 #hi8 #tapes #tape #vhsdecode #laserdisc #lddecode #fm #rf #tbc #timebasecorrector #timebasecorrection #analogue #analog #archives #archiving #software #softwaredevelopment #softwaredeveloper #sdr #radio #gnuradio #opensource #opensourcehardware #opensourcesoftware`
+
+YouTube:
+
+`ADC, analog, analogue, analog to digital, AD, DA, CXADC, CX Card, CX23883-39, CX23883, SDR, Software Defined Radio, VHS-Decode, HiFi-Decode, CVBS-Decode, LD-Decode, Time Base Correction, time base corrected format, .tbc, tbc, TBC, Decode, Decode Projects, vhs, beta, betamax, video8, hi8, umatic, umatic sp, teletext, media archives, tools, composite, radio, tapes, tape, opensourcehardware, opensourcesoftware, vbi data, FFV1, timebase corrector, FM RF, FM RF Capture, FM RF Archive, FM RF Archival, software defined video decoding, software defined audio decoding, Linux, GitHub`
 
 ## YouTube or Odysee Description
 
