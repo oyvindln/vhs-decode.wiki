@@ -16,6 +16,7 @@ PC you need to adjust this on NVidia/AMD or Intel's graphics control panel.
 
 Apple also has support for this and modes like inverse telecine for basic hardware de-interlacing there new MacBook Pro models support standard display rate modes.
 
+
 ## Acronyms 
 
 `i` = Interlaced
@@ -43,8 +44,9 @@ But you now will say "It looks off if I just deinterlace to 25/30p" with your ho
 ### Rule of Thumb
 
 
-p25=25p, i25=50i - all are 25fps
-p29.97=29.97p, i29.97=59.94i - all are 29.97fps
+`p25`=`25p` & `i25`=`50i` - all are 25fps
+
+`p29.97`=`29.97p` & `i29.97`=`59.94i` - all are 29.97fps
 
 letter first = frame rate, letter second = frame rate for progressive, field rate for interlaced.  fps always stands for frames per second
 
@@ -88,14 +90,20 @@ Consumer Video is 25i PAL (50i) 29.97i NTSC (59.94i)
 
 Broadcast Airing is 25i PAL (50i) 29.97i NTSC (59.94i)
 
-Film Content 24p wrapped in 25i/29.97i etc
+Film Content 23.976fps wrapped in 25i/29.97i etc
 
 Anime Falls between 12-24fps wrapped in 25i/29.97i etc
 
-Movies are always 24fps wrapped in 25i/29.97i (Edge cases of modern 48fps etc)
+16mm & 35mm Movies are always 23.976fps wrapped in 25i/29.97i (Edge cases of modern 48fps etc)
+
+8mm Movies are typically 16fps wrapped in 25i/29.97i etc
+
+Super8 Movies are typically 18fps wrapped in 25i/29.97i etc
 
 
 ## What deinterlacer filters are there today?
+
+
 
 A filter is a scripted processing method in basic terms this tells a processing software toolset like FFmpeg or Avisynth for example do x thing to y stored frame and so on. 
 
@@ -125,10 +133,48 @@ Shout out to Andrew Swan's [posts about QTGMC with Avisynth](http://macilatthefr
 
 Silent films - 16fps 
 
-8mm film - 16/18fps (Normally 18fps)
+8mm film -  16fps 
+
+Super8 film - 18fps
 
 16mm film - 24fps
 
 35mm film - 24fps 
 
 70mm film - 24fps
+
+
+# Telecine Pull-Down Deinterlacing
+
+
+Pronounced: "tel-uh-sin-ee" and "tel-uh-scene"
+
+Pull down deinterlacing applies to film or more accurately telecine content, but only professional content ware the sync is locked as consumer reel-to-camcorder duplicators were free running so there is no locked reference to the frame rate of the camera to the frame rate of the film format. 
+
+
+## 3:2 Pull-Down
+
+
+<img src="assets/images/graphics/1200px-3_2_pulldown.png" width="" height="">
+
+
+Indicates that one 23.976fps film frame is shown for 3 fields, the next for 2 fields.  (Each field lasts 1/59.94th of a second)
+
+So across 4 film frames you get `2:3:2:3` (it's easier to think in `2:3`) you get 2 x progressive frames, then 2 x mixed-frame frames, then 1 x progressive frames. Which is 3 progressive and 2 mixed frames. 
+
+But once you continue that cadence you do get 3 progressive, 2 mixed, 3 progressive, 2 mixed etc. video frames.
+
+
+## 2:2 Pull-Down
+
+
+25fps transfers to 50Hz it's `2:2` which just means there should be either a `1:1` mapping between film frames and video frames, or if the transfer is out of phase, then every video frame is mixed as it contains one field from two different film frames.
+
+
+## 2:2:2:2:2:2:2:2:2:2:3 Pull-Down
+
+Sometimes referred to as `12:1` or `24:1` Pulldown, is used to convert 24fps video from film sources to 25fps for PAL video. 
+
+Although not as common a method for standards conversion as simply speeding up the video by approximately 4%, it doesn't result in the slight pitch difference for the audio either.
+
+Like any pulldown pattern that doesn't repeat all fields, it results in a slight amount of judder due to a single Field being displayed longer than the 11 before or after, however it's less noticeable than in NTSC's 2:3 Pulldown, in which every fifth field is repeated.
