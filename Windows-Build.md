@@ -59,7 +59,7 @@ Windows terminal is the quickest way, to have it always open as CMD go into `set
 
 You can also use `CMD` Command Prompt / `Powershell` directly and just `cd` to the directory.
 
-One your `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
+Once your inside `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
 
     Options are vhs, ld, cvbs
 
