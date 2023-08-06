@@ -1,5 +1,6 @@
 # RF Capture Guide
 
+
 ### Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 ### Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
@@ -73,13 +74,18 @@ If amplifiers are employed internally/externally directly after or before the RF
 
 **NOTE:** RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however.
 
+
 ## File Handling & Indexing
+
 
 ### [Naming Guide For RF Captures!](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
 
+
 Name your captures properly, **ignore this at your own peril** as managing any media collection is a nightmare if you don't do it right from the start.
 
+
 ### Checksums
+
 
 Many people don't know or care about checksums but they are used every signal day in every signal device you own, checksums are what allow us to sanity check if data is damaged in handling, or has started to data rot while being stored.
 
@@ -87,7 +93,9 @@ Many people don't know or care about checksums but they are used every signal da
 
 [GTK Hash (Linux / Universal)](https://github.com/tristanheaven/gtkhash/releases)
 
+
 ## Sampling Rates to use 
+
 
 | **Type PAL/NTSC** | **Minimum ADC Required** |
 |-------------------|--------------------------|
@@ -112,7 +120,9 @@ Many people don't know or care about checksums but they are used every signal da
 | D2                | SDI - Does not apply     |
 | D3                | SDI - Does not apply     |
 
+
 ## CX Cards & CXADC
+
 
 [Copy Paste install setup](https://github.com/happycube/cxadc-linux3#readme)
 
@@ -126,7 +136,9 @@ These cards have a digital gain control of 0-31 range with a 6db "digital boost"
 
 Ideally you use an external amplifier and or upgrade the crystal to get better performance on these CX Cards if you want the absolute best out of them its worth the small investment.
 
+
 ## Using CX Cards with the CXADC Driver
+
 
 Ubuntu is standard but Mint Cinnamon is more user friendly these days capture can be done inside any location system wide that you open a terminal in.
 
@@ -194,7 +206,9 @@ Decode the first 10 sec to see if all is working correctly, re-wind and start fu
 
 If an RMS amplifier is employed set your gain level manually between `0~10` for best results and `sixdb off`. 
 
+
 ## GUI Capture (Alpha)
+
 
 [Tony's CX Capture GUI](https://github.com/tandersn/cx_capture_app)
 
@@ -202,17 +216,23 @@ If an RMS amplifier is employed set your gain level manually between `0~10` for 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="400" height="500">
 
+
 ## FLAC Compress Capture
+
 
 See the CXADC FLAC Compression Doc [here](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
 
 Windows scripts for CXADC Captures can be found [here](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
+
 ## CX Card - Duel Capture
+
 
 As CX Card drivers can be loaded on a per card basis you can capture off 2-16 cards at the same time in one system (driver supports upto 256 cards)
 
+
 ## Preview The Live Signal
+
 
     sudo ffplay -hide_banner -async 1 -f rawvideo -pixel_format gray8 -video_size 1832x625 -i /dev/cxadc0 -vf scale=1135x625,eq=gamma=0.5:contrast=1.5
 
@@ -232,7 +252,9 @@ Modulated HiFi Signal
 
 ![HiFi-FM-Signal](assets/images/Signal-Examples/HiFi-FM-Playing-2023-02-04-14-09-48.png)
 
+
 ## Fix Ownership
+
 
 Use chmod command on your installation directory's and or the driver files under dev/cxadc if permissions are broken and you need to `sudo su` to enter root to even oprate it. (<kbd>CTRL</kbd> + <kbd>D</kbd>)
 
@@ -242,7 +264,9 @@ Use chmod command on your installation directory's and or the driver files under
 
     sudo chmod -R 777 home/cxadc
 
+
 ## DomesDayDuplicator
+
 
 The domes day duplicator or DdD is limited to just 1 RF device per system but is entirely USB 3.0 based allowing for universal support with modern systems of all formats and sizes.
 
@@ -260,7 +284,9 @@ This is a 47 Second Rolling RMS Readout (During Capture Only)
 
 0.3~0.8 Good Signal
 
+
 ### Physical Gain Controls
+
 
 The duplicator has one point of physical control this is a 4 DIP switch that controls the gain level of the amplifier.
 
@@ -320,7 +346,9 @@ Put the ld-tools for windows build files into your capture directory, and open a
 
 If this is a secondary drive it will be `cd /d J:\vhs-decode` for example.
 
+
 ### System Wide Tools In Windows
+
 
 **If you ran though the WSL2 setup guide you already should have this installed**
 
@@ -344,6 +372,7 @@ Install SoX
 
     choco install sox.portable
 
+
 ## MacOS Usage?
 
 
@@ -355,7 +384,9 @@ There has yet to be full docs for Intel & Apple Silicone hardware.
 
 *Unless someone wants to donate a few units to the dev/hardware team :)*
 
+
 ## Issues 
+
 
 The CX Cards can drop samples if they over heat, with active fans and or headsynks this is a easy physical fix.
 
