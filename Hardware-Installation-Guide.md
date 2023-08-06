@@ -616,7 +616,7 @@ For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/h
 <img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG"  width="500" height="">
 
 
-Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for DomesDayDuplicator or other USB based SDRs.
+Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) or other USB based SDRs.
 
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG"  width="500" height="">
