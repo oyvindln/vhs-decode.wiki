@@ -13,7 +13,7 @@ Firstly see if your VCR or similar has been added to the list or just want real-
 ## Soldering-Free Setups
 
 
-While soldering is **encouraged and quite easy in practice** it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one.
+While soldering is **encouraged and quite easy in practice** for almost all VCRs without 2.54mm headers it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one, but either way you go a clean setup requires proper cables and a proper mounted BNC and it just looks like a normal port if done well.
 
 This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and cleaning read more below for basic information on that.
 
@@ -56,7 +56,7 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 <img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
 
-On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily avalible and generic interface this is the go-to method for Video8/Hi8 tape formats.
+On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber grommet or screw down plastic plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily avalible and generic interface this is the go-to method for Video8/Hi8 tape formats.
 
 Simply visually check your pin amount and buy the correct jig with the links below.
 
