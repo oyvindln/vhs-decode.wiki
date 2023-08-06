@@ -15,6 +15,7 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 ## CX Card
 
+
 28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit
 
 DomesDayDuplicator (DdD)

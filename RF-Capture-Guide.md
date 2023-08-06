@@ -388,7 +388,7 @@ There has yet to be full docs for Intel & Apple Silicone hardware.
 ## Issues 
 
 
-The CX Cards can drop samples if they over heat, with active fans and or headsynks this is a easy physical fix.
+The CX Cards can drop samples if they over heat, with active fans and or heatsinks this is a easy physical fix.
 
 The DomesDayDuplicator can have issues with 
 

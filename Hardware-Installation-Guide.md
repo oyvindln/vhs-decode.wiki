@@ -32,9 +32,9 @@ Sony/Sanyo decks normally have 2.54mm pin-header test points
 
 [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?) / [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?) adapters.
 
-[Heres an good Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
+[Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
 
-If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [Aliexpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
+If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [AliExpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
 
 <img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg"  width="500" height="400">
 
@@ -44,7 +44,7 @@ If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to 
 
 BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap.
 
-[BNC Algator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
+[BNC Alligator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
 
 [BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
 
@@ -213,7 +213,9 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 * Assortment of Brushes
 
+
 ## Maintenance Supplies
+
 
 * WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
 
@@ -345,6 +347,7 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 **Follow the yellow brick road (The Contrasting Line Indicators)**
 
+
 <img src="assets/images/Hardware-Guide/Panasonic-NV-HD630-Head-Amplifyer-Scematic.jpg" width="800" height="">
 
 
@@ -373,9 +376,12 @@ Prosumer & Professional decks typically have hook-to and poll-style easy test po
 
 <img src="assets/images/Hardware-Guide/Flat-Bar-Style-TP-2-Sony-ILCE-6000-2023.03.18-12.40.19.jpg"  width="500" height="">
 
+
 ### Floating Bar Style
 
+
 <img src="assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG"  width="500" height="">
+
 
 ### Poll Style
 
@@ -384,6 +390,7 @@ Prosumer & Professional decks typically have hook-to and poll-style easy test po
 
 
 ### Loop Style
+
 
 <img src="assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG"  width="500" height="">
 
@@ -406,7 +413,6 @@ Prosumer & Professional decks typically have hook-to and poll-style easy test po
 
 
 <img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="300" height="">
-
 
 
 ## Types of RF Connectors
@@ -599,7 +605,7 @@ Sony 8mm Camcorders
 
 Sony-Hi8-CCD-TRV66E
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_09.45.53.jpg"  width="500" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.51.jpg"  width="500" height="">
 
 Sony-Digital8-DCR-TRV840
 
@@ -635,7 +641,7 @@ Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads.
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="" height="">
 
 
-## Hookup your capture device & Capture!
+## Hook-up your capture device & Capture!
 
 
 [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)
@@ -654,6 +660,8 @@ Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/325309747
 
 Please note RF Capture is not limited to the listed devices there is [other USB/PCIe/TB3 based SDRs](RF-Capture-Hardware).
 
+
 # Page End
+
 
 Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
