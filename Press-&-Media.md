@@ -14,6 +14,11 @@ For questions, live demonstrations or just general support regarding the project
 
 For quick keyword lookup and historical development references and links please see my old (semi-depricated) [Google Doc](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit).
 
+## Offical Soical Media Pages
+
+- [Twitter](https://twitter.com/vhsdecode)
+- [Instagram](https://www.instagram.com/vhsdecode/)
+- [Odysee](https://odysee.com/@vhs-decode:7)
 
 # Who is this document for and why?
 
