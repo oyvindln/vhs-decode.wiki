@@ -54,9 +54,10 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 ## Jig Method (Video8 & Hi8)
 
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
 
-On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber grommet or screw down plastic plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily avalible and generic interface this is the go-to method for Video8/Hi8 tape formats.
+
+On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber grommet or screw down plastic plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/Hi8 tape formats.
 
 Simply visually check your pin amount and buy the correct jig with the links below.
 
@@ -107,7 +108,7 @@ Optional but worth it for anything related to electronic's work
 * [Automatic Wire Strippers](https://www.aliexpress.com/item/1005005066526041.html?)
 * [A Basic True RMS Digital Multi Meter](https://www.aliexpress.com/item/1005004990905634.html?) (DMM)
 
-Modern Combo DMMs like the [OWON HDS2102S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://www.aliexpress.com/item/1005002278032000.html?) / [Link 2](https://www.aliexpress.com/item/1005003764438360.html) are a True RMS Digital Multimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
+Modern Combo DMMs like the [OWON HDS2102S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://www.aliexpress.com/item/1005002278032000.html?) / [Link 2](https://www.aliexpress.com/item/1005003764438360.html) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
 
 ## Building a Soldering Kit
 
@@ -150,7 +151,7 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 * 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50Ohm coaxial cable.
 
-* 10uf Capacitors [standard assorment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade like Nichicon if you like.
+* 10uf Capacitors [standard assortment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade like Nichicon if you like.
 
 
 ### Connection Cables
@@ -281,7 +282,7 @@ Middle
 - <span style="color:Blue">Light Blue Left</span> - Erase Head
 - <span style="color:Orange">Orange Circle</span> - Linear Audio or Edge Track Audio Heads
 - <span style="color:Blue">Light Blue Right</span> - Rubber Pinch Roller
-- <span style="color:Brown">Brown Boxs Center/Right</span> - Head Drum RF Ribbon
+- <span style="color:Brown">Brown Boxes Centre/Right</span> - Head Drum RF Ribbon
 
 
 Right Hand Side
@@ -347,7 +348,7 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 <img src="assets/images/Hardware-Guide/Panasonic-NV-HD630-Head-Amplifyer-Scematic.jpg" width="800" height="">
 
 
-In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 but be TW1 on the boards lable or silkscreen.
+In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 but be TW1 on the boards label or silkscreen.
 
 For example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point.
 
@@ -372,7 +373,7 @@ Prosumer & Professional decks typically have hook-to and poll-style easy test po
 
 <img src="assets/images/Hardware-Guide/Flat-Bar-Style-TP-2-Sony-ILCE-6000-2023.03.18-12.40.19.jpg"  width="500" height="">
 
-Floating Bar Style
+### Floating Bar Style
 
 <img src="assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG"  width="500" height="">
 
@@ -401,6 +402,13 @@ Floating Bar Style
 <img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_1.png"  width="300" height="">
 
 
+### Jig 0.5mm Flex Point
+
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="300" height="">
+
+
+
 ## Types of RF Connectors
 
 
@@ -409,7 +417,7 @@ Floating Bar Style
 
 Is the best for fixed backports with a locking and reliable connector used in everything from 1960's communications gear to current-day cine cameras, this is the most preferred connector due to reliability.
 
-<img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg"  width="400" height="">
+<img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg"  width="300" height="">
 
 
 ## **SMA**
@@ -450,6 +458,16 @@ These are the most widely known connector technically called a 2.54mm Header Pin
 <img src="assets/images/Cables-&-Connectors/DuPont-Connectors-Set.jpg"  width="700" height="">
 
 
+## Header Pin "Jig Breakout Boards"
+
+With FPC Flex ribbon Cables jig points are broken out to dedicated pins.
+
+<img src="assets/images/Hardware-Guide/FPC-20P-Jig.PNG"  width="400" height="">
+
+
+<img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
+
+
 # Step 02: Planning your cabling route
 
 
@@ -457,11 +475,11 @@ Metal decks will normally need a drill press, but plastics decks can be easily m
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.33.36.jpg"  width="500" height="">
 
-Cut away exsess and flush mount your BNC connectors.
+Cut away excess and flush mount your BNC connectors.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.57.02.jpg"  width="500" height="">
 
-After finding the best places for the BNC bulkheads and test fitting them you can then route your cable to the nesssaserry lenth.
+After finding the best places for the BNC bulkheads and test fitting them you can then route your cable to the necessary length.
 
 <img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg"  width="600" height="">
 
@@ -575,6 +593,19 @@ Run the outer shield to the ground or run a little extra cable for grounding.
 
 ## Examples
 
+
+Sony 8mm Camcorders 
+
+
+Sony-Hi8-CCD-TRV66E
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_09.45.53.jpg"  width="500" height="">
+
+Sony-Digital8-DCR-TRV840
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="500" height="">
+
+
 -----
 
 
@@ -616,11 +647,12 @@ For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/h
 <img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG"  width="500" height="">
 
 
-Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) or other USB based SDRs.
+Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme).
 
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG"  width="500" height="">
 
+Please note RF Capture is not limited to the listed devices there is [other USB/PCIe/TB3 based SDRs](RF-Capture-Hardware).
 
 # Page End
 
