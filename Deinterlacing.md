@@ -19,6 +19,7 @@ Apple also has support for this and modes like inverse telecine for basic hardwa
 
 ## Acronyms 
 
+
 `i` = Interlaced
 
 `p` = Progressive
@@ -26,6 +27,7 @@ Apple also has support for this and modes like inverse telecine for basic hardwa
 `fps` = Frames Per Second
 
 `Hz` = Rate of update of frames per second e.g 50hz is 50fps etc etc
+
 
 ## What is Interlacing?
 
