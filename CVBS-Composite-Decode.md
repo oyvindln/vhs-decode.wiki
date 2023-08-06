@@ -5,7 +5,7 @@ This spin-off project uses RAW CVBS captures and uses the signal processing and 
 
 ![cvbs-decode-ld-tools](assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
 
-**CVBS** an abrevation,
+**CVBS** an abbreviation,
 
 **C**omposite **V**ideo **B**aseband **S**ignal. (also lesser used: colour, video, blanking, and sync)
 
@@ -147,7 +147,7 @@ Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 Chroma issues with NTSC VHS use `ntsc-phase-comp` with chroma-decoder.
 
 
-CVBS-Decode is not like ld-decode or vhs-decode so unstable scorces will most likey require tinkering.
+CVBS-Decode is not like ld-decode or vhs-decode so unstable sources will most likely require tinkering.
 
 
 # Export to video file
