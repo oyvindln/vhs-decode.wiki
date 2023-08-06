@@ -1,12 +1,29 @@
 ## Read the Readme
 
+
 This may sound all too common but the basic full setup of the software side is all on the readme's it does not take more than an hour to go over the readme as all and setup the software its fairly copy-paste read copy-paste.
 
-For non-linux users we are now recommending [Linux Mint Mate Edition](https://www.linuxmint.com/download.php) on or with an 500-2TB SSD either SATA or NVME for users fammiller with windows only here is a [simple install guide](https://www.wikihow.com/Install-Linux-Mint) from a usability and documentation perspective is the same as Ubuntu with better stability and its intented as a fluid as possible windows user switch over environment
 
-(If you have an DomesDayDuplicator you don't need to care about Linux past WSL2 or a Virtual Machine and 3-4 commands for the most part, if you have 2 duplicators you can do 100% plug & play vitural machine based workflow for Video RF and HiFi RF)
+## Decode Software 
 
-## Linux/WS2 Basic Oprations Guide
+
+[Linux Install Docs](https://github.com/oyvindln/vhs-decode#installation-and-running-the-software-on-ubuntudebian)
+
+[Windows Install Docs](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+
+[MacOS Install Docs](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
+
+---------
+
+[Universal Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
+
+
+## Linux/WS2 Basic Operations Guide
+
+
+For non-Linux users we are now recommending [Linux Mint Mate Edition](https://www.linuxmint.com/download.php) on or with an 500-2TB SSD either SATA or NVME for users familiar with windows only here is a [simple install guide](https://www.wikihow.com/Install-Linux-Mint) from a usability and documentation perspective is the same as Ubuntu with better stability and its intended as a fluid as possible windows user switch over environment
+
+(If you have an DomesDayDuplicator you don't need to care about Linux past WSL2 or a Virtual Machine and 3-4 commands for the most part, if you have 2 duplicators you can do 100% plug & play virtual machine based workflow for Video RF and HiFi RF)
 
 A "directory" is simply a folder in the system.
 
@@ -14,15 +31,20 @@ A "directory" is simply a folder in the system.
 
 `cd ..` To go back an directory
 
-In WSL2 & most linux install use cases open an terminal and paste `cd vhs-decode` is the only non decode software command needed to remmber after setup as this enters into the directory rest is as simple as copy paste edit commands and drag and drop file handling you just need a text editor to edit your comamnds for copy paste.
+In WSL2 & most Linux install use cases open an terminal and paste `cd vhs-decode` is the only non decode software command needed to remember after setup as this enters into the directory rest is as simple as copy paste edit commands and drag and drop file handling you just need a text editor to edit your commands for copy paste.
+
 
 ## Naming Your Captures
 
-Its recommend to use the [standerdised naming guide](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
+
+Its recommend to use the [standardised naming guide](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
+
 
 # Quick Capture & Process Basics
 
+
 ## DomesDayDuplicator "DdD" Setup
+
 
 GUI is simple for the DdD it tells you how long it runs just to make sure it's in 10-bit packed mode.
 
@@ -36,7 +58,9 @@ Capture runtime limiting and capture time with storage space available is shown 
 
 Compressed data output file extension .ldf
 
+
 ### Software Control Options:
+
 
 40 MHz 16-bit Signed Scaled  Output is .raw **(Recommended Mode To Use For HiFI Currently)**
 
@@ -44,13 +68,19 @@ Compressed data output file extension .ldf
 
 10 Mhz 10-bit Packed Unsigned (4:1) for CD/HIFI capture Output is .cds
 
+
 ### Compress Capture Down
+
 
 (replace <capturename> with the name you wish to use with your media capture)
 
 Run `ld-compress <capturename>.lds` in Linux/WSL2 with your .lds file in the vhs-decode directory.
 
+For windows there is compression scrips with .bat files drag and drop to compress files.
+
+
 ## CXADC (Stock 28mhz Card)
+
 
 **Note!** Requires a hardware installation of Linux on a desktop or laptop with external PCIE abilities.
 
@@ -70,13 +100,18 @@ Run through the readme and install all everything.
 
 In technicality, the 16-bit unsigned scaled output is recommended over 8-bit to make the most of the 10-bit ADC chip for initial captures, however for space-saving 20msps 8-bit is a treading standard on the CX Cards and works just fine in current practice for standard VHS/Betamax and even less is required for HiFi signals around 10msps so an RTLSDR can be used for that.
 
+
 ### Compress Capture Down
+
 
 ## [FLAC Compression Command List](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
 
+
 This has a full list of commands for each sample rate note **do not use 35mhz 8-bit** as it's just upsampling wasting space.
 
+
 # Quick WSL2 Use
+
 
 Stock install location in Windows File Explorer:
 
@@ -96,7 +131,7 @@ Compress the .lds to FLAC with
 
 `ld-compress YourTapeName.lds`
 
-Ouput will be YourTapeName.ldf
+Output will be YourTapeName.ldf
 
 For CXADC Use: (Edit based on your capture setup config)
 
@@ -110,15 +145,19 @@ The resulting output is:
 
 YourTapeName.mkv
 
+
 ## Fine Adjustments
+
 
 With VCRs assuming no major issues you have 2 main controls physical tape guides and digital tracking IC the tracking is normally manipulatable via a knob on a pro deck and channel up/down on prosumer deck fronts, or via remote if you have the remote, however, if its physical guides not aligned you will need to adjust them until the tape plays within spec.
 
-A CRT is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with underscan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and underscan modes are preferable, but any old later Sony Trinitron, for example, should work.
+A CRT is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with under scan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and under scan modes are preferable, but any old later Sony Trinitron, for example, should work.
 
 <img src="assets/images/Hardware/HV-Shift-WSS-16.9-Sony-ILCE-7RM3-2023.02.01-12.33.43.jpg" width="400" height="300">
 
+
 ## RF & Reference Capture Setup
+
 
 **Note!:** With a 10~100uf capacitor in-line you should be able to capture RF and conventional normal baseband i.e CVBS output at the same time.
 
@@ -128,7 +167,9 @@ When the term "tap point" is used think signal output connection point, a cable 
 
 The **middle wire is signal** and the **outer wrapping wire is ground** coax is much loved as it provides basic RF shielding and is not only cheap but universally available worldwide.
 
+
 ## RF Tap points
+
 
 On most VCRs you have test points next to each other or by the conventional video outputs, if you're going to modify your consumer/prosumer VCR its worth installing a couple more BNC or SMA pigtails to signal points and the common ground point, for SCART only decks this is an opportunity to add CVBS in/out etc.
 
@@ -138,9 +179,11 @@ Test points normally will be called the following:
 
 `RF-Out, A-RF, HIFI RF` - Audio RF
 
-Dont forget about **Ground** - There is normally always a common ground point nearby or ground shield that can be soldered to as a ground all RF needs a return path proper grounding matters!
+Don't forget about **Ground** - There is normally always a common ground point nearby or ground shield that can be soldered to as a ground all RF needs a return path proper grounding matters!
+
 
 # Storage Solutions!
+
 
 Allocate 500GB to 2TB of storage 100MB/s Write Speed Safe Minimum.
 
@@ -150,11 +193,13 @@ WD (Western Digital) make EasyStores/Elements lines
 
 Seagate makes Desktop/Backup lines
 
-These are great mass storage drives, however, do not use the included USB caddy and you may need a simple Molex to SATA power adapter due to power pinning standards used on the drives to use on desktops, USB caddies are not preferred for mass storage nor is keeping it some ware it can be physically knocked common sense and keeping critical equipment off USB is hand in hand as USB bus data is a shared system ware as SATA to SATA is direct and unaffected, however, if using USB dont use the included adapter as that makes the drive crippled in terms of being able to use it in a desktop it after the fact without copying or deleting all the data off.
+These are great mass storage drives, however, do not use the included USB caddy and you may need a simple Molex to SATA power adapter due to power pinning standards used on the drives to use on desktops, USB caddies are not preferred for mass storage nor is keeping it some ware it can be physically knocked common sense and keeping critical equipment off USB is hand in hand as USB bus data is a shared system ware as SATA to SATA is direct and unaffected, however, if using USB don't use the included adapter as that makes the drive crippled in terms of being able to use it in a desktop it after the fact without copying or deleting all the data off.
 
 There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646) community around these drives due to the low cost per gigabyte new 14TB+ units should be server-grade drives as some 8TB drives are now lower grade on the WD side.
 
+
 #### Cloud Services That are cost-effective per month
+
 
 [Google Workspace Business Standard](https://workspace.google.com/pricing.html) (*Using Shared Drives Only*) *10USD/m
 
@@ -162,15 +207,19 @@ There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+
 
 However, for testing and examples or issues you encounter feel free to store them on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing) please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
 
+
 ## Creating Archives and Preservation
 
-Currently, we only have M-Disk as a solid archive format using the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks are not affected by humidity/thermals/radiation and magnetic forces if stored in a crush-proof environment these disks will last better then factory stamped non-dye disks decades if not ''a 1000 years'' as it says on the box due to non-organic hard burned-in layers and modern adhesives and plastics the materials used could last 10,000 years but the polycarbonate plastics only are rated for 1000 years give or take.
+
+Currently, we only have M-Disk as a solid archive format widely alliable using the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks are not affected by humidity/thermals/radiation and magnetic forces if stored in a crush-proof environment these disks will last better then factory stamped non-dye disks decades if not upto "1000" years when the polycarbonate plastics start de-bond.
 
 Once written all modern DVD/BluRay readers/writers & players support this format which is just a slightly higher power mode to burn (2x mode only), if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
 
-Amazon US has a constant supply at a reasonable cost [Link](https://www.amazon.com/gp/product/B017H13DFS/) at 10.26USD per 100GB disk.
+[Amazon US](https://www.amazon.com/gp/product/B017H13DFS/) / [Amazon UK](https://www.amazon.co.uk/gp/product/B011PIJPOC/) has a constant supply.
 
-# Refrance Diagrams
+
+# Reference Diagrams
+
 
 **Note!** open the image in another tab or download it to view full scale in case of viewing issues.
 
