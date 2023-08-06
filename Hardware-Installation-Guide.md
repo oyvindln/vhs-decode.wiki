@@ -605,11 +605,11 @@ Sony 8mm Camcorders
 
 Sony-Hi8-CCD-TRV66E
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.51.jpg"  width="500" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.51.jpg"  width="500" height="">
 
 Sony-Digital8-DCR-TRV840
 
-<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="500" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="500" height="">
 
 
 -----
