@@ -591,6 +591,9 @@ Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame.
 
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG"  width="500" height="">
 
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG"  width="500" height="">
+
+
 ------
 
 Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads. 
