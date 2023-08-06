@@ -1,5 +1,9 @@
 # Windows Native Builds 
 
+
+![VHS-Decode-Windows-2023](assets/ld-analyse-rev7/VHS-Decode-Windows-2023.png)
+
+
 ## Downloads
 
 
@@ -83,7 +87,7 @@ To export a full colour video for duel tbc file formats which vhs-decode produce
 
 You will need a WSL2 install, virtual machine or Linux live install to run the `gen_chroma_vid.sh` export script properly.
 
-This comammand for example takes the TBC files and passes it though to WSL2 and combines the files and then encodes the final video stream to a video file to the same directory, you will have to change the path based on your setup. 
+This command for example takes the TBC files and passes it though to WSL2 and combines the files and then encodes the final video stream to a video file to the same directory, you will have to change the path based on your setup. 
 
 `gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 /mnt/c/decode/video-file-name.tbc`
 
@@ -143,7 +147,7 @@ Same as ld-decode in terms of one signal to one TBC file, however capture is onl
 - [x] Decoding
 - [x] Video Export (Via WSL2/Virtual Machine)
 
-Colour video export is limited via `gen_chroma_vid.sh` script to decode the chroma signal and combine the files to a colour video stream being a linux only script requring [WSL2](WSL2-Setup) / Live USB Install / Full Install to fully take advantage of it.
+Colour video export is limited via `gen_chroma_vid.sh` script to decode the chroma signal and combine the files to a colour video stream being a linux only script requiring [WSL2](WSL2-Setup) / Live USB Install / Full Install to fully take advantage of it.
 
 `ld-chroma-decoder.exe` / [FFmpeg Command](https://github.com/oyvindln/vhs-decode/wiki/Command-List#ffmpeg-quick-export-luma-bw-ffv1-mkv) can export B/W Luma full-frame or active area directly.
 
