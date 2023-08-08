@@ -1,5 +1,6 @@
 # Video Exporting & Gen Chroma Scripts
 
+
 Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide) 
 
 Forward Page [Post-Processing Guide](https://github.com/oyvindln/vhs-decode/wiki/Post-Production)
@@ -14,7 +15,9 @@ This guide assumes you have a WSL2 or Windows Box handy, expanded guides for Mac
 
 This guide covers both NTSC & PAL formats. 
 
+
 ## Notes 
+
 
 **Note!** Always keep your `.log` & `.json` files even if you delete your TBC files after you are happy with your export.
 
@@ -22,9 +25,13 @@ This guide covers both NTSC & PAL formats.
 
 **Note!** Y/C TBCs (VHS, BetaMax) are 2 files and CVBS TBCs (LaserDisc, SMPTE 1" Type C) are 1 single file. 
 
+
 ## Y/C (S-Video) TBC files to video
 
-This is currently done via the `gen_chorma_vid.sh` script with `ld-chroma-decoder` + `FFmpeg`
+
+This is currently done via the `gen_chorma_vid.sh` script.
+
+(Internally pipes chroma data to `ld-chroma-decoder` combineds it and then encodes it with `FFmpeg`)
 
 Converting your Y/C (S-Video) TBC files to usable colour video files is done via script.
 
@@ -44,7 +51,9 @@ So for example open terminal in the directory of target TBC/Metadata files and r
 
     ./gen_chroma_vid.sh -v -s <skip n frames> -l <number of frames long> -a <capture>.flac -i <.tbc filename without .tbc extension>
 
-# CVBS (Composite) TBC files to video 
+
+## CVBS (Composite) TBC files to video
+
 
 This can be done via `ld-chroma-decoder` & then piped to `FFmpeg` directly
 
@@ -153,7 +162,9 @@ Sets the output to full-frame of composite video signal 1135x625 PAL & 910x525 N
 
 ----
 
+
 # Viewing Video Files On Computers
+
 
 ### We recommend [Media Player Classic](https://codecguide.com/download_k-lite_codec_pack_mega.htm) & [VLC](https://www.videolan.org/)
 
@@ -180,7 +191,9 @@ DaVinchi Resolve (Curve Adjustment)
 
 (**NOTE** BetaMax media releases will have ColourBars at the start for reference setting)
 
+
 # Test your images on different displays 
+
 
 Depending on the colour accuracy of your display these images can look bright white in the yellows this is called `white level clipping` you need to adjust your display.
 
@@ -195,7 +208,9 @@ The example here is 2 sRGB photos taken of 2 displays
 
 <img src="assets/images/Post-Processing/Sony-ILCE-7RM3-2023.01.28-02.16.00-2.JPG"  width="600" height="">
 
+
 # So now what? De-interlacing
+
 
 Today de-interlacing is not a daunting task hard or complex just requires correct handling.
 
@@ -205,7 +220,7 @@ Instead of wasting time like most YouTube videos will do, 90% of the time today 
 
 Tapes are 25i PAL / 29.97i NTSC ---> Deinterlacing --> 50p PAL / 59.94p NTSC 
 
-(60i or 30i etc does not exist for analogue formats they conform to standard NTSC/PAL broadcast formats)
+(60i or 30i etc does not exist for analogue formats, it's always 25i PAL 29.97i NTSC)
 
 Movies, Anime etc are 12p and 24p content and can use the IVTC/Anime IVTC filters.
 
@@ -220,7 +235,9 @@ StaxRip has FFmpeg, Avisynth+, Vapoursynth and over 40 tools for muxing, subtitl
 
 It's not a 1-click encoder it's a 5 click and your done encoder.
 
-## Profiles 
+
+## Profiles
+
 
 There are templates for drag and drop de-interlacing & upscaling. 
 
@@ -337,6 +354,7 @@ NTSC:
 
 
 # Page End 
+
 
 Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide) 
 
