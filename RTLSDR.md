@@ -1,18 +1,25 @@
 # RTL SDR
 
+
 RTL SDRs are one of the cheapest and most generic USB 2.0 Software Defined Radio (SDR) devices on the market while not enough sampling for video has become quite useful for HiFi decoding and calibration.
 
+
 ### RF Connector Adapters BNC Male to SMA Male [Aliexpress Link](https://www.aliexpress.com/item/1005003752819752.html?)
+
 
 ![Nooelec RTLSDR V5](assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg)
 
 Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/)
 
+
 # RTL-SDR HiFi-Decode 
+
 
 These 2 GNU Radio Scripts (NTSC/PAL) will automatically connect to the RTL-SDR and use it as an RF input.
 
+
 ## Features
+
 
 - Real-Time Playback
 
@@ -26,7 +33,9 @@ This allows for fine adjusting of HiFi FM tracking before doing a full capture w
 
 [Example FLAC File Output](https://drive.google.com/u/1/uc?id=1DHR3vZYgDFcDiITpXyChp5JhdPWVKOIM&export=download)
 
+
 ## RTL SDR Driver Windows Install
+
 
 The RTL SDR (and clones) will show up as "Bulk-In, Interface (Interface 0)
 
@@ -36,7 +45,9 @@ Simply select the device, then click install WinUSB.
 
 ![Driver Install](assets/images/GNU-Radio/zadig-No-Driver-Installed.png)
 
+
 ## Usage 
+
 
 Install GNU Radio [Linux](https://wiki.gnuradio.org/index.php/InstallingGR) / [Windows](https://github.com/ryanvolz/radioconda/releases/)
 
@@ -60,9 +71,11 @@ You need to set the output location, to do this double click on a module and set
 
 ![RTLSDR HiFi Output Location](assets/images/GNU-Radio/GNU-Radio-HiFi-Decode-Output-Location.png) 
 
+
 ## The Scripts
 
-The two `.grc` GNU radio scripts are provided below.
+
+There are 2 standard `.grc` GNU radio scripts are provided below.
 
 [RTLSDR HiFi NTSC Download](https://drive.google.com/uc?id=1DFdm2zgPnR6fxxDzJgTO0SHLCmLlsjuo&export=download)
 
@@ -72,7 +85,13 @@ The two `.grc` GNU radio scripts are provided below.
 
 ![](assets/images/GNU-Radio/GNU-Radio-HiFi-Decode-PAL.png)
 
+[RTLSDR HiFi NTSC/PAL Low Overhead Download](https://github.com/tandersn/GNRC-Flowgraphs/blob/main/low_overhead_rtlsdr_hifi/low_overhead_rtlsdr_hifi.grc) - Capture Only (8.192msps)
+
+![](assets/images/GNU-Radio/GNU-Radio-HiFi-Decode-Low-Overhead.png)
+
+
 ## RTL SDR Sample Rates
+
 
 The max sample rate of the RTLSDR is 3.2MSPS or 1.6Mhz of bandwidth.
 
@@ -85,7 +104,9 @@ RTL-SDR Rates In GNU Radio
 `250000.000000`, `1024000.000000`, `1536000.000000`, `1792000.000000`, `1920000.000000`, 
 `2048000.000000`, `2160000.000000`, `2560000.000000`, `2880000.000000`, `3200000.000000`.
 
+
 ## Working sample rates for Real-Time HiFi-Decode PAL (GNU Radio)
+
 
 3 sample rates work with the script before it starts skipping (Tested on Ryzen 5800x) 
 
@@ -95,7 +116,9 @@ RTL-SDR Rates In GNU Radio
 
 1.9 MSPS = `1920000.000000`
 
+
 ## Credit 
+
 
 [Adam R](https://github.com/AR1972) for creating these scripts and [Tony Andersan](https://github.com/tandersn) for R&D. 
 
