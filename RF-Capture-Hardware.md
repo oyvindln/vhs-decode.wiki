@@ -16,19 +16,42 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 ## CX Card
 
 
+<img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12.jpg"  width="" height="">
+
+<img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG"  width="" height="">
+
+
 28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit
 
-DomesDayDuplicator (DdD)
+
+
+## DomesDayDuplicator (DdD)
+
+
+
+<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG"  width="" height="">
+
+<img src="assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png"  width="" height="">
+
 
 40msps 10-bit 
 
-RTLSDR
+## RTLSDR
 
+
+<img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg
+"  width="" height="">
+
+[RTLSDR Page](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
 # Non-Standardised 
 
 
 ## RX888 MKII / RX-888 MKII 
+
+
+<img src="assets/images/Hardware/RX888 MKII-2.jpg"  width="" height="">
+
 
 [Info](https://www.sdr-radio.com/rx-666) / [AliExpress (Global/MSRP)](https://www.aliexpress.com/item/1005003963199464.html) / [Amazon UK](https://www.amazon.co.uk/Jeanoko-Software-Defined-Receiver-Transceivers/dp/B09TNHTGGG) / [Amazon US](https://www.amazon.com/Software-Receiver-Aluminum-Enclosure-1kHz%E2%80%9164Mhz/dp/B09FB425CQ/)
 
@@ -38,12 +61,25 @@ Limited Linux Support, developing slowly, working windows support more testing a
 ## HackRF One 
 
 
+<img src="assets/images/Hardware/Hack_RF_One.jpg"  width="" height="">
+
+<img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg"  width="" height="">
+
+<img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg"  width="" height="">
+
+
 [Original](https://greatscottgadgets.com/hackrf/one/) / [AliExpress Clone](https://www.aliexpress.com/item/1005003422032409.html?)
 
 The original has been used by several members for testing but the clones that are under half the price.
 
 
 ## RSP1 / MSI-SDR / Msi2500 / Msi001
+
+
+<img src="assets/images/Hardware/RSP1-MSI-SDR-10kHz-To-2GHz.PNG"  width="" height="">
+
+<img src="assets/images/Hardware/RSP1-SDR.jpg"  width="" height="">
+
 
 
 8-bit 20msps ADC
@@ -80,3 +116,23 @@ MSPS from 8 to 9 MHz  (10 bits)
 MSPS from 9 to 10 MHz (8 bits)
 
 With a SNR of 60 dB.
+
+
+## ThunderScope 
+
+
+One of the most early open-sorce ADCs eyed by the members of the decode projects during the early hifi days.
+
+[GitHub](https://github.com/EEVengers/ThunderScope)
+
+[CrowdSupply](https://www.crowdsupply.com/eevengers/thunderscope)
+
+[Discord Server](https://discord.gg/pds7k3WrpK)
+
+<img src="assets/images/Hardware/Thunderscope-PCIe-1.jpg"  width="" height="">
+
+
+<img src="assets/images/Hardware/Thunderscope-TB4-Front.jpg"  width="" height="">
+
+
+<img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg"  width="" height="">
