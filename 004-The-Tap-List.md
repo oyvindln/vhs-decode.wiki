@@ -1,10 +1,13 @@
 # The Tap List 
 
 
-This list contains a large library of images and details on RF taps community members have done to get signals out of there VCRs, VTRs, Camcorders & Open-Reel systems for FM RF capture.
+This list contains a large library of images and details on "RF Taps" community members have done to get signals out of there VCRs, VTRs, Camcorders & Open-Reel systems for FM RF capture, varying from probes to more permanent BNC installs.
 
 
-## Please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) for step by step instructions.
+## Notes 
+
+
+For step by step instructions and general guidance on RF Tapping please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) 
 
 
 There are 4 types of RF taps you will observe
@@ -16,6 +19,7 @@ There are 4 types of RF taps you will observe
 * Jig-Hookup for some camcorders Video8/Hi8/Digital8 there is a 0.5mm pitch (16/18/20 Pin) ribbon cable slot as observed with the [Sony DCR-TRV840](#sony-digital8-dcr-trv840-video8--Hi8-ntsc) camcorder.
 
 * Head Amplifier Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000) & [NV-HS950B](#panasonic-nv-hs950b) for examples for this.
+
 
 ## Index 
 
@@ -38,11 +42,15 @@ There are 4 types of RF taps you will observe
    - [BetaCam](#betacam-decks)
    - [BetaCam SP](#betacam-sp-decks)
 
+
 # Colour-Under Formats
+
 
 # VHS & SVHS Decks
 
+
 ## Panasonic NV-HS950B
+
 
 K-Deck HiFi VCR
 
@@ -62,7 +70,9 @@ K-Deck HiFi VCR
 
 Standard test point tap this can fit a 25v 10uf cap nicely inside the removable TBC module easy access to a solder-able surface for grounding, then thread RG178 cable through the plastic mounting gap to a BNC.
 
+
 ### Direct Head Amplifier Tap Example 01
+
 
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg" width="600" height="">
 
@@ -78,11 +88,15 @@ Requires a 10uf capacitor in-line for SVHS RF captures on direct taps the signal
 
 05. Test Point TW4S02 HIFI Audio Tap (Left Side)
 
+
 ## Panasonic NV-HS1000
+
 
 K-Mech, the easiest tap point is the head amplifier, removal of the mainboard is ideal for adding BNCs for RF taps, but is quite a tight case.
 
+
 ### Direct Head Amplifier Tap Example 02
+
 
 <img src="assets/images/vhs/Panasonic-NV-HS1000/Panasonic-NV-HS1000_head-amp-mod_2.jpg" width="400" height="">
 
@@ -97,23 +111,27 @@ From left to right:
 
 The pin tap method wedges the capacitor negative leg between the ribbon cable and the board connector, 3.3uf electrolytic tested and working well.
 
-## Pansonic AG1980P
+
+## Panasonic AG1980P
 
 01. TP1 ENV - Video RF 
-
 
 <img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg" width="400" height="">
 
 <img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012208540.jpg" width="400" height="">
 
 
+
 ## Panasonic AG5700
+
 
 01. TP3301 ENV Test point on top of main PCB (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
 
 02. todo: hi-fi
 
+
 ## SANYO VHR-VT221A / NZ 
+
 
 (Made by Orion?)
 
@@ -121,7 +139,9 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 02. TP4001 Head Switching Pulse
 
+
 ## Samsung-SV623F
+
 
 Samsung made VCR Range late 90s and on (including early 2000s and later Sony)
 
@@ -148,12 +168,13 @@ With the Domesday duplicator at least, it seems the test point ground doesn't wo
 
 HiFi RF Capture is not possible, due to the modern IC used.
 
+
 ## Sony SLV-SE60
+
 
 Sony late 90s/early 2000s
 
 <img src="assets/images/vhs/Sony-SLV-SE60/Sony-SLV-SE60_Vcr_Test_Point.jpg" width="500" height="">
-
 
 Test points on connector with shielding around it behind head drum (CN262)
 
@@ -170,9 +191,12 @@ Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and 
 
 DuPont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89/) [Male Cable Link](https://www.amazon.com/dp/B09VBC7611/)
 
+
 ## Notes
 
+
 For the PAL variants at least, it seems these often have some capacitors in the power supply go bad, which can cause interference on image on normal playback, and failure to turn on depending on which ones are bad.
+
 
 ## Sony SLV-677HF
 
@@ -192,6 +216,7 @@ DuPont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89
 
 ## Sony SVO-2100
 
+
 Top Board, Floating Bar Type Test Point 
 
 J1261 ENV (Video RF)
@@ -207,7 +232,8 @@ J1264 GND (Ground)
 
 ## Sony SVO-5800
 
-Head Amplifier board right to left order (based off expantion probe board)
+
+Head Amplifier board right to left order (based off expansion probe board)
 
 1. AFM PB RF 
 2. Video CH-1 REC Current
@@ -218,7 +244,9 @@ Head Amplifier board right to left order (based off expantion probe board)
 
 <img src="assets/images/vhs/Sony-SVO-5800/Sony-SVO-5800-Head-Amp-2023.02.01_19.19.16.45.42.jpg" width="400" height="">
 
+
 ## Sony SLV-E730
+
 
 <img src="assets/images/vhs/Sony-SLV-E730/Sony_SLV-E730_IMG_3328.jpg" width="400" height="">
 
@@ -228,6 +256,7 @@ Head Amplifier board right to left order (based off expantion probe board)
 
 
 ## Samsung SV-DVD (1E) line (DVD/VHS Combo Decks)
+
 
 They have a dedicated header of test points called TP01
 
@@ -240,7 +269,9 @@ They have a dedicated header of test points called TP01
 
 HiFi RF Capture is not possible, due to the modern IC used.
 
+
 ## Bush VCR925NSIL (Orion-made)
+
 
 Test Points are left-hand side of the mainboard, using a floating bar style next to the TV pack.
 
@@ -254,7 +285,6 @@ Test Points are left-hand side of the mainboard, using a floating bar style next
 
 <img src="assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.25.06.jpg" width="400" height="">
 
-
 Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
 <img src="assets/images/vhs/Bush-VCR925NSIL/Bush-VCR925NSIL-Sony-ILCE-7RM3-2022.04.26-04.19.15.jpg" width="400" height="">
@@ -262,11 +292,14 @@ Deck With mechanical and Fused IEC14 & BNC Bulkhead Mods
 
 ## Thomson VP-4650
 
+
 pal/secam/ntsc Thomson vp-4650
 
 01. PB_YC (PB On Board Label)
 
+
 ## Panasonic AG-MD830
+
 
 <img src="assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG"  width="400" height="">
 
@@ -275,22 +308,24 @@ pal/secam/ntsc Thomson vp-4650
 
 Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 
+
 ## Panasonic AG-7150 (Professional 3U Rackmount Player)
 
-<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG" width="400" height="">
 
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG" width="400" height="">
 
 1.  Video board 1, TP4 ENV - Video RF (works with and without caps good signal) 
 
 2.  HiFi - Audio board A2 TP707 (TP4707 In manual) underneath plastic retaining clamp.
-
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG" width="400" height="">
 
 
+
 ## Panasonic AG-5260 (Compact K-Mech)
+
 
 All test points are accessible on the top board or underside of the board, 10uf cap on Video test point clean and stable both RF and conventional, good SVHS LP playback.
 
@@ -303,25 +338,30 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="800" height="">
 
-
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG" width="800" height="">
-
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG" width="800" height="">
 
+
 ## Note for NV-HD/NV-SD models, the non-european and multi-system variants are sometimes closer to the next year's central europe variant with the same number (excl letter prefix)
 
+
 ## Panasonic NV-HD610EC
+
 
 1. RF C TP TP3001 video RF (main board)
 2. RF TP4502 Hi-Fi RF (on head amp, not tested) 
 
+
 ## Panasonic NV-HD620EC
+
 
 1. RF C TP TW3001 video RF (upper left behind luma/chroma pack when seen from the front)
 2. RF - TP4502(on head amp) / TL4519 on hi-fi pack - Hi-Fi RF (don't remember which one I used)
 
+
 ## Panasonic NV-HD630
+
 
 NV-HD630, NV-HD630B etc
 
@@ -333,6 +373,7 @@ Marked in order
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B-Sony-ILCE-6000-2023.04.07-07.57.44-2.jpg"  width="600" height="">
 
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="600" height="">
 
 1. TW3001 RF C - Video FM 
 
@@ -349,25 +390,28 @@ Marked in order
 
 This unit used for the tap photos is the 3rd revision of testing, having duel hifi taps and a external ground added for testing in most cases you will only need one hifi point and chassis ground will work fine but in edge cases you might need external grounding.
 
+CVBS/Composite Test Point to BNC
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="400" height="">
 
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
-
-
 ## Panasonic NV-J30 HQ
+
 
 01. TP-3001 - Video RF
 
 **Note:** No HiFi on this deck.
 
+
 ## JVC HR-S9800U
+
 
 01. A.FM
 02. PB.FM
 
+
 ## JVC JVC HR-S7500
+
 
 There is enough space for 2 BNC bulkheads next to the right side of the TV Modulation back.
 
@@ -387,6 +431,7 @@ There is enough space for 2 BNC bulkheads next to the right side of the TV Modul
 
 ## JVC-BR-S622U
 
+
 **Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1pZup6UA-aphUDAUQtvUblo1P73u8qpID&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
 
 <img src="assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230101_184514.jpg"  width="400" height="">
@@ -399,7 +444,9 @@ There is enough space for 2 BNC bulkheads next to the right side of the TV Modul
 <img src="assets/images/vhs/JVC-BR-S622U/BR-S622U_RF_tap.jpg"  width="400" height="">
 
 
+
 ## JVC BR-S800U
+
 
 **Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1rzTsGS0e33lAOFoW04JKMUVgPuzAiZGZ&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
 
@@ -421,7 +468,9 @@ TP851 - PB ENV Directly On Head Amplifier Board
 
 <img src="assets/images/vhs/AKAI-VS-G245EA/AKAI-VS-G245EA-20230121-215039.jpg"  width="400" height="">
 
+
 ## LG-V280
+
 
 ENV is on a flat touch test point pad, easily solder able onto. 
 
@@ -435,6 +484,7 @@ ENV is on a flat touch test point pad, easily solder able onto.
 
 
 ## Samsung DVD-VR336
+
 
 Test Points are off to the left side of the VCR next to the power supply shield.
 
@@ -454,6 +504,7 @@ Metal Chassis.
 
 ## Panasonic NV-VP30
 
+
 DVD VHS Combo VCR
 
 01. TW501 - FM Mix Out - HiFi FM
@@ -467,7 +518,9 @@ DVD VHS Combo VCR
 
 <img src="assets/images/vhs/Panasonic-NV-VP30/Video-FM-RF-Panasonic-NV-VP30-55.jpg" width="400" height="">
 
+
 ## Panasonic PV-7450-K
+
 
 1997 era unit.
 
@@ -482,8 +535,8 @@ HiFi Unknown
 
 ## Panasonic-PV-4612S
 
-Panasonic PV-V4612S( Tested), PV-V402, PV-V4022, PV-V4522, PV-V4612
 
+Panasonic PV-V4612S( Tested), PV-V402, PV-V4022, PV-V4522, PV-V4612
 
 RF Tap: TP3002 (10uf/50v)
 
@@ -504,6 +557,7 @@ HIFI Tap: TP4207 (10uf/50v)
 
 ## JVC-HR-S2912I
 
+
 Video RF: TP106 PB FM 
 
 HiFi RF: TP2253 A.PB
@@ -522,6 +576,7 @@ HiFi RF: TP2253 A.PB
 
 
 ## Samsung-DVD-V5450
+
 
 CVBS Test Point: V.OUT W326
 
@@ -542,7 +597,9 @@ Ground: W321
 
 Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide.md)
 
+
 ## Sanyo VTC5000
+
 
 <img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Front-Sony-ILCE-6000-2023.03.19-13.25.04.jpg"  width="400" height="">
 
@@ -570,7 +627,9 @@ Test points on the left side of the main board, there is a 3 pin header and a 5 
 
 2.  Pin 2 - Ground
 
+
 ## Sony SL-F1 E/UB
+
 
 E is Europe model, UB is UK I think?
 CN3 on the underside of the video sub-board
@@ -592,6 +651,7 @@ http://www.palsite.com/slf1tech.html
 
 ## JVC-HR3800U
 
+
 TP2253 A.PB.FM
 
 TP106 PB.FM
@@ -601,11 +661,12 @@ TP106 PB.FM
 <img src="assets/images/vhs/JVC-HR3800U/JVC-HR3800U-FM-Test-Points.jpg"  width="600" height="">
 
 
-<img src="assets/images/vhs/JVC-HR3800U/JVC-HR3800U-Grounding"  width="600" height="">
+<img src="assets/images/vhs/JVC-HR3800U/JVC-HR3800U-Grounding.jpg"  width="600" height="">
 
 ## Panasonic AW1 
 
-World Wide System VCR, Simmaler layout to NV-HS1000
+
+World Wide System VCR, Similar layout to NV-HS1000
 
 <img src="assets/images/vhs/Panasonic-AW1/Panasonic-AW1-Overview.jpg"  width="600" height="">
 
@@ -615,33 +676,117 @@ World Wide System VCR, Simmaler layout to NV-HS1000
 ## Mitsubishi-HS-U780
 
 
+SVHS / HiFi
+
+TP3N/3 - Video RF
+
+TP2A   - HiFI RF
+
+<img src="assets/images/vhs/Mitsubishi-HS-U780/Mitsubishi-HS-U780-Front.png"  width="600" height="">
+
+<img src="assets/images/vhs/Mitsubishi-HS-U780/Mitsubishi-HS-U780_Back_Ports.jpg"  width="600" height="">
 
 <img src="assets/images/vhs/Mitsubishi-HS-U780/Mitsubishi-HS-U780_IMG_6933.jpg"  width="600" height="">
 
-
 <img src="assets/images/vhs/Mitsubishi-HS-U780/Mitsubishi-HS-U780_Test Points.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Mitsubishi-HS-U780/Mitsubishi-HS-U780_IMG_6899.jpg"  width="600" height="">
+
+
+## Tevion MD 2588
+
+
+VHS HQ / HiFI
+
+DuPont Type Test Header at back of unit, vents and blank area available for BNCs
+
+<img src="assets/images/vhs/Tevion-MD-2588/Tevion_MD_2588_Sony_XQ-BQ52_2023.07.28_15.25.39-TP.jpg"  width="400" height="">
+
+
+E 5v  - JP508
+
+P/ADJ - JP507
+
+ENVE  - JP506
+
+H/SW  - JP505
+
+CTL   - JP504
+
+GND   - JP503
+
+Video - JP502 (CVBS Output)
+
+Audio - JP501 (HiFi??)
+
+SCART / RCA Outputs
+
+<img src="assets/images/vhs/Tevion-MD-2588/Tevion_MD_2588_Sony_XQ-BQ52_2023.07.28_15.12.14.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Tevion-MD-2588/Tevion_MD_2588_Sony_XQ-BQ52_2023.07.28_15.05.24.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Tevion-MD-2588/Tevion_MD_2588_Sony_XQ-BQ52_2023.07.28_15.16.46.jpg"  width="600" height="">
+
+
+## Loewe OC3800H 
+
+
+Rebadged Panasonic HS1000
+
+SVHS / HiFi
+
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/"  width="600" height="">
+
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/"  width="600" height="">
+
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/"  width="600" height="">
+
+
 
 # Sony 8mm
 
+
 # Digital8
+
 
 ## Sony Digital8 DCR-TRV840 (Video8 & Hi8) (NTSC)
 
+
 [Jig Method](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#jig-method) 20pin Jig Used
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-Attached-PXL_20230217_183942830.MP.jpg"  width="400" height="">
 
 At the back of the camcorder, battery area, there is a rubber or plastic grommet once removed exposes the Jig connection point for testing.
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony-DCR-TRV840-Jig-PXL_20230208_015038775.jpg"  width="400" height="">
 
 1. Pin 5 - PB RF (Video/Audio)
 
 2. Pin 6 - Ground
 
+
+## Sony Digital8 DCR-TRV355E
+
+
+16-pin JIG
+
+Pin 3 - Signal 
+
+Pin 4 - Ground
+
+Requires Capacitor In Line
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV355E/Sony-Digital8-DCR-TRV355E-Side.png"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV355E/Sony-Digital8-DCR-TRV355E-RF-Tap.jpeg"  width="400" height="">
+
+
+
 # Video 8 
 
+
 ## Sony Video8 EV-A60 (NTSC)
+
 
 Right-hand side of the mech, connector CN402
 
@@ -654,34 +799,59 @@ Standard 2.54mm header pins used.
 03. PCM PB (Hi8 Models Only)
 
 
-<img src="assets/images/Video8-&-Hi8/Sony-Video8-EV-A60/Titan91-DSC_3183.JPG"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Video8-EV-A60/Titan91-DSC_3183.JPG"  width="400" height="">
 
-<img src="assets/images/Video8-&-Hi8/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG"  width="400" height="">
 
 
 # Hi8
 
+
+## Sony Hi8 CCD TVR66E
+
+
+FPC adapter is six pin and secured to to the battery by Gorilla double sided tape to strain relief the fpc
+
+10uF NP cap on pcb, but I have not experimented with other values much. 4dB gain on DdD appears optimal (I think).
+
+Pin 6 on camera fpc is RF PB and pin 8 is RF gnd (numbered 1-16 from top) 
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.56.jpg"  width="600" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_08.31.17.jpg"  width="200" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_08.31.43.jpg"  width="200" height="">
+
+
+
 ## Sony TVR318 Hi8
+
 
 [Jig Method](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#jig-method) 16pin Jig + Cap Used (Appears to require external amplification on inital testing)
 
-<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.36.24.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.36.24.jpg"  width="400" height="">
 
-<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
 
-<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Jig-Cover_2023.03.17_15.41.09.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Jig-Cover_2023.03.17_15.41.09.jpg"  width="400" height="">
 
-<img src="assets/images/Video8-&-Hi8/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="400" height="">
+
 
 # Broadcast Tape Formats
 
+
 These are video-tape formats that have Composite video and or chroma/luma seprated tracks on tape instead of colour-under tapes like the consumer~prosumer formats.
+
 
 # SMPTE 1" Type C Decks
 
+
 Widly found in UK/USA/France 
 
+
 ## Sony BVH-3100PS
+
 
 Sony BVH-3100 (Applys to NTSC/PAL/SECAM versions)
 
@@ -699,17 +869,21 @@ Test Point Tap
 
 <img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg"  width="400" height="">
 
+
 # SMPTE 1" Type B Decks
+
 
 Widly found in Germany/Mainland Europe 
 
 
 # Umatic Decks
 
+
 There is two types of Umatic decks standard Umatic with Lo-Band PAL/NTSC and Hi-Band PAL and then the later to last generation decks with Umatic SP with HiBand PAL/NTSC.
 
 
 ## Sony BVU-800
+
 
 Should apply to  NTSC / PAL / SECAM versions.
 
@@ -724,6 +898,7 @@ Tap point is TP29 on board YD.
 
 
 ## Sony VO-5630
+
 
 Tri-standard Umatic Deck (NTSC / PAL / SECAM).
 
@@ -746,11 +921,15 @@ Video RF tap point is TP18 on board RP-8B.
 
 # Open Reel Formats
 
+
 These are formats that are non-cassete based like film reels and are manually laced onto a take-up reel for playback or recording, and pre-dates most formats you will see or know about in most common use.
+
 
 # EIAJ 1/2
 
+
 ## Sony AV-3670CE
+
 
 1/2 inch EIAJ
 
