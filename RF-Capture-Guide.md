@@ -6,7 +6,7 @@
 ### Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
 
-This guide go's over what options you have for [FM RF](Acronyms-Guide.md) (Frequency Modulated Radio Frequency) capture and best practices.
+This guide go's over what options you have for [FM RF](Acronyms-Guide) (Frequency Modulated Radio Frequency) capture and best practices.
 
 RF Capture in practice is very simple.
 
