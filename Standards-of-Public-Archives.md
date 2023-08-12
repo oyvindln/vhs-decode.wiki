@@ -177,6 +177,7 @@ Currently this is with ProRes 4444XQ but codecs like ProRes HQ also work.
 
 Description Example:
 
+``````````
 Software: VHS-Decode commit 9bb38e46
 Deinterlacer: QTGMC faster w/bob TR2=2
 VCR: Panasonic NV-HD630
@@ -189,3 +190,4 @@ Date of Capture:
 VHS-Decode Wiki: https://github.com/oyvindln/vhs-decode/wiki/
 VHS-Decode Reddit: https://www.reddit.com/r/vhsdecode/
 Domesday86 discord: https://discord.gg/pVVrrxd
+```````````
