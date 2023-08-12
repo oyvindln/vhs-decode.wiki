@@ -302,8 +302,6 @@ A Technical Introduction to Digital Video - 1996
 
 Digital Video and HDTV: Algorithms and Interfaces - 2003
 
-Digital Video and HDTV: Algorithms and Interfaces - 2003
-
 Digital Video and HDTV: Algorithms and Interfaces 2nd Edition - 2012
 
 ## ADV / Analog Devices
@@ -322,35 +320,50 @@ There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a r
 # Codecs & Containers 
 
 
-Codecs fall into pretty clear types
+## Codecs 
+
+These fall into pretty clear types
 
 `Lossless`, `Lossless Compressed`, `Visually Lossless`, `Lossy`. 
 
-For example `V210` is lossless video, `ProRes HQ` is visually lossless, and `FFV1` is lossless compressed, with `FLAC` notably being 2:1 ratio lossless compressed for audio files (and RF!), and lossy `AVC/H.264` and the newer `HEVC/H.265`.
+For example `V210` is lossless YUV and `R410` is lossless RGB, `ProRes HQ` is visually lossless, and `FFV1` is lossless compressed, with `FLAC` notably being 2:1 ratio lossless compressed for audio files, and lossy `AVC/H.264` but image quality to bitrate has gotten better with `HEVC/H.265` and the new `AV1` however the less compressed a codec is the less compute power it requires to playback.
 
-Containers are the `.xxx` extension of media like `.avi`, `.mp4`, `.mov`, `.DV`, `.mxf`, `.mkv`
+When people talk about a `mp4` file they generally are encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video which is why lossy codecs should never really be used for analog media as FFV1 8-bit is smaller then even DVCPro50 an common lossy capture codec.
 
-When people talk about a mp4 they generally are probably encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video this has been an issue with lossy codecs.
+## Containers 
 
-Containers however like `mkv` are a lot better then `mp4`/`mov` for good reason, its headerless which means if a frame or chunk of data gets damaged the entire file is not lost which makes it a far more practical container for archives ware as the former have a header/atom which if damaged makes the video stream non-usable without recovery so muxing files to such containers is standard practice.
+These fall into 3 main types
 
-There is key terms here in standard video world, Mux is to change a format without altering its content, Encode is to generate, Re-encode is to take somthing that has been genarted, Decode is to playback. 
+`Headerless` & `Header-Dependent` (and audio/video)
 
-(Also hardware ones but thats a whole subject)
+Containers like Matroska or `.mkv` are a lot better then MPEG-4 `.mp4` or QuickTime `.mov` for good reason, its headerless which means if a chunk of data gets damaged the entire file is not lost only the affected frames which makes it a far more practical container for archives ware as the former have a header/atom which if damaged makes the video stream non-usable without recovery so muxing or rehousing the files data to such containers is standard practice for archive and cold storage.
+
+There is key terms here in standard video world, 
+
+`Mux` & `Muxing` is to change a format without altering its content, 
+
+`Encode` & `Encoding` is to generate, `Re-encode` is to take somthing that has been genarted
+
+`Decode` is to playback the media.
+
+Hardware codecs are also a thing but its outside of the scope, but hardware supported codecs does affect playback support on devices.
+
 
 # Magnetic Storage Mediums HDD, SSHD, SSD, NVME.
 
-Interfaces: SAS, SATA, SCSI, PCIe, Fiber Channel
+
+Interfaces: SAS, SATA, SCSI, PCIe, FC - Fiber Channel 
 
 NVME uses PCIe in direct, M.2, U.2 interfaces 
 
 HDDs in consumer world use SATA. (SAS is more common for comierical)
 
-SAS & Fiber Channel is used by HDDs, SSDs, LTO Tape, Sony ODA and direct server to server storage.
+SAS & Fiber Channel is used by HDDs, SSDs, LTO Tape, Sony ODA and direct server to server storage such as SANs.
 
 There is two main interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express) 
 
 There is also SAS using an extended version of the SATA connector which has 12GB/s instead of SATA's 6GB/s speed used in the datacenter/server space, controller cards are avalible and work on consumer PC's this is note worthy if a good deal is found for HDD sales.
+
 
 ## HDD - Hard Disk Drive
 
@@ -361,10 +374,12 @@ Affectionately called spinning rust this is a plater of magnetic disks in an air
 
 HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this is due ot the physical speed of actuators, however current generation HDDs can reach 500MB/s.
 
+
 ## SSHD - Solid State Hard Drive
 
 
 SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechanical drive.
+
 
 ## SSD - Solid State Drive
 
@@ -374,6 +389,7 @@ It's used in your phone it's used in all modern storage, provides lower heat and
 These got up to 100TB in the 3.5-inch desktop size using stacked boards, and 16TB in the 2.5-inch laptop size as far as consumers can get their hands on, 8-16TB is about it.
 
 Hardware speed is limited to 550MB/s (SATA 6Gbps) per drive due to interface limitations.
+
 
 ## NVME SSD (Non-Volatile Memory Express)
 
@@ -386,7 +402,7 @@ These are mainly used for Boot/Games/Recording & buffer/cache drives in more adv
 
 As of 2023 NVME is widely adopted by cameras SD & CF cards are slowly being phased out by SD/CF Express as it's and more universally easier to implement in the mirrorless/cine market, of note CFexpress Type B can use M.2 drives directly in caddies are taking over by storm, alongside CFexpress Type A with external enclosure adapters. 
 
-Currently, the max capacities are the following:
+Currently, the max capacities on the consumer market are the following:
 
 M.2 8TB
 
@@ -433,6 +449,7 @@ There are also re-writable versions of note their usage in the Sony XDCAM camera
 
 These are used for SD/HD/UHD Video and Game delivery media today hence why all current-gen disk reading systems have a BDXL player.
 
+
 ## M-Disk
 
 
@@ -467,6 +484,7 @@ All Current DVD, BD, and BDXL burners support their respective M-Disk versions.
 
 50GBP / 70USD per top-end BDXL reader/writers M-Disk wins in terms of future-proofing and cost of interface hardware with UDF disk formatting supported on all computer platforms from desktops and even IOS/Android based smartphones.
 
+
 ## DM Archive 
 
 
@@ -485,12 +503,14 @@ This is the newest system standardised by Japan for Blu-Ray based discs using th
 
 Limited to 25GB Discs possible to see upto 128GB in the future.
 
+
 ## GlassMaserDisc
 
 
 While being the most rugged optical media on the market in terms of stress tests at 1000 Euros for a 25GB or 50GB disc, they are fabricated on-demand primarily used for archive and master copies for duplication of release media.
 
 The real-world value however is little, unless you have endless money these are just not as cost practical as M-Discs or even Sony Optical Archive for small or large-scale archival due to the 50GB limit compared to 100GB/128GB & 5.5TB on standard systems today.
+
 
 ## [Sony Optical Archive & PetaSite](https://pro.sony/en_GB/products/optical-disc)
 
@@ -515,13 +535,17 @@ Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-d
 
 IBM's 20-year tried and true digital tape archival.
 
-18TB RAW / 45TB Compressed per cartridge at 150~220USD
+18TB RAW / 17TB LTFS per cartridge at 150~220USD - LTO9
+
+1.5TB RAW / 1.25TB LTFS per cartridge at 1.5~5USD - LTO5
 
 Currently, we are on Generation 9 (LTO9), LTO8 and newer readers are still 3000USD or more however LTO 5-7 readers can be had for 100~500USD on average via the used market.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/LTO-Tape-Insides.jpg"  width="300" height="">
 
-Modern external desktop readers use Thunderblot 3 alongside SAS interfaces. 
+Modern external desktop readers use USB 3.0, Thunderblot 3, and SAS/MiniSAS interfaces. 
+
+Fiber Channel autoloaders all have standard molex power once removed from there housing frame, however Fibre HBA cards really only have Linux/Windows Server support today.
 
 Like with Sony's system this scales from desktop units to rackmount scale units with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
 
