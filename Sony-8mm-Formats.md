@@ -3,6 +3,7 @@
 
 This is Video8, Hi8 and its transition/phase out format Digital8.
 
+
 ## FM RF Capture 
 
 
@@ -11,9 +12,12 @@ This is Video8, Hi8 and its transition/phase out format Digital8.
 
 ### What is a Jig?
 
+
 It is 2 things a ribbon cable, and a basic PCB that breaks out the connection points to large test probe points or standard header pins which are not practical to install into such small camcorder devices.
 
+
 ### What is a Flex or Ribbon Cable? 
+
 
 Copper traces wrapped in plastic with exposed connection ends normally coated in silver or tin.
 
@@ -23,7 +27,8 @@ The Pitch is the thickness of the flex ribbon cable Sony use 0.5mm pitch cables.
 ## RF Capture Jig Setup (Camcorder/Portable Players)
 
 
-<img src="assets/images/Video8-&-Hi8/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
+
 
 On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/High8 tape formats.
 
@@ -129,6 +134,7 @@ Again if you are outside the US these are the camcorders for you, and if you can
 
 Not confirmed.
 
+
 | Model	      | User Manual  | Service Manual | Video8 / Hi8 Support | FireWire Interface | Service Jig Point | Tapped & Tested |
 |-------------|--------------|----------------|----------------------|--------------------|-------------------|-----------------|
 | DCR-TRV325E | Not Indexed  | Not Indexed    | Unknown              | Yes                | Unknown           | No              |
@@ -143,7 +149,7 @@ Not confirmed.
 
 
 
-# VCR Recorders
+# Dedicated Recorders/Players
 
 
 Model / Format / Sound / PCM / DCF / Year / € / Drive Comments
@@ -165,7 +171,7 @@ Model / Format / Sound / PCM / DCF / Year / € / Drive Comments
 | EV-S550     | V8             | oo st 1Tr. -   | 1990-1992 | €1400     | U          | precursor of the 1000; marks the end of the 6 track DAV standard (5 year run...); built in camcorder power source      |
 | EV-C3       | V8             | o - -          | 1990-1993 | €400      | U          | first handy VCR for cutting and editing videos with a camcorder                                                        |
 | EV-C45      | V8             | st - -         | 1992-1994 | €500      | U          | developed from the C3E, now with stereo sound                                                                              
-      
+
 
 ## Hi8 PAL
 
