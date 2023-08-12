@@ -6,7 +6,7 @@
 ### Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
 
-This guide go's over what options you have for [FM RF](Acronyms-Guide.md) (Frequency Modulated Radio Frequency) capture and best practices.
+This guide go's over what options you have for [FM RF](Acronyms-Guide) (Frequency Modulated Radio Frequency) capture and best practices.
 
 RF Capture in practice is very simple.
 
@@ -390,7 +390,9 @@ There has yet to be full docs for Intel & Apple Silicone hardware.
 
 The CX Cards can drop samples if they over heat, with active fans and or heatsinks this is a easy physical fix.
 
-The DomesDayDuplicator can have issues with 
+The DomesDayDuplicator can have issues with ground loops if put ontop of metal VCR lids directly best to insulate them,
+
+EMI interferance from microwaves and raidos can affect any RF capture same for noise on the power line interfering with hardware normally.
 
 
 # Page End
