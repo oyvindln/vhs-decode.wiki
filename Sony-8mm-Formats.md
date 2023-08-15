@@ -4,10 +4,23 @@
 This is Video8, Hi8 and its transition/phase out format Digital8.
 
 
-## FM RF Capture 
+For Digital8 and DV25 capture read [Digital Tape Guide](Digital-Tape-Guide).
 
+## Sony 8mm Capture 
+
+
+Overview
+
+<img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-3.png"  width="400" height="">
+
+Conventional Capture Workflow 
+
+<img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-2.png"  width="800" height="">
+
+FM RF Capture Workflow
 
 <img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-1.png"  width="800" height="">
+
 
 
 ### What is a Jig?
