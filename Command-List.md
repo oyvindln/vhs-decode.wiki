@@ -1,8 +1,11 @@
 # Command List
 
+
 This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decode`/`ld-decode` and secondary items such as key scripts and the ld-tools suite.
 
+
 # Table of Contents 
+
 
 ------------
 
@@ -54,23 +57,19 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 - [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
 
-## VHS Decode Command List
+# VHS Decode Command List
 
-`--debug`	Enables Verbose Mode Better Logging Information.
 
 ## Data Input & Processing Speed
 
-`-f` 	Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc (or [CXADC desgnators](Command-List#cxadc-sample-rates-stock)) the default is 40msps 16-bit the rate the DomesDayDuplicator uses (decoder is 8-bit/16-bit agnostic & 10-bit packed is unpacked automatically) 
+
+`-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc (or [CXADC desgnators](Command-List#cxadc-sample-rates-stock)) the default is 40msps 16-bit the rate the DomesDayDuplicator uses (decoder is 8-bit/16-bit agnostic & 10-bit packed is unpacked automatically) 
+
+`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR` (default is VHS) [Tape Formats List](Tape-Format-Support-List) Note: `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows for native use of lower sample rates i.e 16-28msps and faster decoding.
 
-`-t`	Threads	Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 8fps+ on Apple M1 Max Silicon (Apple hardware needs re-testing with current code*)
-
-(**Note:** Decoding is primarily single-core & cache speed biased)
-
-`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR` (default is VHS) [Tape Formats List](Tape-Format-Support-List)
-
-Note: `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
+`-t`, `--threads` Threads Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 16fps on Apple M2 Silicon (**Note:** Decoding is primarily single-core & cache speed biased)
 
 `--use_saved_levels` **Experimental** Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
 
@@ -97,9 +96,13 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 }
 ````````
 
+
 ## Debug & Statistics Data Output
 
-`--debug` Outputs full debug loging with timestamps, helpful for damaged tapes or keeping track of decode time, costs a small but reltivly negligible amount of extra processing time.
+
+`--debug` Outputs full debug loging with timestamps, helpful for damaged tapes or keeping track of frames and decode time, costs a small but reltivly negligible amount of extra processing time.
+
+`--skip_hsync_refine`   Skip refining line locations using hsync, less accurate line start detection but may avoid issues in some cases..
 
 `--dp` & `--debug_plot` Do a plot for the requested data, separated by whitespace. Current options are: "
     + plot_options
@@ -111,17 +114,23 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 ![--dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
 
-## Time & Location Control
 
-`-s`  Jumps ahead to any given frame in the capture.
+## Time & File Location Control
+
+
+`-s`, `--start`  Jumps ahead to any given frame in the capture.
 
 `--start_fileloc` Jumps ahead to any given *sample* in the capture.
 
-`-l` Limits decode length to *n* frames.
+`-l`, `--length`  Limits decode length to *n* frames.
+
+`--overwrite` Overwrite existing decode files if present.
+
 
 ## Decode TBC - Time Base Correction Control
 
-`--sl` Sharpness Level 0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
+
+`--sl`, `--sharpness`  Sharpness Level 0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
 
 `-L`,`--level_adjust` Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
@@ -159,7 +168,9 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 **Note:** that RF levels vary greatly between tapes and recording setups.
 
+
 ## Advanced Frequency Controls
+
 
 `--clamp` Enable blanking DC offset clamping/compensation, disabled by default can improve if white level is extremely high.
 
@@ -177,7 +188,9 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--notch_q` define Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
+
 ## TV Colour System Setting
+
 
 `--system` = `pal`, `pal-m`, `ntsc`, `ntsc-j`, `--mesecam`
 
@@ -191,7 +204,9 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--MESECAM` = MESECAM Support Added.
 
+
 ## CXADC Sample Rates (Stock)
+
 
 `--cxadc`    28.6 MHz/8-bit  (8fsc) 	Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
 
@@ -201,7 +216,9 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
+
 ## Gen Chroma Script / Chroma Decoder Combined Command-List
+
 
 This script allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
 
@@ -210,6 +227,7 @@ This script allows for chroma TBC data to be decoded by ld-chroma-decoder and co
 Outputs an FFV1 10-bit 4:2:2 .mkv video file to the same directory as the TBC file.
 
 **Note!** inputs and outputs can be drag and drop added in Ubuntu/Mint GUI environments.
+
 
 ## Basic Operation
 
@@ -237,7 +255,9 @@ Specify the start frame number.
 
 Specify the length (number of frames to process)
 
+
 ## Image Colour Control
+
 
 `--chroma-gain`  (Saturation) Gain factor applied to chroma components (default 1.5 for PAL, 2.0 for NTSC)
 
@@ -245,7 +265,9 @@ Specify the length (number of frames to process)
 
 `-b` or `--blackandwhite` Output video in black and white.
 
+
 ## Image Colour Format & Frame Size Output Control
+
 
 Pixel formats (colour encoding) are currently:
 
@@ -253,20 +275,25 @@ Pixel formats (colour encoding) are currently:
 
 RGB - `RGB48` (RGB 16-16-16)
 
-10-Bit 4:2:2 - `YUV422P10LE`
+8-Bit 4:2:2 - yuv420p
 
-10-Bit 4:4:4 - `YUV444P16`
+8-Bit 4:4:4 -  yuv444p
 
-16-bit Grey Scale - `GRAY16`
+10-Bit 4:2:2 - `yuv422p10le`
+
+10-Bit 4:4:4 - `yuv444p16`
+
+16-bit Grey Scale - `gray16`
 
 `--pad` or `--output-padding` <number> Pad the output frame to any multiple of 2 (needs testing)
 
+
 ## Vertical Framing Adjustment
+
 
 The Following commands adjust the image output in the vertical plane, horizontal adjustment is yet to be implemented.
 
-`--ffll`,
-`--first_active_field_line <number>` The first visible line of a field.
+`--ffll`, `--first_active_field_line <number>` The first visible line of a field.
 
 Range's
 
@@ -274,8 +301,7 @@ Range's
 
 2-308 for PAL (default: 22)
 
-`--lfll`,
-`--last_active_field_line <number>`   The last visible line of a field.
+`--lfll`, `--last_active_field_line <number>`   The last visible line of a field.
 
 Range's
 
@@ -283,8 +309,7 @@ Range's
 
 2-308 for PAL (default: 308)
 
-`--ffrl`,
-`--first_active_frame_line <number>` The first visible line of a frame.
+`--ffrl`, `--first_active_frame_line <number>` The first visible line of a frame.
 
 Range's
 
@@ -292,8 +317,7 @@ Range's
 
 1-620 for PAL (default: 44)
 
-`--lfrl`,
-`--last_active_frame_line <number>` The last visible line of a frame.
+`--lfrl`, `--last_active_frame_line <number>` The last visible line of a frame.
 
 Range's
 
@@ -301,9 +325,12 @@ Range's
 
 1-620 for PAL (default: 620)
 
+
 ## Example usage of these commands:
 
+
 ### Full-Frame Output "Open Matte"
+
 
 `-f` or `--full`
 
@@ -326,7 +353,9 @@ This produces an image like this on SVHS allowing you to see or manually read da
 
 ![VITC Frame Export Example](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
 
+
 ### 16:9 Widescreen Letterbox Crop
+
 
 These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a `928x432 PAL` & `760x432 NTSC`Image ideal for scaling/de-interlacing to 720p 50/60p for Blu-Ray mastering.
 
@@ -337,6 +366,7 @@ PAL:
 NTSC:
 
     --ffll 2 --lfll 308 --ffrl 118 --lfrl 453 <tbc-name>
+
 
 ![Walking-Around-Garden-QTGMC](assets/images/Post-Processing/Munday-Walking-Around-Garden-Letter-Box-Crop.png)
 
@@ -372,13 +402,16 @@ NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
 `--ntsc-phase-comp` Use NTSC QADM decoder taking burst phase into account (BETA)
 
+
 # Exporting VITC to file
+
 
 (Semi-Depricated due to ld-process-vbi support)
 
 Thanks to FFmpeg we have a useful filter to read this data in software, although it is technically human readable.
 
 Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output.mkv" / "vitc.txt" with your input files and desired output name.
+
 
 #### Decode VITC Data to .JSON
 
@@ -388,13 +421,17 @@ You will see the `HH:MM:SS:FF` counter at the bottom of `ld-analyse` when viewin
 
 ![ld-anlyse-VITC-readout](assets/ld-analyse-rev7/ld-analyse_VITC_readout.png)
 
+
 ##### Extract VITC from a video file with a VBI area.
+
 
     ffmpeg -i input.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
 
 This will make a human-readable .txt file if the filter correctly detects the data.
 
+
 ##### ld-chroma-decoder direct luma export:
+
 
 .TBC to Luma (Black & White) only.
 
@@ -406,7 +443,9 @@ NTSC
 
     ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 <tbc-name>
 
+
 #### Extract VITC from .TBC (Luma) to .TXT
+
 
 PAL
 
@@ -416,7 +455,9 @@ NTSC
 
     ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
 
+
 #### FFMPEG Quick Export Luma B/W FFV1 .MKV
+
 
 PAL
 
@@ -427,11 +468,11 @@ NTSC
     ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 760:526 -r 60000/1001 "output.mkv"
 
 
-
 # CVBS Composite Decode
 
 
 # Usage
+
 
 Currently, this decoder will work just fine with <u>stable signals and live media</u>.
 
@@ -501,20 +542,26 @@ See [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
 
 # HiFi Decode
 
+
 ## Usage
+
 
 In-file **RF Data**, TV System, out-file **Audio Data** must have an `.wav` or `.flac` extension manually at the end.
 Example:
 
     ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.flac
 
+
 ## TV System
+
 
 `n` - NTSC
 
 `p` - PAL
 
+
 ## HiFi Decode Sample Rate Commands
+
 
 `f` Manual Input Hz, MHz, GHz.
 
@@ -528,7 +575,9 @@ Example:
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc) (Technically 4fsc PAL)
 
+
 ## HiFi Decode Control Options
+
 
 `--bg` Forces guessing of the carrier bias.
 
@@ -547,8 +596,6 @@ Example:
 `--h8` Sony 8mm Video8 & Hi8 tape formats HiFi FM (Not PCM)
 
 `--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
-
-
 
 
 # LD-Decode
@@ -570,7 +617,9 @@ Example:
 
 `outfile`               base name for destination files
 
+
 ## Time Positional Arguments
+
 
 `--start file-location`, `-s file-location` rough jump to frame n of capture (default is 0)
 
@@ -588,7 +637,9 @@ Example:
 
 `--NTSCJ`, `-j`            Source is in NTSC-J (IRE 0 black) format
 
+
 ## Audio Decoding
+
 
 `--noEFM`               Disable EFM front end
 
@@ -614,7 +665,9 @@ Example:
 
 `--lowband`             Use more restricted RF settings for noisier disks
 
+
 ## TBC Control
+
 
 `--RF_TBC`              Create a .tbc.ldf file without decoding, only time base corrects the signal.
 
@@ -636,7 +689,9 @@ Example:
 
 `--video_lpf_order`     VLPF_ORDER Video low-pass filter order
 
+
 # Useful Data Handling Commands
+
 
 Say for some reason you have a source file in a certain format that you are either piping or otherwise can't change the extension of to get *-decode to recognize the datatype.
 
@@ -645,8 +700,6 @@ You can use mkfifo to create a named pipe to overcome this.
 Example: mkfifo link.u8
 
 `flac -d u8capture.flac --force-raw-format --endian=little --sign=unsigned -o link.u8 -f |vhs-decode link.u8 out/u8capture`
-
-
 
 
 # ld-chroma-decoder Export Commands 
@@ -662,9 +715,11 @@ Use `ld-chroma-decoder -h` to list all the options available to the decoder.
 
 Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
 
+
 ## Note 
 
 For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
+
 
 ### Table Of Contents 
   - [Active + VBI area](#active--vbi-area)
@@ -675,7 +730,9 @@ For standard output this list of export commands is provided you only need to ch
   - [V410 (4:4:4) (Uncompressed)](#v410-444-uncompressed)
   - [ProRes 4444QX (4:4:4) (Visually Lossless)](#prores-4444qx-444-visually-lossless)
 
+
 ## [Active + VBI Area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment)
+
 
 (Y4M Only*) you can use these 2 commands.
 
@@ -692,6 +749,7 @@ PAL
 
 ## FFV1 (4:2:2) (Lossless Compressed)
 
+
 NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
@@ -702,6 +760,7 @@ PAL
 
 
 ## V210 (4:2:2) (Uncompressed)
+
 
 NTSC
 
@@ -715,6 +774,7 @@ PAL
 
 ## ProRes HQ (4:2:2) (Visually Lossless)
 
+
 NTSC
 
     ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
@@ -724,6 +784,7 @@ PAL
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc gamma28 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
 
 ## Y4M (4:4:4) (Uncompressed)
+
 
 NTSC
 
@@ -735,6 +796,7 @@ PAL
 
 
 ## V410 (4:4:4) (Uncompressed)
+
 
 NTSC
 
