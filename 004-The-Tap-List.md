@@ -592,63 +592,6 @@ Ground: W321
 <img src="assets/images/vhs/Samsung-DVD-V5450/Samsung-DVD-V5450_2023.03.30_20.59.09.jpg" width="400" height="">
 
 
-# BetaMax Decks
-
-
-Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide.md)
-
-
-## Sanyo VTC5000
-
-
-<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Front-Sony-ILCE-6000-2023.03.19-13.25.04.jpg"  width="400" height="">
-
-DuPont & Bulkhead 
-
-Alignment Test Point (3x 2.54mm header pins) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
-
-<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Top-Mech-Sony-ILCE-6000-2023.03.19-13.30.51.jpg"  width="400" height="">
-
-
-<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022.09.01-20.49.52.JPG"  width="400" height="">
-
-
-## Sony SL-C40 ES
-
-
-<img src="assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-External-Example.jpg"  width="400" height="">
-
-Test points on the left side of the main board, there is a 3 pin header and a 5 pin header.
-
-<img src="assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-Test-Points-IMG_20221204_000609.jpg"  width="400" height="">
-
-
-1.  Pin 5 - Video RF
-
-2.  Pin 2 - Ground
-
-
-## Sony SL-F1 E/UB
-
-
-E is Europe model, UB is UK I think?
-CN3 on the underside of the video sub-board
-
-Note, The numbering in the schematic/block diagrams seems to be the inverse of the numbering on the pcb diagram and on the actual silk-screening on the pcb. Pin4 is clearly ground, not pin 2. 
-
-01. PB CTL
-02. RF SW(2)
-03. PB Y-RF  (video RF)
-04. GND
-05. RF SW(1)
-
-<img src="assets/images/Beta/Sony-SL-F1_E-UB/Sony-SL-F1-Probe-Overhead-Cropped.jpg"  width="400" height="">
-
-The SL-2000 is the US version of this, may or may not have the same connector.
-See also notes on betamax palsite about unit for servicing notes (important to replace caps in TT-F1 tuner/timer/power supply module if not done already and that is used.)
-http://www.palsite.com/slf1tech.html
-
-
 ## JVC-HR3800U
 
 
@@ -741,6 +684,90 @@ SVHS / HiFi
 
 <img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/"  width="600" height="">
 
+
+# BetaMax Decks
+
+
+Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide.md)
+
+
+## Sanyo VTC5000
+
+
+<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Front-Sony-ILCE-6000-2023.03.19-13.25.04.jpg"  width="400" height="">
+
+DuPont & Bulkhead 
+
+Alignment Test Point (3x 2.54mm header pins) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
+
+<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Top-Mech-Sony-ILCE-6000-2023.03.19-13.30.51.jpg"  width="400" height="">
+
+
+<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022.09.01-20.49.52.JPG"  width="400" height="">
+
+
+## Sony SL-C40 ES
+
+
+<img src="assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-External-Example.jpg"  width="400" height="">
+
+Test points on the left side of the main board, there is a 3 pin header and a 5 pin header.
+
+<img src="assets/images/Beta/Sony-SL-C40-ES-Betamax/Sony-SL-C40-ES-Betamax-Test-Points-IMG_20221204_000609.jpg"  width="400" height="">
+
+
+1.  Pin 5 - Video RF
+
+2.  Pin 2 - Ground
+
+
+## Sony SL-F1 E/UB
+
+
+E is Europe model, UB is UK I think?
+CN3 on the underside of the video sub-board
+
+Note, The numbering in the schematic/block diagrams seems to be the inverse of the numbering on the pcb diagram and on the actual silk-screening on the pcb. Pin4 is clearly ground, not pin 2. 
+
+01. PB CTL
+02. RF SW(2)
+03. PB Y-RF  (video RF)
+04. GND
+05. RF SW(1)
+
+<img src="assets/images/Beta/Sony-SL-F1_E-UB/Sony-SL-F1-Probe-Overhead-Cropped.jpg"  width="400" height="">
+
+The SL-2000 is the US version of this, may or may not have the same connector.
+See also notes on betamax palsite about unit for servicing notes (important to replace caps in TT-F1 tuner/timer/power supply module if not done already and that is used.)
+http://www.palsite.com/slf1tech.html
+
+
+## Sony SL-2710
+
+RF info:
+
+Video RF tap points are pins #3 & 4 (signal & ground) located near the head drum
+
+If signal is low, turning knobs to the right of tap points and returning to their original positions may improve output.
+
+Capture/processing issues:
+
+Captures from recordings that have HiFi audio result in bright video output with vhs-decode.
+
+Captures from recordings with linear audio result in normal expected video levels, although luminance shifts appear to cause tbc disruptions. 
+
+Various captures attached for reference with variable info in file names
+
+
+<img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_Front.jpg"  width="400" height="">
+
+<img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_Back.jpg"  width="400" height="">
+
+<img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_Internal_Overview.jpg"  width="400" height="">
+
+<img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_RF_Video_Tap_Point_Overhead.jpg"  width="400" height="">
+
+<img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_RF_Video_Tap_Point.JPG"  width="400" height="">
 
 
 # Sony 8mm
