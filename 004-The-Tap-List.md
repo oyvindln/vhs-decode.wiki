@@ -781,6 +781,15 @@ Requires Capacitor In Line
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV355E/Sony-Digital8-DCR-TRV355E-RF-Tap.jpeg"  width="400" height="">
 
 
+## Sony-Digital8-DCR-TRV320E
+
+
+More info to be added.
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV320E/DCR-TRV320E_2023.08.04_Back.png"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV320E/DCR-TRV320E_2023.08.04_005176.png"  width="400" height="">
+
 
 # Video 8 
 
@@ -841,23 +850,23 @@ Pin 6 on camera fpc is RF PB and pin 8 is RF gnd (numbered 1-16 from top)
 # Broadcast Tape Formats
 
 
-These are video-tape formats that have Composite video and or chroma/luma seprated tracks on tape instead of colour-under tapes like the consumer~prosumer formats.
+These are video-tape formats that have Composite video and or chroma/luma separated tracks on tape instead of colour-under tapes like the consumer~prosumer formats.
 
 
 # SMPTE 1" Type C Decks
 
 
-Widly found in UK/USA/France 
+Wildly found in UK/USA/France 
 
 
 ## Sony BVH-3100PS
 
 
-Sony BVH-3100 (Applys to NTSC/PAL/SECAM versions)
+Sony BVH-3100 (Applies to NTSC/PAL/SECAM versions)
 
 Behind the control panel the first card on the top, number 7 VO-16
 
-First test point is on the left hand side TP12 is video FM no capacitor required on inital testing. 
+First test point is on the left hand side TP12 is video FM no capacitor required on initial testing. 
 
 Behind the control panel, you can access a RF test point on the top board (VO-16). It's the first thing on the left, called TP12.
 
@@ -873,7 +882,7 @@ Test Point Tap
 # SMPTE 1" Type B Decks
 
 
-Widly found in Germany/Mainland Europe 
+Widely found in Germany/Mainland Europe 
 
 
 # Umatic Decks
@@ -922,7 +931,7 @@ Video RF tap point is TP18 on board RP-8B.
 # Open Reel Formats
 
 
-These are formats that are non-cassete based like film reels and are manually laced onto a take-up reel for playback or recording, and pre-dates most formats you will see or know about in most common use.
+These are formats that are non-cassette based like film reels and are manually laced onto a take-up reel for playback or recording, and pre-dates most formats you will see or know about in most common use.
 
 
 # EIAJ 1/2
