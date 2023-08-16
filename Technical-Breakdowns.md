@@ -51,6 +51,9 @@ Right: if the bandwidth is limited around each signal, the transition is forced 
 # Time Base Correction 
 
 
+<img src="assets/images/ld-analyse-rev7/ld-analyse_Annotated_video_areas.png"  width="" height="">
+
+
 ## Software Decoding
 
 
