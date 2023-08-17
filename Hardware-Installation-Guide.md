@@ -7,19 +7,28 @@ Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-
 ## First please look at [The Tap list Example VCR's](004-The-Tap-List)
 
 
-Firstly see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, the method you wish to go is upto you but soldering is recommended!  
+Firstly see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, below is the methods we use, but the guide overall focuses on basic soldering which has the most use from both a RF Tapping but also a basic repair skill perspective.
 
 
 ## Soldering-Free Setups
 
 
-While soldering is **encouraged and quite easy in practice** for almost all VCRs without 2.54mm headers it can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one, but either way you go a clean setup requires proper cables and a proper mounted BNC and it just looks like a normal port if done well.
+While soldering is **encouraged and quite easy in practice** as the vast majority of VCRs without 2.54mm headers have easy to get at standard bar/floating bar test points, so the soldering method opens up the most decks but the need to directly solder onto a VCR is not always needed, however it can make a nice clean practical upgrade that is only noticed if you look at the back ports.
 
-This **does not mean** however you can neglect the basics of cleaning your VCR heads and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and cleaning read more below for basic information on that.
+It can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one, but either way you go a clean setup requires proper cables and a proper electrical connection and soldering and melting/drilling a whole and adding a bulkhead protects the internal test points from snagged cables and the like.
 
-*(Not always the best methods, but better than nothing if soldering is not physically possible)*
+Either way you go however this **does not mean** you can neglect the basics of cleaning your VCR heads, guides and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and regular cleaning below is a document on that.
 
----------
+
+### Soldered Method 
+
+
+This involves simple non-complex surface soldering of an signal and ground wire from test points or head amplifiers, with a 3.3uf to 10uf capacitor in-line to limit signal draw to allow normal playback for real-time reference capture during RF capture.
+
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg"  width="500" height="">
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="600" height="">
 
 
 ### DuPont Pin Method
@@ -36,7 +45,7 @@ Sony/Sanyo decks normally have 2.54mm pin-header test points
 
 If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [AliExpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
 
-<img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg"  width="500" height="400">
+<img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg"  width="500" height="">
 
 
 ### BNC Probe Method
@@ -48,13 +57,13 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 [BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG"  width="500" height="400">
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG"  width="500" height="">
 
 
-## Jig Method (Video8 & Hi8)
+## Jig Method Video8 & Hi8
 
 
-<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg"  width="500" height="">
 
 
 On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber grommet or screw down plastic plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/Hi8 tape formats.
@@ -63,7 +72,7 @@ Simply visually check your pin amount and buy the correct jig with the links bel
 
 Check the service manual to see what pins have the RF signal, and your ready to go, however a cap may be needed in-line like any RF capture method. 
 
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [Type 2 USB Power Adapter](https://www.aliexpress.com/item/1005005548802645.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/1005005548802645.html?) / [Type 2 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
 
 # Helpful Videos for Absolute Beginners
@@ -113,13 +122,13 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.owon.com.hk/products_owon
 ## Building a Soldering Kit
 
 
-* [Sn 60/40 Pb Leaded Solder](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) (Good quality solder is key)
+- [Sn 60/40 Pb Leaded Solder](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) (Good quality solder is key)
 
-* [Flux MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
+- [Flux MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
 
-* [Metal Soldering Wireball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
+- [Metal Soldering Wireball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
 
-* [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
+- [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
 
 Here's the PINECIL with a built-up kit.
 
@@ -133,13 +142,13 @@ Here's the Rhaegon RJ2090 iron with what comes in the box. (Solder/Flux/Tweezers
 ## Extra Soldering Iron Tips
 
 
-* [More TS100 Type Tips](https://www.aliexpress.com/item/1005004444193347.html) - For PINCEL/TS100/TS101 (Hotswap self heating tips)
+- [More TS100 Type Tips](https://www.aliexpress.com/item/1005004444193347.html) - For PINCEL/TS100/TS101 (Hotswap self heating tips)
 
-* [More 900M Type Tips](https://www.aliexpress.com/item/1005003707336091.html) - For Hakko/Generic 900M Type Irons
+- [More 900M Type Tips](https://www.aliexpress.com/item/1005003707336091.html) - For Hakko/Generic 900M Type Irons
 
-* [More T18 Type Tips](https://www.aliexpress.com/item/1005001742285800.html?) - For Hakko/Generic T18 Type Irons
+- [More T18 Type Tips](https://www.aliexpress.com/item/1005001742285800.html?) - For Hakko/Generic T18 Type Irons
 
-* [More T12 Type Tips](https://www.aliexpress.com/item/1005003952276176.html?) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
+- [More T12 Type Tips](https://www.aliexpress.com/item/1005003952276176.html?) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
 
 **NOTE** You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin), get a cleaner ball and some proper flux/solder and they will work okay for basic usage.
 
@@ -157,29 +166,29 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 ### Connection Cables
 
 
-* [Direct BNC to BNC](https://www.aliexpress.com/item/32530974771.html?)
+- [Direct BNC to BNC](https://www.aliexpress.com/item/32530974771.html?)
 
-* [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
+- [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
 
-* [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
+- [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
 
 
 ## DuPont Cables
 
 
-* [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?)
+- [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?)
 
-* [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?)
+- [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?)
 
-* [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
+- [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
 
 ## Jigs (Sony Camcorders)
 
-* [20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
+- [20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
 
-* [20pin Jig (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?)
+- [20pin Jig (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?)
 
-* [20pin Jig (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?)
+- [20pin Jig (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?)
 
 
 ## Notes
@@ -199,33 +208,37 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 This is all you need for cleaning the head drum & VCR tracks boards and plastics even a light servicing can make a world of difference in reliability of a VCR.
 
-* 99.9% IPA (Isopropanol/Rubbing alcohol) (Don't use on rubbers)
+- 99.9% IPA (Isopropanol/Rubbing alcohol) (Don't use on rubbers)
 
-* Wet Wipes & Paper Towels (General Cleaning)
+- Wet Wipes & Paper Towels (General Cleaning)
 
-* Nail Wipes & Printer Paper (Cleaning of VCR head/tracks)
+- Small dry Nail Wipes (Cleaning of VCR head/tracks/guides)
+  
+- Printer paper (Cleaning of VCR Heads)
 
-* Cotton Buds (Q-Tips)
+- Cotton Buds (Q-Tips)
 
 For initial board cleaning and removal of dust and other surface contaminants also recommended is:
 
-* WD40 Electronics Cleaner (Aerosol Liquid Version of WD40 basically)
+- WD40 Electronics Cleaner (Aerosol Liquid Version of WD40 basically)
 
-* Assortment of Brushes
+- Assortment of Brushes
 
 
 ## Maintenance Supplies
 
 
-* WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
+- WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
 
-* [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs) Loctite 399420
+- [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs) Loctite 399420
 
 **Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
 
 
-## Components that are involved:
+## Components that make a RF Tap
 
+
+<img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG"  width="600" height="">
 
 - Capacitor
 - BNC Bulkhead
@@ -237,7 +250,6 @@ Here is a £1 Coin & an AA Battery for size reference.
 
 BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
-<img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG"  width="600" height="">
 
 
 # Step 00: Inspect Your VCR
@@ -319,11 +331,11 @@ Once cleaning has finished double check, if there is signal issues always good t
 
 Video FM RF / HiFi FM RF
 
-This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's on board and on service manual wording.
+This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's PCB board & service manual wording wise.
 
 **Note!:**
 
-Most decks will also have a composite test point which can be useful for adding a composite output on SCART-only decks.
+Most decks will also have a composite test point which can be useful for adding a composite output/input on SCART-only decks.
 
 **Note!:**
 
@@ -365,11 +377,16 @@ There is always contrasting arrows showing the signal path on service manual dia
 ## Types of Test Points
 
 
-Test points vary in type generally all are through-hole.
+Test points vary in type generally all are through-hole, but SMD pad style is also a thing.
 
 Consumer Decks will have bar style and floating bar style test points with floating being easy to probe but bar style generally needs fine tip probes.
 
 Prosumer & Professional decks typically have hook-to and poll-style easy test points to solder to and are easily user accessible.
+
+Sony Decks from VHS to Betamax will have 2.54mm headers for DuPont Connector or breakout jig use.
+
+Video8 & Hi8 devices have service jig points via universal flex cables.
+
 
 ### Flat Bar Style
 
@@ -466,7 +483,8 @@ These are the most widely known connector technically called a 2.54mm Header Pin
 
 ## Header Pin "Jig Breakout Boards"
 
-With FPC Flex ribbon Cables jig points are broken out to dedicated pins.
+
+With FPC Flex ribbon Cables jig points are broken out to dedicated pins, on basic PCB boards.
 
 <img src="assets/images/Hardware-Guide/FPC-20P-Jig.PNG"  width="400" height="">
 
@@ -474,8 +492,23 @@ With FPC Flex ribbon Cables jig points are broken out to dedicated pins.
 <img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
 
 
-# Step 02: Planning your cabling route
+## Step 02: Cabling & Planning
 
+
+<img src="assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG"  width="700" height="">
+
+
+- Pick your cable type, and decide on bulkhead type.
+  
+- `RG316` - Thicker used used on most 50ohm pre-made cables
+
+- `RG178` thinner and more flexible for internal use.
+
+- Note both have practically the same performance in terms of RF signal at `50~100cm` of length, most taps are under `30cm`.
+
+- Premade BNC bulkheads can be chopped and cut to size, allowing you to mount first and solder later once routing is planned.
+
+## Step 03: Mounting & Routing 
 
 Metal decks will normally need a drill press, but plastics decks can be easily melted.
 
@@ -490,29 +523,17 @@ After finding the best places for the BNC bulkheads and test fitting them you ca
 <img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg"  width="600" height="">
 
 
-## Step 04: Cabling
 
 
-If space permitting you can save some effort and just get a premade BNC bulkhead and cut the end off.
 
-There are 2 standardised cable types.
-
-**Top** - RG316 cable this is used on most 50ohm pre-made cables.
-
-**Bottom** - RG178 cable is slightly smaller.
-
-**Both** have practically the same performance in terms of RF signal at 50~100cm of length.
-
-
-<img src="assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG"  width="700" height="">
 
 Measure with 5-10cm of slack your cable run from your test point to where you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
 
-1.  Prepare your iron at 300°C keep it tinned until ready for use then clean off the solder.
+1.  Prepare your iron at `280-320°C` keep it tinned until ready for use, then clean apply new solder.
 
 2.  Measure about 3cm of cable length and mark it with a pen or your iron.
 
-3.  Stripping your wire, use a pair of automatic wire strippers or your iron at 300-350°C the outer insulation layer will melt so you can rim around the outer cable then carefully pull it off with tweezers or fingers.
+3.  Stripping your wire, use a pair of automatic wire strippers or your iron at `320°C` the outer insulation layer will melt so you can rim around the outer cable then carefully pull it off with tweezers or fingers.
 
 4.  Pull back the strained outer wire and twist it together.
 
@@ -560,13 +581,86 @@ once you know you have a good weld on the signal and ground solder joints this s
 # Step 03: Installing a capacitor on your RF tap
 
 
+## DuPont Cables
+
+
+- In-Line Splice Method adding an ceramic in-line to the signal wire
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.17_04.06.24.JPG"  width="300" height="">
+
+
+<img src="assets/images/Hardware-Guide/ceramic-in-line.png"  width="300" height="">
+
+
+- BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
+
+<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg"  width="300" height="">
+
+
+## Bar Style 
+
+
+Example Used `Panasonic NV-HD630`
+
+This is very simple in practice.
+
+- Set your soldering iron to `280~320°C`
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.00.39.JPG"  width="300" height="">
+
+- Lay your capacitor next to flat bar types or curl one leg around for floating/poll types.
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.14_23.57.12.JPG"  width="300" height="">
+
+- Apply cold flux to the joint, then  heat flux and ensure position is correct.
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG"  width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG"  width="300" height="">
+
+- Apply solder to your iron, a bevel tip is better then rounded for this use but either work fine.
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG"  width="300" height="">
+
+- Apply tinned iron to your joint and allow 1-2 seconds to flow then move your iron away, it is easy to knock flat bar types so its best to ensure the legs lay perfectly flat to the board level with the test point.
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.06.13.JPG"  width="300" height="">
+
+- Always clean your soldering area with 99.9% IPA after you are done to remove any flux.
+
+- Clean Your Tip
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.07.46.JPG"  width="300" height="">
+
+- Tin your Tip and disconnect your iron for storage, the coat helps protect it from rusting.
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG"  width="300" height="">
+
+
+## Push Pin Style 
+
+
+Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
+
+- If you can do pin-push method on a amplifier board  then manipulate the legs with tweezers carefully.
+  
+- Strip your RG Coax cable and twist the grounding together and apply flux to it
+
+<img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg"  width="400" height="">
+
+
+- Solder your grounding to the exterior shield of the head amplifier
+
+- Route your cables to the back of the VCR to BNC Bulkheads or though vents.
+
+----------
+
+Older examples with electrolytic caps.
+
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg"  width="500" height="">
 
 
 <img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg"  width="300" height="">
 
 
-(Note this photo is before flux is cleaned off, you should always clean your area with 99.9% IPA after soldering is finished)
 
 (If both are even then this is a non-polarised cap and does not matter)
 
@@ -576,7 +670,7 @@ Once your test points have been located depending on your available space you wi
 
 Polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the negative leg goes into the test point and the positive to your cable.
 
-Take your soldering iron that's heated to `280~320°C`
+
 
 Lay your capacitor next to for bar style or wrap half around for poll style
 
@@ -585,13 +679,31 @@ Lay your capacitor next to for bar style or wrap half around for poll style
 
 Using an easy example here, as the rackmount decks have removable Audio/Video cards.
 
-line Up your capacitor to the test point bend the negative leg into a U then cut the excess off.
 
-Tin your iron clean it, then tin again and flow some solder onto the iron while in contact with the leg and wire.
+## Poll Style
 
-Once the capacitor is added then solder your cable to the positive end.
 
-Run the outer shield to the ground or run a little extra cable for grounding.
+Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
+
+- Line up your capacitor to the test point, make a 90 degree U bend then cut the excess off.
+
+ <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG"  width="500" height="">
+
+
+
+- Apply flux to the test point to ensure good solder flow.
+
+- Tin your iron and give it a clean, then tin again and flow some solder onto your leg and test point leg  wire.
+
+ <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG"  width="500" height="">
+
+- Run the outer shield to the ground or run a separate cable for grounding. 
+  
+- (Coax shields the signal wire with its grounding path wire)
+
+- If possible mount to BNC bulkhead or hijack an redundant CVBS BNC
+
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="500" height="">
 
 
 -----
@@ -618,9 +730,7 @@ Sony-Digital8-DCR-TRV840
 
 Panasonic AG7150 Video Processing Card Tap to BNC routed though a vent. 
 
-<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG"  width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="500" height="">
 
 -----
 
