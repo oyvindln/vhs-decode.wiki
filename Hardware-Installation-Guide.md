@@ -20,15 +20,15 @@ It can be scary to some and to get started, we understand some people might not 
 Either way you go however this **does not mean** you can neglect the basics of cleaning your VCR heads, guides and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and regular cleaning below is a document on that.
 
 
-### Soldered Method 
+### Soldered Method
 
 
 This involves simple non-complex surface soldering of an signal and ground wire from test points or head amplifiers, with a 3.3uf to 10uf capacitor in-line to limit signal draw to allow normal playback for real-time reference capture during RF capture.
 
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg"  width="500" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="600" height="">
 
 
 ### DuPont Pin Method
@@ -45,7 +45,7 @@ Sony/Sanyo decks normally have 2.54mm pin-header test points
 
 If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [AliExpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
 
-<img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg"  width="500" height="">
+<img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg" width="500" height="">
 
 
 ### BNC Probe Method
@@ -57,13 +57,13 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 
 [BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG"  width="500" height="">
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="500" height="">
 
 
 ## Jig Method Video8 & Hi8
 
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg"  width="500" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg" width="500" height="">
 
 
 On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber grommet or screw down plastic plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/Hi8 tape formats.
@@ -132,11 +132,11 @@ Modern Combo DMMs like the [OWON HDS2102S](https://www.owon.com.hk/products_owon
 
 Here's the PINECIL with a built-up kit.
 
-<img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG"  width="600" height="">
+<img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG" width="600" height="">
 
 Here's the Rhaegon RJ2090 iron with what comes in the box. (Solder/Flux/Tweezers/Cleaning Spouge)
 
-<img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg"  width="600" height="">
+<img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg" width="600" height="">
 
 
 ## Extra Soldering Iron Tips
@@ -238,7 +238,7 @@ For initial board cleaning and removal of dust and other surface contaminants al
 ## Components that make a RF Tap
 
 
-<img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG"  width="600" height="">
+<img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG" width="600" height="">
 
 - Capacitor
 - BNC Bulkhead
@@ -267,7 +267,7 @@ This varies based off year and market of the VCR modern later decks use more mul
 
 Panasonic NV-HD630 For Example
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630-Test-Points-Marked-Atlas-V2-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630-Test-Points-Marked-Atlas-V2-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg" width="600" height="">
 
 Numbered Boxes <span style="color:RED">In RED</span> test point locations for signals.
 
@@ -391,45 +391,45 @@ Video8 & Hi8 devices have service jig points via universal flex cables.
 ### Flat Bar Style
 
 
-<img src="assets/images/Hardware-Guide/Flat-Bar-Style-TP-2-Sony-ILCE-6000-2023.03.18-12.40.19.jpg"  width="500" height="">
+<img src="assets/images/Hardware-Guide/Flat-Bar-Style-TP-2-Sony-ILCE-6000-2023.03.18-12.40.19.jpg" width="500" height="">
 
 
 ### Floating Bar Style
 
 
-<img src="assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG"  width="500" height="">
+<img src="assets/images/Hardware-Guide/Floating-Bar-Style-TP-Sony-ILCE-7RM3-2022.04.14-11.47.00-2.JPG" width="500" height="">
 
 
 ### Poll Style
 
 
-<img src="assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG"  width="500" height="">
+<img src="assets/images/Hardware-Guide/Poll-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.45.40.JPG" width="500" height="">
 
 
 ### Loop Style
 
 
-<img src="assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG"  width="500" height="">
+<img src="assets/images/Hardware-Guide/Loop-Style-TP-Sony-ILCE-7RM3-2022.10.12-18.21.25.JPG" width="500" height="">
 
 
 ### Pad Style
 
 
-<img src="assets/images/Hardware-Guide/Pad-Style-TP-2023.01.02_14.58.58.jpg"  width="500" height="">
+<img src="assets/images/Hardware-Guide/Pad-Style-TP-2023.01.02_14.58.58.jpg" width="500" height="">
 
 
 ### Header Pin (2.25mm) "DuPont"
 
 
-<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png" width="300" height="">
 
-<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_1.png"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_1.png" width="300" height="">
 
 
 ### Jig 0.5mm Flex Point
 
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="300" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg" width="300" height="">
 
 
 ## Types of RF Connectors
@@ -440,7 +440,7 @@ Video8 & Hi8 devices have service jig points via universal flex cables.
 
 Is the best for fixed backports with a locking and reliable connector used in everything from 1960's communications gear to current-day cine cameras, this is the most preferred connector due to reliability.
 
-<img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg"  width="300" height="">
+<img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg" width="300" height="">
 
 
 ## **SMA**
@@ -454,7 +454,7 @@ Is a flat external-sided, threaded locking connector found in almost all common 
 
 RP stands for reversed polarity so the signal is on the ground and the ground is internal these pins are respectively also re-versed for these connectors.
 
-<img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg"  width="400" height="">
+<img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg" width="400" height="">
 
 
 ## **SMB**
@@ -462,7 +462,7 @@ RP stands for reversed polarity so the signal is on the ground and the ground is
 
 Is the lesser-known sibling of SMA but it's a tighter than TS-9 style non-locking connector.
 
-<img src="assets/images/Cables-&-Connectors/SMB-Connectors-Set.png"  width="500" height="">
+<img src="assets/images/Cables-&-Connectors/SMB-Connectors-Set.png" width="500" height="">
 
 
 ## **Micro-BNC**
@@ -470,7 +470,7 @@ Is the lesser-known sibling of SMA but it's a tighter than TS-9 style non-lockin
 
 Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on portable equipment like PCIe cards and field recorders (Reference Part Number: 45K201-400L5)
 
-<img src="assets/images/Cables-&-Connectors/BNC-Connectors-Set.jpg"  width="500" height="">
+<img src="assets/images/Cables-&-Connectors/BNC-Connectors-Set.jpg" width="500" height="">
 
 
 ## DuPont Connector "Header Pins"
@@ -478,7 +478,7 @@ Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on por
 
 These are the most widely known connector technically called a 2.54mm Header Pin these are used for kid's kits to diagnostic test points or low-power/data connectors for computer hardware such as fans or Molex power, these normally use 26AGW wire.
 
-<img src="assets/images/Cables-&-Connectors/DuPont-Connectors-Set.jpg"  width="700" height="">
+<img src="assets/images/Cables-&-Connectors/DuPont-Connectors-Set.jpg" width="700" height="">
 
 
 ## Header Pin "Jig Breakout Boards"
@@ -489,13 +489,13 @@ With FPC Flex ribbon Cables jig points are broken out to dedicated pins, on basi
 <img src="assets/images/Hardware-Guide/FPC-20P-Jig.PNG"  width="400" height="">
 
 
-<img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
+<img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg" width="400" height="">
 
 
 ## Step 02: Cabling & Planning
 
 
-<img src="assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG"  width="700" height="">
+<img src="assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG" width="700" height="">
 
 
 - Pick your cable type, and decide on bulkhead type.
@@ -512,19 +512,15 @@ With FPC Flex ribbon Cables jig points are broken out to dedicated pins, on basi
 
 Metal decks will normally need a drill press, but plastics decks can be easily melted.
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.33.36.jpg"  width="500" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.33.36.jpg" width="500" height="">
 
 Cut away excess and flush mount your BNC connectors.
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.57.02.jpg"  width="500" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.57.02.jpg" width="500" height="">
 
 After finding the best places for the BNC bulkheads and test fitting them you can then route your cable to the necessary length.
 
-<img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg"  width="600" height="">
-
-
-
-
+<img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg" width="600" height="">
 
 
 Measure with 5-10cm of slack your cable run from your test point to where you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
@@ -550,12 +546,12 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 ### Properly Stripped Cable
 
 
-<img src="assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg"  width="500" height="">
+<img src="assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg" width="500" height="">
 
 
 ### Then measure up to the BNC connector & solder it
 
-<img src="assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG"  width="500" height="">
+<img src="assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG" width="500" height="">
 
 
 1.  Clean and flow some fresh solder onto your Iron.
@@ -573,9 +569,9 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 You can do this with electric tape, heat-shrink, hot glue, silicone sealant 
 once you know you have a good weld on the signal and ground solder joints this stops stray contact with dust and other wires.
 
-<img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.02.28.jpg"  width="500" height="">
+<img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.02.28.jpg" width="500" height="">
 
-<img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.28.00.jpg"  width="500" height="">
+<img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.28.00.jpg" width="500" height="">
 
 
 # Step 03: Installing a capacitor on your RF tap
@@ -586,15 +582,15 @@ once you know you have a good weld on the signal and ground solder joints this s
 
 - In-Line Splice Method adding an ceramic in-line to the signal wire
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.17_04.06.24.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.17_04.06.24.JPG" width="300" height="">
 
 
-<img src="assets/images/Hardware-Guide/ceramic-in-line.png"  width="300" height="">
+<img src="assets/images/Hardware-Guide/ceramic-in-line.png" width="300" height="">
 
 
 - BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
 
-<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg"  width="300" height="">
+<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg" width="300" height="">
 
 
 ## Bar Style 
@@ -606,33 +602,33 @@ This is very simple in practice.
 
 - Set your soldering iron to `280~320°C`
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.00.39.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.00.39.JPG" width="300" height="">
 
 - Lay your capacitor next to flat bar types or curl one leg around for floating/poll types.
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.14_23.57.12.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.14_23.57.12.JPG" width="300" height="">
 
 - Apply cold flux to the joint, then  heat flux and ensure position is correct.
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG"  width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG" width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG" width="300" height="">
 
 - Apply solder to your iron, a bevel tip is better then rounded for this use but either work fine.
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG" width="300" height="">
 
 - Apply tinned iron to your joint and allow 1-2 seconds to flow then move your iron away, it is easy to knock flat bar types so its best to ensure the legs lay perfectly flat to the board level with the test point.
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.06.13.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.06.13.JPG" width="300" height="">
 
 - Always clean your soldering area with 99.9% IPA after you are done to remove any flux.
 
 - Clean Your Tip
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.07.46.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.07.46.JPG" width="300" height="">
 
 - Tin your Tip and disconnect your iron for storage, the coat helps protect it from rusting.
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG" width="300" height="">
 
 
 ## Push Pin Style 
@@ -644,7 +640,7 @@ Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
   
 - Strip your RG Coax cable and twist the grounding together and apply flux to it
 
-<img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg"  width="400" height="">
+<img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg" width="400" height="">
 
 
 - Solder your grounding to the exterior shield of the head amplifier
@@ -655,10 +651,10 @@ Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
 
 Older examples with electrolytic caps.
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg"  width="500" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="500" height="">
 
 
-<img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg"  width="300" height="">
+<img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg" width="300" height="">
 
 
 
@@ -687,15 +683,14 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 
 - Line up your capacitor to the test point, make a 90 degree U bend then cut the excess off.
 
- <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG"  width="500" height="">
-
+ <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG" width="500" height="">
 
 
 - Apply flux to the test point to ensure good solder flow.
 
 - Tin your iron and give it a clean, then tin again and flow some solder onto your leg and test point leg  wire.
 
- <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG"  width="500" height="">
+ <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG" width="500" height="">
 
 - Run the outer shield to the ground or run a separate cable for grounding. 
   
@@ -717,38 +712,28 @@ Sony 8mm Camcorders
 
 Sony-Hi8-CCD-TRV66E
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.51.jpg"  width="500" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.51.jpg" width="500" height="">
 
 Sony-Digital8-DCR-TRV840
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg"  width="500" height="">
-
-
------
-
-
-
-Panasonic AG7150 Video Processing Card Tap to BNC routed though a vent. 
-
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg" width="500" height="">
 
 
 -----
 
 Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame. 
 
-<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG"  width="500" height="">
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG" width="500" height="">
 
-<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG"  width="500" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg" width="500" height="">
 
-
-------
 
 Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads. 
 
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg"  width="500" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="" height="">
 
 
 ## Hook-up your capture device & Capture!
@@ -760,13 +745,13 @@ Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads.
 For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable, or [BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
 
 
-<img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG"  width="500" height="">
+<img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="500" height="">
 
 
 Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme).
 
 
-<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG"  width="500" height="">
+<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
 
 Please note RF Capture is not limited to the listed devices there is [other USB/PCIe/TB3 based SDRs](RF-Capture-Hardware).
 
