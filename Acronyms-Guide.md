@@ -15,6 +15,7 @@ An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-deco
 
 (CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
 
+
 ## Tap Point 
 
 
@@ -27,6 +28,7 @@ This allows reliable easy and permanent access to the signals for external captu
 This can also allow you to add a Composite output on for example SCART-only PAL players.
 
 **Note:** Most current setups have a 3.3uf to 10uf cap on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
+
 
 ## Y+C, Luma + Chroma, Luminance/Chrominance
 
@@ -41,15 +43,17 @@ Composite is combined Y+C so 1 signal and 1 ground.
 
 S-Video has Y + C (Modulated C) on 2 pairs of shielded signal and ground wires 
 
+
 # [Colour-Under Tape Formats](https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Technical-Standards-Docs/Sencore-VCR-Tape-Colour-Under-Formats.pdf)
 
-* JVC 1/2inch VHS, VHS-C, SVHS, SVHS-C
 
-* Sony 1/2inch - U-Matic, U-Matic SP, Betamax, Super Beta, ED Beta, BetaCam, BetaCam SP,
+* JVC 1/2inch `VHS`, `VHS-C`, `SVHS`, `SVHS-C`
 
-* Sony 8mm - Hi8, Video8
+* Sony 1/2inch - `U-Matic`, `U-Matic SP`, `Betamax`, `Super Beta`, `ED Beta`
 
-* Philips 1/2inch - N1500, N1700, V2000
+* Sony 8mm - `Hi8`, `Video8`
+
+* Philips 1/2inch - `N1500`, `N1700`, `V2000`
 
 All use a “colour under” system of recording.
 
@@ -60,6 +64,7 @@ The luminance signal is then used to FM modulate a carrier before it is recorded
 Ranges slightly differ based on TV system & format.
 
 Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Video" as we now call it.
+
 
 ## Baseband RF
 
@@ -78,6 +83,7 @@ This is an RF signal that has no modulation such as Linear audio that goes from 
 
 S-Video (Black), RCA Video (Yellow), RCA Left Audio (White), RCA Right Audio (Red)
 
+
 ### Composite (CVBS)
 
 
@@ -86,6 +92,7 @@ S-Video (Black), RCA Video (Yellow), RCA Left Audio (White), RCA Right Audio (Re
 **C**omposite **V**ideo **B**aseband **S**ignal or **C**olour, **V**ideo, **B**lanking, & **S**ync.
 
 The defacto baseband video signal standard with 1 signal (center) and 1 ground (outer) wire, used in all cameras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for physically interfacing with equipment.
+
 
 ### S-Video
 
@@ -194,15 +201,15 @@ S-VHS FM RF - Via ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
 
 **A**nalouge to **D**igital **C**onverter / **D**igital to **A**nalouge **C**onverter (also called AD/DA)
 
-Depth Range: 8/10/16 
+Depth Range: `8-bit`/`10-bit`/`16-bit`
 
-Sampling Rate: Hz, Khz, Mhz, Hz
+Sampling Rate: `Hz`, `Khz`, `Mhz`
 
 This is a device that converts electrical values such as sound or video signals into digital data this is binary 0 & 1 values with bit depth such as 8 & 10 defining the range or "depth" of information on each sample 10-bit is industry standard as its within margin of error for accuracy but higher depths can be used, data however is formatted only in 8-bit or 16-bit on hardware level, software can then convert this to formats like 10-bit packed used by the DomesDayDuplicator.
 
-The rate at which these devices can convert signals is normally in SPS - Samples Per Second and MSPS - Million Samples Per Second, you may also hear the term Mhz of bandwith used semi-interchangably.
+The rate at which these devices can convert signals is normally in SPS - Samples Per Second and MSPS - Million Samples Per Second, you may also hear the term Mhz of bandwidth used semi-interchangeably.
 
-Example the human hearing range is around 20hz to 20khz to sample this range of sounds we record an analouge microphones signal at 48khz today which covers over the standard range and compensates ideally for person to person diffrances but minimum sampling for example is 44.1khz used for CD audio, but ware vast points of sound are needed to be captured for expanded example an orcrestra you would use somthing like 192khz more information more range of signals to be captured.
+Example the human hearing range is around 20hz to 20khz to sample this range of sounds we record an analogue microphones signal at 48khz today which covers over the standard range and compensates ideally for person to person differences but minimum sampling for example is 44.1khz used for CD audio, but ware vast points of sound are needed to be captured for expanded example an orchestra you would use something like 192khz more information more range of signals to be captured.
 
 ## MSPS
 
@@ -210,6 +217,7 @@ Example the human hearing range is around 20hz to 20khz to sample this range of 
 **M**illion **S**amples **P**er **S**econd 
 
 2msps = 1mhz of effective information sampling of an analogue signal this is a basic concept of digitisation of analogue information called Nyquist sampling.
+
 
 ## SNR
 
@@ -238,6 +246,7 @@ CVBS-Decode
 
 `38-60 dB` - Good Signal
 
+
 ## 4fsc
 
 
@@ -257,14 +266,16 @@ In simple terms the same system used for D2/D3 tape.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png"  width="400" height="500">
 
+
 ## DdD - DomesdayDuplicator
 
 
 <img src="https://user-images.githubusercontent.com/56382624/183899501-a1914f3f-0710-4095-8f0e-b84e6d266d1c.png"  width="300" height="">
 
-The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built orignally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/Hi8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
+The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built originally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/Hi8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
 
 [How to Order a Domesday Duplicator (DdD) for Dummies](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY)
+
 
 ## CX Card
 
@@ -279,6 +290,7 @@ This refers to a desktop card using the Conexant CX2388x series of PCI chips (wh
 
 Warning: There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
 
+
 ## CXADC
 
 
@@ -288,9 +300,12 @@ This is a modified Linux driver that replaces the stock control & capture driver
 
 This allows via a testing mode called `RAW16` to output all signal information that's digitised directly to a RAW file `.u8` & `.u16` instead of just digitising and decoding TV Signals and Composite ones to video streams as it was originally made to do.
 
+
 # Secondary Acronyms You Will Encounter
 
+
 # Poynton 
+
 
 Lord Poynton, Saint Poynton, The God of standards Poynton.
 
@@ -304,10 +319,12 @@ Digital Video and HDTV: Algorithms and Interfaces - 2003
 
 Digital Video and HDTV: Algorithms and Interfaces 2nd Edition - 2012
 
+
 ## ADV / Analog Devices
 
 
 Analog Devices, Inc. chips of note, i.e. [ADV7842](https://www.analog.com/media/en/technical-documentation/data-sheets/adv7842.pdf) used by AJA, Blackmagic, Magewell and Ensembledesigns (Bright Eyes) in desktop cards USB cards and SDI equipment, lower end devices do not leverage this chips TBC abilities and will not work well with unstable signals. 
+
 
 ## PEC Pads / Cleaning Pads
 
@@ -322,6 +339,7 @@ There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a r
 
 ## Codecs 
 
+
 These fall into pretty clear types
 
 `Lossless`, `Lossless Compressed`, `Visually Lossless`, `Lossy`. 
@@ -331,6 +349,7 @@ For example `V210` is lossless YUV and `R410` is lossless RGB, `ProRes HQ` is vi
 When people talk about a `mp4` file they generally are encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video which is why lossy codecs should never really be used for analogue media as FFV1 8-bit is smaller then even DVCPro50 an common lossy capture codec.
 
 ## Containers 
+
 
 These fall into 3 main types
 
