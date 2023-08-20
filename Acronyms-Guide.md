@@ -328,7 +328,7 @@ These fall into pretty clear types
 
 For example `V210` is lossless YUV and `R410` is lossless RGB, `ProRes HQ` is visually lossless, and `FFV1` is lossless compressed, with `FLAC` notably being 2:1 ratio lossless compressed for audio files, and lossy `AVC/H.264` but image quality to bitrate has gotten better with `HEVC/H.265` and the new `AV1` however the less compressed a codec is the less compute power it requires to playback.
 
-When people talk about a `mp4` file they generally are encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video which is why lossy codecs should never really be used for analog media as FFV1 8-bit is smaller then even DVCPro50 an common lossy capture codec.
+When people talk about a `mp4` file they generally are encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video which is why lossy codecs should never really be used for analogue media as FFV1 8-bit is smaller then even DVCPro50 an common lossy capture codec.
 
 ## Containers 
 
@@ -342,7 +342,9 @@ There is key terms here in standard video world,
 
 `Mux` & `Muxing` is to change a format without altering its content, 
 
-`Encode` & `Encoding` is to generate, `Re-encode` is to take somthing that has been genarted
+`Encode` & `Encoding` is to generate media.
+
+`Re-encode` is to convert media that has been generated.
 
 `Decode` is to playback the media.
 
@@ -352,17 +354,17 @@ Hardware codecs are also a thing but its outside of the scope, but hardware supp
 # Magnetic Storage Mediums HDD, SSHD, SSD, NVME.
 
 
-Interfaces: SAS, SATA, SCSI, PCIe, FC - Fiber Channel 
+Interfaces: SAS, SATA, SCSI, PCIe, FC - Fibre Channel 
 
 NVME uses PCIe in direct, M.2, U.2 interfaces 
 
-HDDs in consumer world use SATA. (SAS is more common for comierical)
+HDDs in consumer world use SATA. (SAS is more common for commercial)
 
-SAS & Fiber Channel is used by HDDs, SSDs, LTO Tape, Sony ODA and direct server to server storage such as SANs.
+SAS & Fibre Channel is used by HDDs, SSDs, LTO Tape, Sony ODA and direct server to server storage such as SANs.
 
 There is two main interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express) 
 
-There is also SAS using an extended version of the SATA connector which has 12GB/s instead of SATA's 6GB/s speed used in the datacenter/server space, controller cards are avalible and work on consumer PC's this is note worthy if a good deal is found for HDD sales.
+There is also SAS using an extended version of the SATA connector which has 12GB/s instead of SATA's 6GB/s speed used in the datacenter/server space, controller cards are available and work on consumer PC's this is note worthy if a good deal is found for HDD sales.
 
 
 ## HDD - Hard Disk Drive
@@ -384,7 +386,7 @@ SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flas
 ## SSD - Solid State Drive
 
 
-It's used in your phone it's used in all modern storage, provides lower heat and high shock resistance, 1000x faster access times but less durable in some regards mostly in their read/write cycles and how much data they can move onto/off of is limited, so they dont die from operation hours they die from operating.
+It's used in your phone it's used in all modern storage, provides lower heat and high shock resistance, 1000x faster access times but less durable in some regards mostly in their read/write cycles and how much data they can move onto/off of is limited, so they don't die from operation hours they die from operating.
 
 These got up to 100TB in the 3.5-inch desktop size using stacked boards, and 16TB in the 2.5-inch laptop size as far as consumers can get their hands on, 8-16TB is about it.
 
@@ -545,7 +547,7 @@ Currently, we are on Generation 9 (LTO9), LTO8 and newer readers are still 3000U
 
 Modern external desktop readers use USB 3.0, Thunderblot 3, and SAS/MiniSAS interfaces. 
 
-Fiber Channel autoloaders all have standard molex power once removed from there housing frame, however Fibre HBA cards really only have Linux/Windows Server support today.
+Fibre Channel autoloaders all have standard Molex power once removed from there housing frame, however Fibre HBA cards really only have Linux/Windows Server support today.
 
 Like with Sony's system this scales from desktop units to rackmount scale units with automated loading systems, meant primarily for long-term offline or on-site backup recovery storage.
 
