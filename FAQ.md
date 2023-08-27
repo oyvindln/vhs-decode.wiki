@@ -15,7 +15,7 @@ If you know what you are looking for on the right-hand side, the dropdown tab of
 
 [The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals) There have been many documented workflows and processing chains at an overview level this is useful to reference if any part confuses you or you want an idea of how to build a workflow.
 
-[The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution Consumer/Prosumer/Professional VCR's of different tape formats that have been modified for daily RF capture usage.
+[The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution photos of Consumer/Prosumer/Professional VCR's of different tape formats that have been modified for daily RF capture usage.
 
 [Supported Tape Formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) - Decoding supports more then just vhs! 
 
@@ -193,7 +193,7 @@ You will need 2 capture devices for real-time single run captures, you can do mu
 ## Q: What are the costs?
 
 
-A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available, the [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25~100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc.
+A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available, the [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc.
 
 The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/) can cost upto 300USD* is each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away.
 
@@ -282,14 +282,19 @@ A: As JVC prosumer to rackmount decks generally don't apply much amplification o
 They may be fancy for standard playback but in reality, not the best option between inflated prices and the requirement to add amplifiers on each test point to achieve an optimal signal for capture.
 
 
-## Q: Ware is vhs-decode.exe / ld-decode.exe / cvbs-decode.exe ??
+## Q: Can this be used on Windows & Mac systems. 
 
+A: We have support for Linux/Windows/MacOS.
 
-A: We now have a [Windows Build](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) of the tools and decoders! 
+[Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 
-MacOS currently has to be manually compiled sill. (or via Virtual Machines)
+[MacOS Builds](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
 
-Capture on windows is limited to the DdD and other SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install for just convenience as exporting colour video is dependent on the `gen_chroma_vid.sh` script.
+Capture on windows is limited to the DomesDayDuplicator and other SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install.
+
+MacOS is limited to DomesDayDuplicator or other SDR units as well but has native Linux script support.
+
+Exporting colour video correctly is dependent on the `gen_chroma_vid.sh` script for duel TBC file media, however [a windows `.bat` script](https://github.com/oyvindln/vhs-decode/wiki/Tinkering-Scripts#gen-chroma-for-windows) is a work in progress.
 
 
 ## Q: Can the lossless .TBC files be played back to Composite/S-Video?
@@ -309,9 +314,8 @@ While we do share the same concept and basic scope of abilities it ends past the
 
 Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proprietary RF Capture & FPGA Processing boards --> Digital files.
 
-VHS-Decode: FM RF Taps --> Off-Shelf Amplifier Boards --> Open-Source RF Capture to Digital files --> Open-Source Software Video & Audio Processing --> Digital Master Files
+VHS-Decode: FM RF Taps --> Off-Shelf Amplifier Boards --> Open-Source RF Capture to Digital files --> Open-Source Software Video & Audio Processing --> Digital Master Files.
 
-(Note with the Quadriga system you don't get to keep the source RF information!)
 
 The suite of decoders we use is meant to run on standard computer hardware and is entirely open-source and can be ported to anything, ware, as Quadriga uses entirely closed-source code on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing its end result to users, is a limited video file a slightly better but still a baked-in fixed file with limited adjustment potential.
 
@@ -335,7 +339,9 @@ Dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or 
 
 - `.tbc` NTSC being `1.7GB/min CVBS` & `3.4GB/min S-Video` (102GB/hour & 204GB/hour)
 
-- `.mkv` FFV1 video files are around 70-80mbps 700/800MB per minute.
+- `.mkv` FFV1 10-bit video files are around 70-80mbps 700/800MB per minute.
+
+- `.mkv` FFV1 8-bit video files are around 45-50mbps 450/500MB per minute.
 
 
 ## Q: What's the Storage Costs & Compression rates?
