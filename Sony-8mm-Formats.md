@@ -47,7 +47,7 @@ On most Sony Digital8 camcorders that support backwards playback, at the battery
 
 Simply visually check your pin amount and buy the correct jig with the links below.
 
-Check the service manual to see what pins have the RF signal, and your ready to go, however a cap may be needed in-line like any RF capture method. 
+Check the service manual to see what pins have the RF signal. A cap may be required in-line to get a workable signal depending on setup and device. Some users on the dd86 have had some trouble with getting good output from the newer Sony camcorders so what capacitor values and setups are optimal are not quite ironed out yet.
 
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cable 0.5mm Pitch](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
