@@ -27,25 +27,16 @@ Recommended card type: [White CX23883-39](https://github.com/happycube/cxadc-lin
 
 AliExpress is currently the best supplier of the [CX White Card](https://www.aliexpress.com/item/1005003461248897.html) at 20~30 USD.
 
-## Why PCIe 1x Cards and not any old PCI card?
+**Why PCIe 1x Cards and not any old PCI card?**
 
 Standardised PCB layout and predictable and dependably similar performance, allowing for easy modification and standardised guides and sample comparison.
 
 
 ## Should I buy more than one card?
 
+For Video8/Hi8/SMPTE-C/SMPTE-B/Beta FM RF capture you will only need one card.
 
-If you wish to do Video & HiFi capture 2 cards or one + an [RTLSDR](RTLSDR) is ideal, or if you want to capture off multiple VCRs or capture Betacam formats you should consider getting as many as you need, but you probably won't need more than 2 cards in most setups but as the CXADC driver now supports upto 256 cards you can scale as much as you need.
-
-
-## External Amplification
-
-
-Due to the limited abilities and additional noise from the internal digital gain amplifier on the CX chips, using an external RMS amplifier is an affordable way to negate the issue.
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
-
-The go to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) / [AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+If you wish to do Video & HiFi capture for VHS/SVHS/SuperBeta etc then 2 cards or one + an [RTLSDR](RTLSDR) is ideal, or if you want to capture off multiple VCRs or capture Betacam formats you should consider getting as many as you need, but you probably won't need more than 2 cards in most setups but as the CXADC driver now supports upto 256 cards so setups can be scaled as much as you need.
 
 
 # Cables & Adapters
@@ -62,8 +53,16 @@ On the white card without physical modification, it's recommended to use the **S
 [RCA to BNC](https://www.aliexpress.com/item/4000552892790.html)
 
 
-# Mods to Improve CX Cards
+# How to Improve CX Cards
 
+
+## External Amplification
+
+Due to the limited abilities and additional noise from the internal digital gain amplifier on the CX chips, using an external RMS amplifier is an affordable way to negate the issue, and is a soft mod to the capture chain in most setups for tape formats.
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
+
+The go to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) / [Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
 
 ## [Read the wiki page with images here!](https://github.com/happycube/cxadc-linux3/wiki/Modifications)
 
@@ -80,7 +79,7 @@ On the white card without physical modification, it's recommended to use the **S
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-C31-Removed-Sony-ILCE-7RM3-2023.05.13-13.23.54.jpg"  width="400" height="">
 
 
-Note lable on the white card picture above the white cards, have a capasitor on C31 this bridges the 2 inputs, and causes worse captures, its best to remove with a iron tap both sides then lightly pressure from one side to kock it off the 2 pads its soldered to.
+Note lable on the white card picture above these cards have a bridging capasitor on pad C31 this bridges the 2 input pads for RCA/BNC connectors, and causes worse captures, its best to remove with a iron tap both sides then lightly pressure from one side to kock it off the 2 pads its soldered to, or remove with a gental twist with tweezers/plyers.
 
 
 ## RCA to BNC Replacement
