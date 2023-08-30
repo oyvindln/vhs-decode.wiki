@@ -68,6 +68,12 @@ On the white card without physical modification, it's recommended to use the **S
 ## [Read the wiki page with images here!](https://github.com/happycube/cxadc-linux3/wiki/Modifications)
 
 
+## YouTube Video
+
+
+[![CX-Card-Modification-Guide](https://img.youtube.com/vi/O8pYwFwY9VY/0.jpg)](https://www.youtube.com/watch?v=O8pYwFwY9VY)
+
+
 ## C31 Removal 
 
 
