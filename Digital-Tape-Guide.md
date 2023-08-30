@@ -84,11 +84,17 @@ IBM: IBM 3592 (There own version of LTO currently upto 20TB)
 
 Tandberg: RDX (SSD Hot Swap desktop system)
 
+
 ## Workflow Overview 
+
+
+DV/DVCam
 
 Capture (Ingest) --> File On System --> Analyse --> Split By Date Information --> Mux or Transcode to MKV Archive.
 
+HDV
 
+Capture (Ingest) --> File On System --> Split By Date Information --> Mux or Transcode to MKV Archive.
 
 
 ## Format Resolution & Framerate Standards
@@ -124,7 +130,7 @@ Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc 
 
 HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not original steam data for recorded media as such camera's lack timecode over HDMI which was standardised around 2010 and all newer equipment started to support it.,
 
-`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture.
+`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture, but this method extacts RCTC date/timecode data to standard anciliary streams.
 
 The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is the chroma-subsampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 (50-60mbps) uses 4:2:2. 
 
@@ -151,6 +157,7 @@ DV-Large - (29.7GB) - 50GB Optical Disc
 DV-Medium - (16GB) - 25GB Optical Disc
 
 MiniDV/Digital8 (14GB SP / 21.3GB LP) - 25GB Optical Disc
+
 
 # Capture Hardware 
 
@@ -214,6 +221,8 @@ Linux:
 
 `DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camera" mode from camcorders! 
 
+Example: `dvgrab -rewind -autosplit -timestamp` - Will re-wind the current tape, import and name files automatically.
+
 Windows:
 
 `WinDV`, `Scenalyzer Live 4.0`, `Adobe Premiere Pro`, `Sony Vegas`
@@ -222,12 +231,11 @@ Windows:
 
 Mac:
 
-`Final Cut Pro` - Muxes the DV/HDV stream into the `.mov` container with QuickTime TC.
+`Final Cut Pro` - Muxes the DV/HDV stream into the `.mov` container with QuickTime TC and automatic by date spliting.
 
 Universal:
 
 `DVRescue` - Hit and miss for "working out of box" its meant to have a full suit of tools but as of writing this guide only analysis features have worked.
-
 
 
 ## Handling Software 
@@ -364,8 +372,8 @@ PAUSE
 ``````
 
 
-
 ## Deinterlacing
+
 
 There is a [dedicated sub-doc](Deinterlacing) on the subject of interlaced & de-interlacing
 
@@ -394,20 +402,22 @@ NTSC:
 
 HD:
 
-
     ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
 
 
 ## BDWIF with FFV1 (.mkv) (Ready to Archive)
 
+
 PAL:
 
     ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+
 
 NTSC: 
 
 
     ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+
 
 HD:
 
