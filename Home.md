@@ -108,11 +108,11 @@ HiFi FM File (RAW or FLAC) -> [HiFi Decode](https://github.com/oyvindln/vhs-deco
 
 ## Video File Output
 
-Standard 928x576
+Standard `760x488 NTSC & 928x576 PAL`
 
 <img src="assets/images/Post-Processing/TV-PC-Levels.png"  width="400" height="">
 
-Standard + VBI 928x616
+Standard + VBI `760x528 NTSC & 928x616 PAL`
 
 <img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height="">
 
