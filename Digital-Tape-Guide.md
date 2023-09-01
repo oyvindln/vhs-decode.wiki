@@ -255,11 +255,10 @@ Dedicated External:
 
 `AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however capture via a PC is more practical.
 
-### What to capture types of tapes to? 
+### Capture & Archive format
 
-- Defacto 
 
-V210 4:2:2 - All formats
+V210 4:2:2 - YUV Uncompressed Standard
 
 V410/R410 4:4:4 - HDCAM/HDCAM SR (Master RAW Tapes)
 
@@ -268,15 +267,15 @@ Audio: PCM 24-bit (48khz)
 
 - Archive 
 
-FFV1 10-bit 4:2:2
+Video: FFV1 10-bit 4:2:2 or 4:4:4 - Lossless Compressed 
 
-FLAC 48khz
+Audio: FLAC 24-bit 48khz - Lossless Compressed 
 
 
 ## Capture Software 
 
 
-SDI:
+SDI Based Systems:
 
 This normally falls native capture applications from the hardware makers, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like Vrecord or commandline.
 
@@ -309,14 +308,11 @@ Universal:
 
 Command Line & Bash Scripts
 
-<img src="assets/images/Post-Processing/g"  width="400" height="">
-
 [LossLess Cut](https://github.com/mifi/lossless-cut)
 
-Cutting, Splitting, Splitting by Date Code
+Cutting, Splitting, Splitting by Date Code (Takes DVanalyse Data)
 
-<img src="assets/images/Post-Processing/"  width="400" height="">
-
+<img src="assets/images/Post-Processing/LosslessCut_DV_Split_Media"  width="400" height="">
 
 [DVRescue](https://mediaarea.net/DVRescue) - Analysis & Error Fixing
 
@@ -364,13 +360,26 @@ With DV files depending on capture you may want to keep these as one single file
 
 The example here is an Adobe Premier Pro `.avi` capture which only breaks files up if the audio settings get changed.
 
+
 This data can be read with [DVAnalyse](https://mediaarea.net/DVAnalyzer)
 
 <img src="assets/images/Post-Processing/DV_Analyzer_File_Summary.png"  width="800" height="">
 
 
-With the old but still useful and developed is [DV Date](https://www.videohelp.com/software/DVdate):
 
+[LossLess Cut](https://github.com/mifi/lossless-cut) is now a fully viable option that preserves original metadata and is cross platform.
+
+<img src="assets/images/Post-Processing/LosslessCut_Import-DVAnlyse.png"  width="600" height="">
+
+<img src="assets/images/Post-Processing/LosslessCut_DV_Split_Media.png"  width="600" height="">
+
+You can split by markers, or make standard chapters in a single file, It will use the base file name with data appended, ensure your base file name is archive ready before making tons of split files. 
+
+<img src="assets/images/Post-Processing/LosslessCut_Export-mkv.png"  width="600" height="">
+
+
+
+With the old but still useful and developed is [DV Date](https://www.videohelp.com/software/DVdate):
 
 <img src="assets/images/Post-Processing/dvdate_imported.png"  width="600" height="">
 
