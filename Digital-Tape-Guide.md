@@ -164,28 +164,74 @@ MiniDV/Digital8 (14GB SP / 21.3GB LP) - 25GB Optical Disc
 
 ## DV, DVCAM, HDV, DVC, DVCPro, DVCProHD - Firewire
 
+
 The formats all use FireWire (IEEE 1394) "DV" interface which can do 800mbps & 400mbps. 
 
-`800 - 9 pin` / `400 - 6 pin` / `400 Mini - 4 pin` 
+`FW800 - 9 pin` / `FW400 - 6 pin` / `FW400 Mini - 4 pin` 
+
+VCR/VRT & Prosumer Camcorders: `FW400 - 6 pin`
+
+Consumer Camcorders & Compact Devices: `FW400 Mini - 4 pin` 
+
+<img src="assets/images/Hardware/FireWire_Chart.png"  width="300" height="">
+
+
 
 ### Mac: 
 
-`USB Type-C Thunderbolt 3 to Thunderbolt 2` --> `Thunderbolt 2 to Firewire 800` --> `Firewire 800 to 400 Cable`.
+
+Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderBolt.
+
+`USB Type-C Thunderbolt 3 to Thunderbolt 2` --> 
+
+<img src="assets/images/Hardware/Apple-TB3-TB2-FireWire-800-Adapter-Sony-ILCE-7RM3-2023.08.18-04.05.16.JPG"  width="400" height="">
+
+`Thunderbolt 2 to Firewire 800` --> `Firewire 800 9pin to 400 4pin Cable`
+
+<img src="assets/images/Hardware/FireWire-800-to-400-pin.jpg"  width="200" height="">
 
 ### Windows, Linux & Hackintosh: 
 
-`Pinnacle Studio USB 2.0 to Firewire (Windows XP Only)`, `StarTec Firewire 400 cards`, `Generic TI based Firewire 400 cards`, `ExpressCard to Firewire 800 or 400 for laptops.`
 
+
+`Pinnacle Studio USB 2.0 to Firewire (Windows XP Only)`
+
+<img src="assets/images/Hardware/Pinnacle-710-USB-2.0-Externals.png"  width="300" height="">
+
+
+
+`StarTec Firewire 400 cards`
+
+<img src="assets/images/Hardware/StarTech-Firewire-400-Card.png"  width="300" height="">
+
+`Generic TI based Firewire 400 cards`, 
+ 
+
+<img src="assets/images/Hardware/Generic-Firewire-800-&-400-Combo-Card.png"  width="300" height="">
+
+
+`ExpressCard to Firewire 800 or 400 for laptops.`
+
+<img src="assets/images/Hardware/StarTech-ExpressCard-1x-Firewire800.png"  width="300" height="">
 
 ### External Recorders:
 
+Firewire interface is like HDMI/SDI its a constant video stream with an added play/advance/rewind command system during its final production run days of 2007-2010 external dedicated units came out to upgrade camcorders to Cfast/CompactFlash cards to match there DSLR workflow counter parts.
 
-Firewire interface is like HDMI/SDI its a constant video stream in simple user terms, this allows you to record its live output or recorded media with data externally via a computer or via an recorder intended to make a camera a "tape-less" system, like the HVR-MRC1 from Sony taking CompactFlash cards others took CFast which was cable adapted to 2.5" SATA SSD's directly like most current era recorders.
+`Sony HVR-MRC1 - DV/HDV FireWire 400 Recorder`
+
+<img src="assets/images/Hardware/Sony-HVR-MRC1-Set.jpg"  width="300" height="">
+
+
+in simple user terms, this allows you to record its live output or recorded media with data externally via an recorder intended to make a camera a "tape-less" system, like the HVR-MRC1 from Sony taking CompactFlash cards others took CFast which was cable adapted to 2.5" SATA SSD's directly like most current era recorders.
+
+You can also use a computer to record an live camera feed stream to file, with applications like DVGrab.
 
 Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high (200-300 USD/GBP/EUR+) compared to the affordable interface cards and adapters for computer systems.
 
 
 ### D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
+
 
 Digital pro formats without a direct to file interface, fall into SDI capture territory.
 
@@ -193,9 +239,17 @@ Mac:
 
 `Blackmagic Ultra Studio (Thunderblot 3)`, `Blackmagic Decklink`
 
+
 Windows, Linux & Hackintosh: 
 
-`Blackmagic SDI, Decklink Cards`, `AJA Kono 3 (New and older lines)`, `Magewell Desktop`, `Magewell USB 3.0, & AIO USB 3.0`, `Magewell & Blackmagic M.2/mPCIe Laptop Size SDI cards`
+`Blackmagic SDI, Decklink Cards`
+
+`AJA Kono 3 (New and older lines)`
+
+`Magewell PCie Cards`
+
+
+`Magewell USB 3.0, & AIO USB 3.0`, `Magewell & Blackmagic M.2/mPCIe Laptop Size SDI cards`
 
 Dedicated External: 
 
@@ -203,11 +257,20 @@ Dedicated External:
 
 ### What to capture types of tapes to? 
 
+- Defacto 
+
 V210 4:2:2 - All formats
 
 V410/R410 4:4:4 - HDCAM/HDCAM SR (Master RAW Tapes)
 
 Audio: PCM 24-bit (48khz)
+
+
+- Archive 
+
+FFV1 10-bit 4:2:2
+
+FLAC 48khz
 
 
 ## Capture Software 
@@ -226,6 +289,7 @@ Example: `dvgrab -rewind -autosplit -timestamp` - Will re-wind the current tape,
 Windows:
 
 `WinDV`, `Scenalyzer Live 4.0`, `Adobe Premiere Pro`, `Sony Vegas`
+
 
 `HDV Split`, `HDV Data Monitor`
 
@@ -292,7 +356,9 @@ It's recommended to break files by date cuts, and save each file's metadata with
 
 For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC compressed audio, unless you have vrecord setup then directly capture lossless compressed to save time.
 
+
 ## Splitting DV Files
+
 
 With DV files depending on capture you may want to keep these as one single file or split by sub-clip or scenes, generally you want to split by each date change to avoid metadata issues, such as loss of date or timecode information.
 
