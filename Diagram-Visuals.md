@@ -1,21 +1,47 @@
-Processing Chain Master Diagram
+# Processing Chain Master Diagram
+
+
+`Right-click open in new tab to view full image`
+
 
 # Basic Workflow Breakdown
 
-![VHS-Decode TBC Basic Diagram 2022](assets/images/graphics/VHS-Decode-Continuous-Software-TBC-Basic-Breakdown-Dec-2022.png)
+
+<img src="assets/images/graphics/VHS-Decode-Continuous-Software-TBC-Basic-Breakdown-Dec-2022.png" width="500" height="">
+
+
+# Simplifyed Overview VHS Workflow
+
+
+<img src="assets/images/graphics/VHS-Decode-Continuous-Software-TBC-Basic-Breakdown-Dec-2022.png" width="500" height="">
+
 
 # Detailed Workflow Breakdown
 
-![](assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png)
+
+<img src="assets/images/graphics/assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="600" height="">
+
 
 # Full Decode Workflow Example
 
-![](assets/images/graphics/VHS-Decode-Silm-Export-Harry's-Workflow-Jan-2023.png)
+
+<img src="assets/images/graphics/VHS-Decode-Silm-Export-Harry's-Workflow-Jan-2023.png" width="600" height="">
+
+
+# Video8 & Hi8 Master Workflow
+
+
+<img src="VHS-Decode-Continuous-New-2023-Sony-8mm-Expanded-Master.png" width="" height="">
+
 
 # Standard Workflows Examples
 
-![VHS-Decode-Continuous-Basic-Nov-2022](assets/images/graphics/VHS-Decode-Continuous-Basic-Jan-2023.png)
+
+<img src="assets/images/graphics/assets/images/graphics/VHS-Decode-Continuous-Basic-Jan-2023.png" width="600" height="">
+
+
 
 # Teletext 
 
-![VHS-Decode-Teletext](assets/images/graphics/VHS-Decode-Teletext-Decode-Workflow.png)
+
+<img src="assets/images/graphics/VHS-Decode-Teletext-Decode-Workflow.png" width="" height="">
