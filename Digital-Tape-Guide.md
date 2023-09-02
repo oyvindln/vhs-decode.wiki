@@ -319,8 +319,7 @@ Mac:
 
 `Final Cut Pro`
 
-<img src="assets/images/Post-Processing/Final_Cut_Pro_HDV_Import_2023-08-23_16.38.26.png
-"  width="400" height="">
+<img src="assets/images/Post-Processing/Final_Cut_Pro_HDV_Import_2023-08-23_16.38.26.png"  width="400" height="">
 
 Muxes the DV/HDV stream into the `.mov` container with QuickTime TC and automatic by date splitting.
 
