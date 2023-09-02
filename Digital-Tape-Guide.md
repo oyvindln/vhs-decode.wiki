@@ -146,6 +146,8 @@ Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/R
 
 Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/PCM File (.avi or .mov) --> Lossless Compress to FFV1/FLAC (.mkv)
 
+(With V-Record this can be directly FFV1/FLAC saving time and space)
+
 Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV uses `.m2t` for original untouched audio and video streams.
 
 With DV/HDV if files are saved to `.mov` & `.mkv` they are being muxed, the best example is files transferred with Final Cut which breaks each recording into a separate file by date and muxes the original date an timecode to QuickTime TC in the `.mov` container and audio saved in `32-bit` rather then original.
@@ -230,7 +232,7 @@ You can also use a computer to record an live camera feed stream to file, with a
 Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high (200-300 USD/GBP/EUR+) compared to the affordable interface cards and adapters for computer systems.
 
 
-### D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
+# D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
 
 
 Digital pro formats without a direct to file interface, fall into SDI capture territory.
@@ -255,7 +257,7 @@ Dedicated External:
 
 `AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however capture via a PC is more practical.
 
-### Capture & Archive format
+## Capture & Archive format
 
 
 V210 4:2:2 - YUV Uncompressed Standard
@@ -272,47 +274,73 @@ Video: FFV1 10-bit 4:2:2 or 4:4:4 - Lossless Compressed
 Audio: FLAC 24-bit 48khz - Lossless Compressed 
 
 
-## Capture Software 
+# Media Capture & Handling Software 
 
 
 SDI Based Systems:
 
-This normally falls native capture applications from the hardware makers, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like Vrecord or commandline.
+This normally falls native capture applications from the hardware makers, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like [V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) or FFmpeg Commandline.
 
-Linux:
+## Linux:
+
+
 
 `DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camera" mode from camcorders! 
 
 Example: `dvgrab -rewind -autosplit -timestamp` - Will re-wind the current tape, import and name files automatically.
 
-Windows:
+## Windows:
 
-`WinDV`, `Scenalyzer Live 4.0`, `Adobe Premiere Pro`, `Sony Vegas`
+`Adobe Premiere Pro`
 
+<img src="assets/images/Post-Processing/Adobe_Premiere_Pro_DV_&_HDV_Import.png"  width="400" height="">
+
+`Sony Vegas`
+
+Image needed of current Magex suite*
+
+`WinDV`
+
+<img src="assets/images/Post-Processing/WinDV_Example_01.png"  width="400" height="">
+
+`Scenalyzer Live 4.0`
+
+<img src="assets/images/Post-Processing/Scenalyzer_Live_4.0_Home_No_Tape.png"  width="400" height="">
 
 `HDV Split`, `HDV Data Monitor`
 
+<img src="assets/images/Post-Processing/HDV_Split_Portable_Capturing.png"  width="400" height=""><img src="assets/images/Post-Processing/HDV_Split_Portable_Sences_Splitting.png"  width="400" height="">
+
+
+<img src="assets/images/Post-Processing/HDV_Data_Monitor_No_Camara.png"  width="400" height="">
+
+
 Mac:
 
-`Final Cut Pro` - Muxes the DV/HDV stream into the `.mov` container with QuickTime TC and automatic by date spliting.
+`Final Cut Pro`
+
+<img src="assets/images/Post-Processing/Final_Cut_Pro_HDV_Import_2023-08-23_16.38.26.png
+"  width="400" height="">
+
+Muxes the DV/HDV stream into the `.mov` container with QuickTime TC and automatic by date splitting.
 
 Universal:
 
 `DVRescue` - Hit and miss for "working out of box" its meant to have a full suit of tools but as of writing this guide only analysis features have worked.
 
-
-## Handling Software 
-
-
 [FFmpeg](https://ffmpeg.org/) - Direct Muxing & Encoding
 
 Command Line & Bash Scripts
+
+[V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) - 3rd Party Capture & Control for Blackmagic and DV/HDV systems.
+
+<img src="assets/images/Post-Processing/vrecord_settings_GUI.png"  width="400" height="">
 
 [LossLess Cut](https://github.com/mifi/lossless-cut)
 
 Cutting, Splitting, Splitting by Date Code (Takes DVanalyse Data)
 
-<img src="assets/images/Post-Processing/LosslessCut_DV_Split_Media"  width="400" height="">
+<img src="assets/images/Post-Processing/LosslessCut_DV_Split_Media.png"  width="400" height="">
 
 [DVRescue](https://mediaarea.net/DVRescue) - Analysis & Error Fixing
 
