@@ -13,7 +13,7 @@
 # Simplifyed Overview VHS Workflow
 
 
-<img src="assets/images/graphics/VHS-Decode-Continuous-Software-TBC-Basic-Breakdown-Dec-2022.png" width="500" height="">
+<img src="VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="800" height="">
 
 
 # Detailed Workflow Breakdown
@@ -38,7 +38,6 @@
 
 
 <img src="assets/images/graphics/assets/images/graphics/VHS-Decode-Continuous-Basic-Jan-2023.png" width="600" height="">
-
 
 
 # Teletext 
