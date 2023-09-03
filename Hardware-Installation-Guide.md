@@ -683,8 +683,6 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 
 - Line up your capacitor to the test point, make a 90 degree U bend then cut the excess off.
 
- <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG" width="500" height="">
-
 
 - Apply flux to the test point to ensure good solder flow.
 
@@ -716,7 +714,7 @@ Sony-Hi8-CCD-TRV66E
 
 Sony-Digital8-DCR-TRV840
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/With_Notes_20230504_145447.jpg" width="500" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg" width="500" height="">
 
 
 -----
@@ -724,8 +722,6 @@ Sony-Digital8-DCR-TRV840
 Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame. 
 
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG" width="500" height="">
-
-<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg" width="500" height="">
 
 
 Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads. 
