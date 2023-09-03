@@ -13,7 +13,7 @@
 # Simplifyed Overview VHS Workflow
 
 
-<img src="VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="800" height="">
+<img src="VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="" height="">
 
 
 # Detailed Workflow Breakdown
@@ -37,7 +37,7 @@
 # Standard Workflows Examples
 
 
-<img src="assets/images/graphics/assets/images/graphics/VHS-Decode-Continuous-Basic-Jan-2023.png" width="600" height="">
+<img src="assets/images/graphics/assets/images/graphics/VHS-Decode-Continuous-Basic-Jan-2023.png" width="" height="">
 
 
 # Teletext 
