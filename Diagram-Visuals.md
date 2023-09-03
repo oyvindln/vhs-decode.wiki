@@ -16,22 +16,16 @@
 <img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="" height="">
 
 
-# Detailed Workflow Breakdown
+# Video8 & Hi8 Master Workflow
 
 
-<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="600" height="">
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Sony-8mm-Expanded-Master.png" width="" height="">
 
 
 # Full Decode Workflow Example
 
 
 <img src="assets/images/graphics/VHS-Decode-Silm-Export-Harry's-Workflow-Jan-2023.png" width="600" height="">
-
-
-# Video8 & Hi8 Master Workflow
-
-
-<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Sony-8mm-Expanded-Master.png" width="" height="">
 
 
 # Standard Workflows Examples
