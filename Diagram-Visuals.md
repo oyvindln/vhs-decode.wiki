@@ -13,7 +13,7 @@
 # Simplifyed Overview VHS Workflow
 
 
-<img src="VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="" height="">
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="" height="">
 
 
 # Detailed Workflow Breakdown
@@ -31,7 +31,7 @@
 # Video8 & Hi8 Master Workflow
 
 
-<img src="VHS-Decode-Continuous-New-2023-Sony-8mm-Expanded-Master.png" width="" height="">
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Sony-8mm-Expanded-Master.png" width="" height="">
 
 
 # Standard Workflows Examples
