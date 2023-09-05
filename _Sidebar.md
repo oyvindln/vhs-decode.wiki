@@ -21,7 +21,7 @@
 ## Capture Hardware
 
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
-- [Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator#readme) 
+- [DdD - Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator#readme) 
 - [RTL-SDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
 ## Hardware Installation
