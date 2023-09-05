@@ -182,7 +182,16 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `-T`	If set to 0 or 1, force use of video track phase.
 
-`--high_boost`	Multiplier for boost to high RF frequencies	Uses default if not specified. Subject to change
+`--high_boost`	Multiplier for boost to high RF frequencies	uses default if not specified, can improve if black streaks are appearing in decodes. (Subject to change)
+
+NTSC VHS Tape with high frequency dropouts
+
+<img src="assets/images/TBC/frame_ntsc_chroma_11710_Ace_Combat_3_Ectrosphere_Mission_00_1999_40msps_Decode.tbc.png"  width="400" height="">
+
+Tape corrected with `--high_boost 5`
+
+<img src="assets/images/TBC/AC3-HF-Drop-frame-213-run-3.png"  width="400" height="">
+
 
 `--notch` define the centre frequency for the optional built-in notch "bandpass" filter.
 
