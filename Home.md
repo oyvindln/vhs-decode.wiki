@@ -3,7 +3,7 @@
 # VHS-Decode Wiki 
 
 This is the VHS-Decode Wiki written and maintained by [Harry Munday](https://github.com/harrypm) (harry@opcomedia.com),
-Inside this wiki and its pages, you will find everything! from easy-to-understand technical guidance and notations for getting a signal out of VCRs, capturing original [FM RF](Signal-Sampling.md) signals off of tapes, storing them and finally processing them into lossless digital media archives.
+Inside this wiki and its pages, you will find everything! from easy-to-understand technical guidance and notations for getting a signal out of VCRs, capturing original [FM RF](Signal-Sampling) signals off of tapes, storing them and finally processing them into lossless digital media archives.
 
 VHS-Decode is part of a family of software sharing the same tools.
 
