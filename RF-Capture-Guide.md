@@ -22,7 +22,7 @@ You know what USB 3.0 is and or can twist a screwdriver and install an basic PCI
 
 Its a complex concept involving (C6H1O5)n & C3H8O
 
-**That's a joke**, its paper and rubbing alcohol.
+**That's a joke**, its paper and rubbing alcohol. (99.9% IPA not 70%*)
 
 Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, press on the drum **lightly** and hand rotate **slowly** **don't go up and down** and always **gently pull away** from drum once you have rotated for 10 seconds repeat until clean.
 
