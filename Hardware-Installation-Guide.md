@@ -13,7 +13,7 @@ Firstly see if your VCR or similar has been added to the list or just want real-
 ## Soldering-Free Setups
 
 
-While soldering is **encouraged and quite easy in practice** as the vast majority of VCRs without 2.54mm headers have easy to get at standard bar/floating bar test points, so the soldering method opens up the most decks but the need to directly solder onto a VCR is not always needed, however it can make a nice clean practical upgrade that is only noticed if you look at the back ports.
+While soldering is **encouraged and quite easy in practice** as the vast majority of VCRs without 2.54mm headers have easy to get at standard bar/floating bar test points, so the soldering method opens up the most decks but the need to directly solder onto a VCR is not always needed, however it can make a nice clean practical upgrade with safe locking BNC ports.
 
 It can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one, but either way you go a clean setup requires proper cables and a proper electrical connection and soldering and melting/drilling a whole and adding a bulkhead protects the internal test points from snagged cables and the like.
 
@@ -579,16 +579,19 @@ once you know you have a good weld on the signal and ground solder joints this s
 
 ## DuPont Cables
 
-
-- In-Line Splice Method adding an ceramic in-line to the signal wire
+- BNC Male to DuPont Female cable 
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.17_04.06.24.JPG" width="300" height="">
+
+
+- In-Line Splice Method adding an ceramic in-line to the signal wire
 
 
 <img src="assets/images/Hardware-Guide/ceramic-in-line.png" width="300" height="">
 
 
 - BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
+
 
 <img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg" width="300" height="">
 
@@ -602,15 +605,15 @@ This is very simple in practice.
 
 - Set your soldering iron to `280~320°C`
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.00.39.JPG" width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.00.39.JPG" width="400" height="">
 
 - Lay your capacitor next to flat bar types or curl one leg around for floating/poll types.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.14_23.57.12.JPG" width="300" height="">
 
-- Apply cold flux to the joint, then  heat flux and ensure position is correct.
+- Apply flux to the joint, then liquify with a touch by your iron and ensure position is correct.
 
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG" width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG" width="300" height="">
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG" width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG" width="280" height="">
 
 - Apply solder to your iron, a bevel tip is better then rounded for this use but either work fine.
 
@@ -651,10 +654,7 @@ Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
 
 Older examples with electrolytic caps.
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="500" height="">
-
-
-<img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg" width="300" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="600" height=""><img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg" width="300" height="">
 
 
 
@@ -667,13 +667,19 @@ Once your test points have been located depending on your available space you wi
 Polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the negative leg goes into the test point and the positive to your cable.
 
 
-
 Lay your capacitor next to for bar style or wrap half around for poll style
 
 
 **NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify.
 
 Using an easy example here, as the rackmount decks have removable Audio/Video cards.
+
+# What NOT to do!
+
+
+Cold joints are soldered joints ware the metals don't make a proper weld to eachouther, and ball up or look dull.
+
+<img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height="">
 
 
 ## Poll Style
