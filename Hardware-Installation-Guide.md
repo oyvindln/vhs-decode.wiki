@@ -4,7 +4,7 @@
 Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
 
 
-## First please look at [The Tap list Example VCR's](004-The-Tap-List)
+## [First please look at The Tap list Example VCR's](004-The-Tap-List)
 
 
 Firstly see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, below is the methods we use, but the guide overall focuses on basic soldering which has the most use from both a RF Tapping but also a basic repair skill perspective.
