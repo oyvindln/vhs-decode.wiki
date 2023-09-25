@@ -21,44 +21,49 @@ Odysee [The Rewinding](https://odysee.com/@therewinding:4) - MrCarter
 
 YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - Jitterbug
 
-## Concept of VHS-Decode
+## Concept of Software Decoding
 
 *Bypass all non-essential hardware, and process it all in software directly.* 
 
 *Capture today decode tomorrow!*
 
-[Practically Any VCR](004-The-Tap-List#index) --> [FM RF Capture](RF-Capture-Guide) --> RF File of Tape's FM Signal -> Software Demodulation & Timebase Correction --> Lossless Composite/S-Video [.TBC Files](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats) --> Chroma-Decoder -> Interlaced Video Files -> [Deinterlacing](Deinterlacing) -> Use on modern devices.
+[Practically Any VCR/VTR](004-The-Tap-List#index) --> [FM RF Capture](RF-Capture-Guide) --> Universal RF File of Video/HiFi Signals 
 
 RF File of Tape -> [FLAC Compression](RF-Compression-&-Decompression-Guide) -> [Optical Archive](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide#m-disk) or [LTO Tape Archive](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide#lto-linear-tape-open).
 
+VHS-Decode --> Software Demodulation & Timebase Correction --> Composite/S-Video [.TBC Files](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats) --> Chroma-Decoder -> Interlaced Video Files -> [Deinterlacing](Deinterlacing) -> Use on modern devices.
+
+HiFi Decode --> Software Demodulation --> Noise Filtering --> Lossless 192khz 24-bit FLAC Audio --> Mux to video files.
 
 ## Summary
 
 
-Thanks to low-cost analogue to digital converters [CX Cards](CX-Cards) & [RTLSDR](RTLSDR) alongside the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) direct digitisation and archival of analouge media formats can be done not only properly but affordably with original FM RF (Frequency Modualted Radio Frequency) signals being captured and preserved in the digital file realm.
+Thanks to low-cost analogue to digital converters [CX Cards](CX-Cards) & [RTLSDR](RTLSDR) alongside the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) direct digitisation and archival of many magnetic analouge media formats can be done not only properly but affordably with original FM RF (Frequency Modualted Radio Frequency) signals being captured and preserved in the digital file realm.
 
-Unlike baked-in standard S-Video/Composite and line-out audio capture, FM RF capture offers the full original tape signals making a true digital master copy of your analogue media removing the need for expensive time base correctors and even working physical players in the future.
+Unlike baked-in standard S-Video/Composite and line-out HiFi audio capture, FM RF capture offers the full original tape signals making a true digital master copy of your analogue media removing the need for expensive time base correctors and even working physical players in the future.
 
 
 ## Benefits
 
 
-RF capture and subsequent software decoding provides anyone with a standard desktop or laptop a complete software-defined videotape player with a full suite of "after the fact" broadcast level processing & manipulation tools with a full-frame software-based time base corrector, and an extensive list of decoding options allowing for a fluid copy-paste drag and drop experience or endless tinkering if desired, [supporting multiple tape formats not just VHS](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List).
+RF capture and subsequent software decoding provides anyone with a standard desktop or laptop a complete software-defined videotape player with a full suite of "after the fact" broadcast level processing & manipulation tools with a full-frame software-based time base corrector, drop out detection, and compensation.
 
-Unlike conventional methods software decoding provides not only the visual picture area but the entire signal including the vertical blanking area (VBI) so information such as [Closed Captions](NTSC-Closed-Captioning), [VITC Timecode](VITC-SMPTE-Timecode) and [Teletext](PAL-Teletext-Subtitles) can be visually inspected and digitally decoded automatically via `ld-process-vbi` to a standard `.JSON` metadata file or via 3rd party tools like [VHS-Teletext](https://github.com/ali1234/vhs-teletext/wiki).
+With basic use being a fluid copy-paste drag and drop experience [supporting multiple tape formats not just VHS](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) and an extensive list of decoding options allowing for endless adjusting potential if required.
+
+Unlike conventional methods software decoding provides not only the visual picture area but the entire signal frame including the vertical blanking area (VBI) so information such as [Closed Captions](NTSC-Closed-Captioning), [VITC Timecode](VITC-SMPTE-Timecode) and [Teletext](PAL-Teletext-Subtitles) can be visually inspected and digitally decoded automatically via `ld-process-vbi` to a standard `.JSON` metadata file or via 3rd party tools like [VHS-Teletext](https://github.com/ali1234/vhs-teletext/wiki).
 
 
 ## Composite & S-Video in a digital format! 
 
 
-| TV System | Full-Frame 4fsc | Frequency      | Field Rate      | TBC Data Rates (Combined)   | 
-|-----------|-----------------|----------------|-----------------|-----------------------------| 
-| PAL       | 1135x624        | 17727262 Hz    | 25i (50i)       | 560mbps 4.2GB/min 252GB/hr  |
-| NTSC      | 910x524         | 14318181 Hz    | 29.97i (59.94i) | 453mbps 3.4GB/min 204GB/hr  | 
+| TV System | Full-Frame 4fsc | Frequency      | Frame Rate | Field Rate | TBC Data Rates (Combined)   | 
+|-----------|-----------------|----------------|------------|------------|-----------------------------| 
+| PAL       | 1135x624        | 17727262 Hz    | 25i        | 50i        | 560mbps 4.2GB/min 252GB/hr  |
+| NTSC      | 910x524         | 14318181 Hz    | 29.97i     | 59.94i     | 453mbps 3.4GB/min 204GB/hr  | 
 
 Thanks to the [Time Base Corrected Format](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats) ([Wikipedia Write-Up](https://en.wikipedia.org/wiki/Draft:.TBC_Time_Base_Corrected_Format)) 
 
-The format is a fully open standard method of containing the full contents of a composite or Y/C separated video signal, this is similar to the 4fsc D2/D3 lossless SD broadcast tape formats but in a binary digital file format.
+The format is a fully open standard method of containing the full contents of a composite or Y/C separated video signal, this is similar to the 4fsc D2/D3 lossless SD broadcast tape formats but in a binary digital file format ready for software chroma decoding or playback via DACs.
 
 The data is stored in the 16-bit `GREY16` format and Luminance (Y) files can be used with FFmpeg directly to render a greyscale full frame "open-matte" video, however the Chrominance (C) is QAM modulated hence "Digital S-Video" being a apt term.
 
@@ -69,14 +74,12 @@ The data is stored in the 16-bit `GREY16` format and Luminance (Y) files can be 
 <img src="assets/images/Post-Processing/ld-analyse-chroma-frame-107-2023-02-23-23-01-21.png"  width="600" height=""> 
 
 
-
 ## How it works
 
 
 To see more expanded examples see the [The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals).
 
 <img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png"  width="800" height="">
-
 
 After FM RF capture analogue media can then be decoded to the Time Base Corrected format this uses [4fsc sampling](Signal-Sampling) in non-square pixels, this provides the full signal area, covering all possible information in the visible and non-visible areas, it also allows backwards support for playback to analogue systems as media see [Analogue Playback](TBC-To-Analouge) for more information.
 
@@ -87,6 +90,7 @@ These TBC files can be played and inspected with `ld-analyse` (GNU radio too!), 
 
 ## The Hardware Side  
 
+
 This applies to both Video & HiFi FM RF
 
 VCR/VTR Player --> FM Test Points --> Capacitor (0.1uf to 10uf) --> Cabling 50Ohm RG316/RG178 --> BNC or SMA Bulkhead --> "RF Tap" point mounted or snaked out the back of the device.
@@ -96,6 +100,7 @@ RF Tap --> RF Capture Hardware (CX Card or DdD) -> 8-bit or 16-bit RF Samples --
 **Note** Sony's Video8 & Hi8 is only 1 RF signal point that contains Video/FM HiFI/RCTC-Timecode
 
 ## The Software Side
+
 
 FM RF Data File -> FLAC Compression (this can be at the original capture rate or down-sampled)
 
@@ -108,11 +113,10 @@ HiFi FM File (RAW or FLAC) -> [HiFi Decode](https://github.com/oyvindln/vhs-deco
 
 ## Video File Output
 
+
 Standard `760x488 NTSC & 928x576 PAL` / Standard + VBI `760x528 NTSC & 928x616 PAL`
 
-
 <img src="assets/images/Post-Processing/TV-PC-Levels.png"  width="400" height=""><img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height="">
-
 
 The decoded lossless TBC output is then run through the `chroma-decoder` (comb-filter in NTSC speak) which recovers the original colour and can output it as a `RGB` or `YUV` stream. 
 
