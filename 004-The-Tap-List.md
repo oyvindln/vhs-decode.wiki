@@ -673,16 +673,22 @@ SCART / RCA Outputs
 
 ## Loewe OC3800H 
 
-
 Rebadged Panasonic HS1000
 
 SVHS / HiFi
 
-<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/"  width="600" height="">
+TP1: Video RF
 
-<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/"  width="600" height="">
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/lowe-oc3800h-panasonic-nv-hs1000-rebranded-svhs-recorder.jpg"  width="600" height="">
 
-<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/"  width="600" height="">
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/Loewe-OC3800H_Front_Open.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/Loewe-OC3800H_Back.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/Loewe-OC3800H_2023.08.06_08.32.02.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/Loewe-OC3800H_2023.08.06_08.31.58.jpg"  width="600" height="">
+
 
 
 # BetaMax Decks
