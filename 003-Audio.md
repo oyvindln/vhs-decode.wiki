@@ -63,51 +63,7 @@ HiFi decode converts the FM signal into standard digital audio in a simple 1-com
 
 RF Input --> Demodulation --> Noise Reduction --> 192khz 24bit FLAC File
 
-
-## Installation
-
-### Required Dependencies To Install
-
-
-Install Sound File
-
-    sudo pip3 install -I soundfile==0.10.3.post1
-
-Install GNU Radio
-
-    sudo apt-get install gnuradio
-
-Install Zmq
-
-    sudo apt-get install libzmq3-dev
-
-
-## Getting HiFi Decode 
-
-
-[VideoMem's HiFi Decode Branch](https://github.com/VideoMem/ld-decode/tree/hifi-decode)
-
-`git clone https://github.com/VideoMem/ld-decode.git`
-
-`cd ld-decode`
-
-`git checkout hifi-decode`
-
-Rename the new ld-decode folder to hifi-decode.
-
-
-## How to update?
-
-
-Use while inside the directory
-
-    git pull hifi-decode
-
-
-## File Input Support
-
-
-FLAC Compressed & RAW Uncompressed Captures 8-bit or 16-bit
+FLAC Compressed & RAW Uncompressed Captures 8-bit or 16-bit are supported.
 
 
 ## Usage

@@ -8,6 +8,21 @@ Initial thoughts seem to be, LTO support is a very spotty thing between installs
 As of 2023 LTO4 and older is effectively dead in the support tree mess that is LTO after version 5 I say this due to LTFS being the main driver for the last decade the LTO consortiums attempt at a tape version of UDF (Universal Disc Format) has been a iffy but "it works" state.
 
 
+# LTO Tape 
+
+
+LTO Tape is a linear, mass produced industry archival format, using affixed media sizes, and generation to generation replaceable reading/writing hardware.
+
+The fixed outer dimensions are 102.0 × 105.4 × 21.5 mm using injection-moulded plastics, a 3 piece shell
+
+<img src="assets/lto-wiki/tapes/Sony_LTO_Ultrium_3_Data_cartridge_LTX400G_-_details.jpg"  width="500" height="">
+
+RFID Chip with MAM Code Data
+
+<img src="assets/lto-wiki/tapes/LTO-3_cartridge_memory_chip.jpg"  width="300" height="">
+
+
+
 # Table 'o LTO
 
 
@@ -82,6 +97,15 @@ Drives should be cleaned after 40 to 50 running hours or 13 to 16 LTO5 full tape
 Drives can be manually cleaned, they are not airtight units just like a digital video tape VCR only difference is the head/heads are a static module which moves up and down tape is moved on 2 independent motors to control tension 
 
 Fibre Channel HBA's have little to zero support for Windows, only Windows Server 2012 or newer is a viable option outside of Linux.
+
+# MAM Barcodes 
+
+<img src="assets/images/meterials-handling-guide/Sony_ILCE-6000_2023.07.24_13.46.14.JPG"  width="300" height="">
+
+LTO Tapes have a physical write lock and a barcode label and a RFID data chip as a pass-by and in-reader Id code system.
+
+This code can be overwritten or used to auto-rename formatted cartages.
+
 
 
 # Visual Examples
@@ -240,6 +264,61 @@ External enclosures are also interchangeable, if you're going the external route
 - HP Firmware Tools
 - LTFS Copy GUI (Chinese)
 
+
+
+# HP LTFS 
+
+After starting out with IBM software its quite clear that HP's suite is a bit more refined, while things are in there own 
+
+
+
+
+
+
+
+
+
+LTFS15000I Starting mkltfs, HPE StoreOpen Software version 3.5.0, log level 2
+LTFS15041I Launched by "mkltfs -f -s A10017 -n LTO5_A10017 -d TAPE0"
+LTFS15042I This binary is built for Windows
+LTFS15043I GCC version is 4.6.3
+LTFS17087I Kernel version: Windows
+LTFS15003I Formatting device 'TAPE0'
+LTFS15004I LTFS volume blocksize: 524288
+LTFS15005I Index partition placement policy: None
+
+LTFS17085I Plugin: Loading "ltotape_win" driver
+LTFS20013I Drive type is Quantum LTO5, serial number is HU1144KBB6
+LTFS17160I Maximum device block size is 524288
+LTFS17235I Formatting the media will place drive in write-anywhere mode
+LTFS17157I Changing the drive setting to write-anywhere mode
+LTFS17302W Cannot retrieve attribute (volumelockstate=0x1623)
+LTFS17302W Cannot retrieve attribute (Application Vendor=0x800)
+LTFS15049I Checking the medium (load)
+LTFS15010I Creating data partition b on SCSI partition 1
+LTFS15011I Creating index partition a on SCSI partition 0
+LTFS17165I Resetting the medium's capacity proportion
+LTFS11097I Partitioning the medium
+LTFS20106I Retaining existing MAM barcode A10017L5                        
+LTFS20075E Failed to write attribute (-1)
+LTFS20076I Triggering drive diagnostic dump
+LTFS20096I Diagnostic dump complete
+LTFS20024W Cannot store attribute 0x820 (-1)
+LTFS11100I Writing label to partition b
+LTFS11278I Writing index to partition b
+LTFS11100I Writing label to partition a
+LTFS11278I Writing index to partition a
+LTFS15013I Volume UUID is: aafc2655-cfcb-4de2-9c7a-b064e29f4403
+
+LTFS15019I Volume capacity is 1335 GB
+LTFS20076I Triggering drive diagnostic dump
+LTFS20096I Diagnostic dump complete
+LTFS15024I Medium formatted successfully
+
+
+
+
+
 ## LTFS LTO Software
 
 
@@ -371,3 +450,5 @@ https://www.cyberciti.biz/hardware/unix-linux-basic-tape-management-commands/
 https://community.spiceworks.com/topic/2256797-lt0-5-backup-software-for-windows
 
 https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds
+
+https://answers.sap.com/questions/2405255/the-barcode-functionality-in-mam.html
