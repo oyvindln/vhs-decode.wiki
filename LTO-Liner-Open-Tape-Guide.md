@@ -8,7 +8,7 @@ Initial thoughts seem to be, LTO support is a very spotty thing between installs
 As of 2023 LTO4 and older is effectively dead in the support tree mess that is LTO after version 5 I say this due to LTFS being the main driver for the last decade the LTO consortiums attempt at a tape version of UDF (Universal Disc Format) has been a iffy but "it works" state.
 
 
-# LTO Tape 
+# LTO Tape
 
 
 LTO Tape is a linear, mass produced industry archival format, using affixed media sizes, and generation to generation replaceable reading/writing hardware.
@@ -20,7 +20,6 @@ The fixed outer dimensions are 102.0 × 105.4 × 21.5 mm using injection-moulded
 RFID Chip with MAM Code Data
 
 <img src="assets/lto-wiki/tapes/LTO-3_cartridge_memory_chip.jpg"  width="300" height="">
-
 
 
 # Table 'o LTO
@@ -234,6 +233,8 @@ This boils down to just two.
 
 - LTFS - [Linear Tape File System](https://github.com/LinearTapeFileSystem/ltfs) - Presents tape drives (LTO5+) as an generic indexed storage device to systems.
 
+- STFS - [Simple Tape File System](https://github.com/pojntfx/stfs) - Modern `.tar` based file system for any tape drive formats.
+
 
 # Software
 
@@ -250,10 +251,11 @@ Oh, some other info I've found out - the HP software for LTFS sometimes just ref
 I found some results on google about it but no fix, was a pain in the arse. HP drivers/LTFS also work with Quantum drives (and maybe Tandberg? haven't tested)
 External enclosures are also interchangeable, if you're going the external route. You can throw a HP internal drive in an external Dell enclosure no problem
 
-## Software Library
+
+## LTO Hardware Interface Software
 
 
-[Internet Archive Download Link](https://archive.org/details/ibm-ltfs-single-drive-edition)
+[Internet Archive Download Link](https://archive.org/details/LTO-Tape-HP-IBM-Tandberg-Software-Pack)
 
 - IBM LTFS Single Drive Edition / Tape Diagnostic Tool ITDT
 - HP  LTFS Open Store Suite
@@ -265,17 +267,10 @@ External enclosures are also interchangeable, if you're going the external route
 - LTFS Copy GUI (Chinese)
 
 
-
 # HP LTFS 
 
+
 After starting out with IBM software its quite clear that HP's suite is a bit more refined, while things are in there own 
-
-
-
-
-
-
-
 
 
 LTFS15000I Starting mkltfs, HPE StoreOpen Software version 3.5.0, log level 2
@@ -297,6 +292,7 @@ LTFS17302W Cannot retrieve attribute (Application Vendor=0x800)
 LTFS15049I Checking the medium (load)
 LTFS15010I Creating data partition b on SCSI partition 1
 LTFS15011I Creating index partition a on SCSI partition 0
+
 LTFS17165I Resetting the medium's capacity proportion
 LTFS11097I Partitioning the medium
 LTFS20106I Retaining existing MAM barcode A10017L5                        
@@ -317,21 +313,10 @@ LTFS15024I Medium formatted successfully
 
 
 
+## Paid Indexing Tools
 
 
-## LTFS LTO Software
-
-
-[IBM LTFS Single Drive Edition](https://archive.org/details/ibm-ltfs-single-drive-edition)
-
-[HP Open Tape (LTFS)](https://archive.org/details/LTO-Tape-HP-IBM-Tandberg-Software-Pack)
-
-
-(Official IBM Links [Windows](https://www.ibm.com/support/fixcentral/swg/selectFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Windows&function=all) / [Linux](https://www.ibm.com/support/fixcentral/swg/downloadFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Windows&function=fixId&fixids=IBM_LTFS_Single_Drive_Edition_for_Windows_2.4.5.1_10503&includeRequisites=1&includeSupersedes=0&downloadMethod=http) / [MacOS](https://www.ibm.com/support/fixcentral/swg/downloadFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Mac+OSX&function=fixId&fixids=IBM_LTFS_Single_Drive_Edition_for_OS_X_2.4.5.1_10503&includeRequisites=1&includeSupersedes=0&downloadMethod=http) )
-
-
-----------
-
+[Yoyotta](https://yoyotta.com/yoyotta/ltfs.html) MacOS Only, but audio/video media focused.
 
 [Amanda](http://amanda.zmanda.com/)
 
@@ -341,17 +326,26 @@ LTFS15024I Medium formatted successfully
 
 [Veeam](https://www.veeam.com/)
 
-[Yoyotta](https://yoyotta.com/yoyotta/ltfs.html) (MacOS Only)
-
 [P5 Archive](https://www.archiware.com/products/p5-archive)
 
 
 ## Indexing Tools 
 
 
-WinCatalog
+[Yet Another Tape Manager (YATM)](https://github.com/samuelncui/yatm#readme)
 
-VVV - Virtual Volume Viewer 
+<img src="assets/lto-wiki/software/yatm-files.png" width="400" height=""><img src="assets/lto-wiki/software/yatm-jobs.png" width="400" height="">
+
+[WinCatalog](https://www.wincatalog.com/)
+
+<img src="assets/lto-wiki/software/WinCatalog.png" width="400" height="">
+
+[Virtual Volume Viewer (VVV)](https://www.fsoft.it/VVV/)
+
+<img src="assets/lto-wiki/software/Virtual_Volumes_View.png" width="400" height="">
+
+
+## Manual Indexing Tools 
 
 git-annex
 
@@ -420,6 +414,7 @@ Unload/Eject Button
 
 # References
 
+Official IBM Software Links [Windows](https://www.ibm.com/support/fixcentral/swg/selectFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Windows&function=all) / [Linux](https://www.ibm.com/support/fixcentral/swg/downloadFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Windows&function=fixId&fixids=IBM_LTFS_Single_Drive_Edition_for_Windows_2.4.5.1_10503&includeRequisites=1&includeSupersedes=0&downloadMethod=http) / [MacOS](https://www.ibm.com/support/fixcentral/swg/downloadFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Mac+OSX&function=fixId&fixids=IBM_LTFS_Single_Drive_Edition_for_OS_X_2.4.5.1_10503&includeRequisites=1&includeSupersedes=0&downloadMethod=http)
 
 https://en.wikipedia.org/wiki/Advanced_Intelligent_Tape
 
@@ -452,3 +447,4 @@ https://community.spiceworks.com/topic/2256797-lt0-5-backup-software-for-windows
 https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds
 
 https://answers.sap.com/questions/2405255/the-barcode-functionality-in-mam.html
+
