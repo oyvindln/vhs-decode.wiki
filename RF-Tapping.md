@@ -2,7 +2,7 @@
 
 This is a semi-depricated overview information page about the concept and process of RF Tapping
 
-[RF Capture Guide](RF-Capture-Guide.md) / [The Tap List](004-The-Tap-List.md) / [Hardware Installation Guide](Hardware-Installation-Guide.md)
+[RF Capture Guide](RF-Capture-Guide) / [The Tap List](004-The-Tap-List) / [Hardware Installation Guide](Hardware-Installation-Guide)
 
 ## Complete Hardware Signal Chain of a VCR 
 
