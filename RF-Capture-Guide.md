@@ -1,9 +1,9 @@
 # RF Capture Guide
 
 
-### Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
+Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
-### Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
+Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
 
 This guide go's over what options you have for [FM RF](Acronyms-Guide) (Frequency Modulated Radio Frequency) capture and best practices.
@@ -11,8 +11,7 @@ This guide go's over what options you have for [FM RF](Acronyms-Guide) (Frequenc
 RF Capture in practice is very simple.
 
 
-## This guide assumes 2 things
-
+This guide assumes 2 things:
 
 You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server chassis.
 
