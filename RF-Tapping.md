@@ -29,6 +29,7 @@ We are tapping into and capturing the tracked full video signal that's a pre-amp
 
 `HiFi`, `A.PB`, `A FM`, `A.PB.FM`, `Audio FM`, `A-Out`, `A ENV`, `HIFI Envelope`, `FM Mix Out`
 
+These are all valid points for tap testing and creating amplified or non-amplified BNC backports if signal issues occur try a 0.1uf~100uf 16-25v capacitor in-line Electrolytic/Polymer is recommended normally 10uf is a good coverall point to start with if you get visually good looking captures after test decodes leave it as is.
 
 ## How to read service manuals
 
@@ -50,9 +51,13 @@ There is always contrasting arrows showing the signal path on service manual dia
 **Note:** Sometimes both test points can be called ENV.
 Pro Decks: Some have external RF output for duplication use these ports need further testing.
 
-These are all valid points for tap testing and creating amplified or non-amplified BNC backports if signal issues occur try a 0.1uf~100uf 16-25v capacitor in-line Electrolytic/Polymer is recommended normally 10uf is a good coverall point to start with if you get visually good looking captures after test decodes leave it as is.
 
-What is a good capture? good stable first genaration media is normally 38-45dB SNR under the Back SNR tab in `ld-analyse` ware as lower then 20 on VHS is pretty terrible less then 10 is normally unwatchable but SNR values dont 100% reflect "visual quality" in all cases.
+## What is a good capture? 
+
+
+Good stable first genaration media is normally 38-45dB SNR under the Back SNR tab in `ld-analyse` ware as lower then 20 on VHS is pretty terrible less then 10 is normally unwatchable but SNR values dont 100% reflect "visual quality" in all cases.
+
+Visually you can tell the noise level in ld-analyse the VBI space will be pure black with higher SNR to grainy with lower SNR.
 
 
 # Outher Tap Methods
