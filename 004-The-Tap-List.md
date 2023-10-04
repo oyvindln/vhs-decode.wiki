@@ -706,7 +706,7 @@ DuPont & Bulkhead
 
 Alignment Test Point (3x 2.54mm header pins) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
 
-<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Top-Mech-Sony-ILCE-6000-2023.03.19-13.30.51.jpg"  width="400" height="">
+<img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Top-Mech-Sony-ILCE-6000-2023.03.19-13.30.51.jpg"  width="800" height="">
 
 
 <img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-RF-Tap-Sony-NEX-3N-2022.09.01-20.49.52.JPG"  width="400" height="">
