@@ -17,6 +17,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 
 **S-Video** is just composite Luminance with the Chromance modulated this minimizes colour interference during transport inside a cable with a pair of 2 shield cables shielded S-Video cable or 2 separate BNC cables then the chroma is demodulated at the input device level, there are 3 versions of this standard.
 
+
 ## CVBS Resolution Standards
 
 
@@ -28,6 +29,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 | CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Yes*             |
 | 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested       |
 
+
 # Capturing RAW CVBS
 
 
@@ -36,6 +38,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 The DomesDayDuplicator's input filtering is not suited for said signal range, the input filtering stage needs to be modified currently, this does not work well as it captures the signal improperly.
 
 There is also using a T adaptor to feed a secondary signal via waveform generator to keep CX Cards in raw output mode, then in post to low pass filter it and then decode it.
+
 
 ## Installation
 
@@ -47,6 +50,7 @@ However you might need to do:
     python3 setup.py build_ext --inplace
 
 That's it you are ready to use CVBS-Decode!
+
 
 # Usage
 
@@ -63,6 +67,7 @@ Extract VBI Data to .JSON:
 
     ld-process-vbi composite-test.tbc
 
+
 ## Output
 
 
@@ -74,14 +79,17 @@ cvbs-decode outputs 3 files
 
 `filename.log`        - Timecode Indexed Action/Output Log
 
+
 ### Inspect TBC and adjust inside ld-analyse
 
     ld-analyse composite-test.tbc
+
 
 ## [Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
 
 
 Click the link for the full list, the below are just basic usage commands only.
+
 
 ## Set Input Frequency
 
@@ -100,6 +108,7 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit Filtered Vertical Blanking Interval Data
 
+
 ## Set TV System
 
 
@@ -110,6 +119,7 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 `-p` PAL
 
 `--pm` PAL-M
+
 
 ## Decode Control
 
@@ -130,6 +140,7 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `--notch_q` defines the Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
+
 ## Time Base Corrected Output
 
 
@@ -140,6 +151,7 @@ This is a lossless digital file of the entire baseband composite signal like a D
 Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)
 
 Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
+
 
 ## Issues 
 
@@ -172,9 +184,10 @@ For standard output this list of export commands is provided you only need to ch
 
 ## Pre-Made Command List
 
-(Y4M Only*) you can use these 2 commands.
-
 ## Full Vertical Export (VBI Area)
+
+Y4M Only* you can use these 2 commands. (Will be resolved with tbc-video-export later)
+
 
 NTSC
 
