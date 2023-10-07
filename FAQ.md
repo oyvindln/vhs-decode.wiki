@@ -101,9 +101,9 @@ While SP will always have a better signal, decode supports LP & EP just as well 
 ## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
 
 
-A: **YES*!*
+A: It varies. If the deck supports SQPB you will be able to capture the full SVHS output since we are capturing at a stage before the signal gets modified to be decodeable by the normal vhs circuitry. On newer (late 90s and on) VCRs it might work even if the deck does not support SQPB as most head amplifier/all in one chips had the support for adding SQPB by then even if the SQPB bits and SQPB mode weren't added the vcr.
 
-As long as the deck tracks the signal you can decode it, as however, most consumer/prosumer 90's to 2000s decks have some form of SQPB mode to output the amplification stage has the full tape signal then the secondary hardware makes a slightly lower quality but viewable output.
+The relevant part seems to be more whether the head amplifier supports and switches to SVHS/SQPB output mode, and the heads are up to the task which isn't really something that's possible to tell without trying to capture and decode unless the deck is a SVHS deck or a VHS deck with SQPB..
 
 On non-SQPB decks, HiFi/Linear audio will work just fine but the video will have massive colour/signal drop issues on the normal video output.
 
