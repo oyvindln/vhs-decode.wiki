@@ -349,7 +349,7 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 ## Panasonic NV-HD610EC
 
 <img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 full.jpg"  width="600" height="">
-<img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf.jpg"  width="600" height="">
 
 1. RF C TP TP3001 video RF (main board)
 2. RF TP4502 Hi-Fi RF (on head amp, not tested) 
@@ -357,8 +357,8 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 
 ## Panasonic NV-HD620EC
 
-<img src="assets/images/vhs/Panasonic-NV-HD620/nv_hd620 full"  width="600" height="">
-<img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-NV-HD620/nv_hd620 full.jpg"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf.jpg"  width="600" height="">
 
 1. RF C TP TW3001 video RF (upper left behind luma/chroma pack when seen from the front)
 2. RF - TP4502(on head amp) / TL4519 on hi-fi pack - Hi-Fi RF (don't remember which one I used)
