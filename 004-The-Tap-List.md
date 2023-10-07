@@ -348,6 +348,8 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 
 ## Panasonic NV-HD610EC
 
+<img src="assets/images/vhs/Panasonic-HD610/nv_hd610 full"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-HD610/nv_hd610 video rf"  width="600" height="">
 
 1. RF C TP TP3001 video RF (main board)
 2. RF TP4502 Hi-Fi RF (on head amp, not tested) 
@@ -355,6 +357,8 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 
 ## Panasonic NV-HD620EC
 
+<img src="assets/images/vhs/Panasonic-HD610/nv_hd610 full"  width="600" height="">
+<img src="assets/images/vhs/Panasonic-HD610/nv_hd610 video rf"  width="600" height="">
 
 1. RF C TP TW3001 video RF (upper left behind luma/chroma pack when seen from the front)
 2. RF - TP4502(on head amp) / TL4519 on hi-fi pack - Hi-Fi RF (don't remember which one I used)
@@ -690,6 +694,17 @@ TP1: Video RF
 <img src="assets/images/vhs/Loewe-OC3800H-Rebadged-HS1000/Loewe-OC3800H_2023.08.06_08.31.58.jpg"  width="600" height="">
 
 
+## Fisher FVH-P450S (Sanyo)
+
+<img src="assets/images/vhs/Fisher-VFH-P450S/fvh-p450s.jpg"  width="600" height="">
+
+Test points on head amplifier unit
+* TP182 - Video RF
+* TP183 - Head switch
+
+Most Sanyo/Fisher decks from the early-mid-late 90s use similar setups with video rf pin test point easily accessible on the head amp unit
+
+Audio RF does not have a separate test point
 
 # BetaMax Decks
 
