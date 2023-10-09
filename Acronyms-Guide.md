@@ -71,7 +71,7 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
 
-*EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Genarator*
+*EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Generator*
 
 This is an RF signal that has no modulation such as Linear audio that goes from a head to a pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
@@ -91,7 +91,7 @@ S-Video (Black), RCA Video (Yellow), RCA Left Audio (White), RCA Right Audio (Re
 
 **C**omposite **V**ideo **B**aseband **S**ignal or **C**olour, **V**ideo, **B**lanking, & **S**ync.
 
-The defacto baseband video signal standard with 1 signal (center) and 1 ground (outer) wire, used in all cameras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for physically interfacing with equipment.
+The defacto baseband video signal standard with 1 signal (centre) and 1 ground (outer) wire, used in all cameras from the 1950's to the 2010s and was the defacto video signal standard with Yellow RCA & BNC connectors used for physically interfacing with equipment.
 
 
 ### S-Video
@@ -195,7 +195,7 @@ This is an audio or video signal but the information is compressed via modulatio
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/VHS-FM-RF-Waveform.png"  width="300" height="">
 
-S-VHS FM RF - Via ONWON HSS2102S 100Mhz Digital DMM/Osilliscope/Signal Genarator
+S-VHS FM RF - Via ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Generator
 
 ## ADC & DAC
 
@@ -415,7 +415,7 @@ Hardware speed is limited to 550MB/s (SATA 6Gbps) per drive due to interface lim
 ## NVME SSD (Non-Volatile Memory Express)
 
 
-Today becoming more commonly known as its been widely adopted in the "M.2 SSD" format NVME is a high-speed solid-state drive that directly connects to a system CPU (central processing unit) via PCIe lines which is how most secondary hardware is connected on computers such as video/graphics cards and HDMI/SDI capture cards and so on.
+Today becoming more commonly known as its been widely adopted in the "M.2 SSD" format NVME is a high-speed solid-state drive that directly connects to a system CPU (central processing unit) via PCIe lanes which is how most secondary hardware is connected on computers such as video/graphics cards and HDMI/SDI capture cards and so on.
 
 Due to the direct high bandwidth connection consumer storage drives have gone in a few short years from 400MB's (Megabytes) top end read and write directly to 2GB/s on the low end and 8GB/s on the higher end that's gigabyte per second not gigabits (Gbps) per second.
 
@@ -452,7 +452,7 @@ There are some archival-grade disks that exist, but overall cost per GB it's mor
 ## Blu-Ray: BD & BDXL
 
 
-BD or Blu-Ray Disks same physical size & mechanical operation as CD/DVD but a blue laser hence the name but the standard really means to the layman more storage per disk.
+BD or Blu-Ray Disks same physical size & mechanical operation as CD/DVD but a (405nm) blue laser hence the name but the standard really means to the layman more storage per disk.
 
 * BD-R-SL Single layer 25GB (23.3GiB)
 
@@ -485,7 +485,7 @@ M-Discs have a black/grey look when burned, shiny golden look when non-burned, s
 M-Disc Logo on the current generation [Asus BW-16D1HT](https://www.asus.com/uk/motherboards-components/optical-drives/internal-blu-ray-drive/bw16d1ht/).
 
 
-It's just a normal DVD/BD/BD-DL/BDXL-TL in terms of use with a bit of data saying "hey use higher power mode to burn" and are slightly slower to burn than standard disks using the 2x speed.
+It's just a normal DVD/BD/BD-DL/BDXL-TL in terms of use with a bit of data saying "hey use higher power mode to burn" and are slightly slower to burn than standard disks using the 2x speed, if you force over the 2x speed it will most likely fail.
 
 
 One of the first ISO/IEC 10995 rated archival formats using non-organic glassy carbon material that's neutral to temperature shifts and radiation instead of dyes and metals used on other media, its only weak point is the polycarbonate plastics which have a 1000+- year life the carbon holding the data could last longer M-Disk unlike normal discs have a high standard of validation for there plastics moulding and have perfectly smooth edges.
@@ -533,8 +533,9 @@ While being the most rugged optical media on the market in terms of stress tests
 The real-world value however is little, unless you have endless money these are just not as cost practical as M-Discs or even Sony Optical Archive for small or large-scale archival due to the 50GB limit compared to 100GB/128GB & 5.5TB on standard systems today.
 
 
-## [Sony Optical Archive & PetaSite](https://pro.sony/en_GB/products/optical-disc)
+## Sony Optical Archive & PetaSite
 
+[Sony Official Webpage](https://pro.sony/en_GB/products/optical-disc)
 
 Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks.
 
@@ -555,6 +556,8 @@ Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-d
 
 
 IBM's 20-year tried and true digital tape archival.
+
+[If your interested in the format and want more info read the LTO Wiki here.](LTO-Liner-Open-Tape-Guide)
 
 18TB RAW / 17TB LTFS per cartridge at 150~220USD - LTO9
 
@@ -577,3 +580,5 @@ Like with Sony's system this scales from desktop units to rackmount scale units 
 Current datacentres, broadcasters, production houses and small to large businesses will most likely have LTO tape for on-site and off-site backup and or long-term archival.
 
 LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable environments but have a high media migration cost to consumers.
+
+High Density, Kinetically un affected by physical travel, and standardised fixed sizing allows this format to me a replace readers upgrade path for autoloader systems making it very affordable at the 100TB mark or higher of archival requirement.
