@@ -129,15 +129,18 @@ For those who know what a TBC or spent too much on one, It beats the FA-310P and
 ## What is 25i & 29.97i?
 
 
-The framerate in SD video is miss-represented such as 30i and 60i so we use accurate `frames interlaced` common broadcast wording.
+The framerate in SD video is commonly miss-represented such as 30i and 60i so we use accurate `frames interlaced` common broadcast wording.
 
-PAL: 25i (50i) 
+| TV System | Frame Rate | Field Rate |
+|-----------|------------|------------|
+| PAL       | 25i        | 50         |
+| NTSC      | 29.97i     | 59.94      |
 
-NTSC: 29.97i (59.94i)
+Frames are interlaced into 2 fields for each frame this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate, although for Anime/Telecine Films which is mastered at 24fps these frames are recovered via pull-down de-interlacing.
 
-Frames are interlaced into 2 fields for each frame this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate, (Although for Anime/TV/Telecinie which is 12-24fps its using pull-down de-interlacing)
+Analog tape is always Interlaced, in Top Field First, 
 
-Analog tape is always Interlaced, in Top Field First, Digital interlacing is Bottom Field First.
+Digital tape can have progressive but interlacing is almost always Bottom Field First.
 
 
 ## Q: How do I get started is there a quick setup guide?
