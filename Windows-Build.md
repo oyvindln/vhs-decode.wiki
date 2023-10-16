@@ -7,7 +7,9 @@
 ## Downloads
 
 
-The RF Decoders & Tools Suite [Download Here](https://github.com/oyvindln/vhs-decode/releases/)
+The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use release.
+
+[Download Here](https://github.com/oyvindln/vhs-decode/releases/)
 
 
 ## Dependencies
@@ -79,17 +81,19 @@ Commands are all the same as Linux all normal docs apply for usage and handling.
 ## Exporting Video
 
 
-ld-decode / cvbs-decode - Native export.
+ld-decode / cvbs-decode - Native Export via ld-chroma-decoder.exe
 
-vhs-decode (colour under formats) - Limited export.
+vhs-decode - Native export.
 
-To export a full colour video for duel tbc file formats which vhs-decode produces for most formats (excluding SMPTE 1" Type-C)
+`tbc-video-export.exe` Now handles all of this and is part of the [Standard Export Guide](Video-Exporting-&-Gen-Chroma-Scripts)
 
-You will need a WSL2 install, virtual machine or Linux live install to run the `gen_chroma_vid.sh` export script properly.
+
+## WSL2 Legacy Export 
+
 
 This command for example takes the TBC files and passes it though to WSL2 and combines the files and then encodes the final video stream to a video file to the same directory, you will have to change the path based on your setup. 
 
-`gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 /mnt/c/decode/video-file-name.tbc`
+`python3 tbc-video-export.py --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 /mnt/c/decode/video-file-name.tbc`
 
 
 ## Compressing FM RF Data 
@@ -97,9 +101,9 @@ This command for example takes the TBC files and passes it though to WSL2 and co
 
 **NOTE** - WSL2 has a 250GB disk limit unless manually expanded.
 
-There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu`
+There is two ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`
 
-This takes 10-bit packed 40msps captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a couple MB.
+These 2 take DomesDayDuplicator 10-bit packed 40msps captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB.
 
 There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
@@ -115,7 +119,7 @@ There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-lin
 ## Issues & Level of Support
 
 
-Windows builds are in the beta phase but fully working to actually `decode`, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue) however full fluid workflow for all tape formats requires some level of WSL2.
+Windows builds are fully working to decode video, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue). HiFi-Decode is however will require depedencys or to use WLS2, RTLSDR decode is universsally supported however.
 
 
 ### ld-decode (LaserDiscs)
@@ -125,8 +129,9 @@ Windows builds are in the beta phase but fully working to actually `decode`, ext
 - [x] Decoding
 - [x] Video Export
 
-**NOTE** RF capture is standardised around the DomesDayDuplicator and its windows app all core tools required have been compiled for windows and is fully working.
+**NOTE** RF capture is standardised around the DomesDayDuplicator (DdD) and its windows app all core tools required is fully working.
 
+**NOTE** Some users might have slight RF drop issues on some builds of windows with the DdD.
 
 ### cvbs-decode (Composite Video)
 
@@ -145,22 +150,19 @@ Same as ld-decode in terms of one signal to one TBC file, however capture is onl
 
 - [x] Capture (Via DdD)
 - [x] Decoding
-- [x] Video Export (Via WSL2/Virtual Machine)
+- [x] Video Export
 
-Colour video export is limited via `gen_chroma_vid.sh` script to decode the chroma signal and combine the files to a colour video stream being a linux only script requiring [WSL2](WSL2-Setup) / Live USB Install / Full Install to fully take advantage of it.
 
 `ld-chroma-decoder.exe` / [FFmpeg Command](https://github.com/oyvindln/vhs-decode/wiki/Command-List#ffmpeg-quick-export-luma-bw-ffv1-mkv) can export B/W Luma full-frame or active area directly.
 
 Composite formats like SMPTE 1" Type C are 1 TBC file however.
-
-(The scripting issue will be addressed in future updates & tools.) 
 
 
 ### hifi-decode
 
 
 - [x] Capture (DdD/RTL-SDR)
-- [x] Decoding to Audio (GNU Radio Only Currently)
+- [x] Decoding to Audio (GNURadio/WSL2)
 
-Full HiFi-Decode is not yet ported to the windows builds currently, however decoding and capture can be done with GNU Radio and hifi-decode can be used in WSL2.
+Full HiFi-Decode is not yet ported to the windows builds currently, however decoding and capture can be done with GNU Radio and hifi-decode can be used in WSL2, or you can install dependencys manually.
 
