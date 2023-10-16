@@ -12,12 +12,12 @@ DVD Recorder (Left) vs VHS-Decode (Right)
 
 https://imgsli.com/MjAxNTE4
 
-<img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h26m31s078.png" width="400" height=""><img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h47m36s377.png" width="400" height="">
+<img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h26m31s078.png" width="" height=""><img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h47m36s377.png" width="" height="">
 
 https://imgsli.com/MjAxNTE5
 
-<img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h39m20s172.png" width="400" height=""><img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h36m07s479.png" width="400" height="">
+<img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h39m20s172.png" width="" height=""><img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h36m07s479.png" width="" height="">
 
 https://imgsli.com/MjAxNTIw
 
-<img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h45m50s889.png" width="400" height=""><img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h43m45s797.png" width="400" height="">
+<img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h45m50s889.png" width="" height=""><img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h43m45s797.png" width="" height="">

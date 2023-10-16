@@ -101,9 +101,9 @@ While SP will always have a better signal, decode supports LP & EP just as well 
 ## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
 
 
-A: **YES*!*
+A: It varies. If the deck supports SQPB you will be able to capture the full SVHS output since we are capturing at a stage before the signal gets modified to be decodeable by the normal vhs circuitry. On newer (late 90s and on) VCRs it might work even if the deck does not support SQPB as most head amplifier/all in one chips had the support for adding SQPB by then even if the SQPB bits and SQPB mode weren't added the vcr.
 
-As long as the deck tracks the signal you can decode it, as however, most consumer/prosumer 90's to 2000s decks have some form of SQPB mode to output the amplification stage has the full tape signal then the secondary hardware makes a slightly lower quality but viewable output.
+The relevant part seems to be more whether the head amplifier supports and switches to SVHS/SQPB output mode, and the heads are up to the task which isn't really something that's possible to tell without trying to capture and decode unless the deck is a SVHS deck or a VHS deck with SQPB..
 
 On non-SQPB decks, HiFi/Linear audio will work just fine but the video will have massive colour/signal drop issues on the normal video output.
 
@@ -129,15 +129,18 @@ For those who know what a TBC or spent too much on one, It beats the FA-310P and
 ## What is 25i & 29.97i?
 
 
-The framerate in SD video is miss-represented such as 30i and 60i so we use accurate `frames interlaced` common broadcast wording.
+The framerate in SD video is commonly miss-represented such as 30i and 60i so we use accurate `frames interlaced` common broadcast wording.
 
-PAL: 25i (50i) 
+| TV System | Frame Rate | Field Rate |
+|-----------|------------|------------|
+| PAL       | 25i        | 50         |
+| NTSC      | 29.97i     | 59.94      |
 
-NTSC: 29.97i (59.94i)
+Frames are interlaced into 2 fields for each frame this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate, although for Anime/Telecine Films which is mastered at 24fps these frames are recovered via pull-down de-interlacing.
 
-Frames are interlaced into 2 fields for each frame this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate, (Although for Anime/TV/Telecinie which is 12-24fps its using pull-down de-interlacing)
+Analog tape is always Interlaced, in Top Field First, 
 
-Analog tape is always Interlaced, in Top Field First, Digital interlacing is Bottom Field First.
+Digital tape can have progressive but interlacing is almost always Bottom Field First.
 
 
 ## Q: How do I get started is there a quick setup guide?

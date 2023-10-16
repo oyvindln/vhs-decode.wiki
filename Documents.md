@@ -45,3 +45,12 @@ Respectively it just means using -11 Db or LUFS normalization.
 To pull down the GitHub wiki assets/docs if you pull it down via a local clone, if re-using image assets and written guides please credit appropriately.
 
     git clone https://github.com/oyvindln/vhs-decode.wiki.git
+
+
+# Links of Note 
+
+[jvc-jlip-joint-level-interface-protocol](http://www.johnwillis.com/2018/09/jvc-jlip-joint-level-interface-protocol.html)
+
+[Novgorod's Arduino LANC to USB with GUI](https://github.com/Novgorod/LANC-USB-GUI#arduino-lanc-to-usb-with-gui)
+
+[Sony LANC Protocall](http://www.boehmel.de/lanc.htm)

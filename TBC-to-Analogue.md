@@ -1,10 +1,10 @@
 # TBC To Analouge
 
-The TBC format is in simple tersm a lossless digital file version of Composite & S-Video.
+The TBC format is in simple terms a lossless digital file version of Composite & S-Video.
 
-These files can be played via the software ld-analyse, encoded to colour video files via ld-chroma-decoder.
+These files can be played via the software ld-analyse, or encoded to colour video files via ld-chroma-decoder.
 
-But these files via a DAC (digital to analogue converter) can be played back to devices with analouge inputs.
+But with these and a DAC (digital to analogue converter) they can be played back to devices with analouge inputs.
 
 ## FL2000 (FL2K) Method
 
@@ -99,5 +99,3 @@ FL2K Docs:
 https://gitlab.hamburg.ccc.de/MarBle/fl2k-liberation
 
 https://osmocom.org/projects/osmo-fl2k/wiki#USB-30-to-HDMI-Dongles
-
-
