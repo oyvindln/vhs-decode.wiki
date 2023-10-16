@@ -287,7 +287,7 @@ They may be fancy for standard playback but in reality, not the best option betw
 
 ## Q: Can this be used on Windows & Mac systems. 
 
-A: We have support for Linux/Windows/MacOS.
+Yes we have full decoding support for Linux/Windows/MacOS.
 
 [Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 
@@ -295,9 +295,7 @@ A: We have support for Linux/Windows/MacOS.
 
 Capture on windows is limited to the DomesDayDuplicator and other SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install.
 
-MacOS is limited to DomesDayDuplicator or other SDR units as well but has native Linux script support.
-
-Exporting colour video correctly is dependent on the `gen_chroma_vid.sh` script for duel TBC file media, however [a windows `.bat` script](https://github.com/oyvindln/vhs-decode/wiki/Tinkering-Scripts#gen-chroma-for-windows) is a work in progress.
+MacOS is limited to DomesDayDuplicator or other SDR units.
 
 
 ## Q: Can the lossless .TBC files be played back to Composite/S-Video?
@@ -315,12 +313,12 @@ You can also create TBC files with the [chroma-encoder](https://github.com/happy
 
 While we do share the same concept and basic scope of abilities it ends past the RF Tap point.
 
-Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proprietary RF Capture & FPGA Processing boards --> Digital files.
+Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proprietary RF Capture & FPGA Processing boards --> Digital Files.
 
-VHS-Decode: FM RF Taps --> Off-Shelf Amplifier Boards --> Open-Source RF Capture to Digital files --> Open-Source Software Video & Audio Processing --> Digital Master Files.
+VHS-Decode: FM RF Taps --> Off-Shelf Amplifier Boards --> Open-Source RF Capture via any generic ADC/SDR system to Digital files --> Open-Source Software Video & Audio Processing --> Digital Files.
 
 
-The suite of decoders we use is meant to run on standard computer hardware and is entirely open-source and can be ported to anything, ware, as Quadriga uses entirely closed-source code on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing its end result to users, is a limited video file a slightly better but still a baked-in fixed file with limited adjustment potential.
+The suite of decoders we use is meant to run on standard computer hardware and is entirely open-source and can be ported to anything, ware, as Quadriga uses entirely closed-source code on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing its end result to users, is a limited video file a slightly better but still a baked-in fixed file with limited adjustment potential, and consumers cant even obtain or maintain it.
 
 
 ## Q: What's the catch?
