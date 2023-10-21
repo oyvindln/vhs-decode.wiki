@@ -118,7 +118,7 @@ These have to be removed to play the files back via ADC.
 
 # Gen Croma Scripts & Chroma-Decoder
 
-The gen_chroma_vid.sh script does several things, run the luma TBC though dropout compensation, combine Croma & Luma TBC's image data with FFmpeg with a filter complex and then pipes the merged image to encode a full-colour video stream.
+The tbc-video-export.py script does several things, run the luma TBC though dropout compensation, combine Croma & Luma TBC's image data with FFmpeg with a filter complex and then pipes the merged image to encode a full-colour video stream.
 
 Dropout correction/compensation can be done separately with `ld-disk-stack` and `median stack` via vapoursynth allowing for stacking to compensate for normal running operation dropouts.
 
@@ -128,7 +128,7 @@ To encode a black and white luminance only (greyscale) with video use the chroma
 
 This gives you an uncompressed YUY 4:2:2 video file
 
-`./gen_chroma_vid.sh tapename.tbc -f OutputName.mov`
+`python3 tbc-video-export.py tapename.tbc -f OutputName.mov`
 
 This gives you a Lossless Compressed FFV1 YUY 4:2:2 encoded colour video file in the .mkv container.
 

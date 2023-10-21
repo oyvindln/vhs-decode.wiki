@@ -139,7 +139,7 @@ For CXADC Use: (Edit based on your capture setup config)
 
 Quickly Export to Video
 
-`gen_chroma_vid.sh YourTapeName`
+`tbc-video-export.py YourTapeName`
 
 The resulting output is:
 
