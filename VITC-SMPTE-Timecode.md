@@ -109,11 +109,11 @@ NTSC Extract .TBC to Luma only
 
 PAL:
 
-    python3 tbc-video-export.py --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
 
 NTSC:
 
-    python3 tbc-video-export.py --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
 
 ## Extract VITC from video file with a VBI area.
 

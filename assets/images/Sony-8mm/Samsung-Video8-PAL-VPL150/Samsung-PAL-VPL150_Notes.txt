@@ -1,2 +1,0 @@
-jig connector: 3710-000413
-https://es.farnell.com/en-ES/samtec/fte-107-03-g-dv/header-0-8mm-2x7way-smt/dp/3668177

@@ -55,14 +55,13 @@ Codec:     `FFV1`
 
 Croma-Subsampling: `4:2:2` 
 
-Bit Depth: `10-bit` or `8-bit`
+Bit Depth: `10-bit`
 
 Container: `MKV`
 
 
 ## Audio Technical: 
 
-Codec: `PCM` or `FLAC`
 
 Bit Depth: `16-bit Integer` / `24-bit Integer` / `32-bit Float`
 
@@ -80,11 +79,7 @@ AVC 28mbps 4:2:0 8-bit in `m2ts` Blu-Ray compliant container.
 
 If de-interlacing such as QTGMC, BWDIF or IVTC is used it should be stated and original interlaced versions should always be included to meet full-set standards.
 
-Resolution can be conformed to 
-
-`720x480 NTSC` / `720x576 PAL` - If no VBI data is present.
-
-`720x512 NTSC` / `720x605 PAL` - If VBI data is present.
+Resolution can be conformed to 720x480 NTSC / 720x576 PAL
 
 
 ## Standard Media Template Description (RF Only)
@@ -172,7 +167,6 @@ YouTube:
 
 `ADC, analog, analogue, analog to digital, AD, DA, CXADC, CX Card, CX23883-39, CX23883, SDR, Software Defined Radio, VHS-Decode, HiFi-Decode, CVBS-Decode, LD-Decode, Time Base Correction, time base corrected format, .tbc, tbc, TBC, Decode, Decode Projects, vhs, beta, betamax, video8, hi8, umatic, umatic sp, teletext, media archives, tools, composite, radio, tapes, tape, opensourcehardware, opensourcesoftware, vbi data, FFV1, timebase corrector, FM RF, FM RF Capture, FM RF Archive, FM RF Archival, software defined video decoding, software defined audio decoding, Linux, GitHub`
 
-
 ## YouTube or Odysee Description
 
 
@@ -197,16 +191,3 @@ VHS-Decode Wiki: https://github.com/oyvindln/vhs-decode/wiki/
 VHS-Decode Reddit: https://www.reddit.com/r/vhsdecode/
 Domesday86 discord: https://discord.gg/pVVrrxd
 ```````````
-
-
-## Internet Archive Derivatives
-
-No Derivatives Notation
-
-Create a file called
-
-`_rules.conf`
-
-Containing Just
-
-`CAT.ALL`

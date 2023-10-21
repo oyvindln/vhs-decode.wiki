@@ -60,7 +60,6 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 
 # Realtime ish preview in ld-analyse
 
-During decoding you can open your TBC files in ld-analyse, refreash to update the lenth of the decoded file every few 100 frames.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Post-Processing/ld-analyse-chroma-frame-107-2023-02-23-23-01-21.png"  width="400" height="">
 

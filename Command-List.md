@@ -231,7 +231,7 @@ Tape corrected with `--high_boost 5`
 
 This script allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
 
-**Simple Use Example:** `python3 tbc-video-export.py input-tbc-name`
+**Simple Use Example:** `./gen_chroma_vid.sh input-tbc-name`
 
 Outputs an FFV1 10-bit 4:2:2 .mkv video file to the same directory as the TBC file.
 

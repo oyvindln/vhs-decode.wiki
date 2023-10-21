@@ -26,12 +26,3 @@ Untill piping or scripting is sorted out properly these commands will live here,
 ### Make a spectrum graph with SoX
 
    sox input.u8 -n spectrogram
-
-
-
-
-Resampling on windows 
-
-ld-lds-converter & SoX
-
-C:\decode\ld-lds-converter -i "%~1" | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8650000 | flac -8 --sample-rate=18000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o "%~n1_18msps_8-bit.flac"
