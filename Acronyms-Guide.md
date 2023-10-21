@@ -30,6 +30,22 @@ This can also allow you to add a Composite output on for example SCART-only PAL 
 **Note:** Most current setups have a 3.3uf to 10uf cap on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
 
 
+## Basic Electrical Terms
+
+
+"iron" - Soldering Iron
+
+"Tin" or "Tinned" Soldering iron with solder on tip
+
+"pot" - Potentiometer
+
+"cap" - Capacitor 
+
+Electrolitic Cap - Fluid Wrap Based Capacitor
+
+Ceramic Cap - Soild State Capacitor
+
+
 ## Y+C, Luma + Chroma, Luminance/Chrominance
 
 
@@ -101,7 +117,7 @@ Also called: **S**eprated **V**ideo, **Y**+**C**, **Y**/**C** **443**
 
 **Commonly confused with SVHS which introduced the standard to consumer VCR's.**
 
-In simple terms video signals are carried over 2 pairs of shielded wires the Luminance is baseband composite video and Chrominance is Quadrature-modulated (QAM) to prevent RF interference such as dot-crawl and this signal is then de-modulated in hardware on the playback device.
+In simple terms video signals are carried over 2 pairs of shielded wires the Luminance is baseband composite video and Chrominance is Quadrature-modulated (QAM) to prevent RF interference such as dot-crawl and this signal is then de-modulated and muxed back together in hardware on the playback device.
 
 (**NOTE** The TBC format in Y+C is S-Video playback compatible)
 
@@ -120,14 +136,17 @@ There are three versions of S-video:
 
 S-video-525 (NTSC), S-video-525-J (used in Japan), and S-video-625 (PAL).
 
+
 # Time Base Correction
 
 
-Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal as timing with such mechanical methods of recording & reading of these signals can drift and never be 100% the same between recordings and VCRs. 
+Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal as timing with such mechanical methods of recording & reading of these signals can drift and never be 100% the same between recordings and playback devices, very much so for tape.
 
 The process of time base correction re-times the lines of analogue video as its read to be even to the previous lines without it alongside other signal correction images can be off-colour or skewed or affected by copy protection methods like macrovision.
 
-This can be on a line level, frame level, or entire signal level software decoding does this on an entire signal level.
+In laymans its like a shreded piece of paper being put back together one piece at a time.
+
+This can be on a line level, 4fsc frame level, or entire signal level software decoding does this on an entire signal level.
 
 Frame With Bad TBC
 
@@ -186,6 +205,7 @@ In the context of this project, FM RF information is stored on the tape and tran
 
 Example of waterfall visualisation of the local FM radio waves and a tuned-in radio station on an RTL-SDR using the free [SDR++](https://www.sdrpp.org/) application.
 
+
 ## FM RF
 
 
@@ -210,6 +230,7 @@ This is a device that converts electrical values such as sound or video signals 
 The rate at which these devices can convert signals is normally in SPS - Samples Per Second and MSPS - Million Samples Per Second, you may also hear the term Mhz of bandwidth used semi-interchangeably.
 
 Example the human hearing range is around 20hz to 20khz to sample this range of sounds we record an analogue microphones signal at 48khz today which covers over the standard range and compensates ideally for person to person differences but minimum sampling for example is 44.1khz used for CD audio, but ware vast points of sound are needed to be captured for expanded example an orchestra you would use something like 192khz more information more range of signals to be captured.
+
 
 ## MSPS
 
@@ -262,9 +283,7 @@ The 4fsc frequency sample rate is typically:
 
 In simple terms the same system used for D2/D3 tape.
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-171.png"  width="400" height="500">
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png"  width="400" height="500">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-171.png"  width="400" height="500"><img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png"  width="400" height="500">
 
 
 ## DdD - DomesdayDuplicator
