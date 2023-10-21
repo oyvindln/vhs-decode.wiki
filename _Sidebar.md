@@ -44,7 +44,7 @@
    - [ld-tools Suite](ld-decode-tools)
    - [Composite (CVBS) Decode](CVBS-Composite-Decode)
    - [Audio & HiFi Decoding](003-Audio)
-- [Exporting to Video Files](Video-Exporting-&-Gen-Chroma-Scripts)
+- [Exporting to Video Files](TBC-to-Video-Export-Guide)
 - [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
 
 ## VBI Data Extraction & Decoding
