@@ -1,6 +1,6 @@
 # Welcome to the 21st, its the future.
 
-Software decoding simply is just doing what was done on dedicated compoents, then on dedicated IC's and finally on FPGAs, its not magic and its not a blackbox hardware either its entirely software emulating the abbilitys of hardware with an order of magnitude more flexiblity.
+Software decoding simply is just doing what was done on dedicated components, then on dedicated IC's and finally on FPGAs, its not magic and its not black box hardware either its entirely software emulating the ability's of hardware with an order of magnitude more flexibility.
 
 Do you need to know about programming? 
 
@@ -14,17 +14,21 @@ Do you need to have a basic understanding of a VCR does and what a TBC does?
 
 **Yes.**
 
-**It makes life easyer** and decoding a thoughtless copy-paste clean, new tape, clean, hit enter and decode workflow after hardware hookup.
+**It makes life easier** and decoding a thoughtless copy-paste clean, new tape, clean, hit enter and decode workflow after hardware hook-up.
 
-## Resorce Usage 
+
+## Resource Usage 
+
 
 Chroma-Decoder can use around 20GB~33GB of ram with FFmpeg it will work with less.
 
-decoders however are cpu bound and will use normally less then 500MB of ram
+decoders however are cpu bound and will use normally less then 500MB of ram, and up to 6-8 threads. 
+
 
 # Running the decoders 
 
-There are 4 decoders are bundled inside vhs-decode respiatory and windows version
+
+There are 4 decoders are bundled inside vhs-decode repository and windows version
 
 `cd vhs-decode` - Enter the directory
 
@@ -40,24 +44,37 @@ Followed by arguments you can read the [Full Command List](Command-List) for the
 
 You need to always set a few mandatory things 
 
-TV System, Input Sample Rate (unless DdD captures), Input file & Outfile Name
+- TV System i.g `--system pal` or `--system ntsc`
 
-Example: `vhs-decode --debug --tape_format vhs --system pal --cxadc --threads 8 --recheck_phase my-tape.u8 my-tape-decoded`
+- Input Sample Rate `-f` or `--frequency` this is the msps value of your RF capture file.
 
-Example: `vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase`
+- Input file & Out file Name i.g
 
-<kbd>Ctrl</kbd>+<kbd>C</kbd> Will kill the current process, use this to stop the capture manually.
+Example Long: `./vhs-decode --debug --tape_format vhs --system pal --cxadc --threads 8 --recheck_phase my-tape.u8 my-tape-decoded`
+
+Example Short: `./vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
+
+<kbd>Ctrl</kbd>+<kbd>C</kbd> Will kill the current process, use this to stop the decode manually.
 
 Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to past the command use <kbd><</kbd>+<kbd>></kbd> to move edit position on the command line to edit the name or command and <kbd>Enter</kbd> to run the command.
 
+# Realtime ish preview in ld-analyse
 
-# Determnaing Quaility 
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Post-Processing/ld-analyse-chroma-frame-107-2023-02-23-23-01-21.png"  width="400" height="">
+
+
+# Determining Capture Quality 
+
 
 ## Black SNR Signal To Noise Ratio
 
+
 <img src="https://user-images.githubusercontent.com/56382624/215228239-d6aa11fe-e001-494c-9246-a4a9f95c180e.png"  width="400" height="">
 
-Sudden dips in the graph are ware there are dropouts, interfrrance or weak signal.
+Visually you can tell how noisy the signal is by how black the VBI space is if its a clear grey colour this means a high SNR.
+
+Sudden dips in the graph are ware there are dropouts, interference or weak signal.
 
 `60~70 dB` - Live Composite
 
@@ -70,54 +87,117 @@ Sudden dips in the graph are ware there are dropouts, interfrrance or weak signa
 `10~20 dB` - Poor Signal 
 
 
+Very Bad Signal Example 
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_176_family-cut-16msps-8bit.tbc.png"  width="800" height="">
+
+
+Normal Good Signal Example
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_228_40msps-DdD-raw.tbc.png"  width="800" height="">
+
+*note this example contains a dropout.
+
 # CVBS-Decode 
+
 
 CVBS-Decode, decodes raw composite signals.
 
 You capture the normal composite video signal out of a device, in raw RF values then save it to file, you have full control over the baseband processing, fine control over how colour is processed and you have a full 625/525 lines of image information.
 
+
 # HiFi-Decode
+
 
 There is the full [`hifi-decode`](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode) and the universal [`RTLSDR HiFi-Decode`](RTLSDR) which is a GNU radio script. 
 
 FM Audio decoding has been normal for decades if you ever have used a car you know it has a radio and it picks up and decodes FM audio signals from local stations.
 
-HiFi decode allows you to have full control over the de-modulation and noise filtering process this can remove and improve on sound quality drastically in some cases and or save you money if you dont have the best amplifyers or a decent audio interface capture solution, if you have good hearing you will notice the diffrance quickly with even 15USD Bheringer ''studio'' headpones. 
+HiFi decode allows you to have full control over the de-modulation and noise filtering process this can remove and improve on sound quality drastically in some cases and or save you money if you don't have the best amplifiers or a decent audio interface capture solution, if you have good hearing you will notice the difference quickly with even 15USD Behringer ''studio'' headphones. 
 
-You can use an cheep RTLSDR or the DdD & CX Cards for capture.
+You can use an cheep RTLSDR or the DdD & CX Cards for HiFi capture, it does not require very high bandwidth.
+
+Linear Audio will have to be captured via standard ADC solutions, in such cases decent quality conventional capture workflow hardware is mandatory on the audio front, this can range from an GV2-USB to an Blackmagic Analog to SDI setup or Zoom F3 field recorders for example.
 
 # ld-decode (LaserDisc Decoding)
 
-It all started with Laserdisc, the TBC format, software time base correction eveything is built of the inital drive to decode the BBC 1986 Domes Day Discs.
 
-This decoder is bundled inside the vhs-decode repository 
+It all started with Laserdisc, the TBC format, software time base correction, software VBI data processing, everything we have today is built off the initial drive to decode the BBC 1986 Domes Day Discs.
+
+This decoder is also bundled inside the vhs-decode repository.
+
 
 ## VHS-Decode 
 
-Finally the reason you most likely came here in the first palce, slavation from hardware limited processing, well thats what it is
+
+VHS-Decode, can decode a wide range of tape formats from Betamax, Umatic, SMPTE-C/B, EIAJ to Video8/Hi8 formats as well, any analogue FM RF tape format is support viable even BetaCam and BetaCam SP.
+
+
 
 # Basic Decoding Command Examples
 
 
+
 #### CVBS-Decode
+
 
 `./cvbs-decode --debug --threads 8 -p -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
 
+
 #### VHS-Decode 
+
 
 `./vhs-decode --debug --threads 8 -p --ct --recheck_phase`
 
 #### HiFi-Decode
 
+
 `./HiFi-decode -p -t 8 Input Tape-name_HiFi_Decode_192khz.flac`
 
 HiFi-Decode is a single command system for RF to Playable files.
 
+
 ### Processing Vertical Blanking Interval Data 
+
 
 `ld-process-vbi input.tbc` / `ld-prcoess-vits input.tbc` Will decode most **V**ertical **B**lanking **I**nterval Data.
 
---------------
+## Pre export TBC adjustments via ld-analyse 
+
+
+TBC Viewer & Adjustment tool can adjust metadata alongside reading it, you can ignore this step however it is useful to learn to make better finer adjusted exports.
+
+As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in real-time with the ld-chroma-decoder this allows you to play with different chroma decoders and filtering settings on a basic level.
+
+PAL Transform 2D for VHS & 3D for CVBS sources for example.
+
+
+This is to the same effect as [SoX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `python3 tbc-video-export.py -l 300 input-tbc-name` for example to see the real video render result.
+
+You can adjust these sliders and `save` an updated `.json` with these values that the `tbc-video-export.py` script will read.
+
+* Export PNG (Of Current Frame)
+
+* Chroma Gain (Intensity)
+
+* Chroma Phase (Hue Control)
+
+* Luma Noise Reduction (PAL/NTSC)
+
+* Chroma Noise Reduction (NTSC Only)
+
+* Export Dropout Analysis (Open window & screenshot it currently)
+
+* Export Black SNR Analysis (Open window & screenshot it currently)
+
+
+<img src="https://user-images.githubusercontent.com/56382624/215228454-b8aa4518-b063-413c-be06-a79a0ad3903a.png"  width="500" height="">
+
+<img src="https://user-images.githubusercontent.com/56382624/215228239-d6aa11fe-e001-494c-9246-a4a9f95c180e.png"  width="500" height="">
+
+<img src="https://user-images.githubusercontent.com/56382624/215228230-b0eb053f-b709-422a-b7e7-ea092bd3cac4.png"  width="500" height="">
+
+------------
 
 Previous Page [RF Capture Guide](RF-Capture-Guide)
 

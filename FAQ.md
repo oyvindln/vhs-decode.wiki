@@ -152,7 +152,7 @@ A: Yes we have a [Quick Setup Guide](https://github.com/oyvindln/vhs-decode/wiki
 ## Q: Why does the colour sometimes look weird in ld-analyse?
 
 
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking but make a short video export with `./gen_chroma_vid.sh` script to see the actual quality.
+As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking but make a short video export with ` python3 tbc-video-export.py` script to see the actual quality.
 
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`
 
