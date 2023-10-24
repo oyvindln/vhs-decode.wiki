@@ -27,6 +27,7 @@ Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, 
 
 Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads the fibres will tare them off they are fine however for linear audio heads, that's it really clean heads and lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
 
+VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm camcorders MG Chem chamois sticks are the goto.
 
 # Capture Device Support
 
@@ -333,7 +334,7 @@ To compress your 10-bit packed captures on Linux use this command
 
 `ld-compress input.lds`
 
-There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu` with the ld-tools windows suite.
+There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu.bat` with the ld-tools windows suite.
 
 
 # Windows 7~11 Usage - DomesDayDuplicator
@@ -407,15 +408,15 @@ As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guid
 
 PAL Transform 2D for VHS & 3D for CVBS sources for example.
 
-This is to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `./gen_chroma_vid.sh -l 300 input-tbc-name` script to see the real media result.
-
-You can adjust these sliders and `save` an updated `.json` with these values that the `gen_chroma_vid.sh` script will read.
+This is to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `python3 tbc-video-export.py --length 300 input-tbc-name` script to see the real media result.
 
 * Black Level Adjust
 
 * White Level Adjust
 
 <img src="assets/ld-analyse-rev7/ld-analyse_white_&_black-level-adjust.png"  width="400" height="">
+
+You can adjust these sliders and `save` an updated `.json` with these values that the `tbc-video-export.py` script will read.
 
 * Export PNG (Of Current Frame)
 
