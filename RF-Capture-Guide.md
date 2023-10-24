@@ -96,28 +96,32 @@ Many people don't know or care about checksums but they are used every signal da
 ## Sampling Rates to use 
 
 
-| **Type PAL/NTSC** | **Minimum ADC Required** |
-|-------------------|--------------------------|
-| VHS               | 18msps / 20msps Safe     |
-| SVHS              | 24msps / 28msps Safe     |
-| Video 8           | 16msps / 24msps Safe     |
-| Hi8               | 20msps / 28msps Safe     |
-| UMatic            | 24msps / 28msps Safe     |
-| UMatic SP         | 28msps Safe              |
-| EIAJ              | 16msps / 20msps Safe     |
-| Philips VCR       | 18msps / 20msps Safe     |
-| Philips V2000     | 18msps / 20msps Safe     |
-| 1’’ Type C        | 28msps / 40msps Safe     |
-| Beta 1            | 18msps / 20msps Safe     |
-| Beta 2/3          | 18msps / 20msps Safe     |
-| Super Beta        | 24msps / 40msps Safe     |
-| BetaCam           | 28msps / 40msps Safe     |
-| BetaCam SP        | 28msps / 40msps Safe     |
-| ED Beta           | 28msps / 40msps Safe     |
-| DigiBeta SX       | SDI - Does not apply     |
-| D1                | SDI - Does not apply     |
-| D2                | SDI - Does not apply     |
-| D3                | SDI - Does not apply     |
+MSPS is the rate at which we sample high bandwith analog signals like video.
+
+
+| **Type PAL/NTSC** | **Minimum ADC Rate Required** | Safe Capture ADC Rate |
+|-------------------|-------------------------------|-----------------------|
+| VHS               | 18msps                        | 20msps                |
+| SVHS              | 24msps                        | 28msps                |
+| Video 8           | 18msps                        | 24msps                |
+| Hi8               | 20msps                        | 28msps                |
+| UMatic            | 24msps                        | 28msps                |
+| UMatic SP         | 24msps                        | 28msps                |
+| EIAJ              | 18msps                        | 20msps                |
+| Philips VCR       | 18msps                        | 20msps                |
+| Philips V2000     | 18msps                        | 20msps                |
+| 1’’ Type C        | 28msps                        | 40msps                |
+| Beta 1            | 18msps                        | 20msps                |
+| Beta 2/3          | 18msps                        | 20msps                |
+| Super Beta        | 24msps                        | 40msps                |
+| BetaCam           | 28msps                        | 40msps                |
+| BetaCam SP        | 28msps                        | 40msps                |
+| ED Beta           | 28msps                        | 40msps                |
+| LaserDisc         | 40msps                        | 40msps                |
+| DigiBeta SX       | SDI - V210 Digital YUV        |                       |
+| D1                | SDI - V210 Digital YUV        |                       |
+| D2                | SDI - V210 Digital YUV        |                       |
+| D3                | SDI - V210 Digital YUV        |                       |
 
 
 ## CX Cards & CXADC
@@ -377,9 +381,9 @@ Install SoX
 
 Currently DdD is the only directly usable device on MacOS systems unless you have a desktop based mac with duel boot with Linux or thunderbolt 3/4 to PCIe Docks for laptops and AIO desktop units running Linux natively.
 
-Some people have already built the decoders and tools on MacOS X86/M1 and we have done tests inside Ubuntu Virtual Machines its negligible in terms of performance slowdown with current speed optimised commands this can be as fast as 10fps+.
+Some people have already built the decoders and tools on MacOS X86/M1 and we have done tests inside Ubuntu Virtual Machines its negligible in terms of performance slowdown with current speed optimised commands this can be as fast as 16fps.
 
-There has yet to be full docs for Intel & Apple Silicone hardware.
+There has yet to be full docs for current Intel hardware.
 
 *Unless someone wants to donate a few units to the dev/hardware team :)*
 
@@ -392,6 +396,46 @@ The CX Cards can drop samples if they over heat, with active fans and or heatsin
 The DomesDayDuplicator can have issues with ground loops if put ontop of metal VCR lids directly best to insulate them,
 
 EMI interferance from microwaves and raidos can affect any RF capture same for noise on the power line interfering with hardware normally.
+
+
+## Pre export TBC adjustments via ld-analyse
+
+
+ld-analyse can adjust metadata alongside reading it, you can ignore this step however it is useful to learn to make better finer adjusted exports.
+
+As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in real-time with the ld-chroma-decoder this allows you to play with different chroma decoders and filtering settings on a basic level.
+
+PAL Transform 2D for VHS & 3D for CVBS sources for example.
+
+This is to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `./gen_chroma_vid.sh -l 300 input-tbc-name` script to see the real media result.
+
+You can adjust these sliders and `save` an updated `.json` with these values that the `gen_chroma_vid.sh` script will read.
+
+* Black Level Adjust
+
+* White Level Adjust
+
+<img src="assets/ld-analyse-rev7/ld-analyse_white_&_black-level-adjust.png"  width="400" height="">
+
+* Export PNG (Of Current Frame)
+
+* Chroma Gain (Intensity)
+
+* Chroma Phase (Hue Control)
+
+* Luma Noise Reduction (PAL/NTSC)
+
+* Chroma Noise Reduction (NTSC Only)
+
+<img src="assets/ld-analyse-rev7/Adjusting-Chroma-Decoder.png"  width="500" height="">
+
+* Export Dropout Analysis (Open window & screenshot it currently)
+
+* Export Black SNR Analysis (Open window & screenshot it currently)
+
+<img src="assets/ld-analyse-rev7/Dropout-Loss-Analsys.png"  width="500" height="">
+
+<img src="assets/ld-analyse-rev7/Black-SNR-Readout.png"  width="500" height="">
 
 
 # Page End
