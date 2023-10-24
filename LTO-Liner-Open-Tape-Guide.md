@@ -21,6 +21,25 @@ RFID Chip with MAM Code Data
 
 <img src="assets/lto-wiki/tapes/LTO-3_cartridge_memory_chip.jpg"  width="300" height="">
 
+# Rules of Using LTO
+
+- Never Zero Fill Tape Drives, Leave 10% of space with LTFS
+- After writing LTO Tapes using LTFS, eject and lock the tape before further reading to prevent header data damage.
+- Never open-air store tapes in high humidity air, always store in a cold, dry place or vacuum packed.
+
+# LTO Hardware Interface Software
+
+
+[Internet Archive Download Link](https://archive.org/details/LTO-Tape-HP-IBM-Tandberg-Software-Pack)
+
+- IBM LTFS Single Drive Edition / Tape Diagnostic Tool ITDT
+- HP  LTFS Open Store Suite
+- Quantum XTalk
+- Tandberg Toolkit (LTO 1-4)
+- LTFS CMD (Command line LTFS)
+- Tandberg Drivers for Windows
+- HP Firmware Tools
+- LTFS Copy GUI (Chinese)
 
 # Table 'o LTO
 
@@ -159,6 +178,15 @@ Internal M8087 to External SFF8088
 <img src="assets/lto-wiki/interfaces/M8087-to-SFF-8088-Adapter-Card-2.jpg" width="400" height="">
 
 
+## SCSI
+
+LTO1-4 Used the SCSI interface.
+
+PCIe to SCSI
+
+<img src="assets/lto-wiki/interfaces/PCIe-to-SCSI.jpg" width="400" height="">
+
+
 USB to SCSI
 
 
@@ -239,9 +267,13 @@ This boils down to just two.
 # Software
 
 
-LTFS is based around universal easy access via host systems regardless of platforms, in reality its great if your Windows/MacOS only and not this magical agnostically supported thing that UDF optical discs is... 
+LTFS is based around universal ease of access via host systems regardless of vendor hardware platforms, in reality software implementation has massive gaps and dying support for operating systems such as Windows 10 with little to zero working of software for IBM or HP's suits in some cases.
 
-Its got enough backers to stay never the less.
+HP/Quantum Drives are more ideal compared to Ultrium IBM drives if your a windows user, if your version of windows is not supported, time to re-install and test until you do.
+
+Its great if your Windows/MacOS only and not this magical agnostically supported thing that UDF optical discs is... 
+
+
 
 A bit issue is support issues with fuse/winfuse at times.
 
@@ -249,22 +281,11 @@ A bit issue is support issues with fuse/winfuse at times.
 Oh, some other info I've found out - the HP software for LTFS sometimes just refuse to work. It uses an old winfuse service that just refused to start on a Windows install I had until I reinstalled. 
 
 I found some results on google about it but no fix, was a pain in the arse. HP drivers/LTFS also work with Quantum drives (and maybe Tandberg? haven't tested)
+
 External enclosures are also interchangeable, if you're going the external route. You can throw a HP internal drive in an external Dell enclosure no problem
 
 
-## LTO Hardware Interface Software
 
-
-[Internet Archive Download Link](https://archive.org/details/LTO-Tape-HP-IBM-Tandberg-Software-Pack)
-
-- IBM LTFS Single Drive Edition / Tape Diagnostic Tool ITDT
-- HP  LTFS Open Store Suite
-- Quantum XTalk
-- Tandberg Toolkit (LTO 1-4)
-- LTFS CMD (Command line LTFS)
-- Tandberg Drivers for Windows
-- HP Firmware Tools
-- LTFS Copy GUI (Chinese)
 
 
 # HP LTFS 
@@ -273,43 +294,40 @@ External enclosures are also interchangeable, if you're going the external route
 After starting out with IBM software its quite clear that HP's suite is a bit more refined, while things are in there own 
 
 
-LTFS15000I Starting mkltfs, HPE StoreOpen Software version 3.5.0, log level 2
-LTFS15041I Launched by "mkltfs -f -s A10017 -n LTO5_A10017 -d TAPE0"
-LTFS15042I This binary is built for Windows
-LTFS15043I GCC version is 4.6.3
-LTFS17087I Kernel version: Windows
-LTFS15003I Formatting device 'TAPE0'
-LTFS15004I LTFS volume blocksize: 524288
-LTFS15005I Index partition placement policy: None
-
-LTFS17085I Plugin: Loading "ltotape_win" driver
-LTFS20013I Drive type is Quantum LTO5, serial number is HU1144KBB6
-LTFS17160I Maximum device block size is 524288
-LTFS17235I Formatting the media will place drive in write-anywhere mode
-LTFS17157I Changing the drive setting to write-anywhere mode
-LTFS17302W Cannot retrieve attribute (volumelockstate=0x1623)
-LTFS17302W Cannot retrieve attribute (Application Vendor=0x800)
-LTFS15049I Checking the medium (load)
-LTFS15010I Creating data partition b on SCSI partition 1
-LTFS15011I Creating index partition a on SCSI partition 0
-
-LTFS17165I Resetting the medium's capacity proportion
-LTFS11097I Partitioning the medium
-LTFS20106I Retaining existing MAM barcode A10017L5                        
-LTFS20075E Failed to write attribute (-1)
-LTFS20076I Triggering drive diagnostic dump
-LTFS20096I Diagnostic dump complete
-LTFS20024W Cannot store attribute 0x820 (-1)
-LTFS11100I Writing label to partition b
-LTFS11278I Writing index to partition b
-LTFS11100I Writing label to partition a
-LTFS11278I Writing index to partition a
-LTFS15013I Volume UUID is: aafc2655-cfcb-4de2-9c7a-b064e29f4403
-
-LTFS15019I Volume capacity is 1335 GB
-LTFS20076I Triggering drive diagnostic dump
-LTFS20096I Diagnostic dump complete
-LTFS15024I Medium formatted successfully
+    LTFS15000I Starting mkltfs, HPE StoreOpen Software version 3.5.0, log level 2
+    LTFS15041I Launched by "mkltfs -f -s A10017 -n LTO5_A10017 -d TAPE0"
+    LTFS15042I This binary is built for Windows
+    LTFS15043I GCC version is 4.6.3
+    LTFS17087I Kernel version: Windows
+    LTFS15003I Formatting device 'TAPE0'
+    LTFS15004I LTFS volume blocksize: 524288
+    LTFS15005I Index partition placement policy: None
+    LTFS17085I Plugin: Loading "ltotape_win" driver
+    LTFS20013I Drive type is Quantum LTO5, serial number is HU1144KBB6
+    LTFS17160I Maximum device block size is 524288
+    LTFS17235I Formatting the media will place drive in write-anywhere mode
+    LTFS17157I Changing the drive setting to write-anywhere mode
+    LTFS17302W Cannot retrieve attribute (volumelockstate=0x1623)
+    LTFS17302W Cannot retrieve attribute (Application Vendor=0x800)
+    LTFS15049I Checking the medium (load)
+    LTFS15010I Creating data partition b on SCSI partition 1
+    LTFS15011I Creating index partition a on SCSI partition 0
+    LTFS17165I Resetting the medium's capacity proportion
+    LTFS11097I Partitioning the medium
+    LTFS20106I Retaining existing MAM barcode A10017L5                        
+    LTFS20075E Failed to write attribute (-1)
+    LTFS20076I Triggering drive diagnostic dump
+    LTFS20096I Diagnostic dump complete
+    LTFS20024W Cannot store attribute 0x820 (-1)
+    LTFS11100I Writing label to partition b
+    LTFS11278I Writing index to partition b
+    LTFS11100I Writing label to partition a
+    LTFS11278I Writing index to partition a
+    LTFS15013I Volume UUID is: aafc2655-cfcb-4de2-9c7a-b064e29f4403
+    LTFS15019I Volume capacity is 1335 GB
+    LTFS20076I Triggering drive diagnostic dump
+    LTFS20096I Diagnostic dump complete
+    LTFS15024I Medium formatted successfully
 
 
 
@@ -345,6 +363,11 @@ LTFS15024I Medium formatted successfully
 <img src="assets/lto-wiki/software/Virtual_Volumes_View.png" width="400" height="">
 
 
+
+https://www.bedroomlan.org/tools/tape-labels/
+
+
+
 ## Manual Indexing Tools 
 
 git-annex
@@ -373,7 +396,7 @@ Sony AIT – Advanced Intelligent Tape (1999~2006)
 
 Sony SAIT-1/SAIT-2 – Super Advanced Intelligent Tape (Predecessor to Sony Optical Disc Archive) (2003~2006)
 
-DLT - Digital Linear Tape
+DLT - Digital Linear Tape (USB Interface)
 
 DAT - Digital Audio Tape 
 
