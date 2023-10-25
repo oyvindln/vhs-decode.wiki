@@ -435,12 +435,22 @@ Video8 & Hi8 devices have service jig points via universal flex cables.
 ## Types of RF Connectors
 
 
-## **Full-BNC**  
+## **BNC**  
 
 
 Is the best for fixed backports with a locking and reliable connector used in everything from 1960's communications gear to current-day cine cameras, this is the most preferred connector due to reliability.
 
+Cable End Type
+
 <img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg" width="300" height="">
+
+Bulkhead Small Solderable (Ideal for plastic decks)
+
+<img src="assets/images/Cables-&-Connectors/BNC-Bulkhead-Small-Solderable.jpg" width="192" height="">
+
+Bulkhead Heavy Crimp (Ideal for pre-crimped cables)
+
+<img src="assets/images/Cables-&-Connectors/BNC-Bulkhead-Large-RG316-Cable-Crimp-Type.jpg" width="300.5" height="">
 
 
 ## **SMA**
@@ -479,6 +489,18 @@ Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on por
 These are the most widely known connector technically called a 2.54mm Header Pin these are used for kid's kits to diagnostic test points or low-power/data connectors for computer hardware such as fans or Molex power, these normally use 26AGW wire.
 
 <img src="assets/images/Cables-&-Connectors/DuPont-Connectors-Set.jpg" width="700" height="">
+
+Credit to Matthew Millman for the image and wonderful guide on the history and crimping these types of connectors that can be found [here](https://www.mattmillman.com/info/crimpconnectors/dupont-and-dupont-connectors/).
+
+
+## JST Connector 
+
+
+Sharthand for Japan Solderless Terminal, widly used on japan based electroncis and crtically Laserdisc Players.
+
+<img src="assets/images/Cables-&-Connectors/JST-Connectors-Set.jpg" width="700" height="">
+
+Credit to Matthew Millman for the image and wonderful guide on the history and crimping these types of connectors that can be found [here](https://www.mattmillman.com/info/crimpconnectors/common-jst-connector-types/).
 
 
 ## Header Pin "Jig Breakout Boards"
