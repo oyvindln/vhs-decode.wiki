@@ -393,8 +393,9 @@ This data can be read with [DVAnalyse](https://mediaarea.net/DVAnalyzer)
 <img src="assets/images/Post-Processing/DV_Analyzer_File_Summary.png"  width="800" height="">
 
 
-
 [LossLess Cut](https://github.com/mifi/lossless-cut) is now a fully viable option that preserves original metadata and is cross platform.
+
+`Single Tape File` --> `DVAnalyse Export Summary` --> `Lossless Cut` --> `Export Segments as .mkv`
 
 <img src="assets/images/Post-Processing/LosslessCut_Import-DVAnlyse.png"  width="600" height="">
 
@@ -586,6 +587,10 @@ Note this handy `.bat` convert all in a directory script for modern MP4/MOV file
     for %%a in ("*.MP4") do ffmpeg -i "%%a" -c:v copy -c:a flac -c:d copy -map_metadata 0:s:2 -map_metadata 0:s:1 -map_metadata 0:s:0 -y "%%~na.mkv"
     pause
 
+
+## Archive Media
+
+For media archival this falls to 1 MiniDV per 25GB Optical Disc, but for larger tapes you will need 50/100/128GB discs and or to split files, we recommend Winrar/Zzip for this task as it can automatically split files to 22GB for example leaving a little space for ECC code.
 
 ---------
 
