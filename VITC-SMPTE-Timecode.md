@@ -107,13 +107,12 @@ NTSC Extract .TBC to Luma only
 
 ## Gen Chroma Script Export Video with full top VBI Area.
 
-PAL:
+Linux/MacOS
 
-    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+    python3 tbc-video-export.py --vbi Input.tbc
 
-NTSC:
-
-    ./gen_chroma_vid.sh --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <capture>
+Windows
+    tbc-video-export.exe --vbi Input.tbc
 
 ## Extract VITC from video file with a VBI area.
 
