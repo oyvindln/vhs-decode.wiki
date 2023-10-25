@@ -75,7 +75,19 @@ FLAC
 
     sudo apt install flac
 
+## Compressing via WSL2
+
+
+`ld-compress /mnt/j/RF-Data/EXAMPLE-CAPTURE_VHS_PAL_DdD_Gain_8.5_2023-03-01_15-29-18.lds`
+
+`/mnt/j/` is your drive path based on the windows side drive letter. 
+
+
+**NOTE** - WSL2 has a 250GB disk limit unless manually expanded.
+
+
 # Install VHS-Decode 
+
 
 (Also installs ld-decode/cvbs-decode/hifi-decode) 
 
