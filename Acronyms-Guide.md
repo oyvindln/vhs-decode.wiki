@@ -4,32 +4,6 @@
 This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common short-hand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity.
 
 
-## RF Tap & Tap Point
-
-
-An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable is routed going to a Video or HiFi audio test points or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found.
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
-
-(CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
-
-
-## Tap Point 
-
-
-Normally via [Test Points](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-test-points)
-
-Is the location of a signal which can be tapped into to make an RF Tap.
-
-This allows reliable easy and permanent access to the signals for external capture, without disrupting the shielding by keeping the lid off and such.
-
-This can also allow you to add a Composite output on for example SCART-only PAL players.
-
-**Note:** Most current setups have a 3.3uf to 10uf cap on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
-
-
 ## Basic Electrical Terms
 
 
@@ -39,11 +13,32 @@ This can also allow you to add a Composite output on for example SCART-only PAL 
 
 "pot" - Potentiometer
 
-"cap" - Capacitor 
+"cap" - Capacitor
 
 Electrolitic Cap - Fluid Wrap Based Capacitor
 
 Ceramic Cap - Soild State Capacitor
+
+"DC" - Direct Curretn i.e battery/internal trasformer
+
+"AC" - Alternating Current i.e mains power
+
+## RF Tap & Tap Point
+
+
+An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable normally RG178/RG316 is routed going to a Video or HiFi audio [Test Points](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-test-points) alongside a grounding point or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found this is refered to as a "Tap Point".
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
+
+(CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
+
+Adding a bulkhead to a VCR allows reliable easy and permanent access to the signals for external capture, without disrupting the shielding by keeping the lid off and such or ripping your test point away if a cable is snagged.
+
+This can also allow you to add a Composite output on for example SCART-only PAL players.
+
+**Note:** Most current setups have a 3.3uf to 10uf cap on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
 
 
 ## Y+C, Luma + Chroma, Luminance/Chrominance
@@ -69,7 +64,7 @@ S-Video has Y + C (Modulated C) on 2 pairs of shielded signal and ground wires
 
 * Sony 8mm - `Hi8`, `Video8`
 
-* Philips 1/2inch - `N1500`, `N1700`, `V2000`
+* Philips 1/2inch - `VCR N1500`, `VCR N1700`, `V2000`
 
 All use a “colour under” system of recording.
 
@@ -459,19 +454,19 @@ Current fastest speed consumer drive:
 ## DVD
 
 
-One of the most common but now legacy optical media formats, today dye based disks are cheep as anything, and metal based disks are still available.
+One of the most common disc formats made, with dye based ones being cheep as anything, with much more stable metal/composite based discs being the defacto today.
 
 * DVD-R Single layer 4.7GB (4.37GiB)
 
 * DVD-R Duel layer 8.5GB (7.95GiB)
 
-There are some archival-grade disks that exist, but overall cost per GB it's more practical to go Blu-ray unless making legacy distros for testing or people are stuck on DVD.
+These formats also have gold/silver based "archival grade" discs, but overall cost per GB it's more practical to go Blu-Ray unless making legacy distros and duplicates or people are stuck on DVD/CD hardware.
 
 
 ## Blu-Ray: BD & BDXL
 
 
-BD or Blu-Ray Disks same physical size & mechanical operation as CD/DVD but a (405nm) blue laser hence the name but the standard really means to the layman more storage per disk.
+BD or Blu-Ray Disks same physical size & mechanical operation as CD/DVD (120mm) but a (405nm) blue laser hence the name but the standard really means to the layman more pits per disc so more storage per disc/layer.
 
 * BD-R-SL Single layer 25GB (23.3GiB)
 
