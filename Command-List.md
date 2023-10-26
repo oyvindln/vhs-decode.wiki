@@ -156,6 +156,8 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--nld`, `--non_linear_deemphasis` Can help reduce ringing and oversharpening. (WIP). (Used for hi-band formats and VHS LP/SP)
 
+`--sd`, `--sub_deemphasis`  Enables non-linear sub deemphasis. (WIP).
+
 ## Dropout Correction & Compensation (DOC)
 
 `-D`, `--dod_t`, `--dod_threshold_p` RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
