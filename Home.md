@@ -122,7 +122,7 @@ The decoded lossless TBC output is then run through the `chroma-decoder` (comb-f
 
 Using this stream you can create a [interlaced](Deinterlacing) video file with your Composite or Y/C separated TBC files, and you have a few options for frame size which can be adjusted based on your media type such as media with VBI data, or letterbox cropped media.
 
-FFmpeg via `gen_chroma_vid.sh` is used to create a video file, default settings use the lossless compressed archival `FFV1` & `FLAC` codecs for video and audio stored in the reliable `.MKV` (Matroska) container.
+FFmpeg via `tbc-video-export.py or .exe` is used to create a video file, default settings use the lossless compressed archival `FFV1` & `FLAC` codecs for video and audio stored in the reliable `.MKV` (Matroska) container.
 
 However the codec options can be adjusted to something more playback/editing friendly like ProRes HQ with the mov container, however initial flagging is limited so to make a near compliant ProRes file for example you will need to modify it via re-muxing & [AMCDX Video Patcher](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/).
 
