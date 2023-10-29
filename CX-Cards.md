@@ -25,7 +25,7 @@ This page has overview information for in-depth information on the driver and ca
 
 Recommended card type: [White CX23883-39](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX2388x-Cards#cx-white-card-rca-s-video) 
 
-AliExpress is currently the best supplier of the [CX White Card](https://www.aliexpress.com/item/1005003461248897.html) at 20~30 USD.
+AliExpress is currently the best supplier of the [CX White Card](https://www.aliexpress.com/item/1005005186457820.html) at 20~30 USD.
 
 **Why PCIe 1x Cards and not any old PCI card?**
 
