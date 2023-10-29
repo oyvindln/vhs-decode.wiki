@@ -709,7 +709,7 @@ Audio RF does not have a separate test point
 # BetaMax Decks
 
 
-Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide.md)
+Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide)
 
 
 ## Sanyo VTC5000
@@ -760,6 +760,7 @@ Note, The numbering in the schematic/block diagrams seems to be the inverse of t
 
 The SL-2000 is the US version of this, may or may not have the same connector.
 See also notes on betamax palsite about unit for servicing notes (important to replace caps in TT-F1 tuner/timer/power supply module if not done already and that is used.)
+
 http://www.palsite.com/slf1tech.html
 
 

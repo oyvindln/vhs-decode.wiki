@@ -11,6 +11,7 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use rele
 
 [Download Here](https://github.com/oyvindln/vhs-decode/releases/)
 
+[Read The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
 
 ## Dependencies
 
@@ -31,7 +32,7 @@ Setting `.tbc` files to always open with ld-analyse via `right click --> open wi
 ## Usage
 
 
-Windows terminal is the quickest way, to have it always open as CMD go into `settings --> default profile --> command prompt.` then right click and `open in terminal` inside the decode directory.
+[Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) is the quickest way, to have it always open as CMD go into `settings --> default profile --> command prompt.` then right click and `open in terminal` inside the decode directory.
 
 You can also use `CMD` Command Prompt / `Powershell` directly and just `cd` to the directory.
 
@@ -53,11 +54,12 @@ Commands are all the same as Linux all normal docs apply for usage and handling.
 
 `tbc-video-export.exe Input.tbc` 
 
-Now handles all of this and is part of the [Standard Export Guide](Video-Exporting-&-Gen-Chroma-Scripts)
+Now handles all of this and is part of the [Standard Export Guide](TBC-to-Video-Export-Guide)
 
 ld-decode / cvbs-decode - Native Export via `ld-chroma-decoder.exe` will be intergrated into tbc-video-export at some point.
 
-## Compressing FM RF Data 
+
+## Compressing FM RF Captures
 
 
 There is two ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`
@@ -70,7 +72,7 @@ There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-lin
 ## Issues & Level of Support
 
 
-Windows builds are fully working to decode video, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue). HiFi-Decode however will require depedencys or to use WLS2, RTLSDR decode is universsally supported.
+Windows builds are fully working to decode video, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue). HiFi-Decode in the windows builds is a work in progress, RTLSDR decode is universsally supported.
 
 
 ### ld-decode (LaserDiscs)
