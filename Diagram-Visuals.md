@@ -25,7 +25,7 @@
 # Full Decode Workflow Example
 
 
-<img src="assets/images/graphics/VHS-Decode-Silm-Export-Harry's-Workflow-Jan-2023.png" width="600" height="">
+<img src="assets/images/graphics/VHS-Decode-Continuous-Silm-Export-Current.png" width="600" height="">
 
 
 # Standard Workflows Examples
