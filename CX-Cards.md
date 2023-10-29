@@ -44,13 +44,10 @@ If you wish to do Video & HiFi capture for VHS/SVHS/SuperBeta etc then 2 cards o
 
 On the white card without physical modification, it's recommended to use the **S-Video port (Luma or Y signal pin and ground) for FM RF signal capture** if you wish to not solder your own cables or modify the card in any way.
 
-[S-Video to BNC Y/C Male](https://www.aliexpress.com/item/1005003333398231.html)
-
-[S-Video to BNC Y/C Female](https://www.aliexpress.com/item/4000285983771.html)
-
-[S-Video to BNC Male](https://www.aliexpress.com/item/32827376550.html)
-
-[RCA to BNC](https://www.aliexpress.com/item/4000552892790.html)
+- [S-Video to BNC Y/C Male](https://www.aliexpress.com/item/1005003333398231.html)
+- [S-Video to BNC Y/C Female](https://www.aliexpress.com/item/4000285983771.html)
+- [S-Video to BNC Male](https://www.aliexpress.com/item/32827376550.html)
+- [RCA to BNC](https://www.aliexpress.com/item/4000552892790.html)
 
 
 # How to Improve CX Cards
@@ -63,9 +60,6 @@ Due to the limited abilities and additional noise from the internal digital gain
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
 The go to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) / [Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
-
-## [Read the wiki page with images here!](https://github.com/happycube/cxadc-linux3/wiki/Modifications)
-
 
 ## YouTube Video
 
@@ -113,7 +107,12 @@ The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004
 
 File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad.
 
-Requirements: [40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) / [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?) / [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
+Requirements: 
+
+- [Soldering Iron, Bevel/Conical Tip, Flux, 60/40 Solder](Hardware-Installation-Guide#helpful-videos-for-absolute-beginners)
+- [40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) 
+- [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?)
+- [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
 
 
 ## Advanced & LaserDisc Usage Modification
