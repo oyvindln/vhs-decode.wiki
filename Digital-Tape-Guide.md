@@ -26,11 +26,14 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 ## Digital Tape Format Types
 
+
 DV & MiniDV: `DV`/`DVCam`/`HDV`
 
 <img src="assets/images/meterials-handling-guide/DV_Cassettes.gif"  width="200" height="">
 
-Panasonic DVC: `DVCPro`/`DVCPro50`/`DVCProHD`
+Panasonic DVC: `DVCPro / D7`/`DVCPro50`/`DVCProHD`
+
+(25Mbps DV 4:1:1 in both 525/59.94 and 625/50 formats)
 
 <img src="assets/images/meterials-handling-guide/DVC_Cassetes.png"  width="400" height="">
 
@@ -42,7 +45,7 @@ VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 
 <img src="assets/images/meterials-handling-guide/D_VHS.webp"  width="300" height="">
 
-Sony Beta: `Digital BetaCam`, `BetaCam SX`, `MPEG IMX`
+Sony Beta: `Digital BetaCam`, `BetaCam SX`, `D10 MPEG IMX`
 
 <img src="assets/images/meterials-handling-guide/Sony_Beta_Type-Lineup.PNG"  width="300" height="">
 
@@ -50,25 +53,37 @@ Sony: `D1` (4:2:2 Digital Component SD Video)
 
 <img src="assets/images/meterials-handling-guide/Sony_D1_Tape.jpg"  width="300" height="">
 
-Ampex/Sony `D2` (4:2:2 Digital Component SD Video)
+Ampex/Sony `D2` (4:2:2 4fsc Digital Composite) (NTSC is 143Mbs, PAL is 177Mbs)
 
 <img src="assets/images/meterials-handling-guide/Sony_D2L208M_D2L_208M_Digital_D2_Tape.jpg"  width="300" height="">
 
-Panasonic/NHK: `D3` (4:2:2 Digital SD) &  `D5` (HD tape with SD support)  
+Panasonic/NHK: `D3` (4:2:2 4fsc Digital Composite) (NTSC is 143Mbs, PAL is 177Mbs)
 
-<img src="assets/images/meterials-handling-guide/D5_Tape.jpg"  width="200" height="">
+<img src="assets/images/meterials-handling-guide/Panasonic_D3_Tape.jpg"  width="300" height="">
 
-Sony `HDCAM`
+`D5` (4:2:2 Digital Component SD Video)
 
-<img src="assets/images/meterials-handling-guide/HDCAM_Tape.jpg"  width="200" height="">
+D5 is the same form factor as D3 but 4:2:2 component SD - 10-bit at 13.5MHz and 8-bit at 18MHz (which was designed for 16:9 SD - but never really used).
+
+<img src="assets/images/meterials-handling-guide/D5_Tape.jpg"  width="300" height="">
+
+`D6` Uncompressed 1920x1080 Progressive/Interlaced 3/4" HDTV format
+
+<img src="assets/images/meterials-handling-guide/D6_HDTV_VTR_tape.jpg"  width="300" height="">
+
+Sony: `HDCAM` (`D11`)
+
+<img src="assets/images/meterials-handling-guide/HDCAM_Tape.jpg"  width="300" height="">
 
 Sony `HDCAM SR` 
 
-<img src="assets/images/meterials-handling-guide/HDCAM_SR_Tape_459x343.jpg"  width="200" height="">
+<img src="assets/images/meterials-handling-guide/HDCAM_SR_Tape_459x343.jpg"  width="300" height="">
 
 ------------------
 
+
 # Data Cartridges
+
 
 There is 3 types here Tape, Optical, Solid State, these hold data in a file system manner rather then video/audio only.
 
@@ -192,8 +207,8 @@ Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderB
 
 <img src="assets/images/Hardware/FireWire-800-to-400-pin.jpg"  width="200" height="">
 
-### Windows, Linux & Hackintosh: 
 
+### Windows, Linux & Hackintosh: 
 
 
 `Pinnacle Studio USB 2.0 to Firewire (Windows XP Only)`
@@ -201,13 +216,14 @@ Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderB
 <img src="assets/images/Hardware/Pinnacle-710-USB-2.0-Externals.png"  width="300" height="">
 
 
-
 `StarTec Firewire 400 cards`
+
 
 <img src="assets/images/Hardware/StarTech-Firewire-400-Card.png"  width="300" height="">
 
+
 `Generic TI based Firewire 400 cards`, 
- 
+
 
 <img src="assets/images/Hardware/Generic-Firewire-800-&-400-Combo-Card.png"  width="300" height="">
 
@@ -216,9 +232,11 @@ Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderB
 
 <img src="assets/images/Hardware/StarTech-ExpressCard-1x-Firewire800.png"  width="300" height="">
 
+
 ### External Recorders:
 
 Firewire interface is like HDMI/SDI its a constant video stream with an added play/advance/rewind command system during its final production run days of 2007-2010 external dedicated units came out to upgrade camcorders to Cfast/CompactFlash cards to match there DSLR workflow counter parts.
+
 
 `Sony HVR-MRC1 - DV/HDV FireWire 400 Recorder`
 
@@ -257,6 +275,7 @@ Dedicated External:
 
 `AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however capture via a PC is more practical.
 
+
 ## Capture & Archive format
 
 
@@ -284,12 +303,13 @@ This normally falls native capture applications from the hardware makers, or Vir
 ## Linux:
 
 
-
 `DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camera" mode from camcorders! 
 
 Example: `dvgrab -rewind -autosplit -timestamp` - Will re-wind the current tape, import and name files automatically.
 
+
 ## Windows:
+
 
 `Adobe Premiere Pro`
 
@@ -590,7 +610,7 @@ Note this handy `.bat` convert all in a directory script for modern MP4/MOV file
 
 ## Archive Media
 
-For media archival this falls to 1 MiniDV per 25GB Optical Disc, but for larger tapes you will need 50/100/128GB discs and or to split files, we recommend Winrar/Zzip for this task as it can automatically split files to 22GB for example leaving a little space for ECC code.
+For media archival this falls to 1 MiniDV per 25GB Optical Disc, but for larger tapes you will need 50/100/128GB discs and or to split files, we recommend Winrar/Zzip for this task as it can automatically split files to 20GB for example leaving a little space for ECC data from [dvdsasater](https://github.com/speed47/dvdisaster#readme).
 
 ---------
 
