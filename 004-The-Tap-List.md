@@ -878,6 +878,24 @@ Standard 2.54mm header pins used.
 <img src="assets/images/Sony-8mm/Sony-Video8-EV-A60/Titan91-DSC_3186.JPG"  width="400" height="">
 
 
+## Sony Video8 PAL-VPL150
+
+
+<img src="assets/images/Sony-8mm/Samsung-Video8-PAL-VPL150/Samsung-PAL-VPL150_2023.09.09_18.41.46.jpg"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Samsung-Video8-PAL-VPL150/Samsung-PAL-VPL150_2023.09.09_18.42.14.jpg"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Samsung-Video8-PAL-VPL150/Samsung-PAL-VPL150_2023.09.09_18.42.19.jpg"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Samsung-Video8-PAL-VPL150/Samsung-PAL-VPL150_2023.09.09_18.49.34.jpg"  width="400" height="">
+
+jig connector: 3710-000413
+
+https://es.farnell.com/en-ES/samtec/fte-107-03-g-dv/header-0-8mm-2x7way-smt/dp/3668177
+
+`CONNECTOR-SOCKET;14P,2R,0.8mm,STRAIGHT,S`
+
+
 # Hi8
 
 
