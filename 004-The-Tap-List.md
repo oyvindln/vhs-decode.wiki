@@ -924,6 +924,23 @@ https://es.farnell.com/en-ES/samtec/fte-107-03-g-dv/header-0-8mm-2x7way-smt/dp/3
 `CONNECTOR-SOCKET;14P,2R,0.8mm,STRAIGHT,S`
 
 
+## Sony Video8 CCD-TR517
+
+
+`XR` Era Camcorder
+
+Pin 5 - Signal 
+
+Pin 6 - Ground
+
+<img src="assets/images/Sony-8mm/Sony-Video8-CCD-TR517/Sony-Video8-CCD-TR517-Side.jpg" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Video8-CCD-TR517/Sony-Video8-CCD-TR517-Jig-1.png" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Video8-CCD-TR517/Sony-Video8-CCD-TR517-Jig-2.png" width="400" height="">
+
+
+
 # Hi8
 
 
