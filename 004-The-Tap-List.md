@@ -407,6 +407,22 @@ CVBS/Composite Test Point to BNC
 **Note:** No HiFi on this deck.
 
 
+## Panasonic Panasonic AG-1730
+
+Unknown Tap Points to Update
+
+<img src="assets/images/vhs/Panasonic-AG-1730/Panasonic-AG-1730-Front.jpg"  width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-1730/Panasonic-AG-1730-Back.jpg"  width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-1730/Panasonic-AG-1730-Head-Amplifyer.jpg"  width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-1730/Panasonic-AG-1730-Overview.jpg"  width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-1730/Panasonic-AG-1730-Core-Removed.jpg"  width="400" height="">
+
+
+
 ## JVC HR-S9800U
 
 
