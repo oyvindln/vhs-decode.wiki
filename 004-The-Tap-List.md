@@ -846,7 +846,7 @@ Requires Capacitor In Line
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV355E/Sony-Digital8-DCR-TRV355E-RF-Tap.jpeg"  width="400" height="">
 
 
-## Sony-Digital8-DCR-TRV320E
+## Sony Digital8 DCR-TRV320E
 
 
 More info to be added.
@@ -854,6 +854,27 @@ More info to be added.
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV320E/DCR-TRV320E_2023.08.04_Back.png"  width="400" height="">
 
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV320E/DCR-TRV320E_2023.08.04_005176.png"  width="400" height="">
+
+
+## Sony Digital8 DCR-TRV480
+
+
+16-pin JIG 
+
+OEM JIG `CPC jig connector (J-6082-539-A)`
+
+Pin 2 - Signal 
+
+Pin 6 - Ground
+
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV480/Sony-Digital8-DCR-TRV480-Jig-Info.PNG"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV480/Sony-Digital8-DCR-TRV480-Back-Top.jpg"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV480/Sony-Digital8-DCR-TRV480-Front-Top.jpg"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV480/Sony-Digital8-DCR-TRV480_Jig.jpg"  width="400" height="">
 
 
 # Video 8 
