@@ -1,5 +1,6 @@
 # RF Capture Formats
 
+
 CXADC 16-bit Unsigned
 
 CXADC 08-bit Unsigned
@@ -8,7 +9,9 @@ DdD   10-bit Packed (10-bit unsigned integers)
 
 DdD   16-bit Signed
 
+
 # Context of Extension Formats
+
 
 `.lds`      - DDD 10-bit Packed or 16-bit Signed 40msps
 
@@ -36,7 +39,9 @@ Decoder sample rate is 40msps by default, anything different has to be manually 
 
 Archives have been standardised to 40msps 8/10/16 bit & 20msps / 16msps 8-bit compressed in FLAC. 
 
+
 # TBC Data Output Formats
+
 
 `filename.tbc`        - Luminance Image Data (Full Composite if `cvbs-decode`/`ld-decode`)
 
@@ -46,7 +51,9 @@ Archives have been standardised to 40msps 8/10/16 bit & 20msps / 16msps 8-bit co
 
 `filename.log`        - Timecode Indexed Action/Output Log
 
+
 # The TBC Format
+
 
 TBC Acronym, Time Base Corrected .TBC is a lossless digital file format containing time base corrected digitized composite signal.
 
@@ -64,19 +71,25 @@ Decoding takes the 2 channels chrominance and luminance (C & Y) and creates sepa
 
 Originally developed for LD-Decode, the TBC format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values or `GREY16`, however the chrominance (colour data) and luminance (image data) are separated for tape decoding as these are seprated signals on the [colour-under-tape formats] this allows more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the two TBC files in real time for FFMPEG to take and encode to a normal video file.
 
+
 ## Full-Frame
+
 
 1135x624 PAL
 
 910x524 NTSC
 
+
 #### Active Image Area (Default)
+
 
 928x576 PAL SD
 
 760x488 NTSC SD
 
+
 ##### Full Vertical (VBI Area)
+
 
 928x624 PAL SD
 
@@ -84,7 +97,9 @@ Originally developed for LD-Decode, the TBC format contains the full time base c
 
 VITC/Closed Captions are extracted with `ld-process-vbi` and test signal readout and white SNR is obtained with `ld-process-vits` (if VITS is present)
 
+
 ## Technical Data Stream Information
+
 
 The format is a stream of 16-bit unsigned values; each value representing a single 8-bit grey-scale value in a header-less data file.
 
@@ -102,10 +117,10 @@ Note: Header-less data files are very resilient data i.e power loss or system is
 
 Digital TBC is an uncompressed 16-bit `GREY16` header-less video with the `.TBC` extension, with a `/JSON` descriptor file.
 
-| TBC Variant | Frequency   | Bitrate    | Aspect Ratio | Total Lines (per frame) | Active Samples (per line) | Active Lines | Frame Rate |
-| ------------|-------------|------------|--------------|-------------------------|---------------------------|--------------|------------|
-| NTSC        | 14318181 Hz | 453 Mbit/s | 4:3 or 16:9  | 525                     | 760                       | 488          | 29.94i     |
-| PAL         | 17727262 Hz | 560 Mbit/s | 4:3 or 16:9  | 625                     | 928                       | 576          | 25i        |
+| TBC Variant | Frequency   | Bitrate    | Aspect Ratio | Total Lines (per frame) | Active Samples (per line) | Active Lines | Frame Rate | Field Rate |
+| ------------|-------------|------------|--------------|-------------------------|---------------------------|--------------|------------|------------|
+| NTSC        | 14318181 Hz | 453 Mbit/s | 4:3 or 16:9  | 525                     | 760                       | 488          | 29.97i     | 59.94      |
+| PAL         | 17727262 Hz | 560 Mbit/s | 4:3 or 16:9  | 625                     | 928                       | 576          | 25i        | 50         |
 
 
 Half lines dont *currenty* exsist in the TBC format, so there is padding effectivly an extra dummy line included.
@@ -116,19 +131,21 @@ The extra 4 PAL samples (two from each field) would go on 626
 
 These have to be removed to play the files back via ADC.
 
-# Gen Croma Scripts & Chroma-Decoder
 
-The gen_chroma_vid.sh script does several things, run the luma TBC though dropout compensation, combine Croma & Luma TBC's image data with FFmpeg with a filter complex and then pipes the merged image to encode a full-colour video stream.
+# TBC-Video-Export & Chroma-Decoder
+
+
+The tbc-video-export.py and its exe version does several things, run the luma TBC though dropout compensation, combine Croma & Luma TBC's image data with FFmpeg with a filter complex and then pipes the merged image to encode a full-colour video stream, alongside embedding .json data, and setting timecode based off VITC if present.
 
 Dropout correction/compensation can be done separately with `ld-disk-stack` and `median stack` via vapoursynth allowing for stacking to compensate for normal running operation dropouts.
 
 To encode a black and white luminance only (greyscale) with video use the chroma decoder
 
-`ld-chroma-decoder tapename.tbc y4m OutputName.mov` (-p - PAL or -n for NTSC)
+`ld-chroma-decoder tapename.tbc y4m Output_Name.mov` (-p - PAL or -n for NTSC)
 
 This gives you an uncompressed YUY 4:2:2 video file
 
-`./gen_chroma_vid.sh tapename.tbc -f OutputName.mov`
+`python3 tbc-video-export.py tapename.tbc Output_Name.mov`
 
 This gives you a Lossless Compressed FFV1 YUY 4:2:2 encoded colour video file in the .mkv container.
 
@@ -138,7 +155,9 @@ Full-Frame output is 100-130mbps
 
 **Note!** the experimental full 1135x625 PAL 910x525 NTSC frame output currently has issues with frame order and it's a few pixels off this will be improved in the future.
 
+
 # Genarating Test Data
+
 
 [Vapoursynth Colourbars](https://github.com/ifb/vapoursynth-colorbars)
 
