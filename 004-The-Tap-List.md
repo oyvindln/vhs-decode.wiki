@@ -348,6 +348,7 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 
 ## Panasonic NV-HD610EC
 
+
 <img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 full.jpg"  width="600" height="">
 <img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf.jpg"  width="600" height="">
 
@@ -408,6 +409,7 @@ CVBS/Composite Test Point to BNC
 
 
 ## Panasonic Panasonic AG-1730
+
 
 Unknown Tap Points to Update
 
@@ -721,6 +723,22 @@ Test points on head amplifier unit
 Most Sanyo/Fisher decks from the early-mid-late 90s use similar setups with video rf pin test point easily accessible on the head amp unit
 
 Audio RF does not have a separate test point
+
+
+## Philips DVP3345V17
+
+
+TP 310 - C-PB
+
+J28 - Ground 
+
+<img src="assets/images/vhs/Philips-DVP3345V17/Philips-DVP3345V17-IMG_20230829_213726222.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Philips-DVP3345V17/Philips-DVP3345V17-IMG_20230829_213400865_cropped.png"  width="600" height="">
+
+<img src="assets/images/vhs/Philips-DVP3345V17/Philips-DVP3345V17-IMG_20230829_213846970.png"  width="600" height="">
+
+
 
 # BetaMax Decks
 
