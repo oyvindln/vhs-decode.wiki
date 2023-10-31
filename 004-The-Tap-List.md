@@ -829,6 +829,8 @@ At the back of the camcorder, battery area, there is a rubber or plastic grommet
 
 2. Pin 6 - Ground
 
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony-Digital8-DCR-TRV840-Jig-Points.PNG"  width="400" height="">
+
 
 ## Sony Digital8 DCR-TRV355E
 
@@ -848,12 +850,17 @@ Requires Capacitor In Line
 
 ## Sony Digital8 DCR-TRV320E
 
+20 Pin Jig
 
-More info to be added.
+Pin 5 - Signal 
+
+Pin 6 - Ground 
 
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV320E/DCR-TRV320E_2023.08.04_Back.png"  width="400" height="">
 
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV320E/DCR-TRV320E_2023.08.04_005176.png"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV320E/DCR-TRV320E_Jig_Point_20pin.png"  width="400" height="">
 
 
 ## Sony Digital8 DCR-TRV480
@@ -925,68 +932,55 @@ https://es.farnell.com/en-ES/samtec/fte-107-03-g-dv/header-0-8mm-2x7way-smt/dp/3
 
 FPC adapter is six pin and secured to to the battery by Gorilla double sided tape to strain relief the fpc
 
-10uF NP cap on pcb, but I have not experimented with other values much. 4dB gain on DdD appears optimal (I think).
+10uF NP cap on pcb, but I have not experimented with other values much. 4dB gain on DdD appears optimal.
 
-Pin 6 on camera fpc is RF PB and pin 8 is RF gnd (numbered 1-16 from top) 
+(numbered 1-16 from top)
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.56.jpg"  width="600" height="">
+Pin 6 is Signal
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_08.31.17.jpg"  width="200" height="">
+Pin 8 is Ground 
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_08.31.43.jpg"  width="200" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.56.jpg" width="600" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_08.31.17.jpg" width="200" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_08.31.43.jpg" width="200" height="">
 
 
-
-## Sony TVR318 Hi8
+## Sony Hi8 TVR318
 
 
 [Jig Method](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#jig-method) 16pin Jig + Cap Used (Appears to require external amplification on inital testing)
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.36.24.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.36.24.jpg" width="400" height="">
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg" width="400" height="">
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Jig-Cover_2023.03.17_15.41.09.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Jig-Cover_2023.03.17_15.41.09.jpg" width="400" height="">
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg" width="400" height="">
+
+
+## Sony Hi8 CCD TRV615
+
+
+`XR` Era Camcorder 
+
+16 Pin Jig
+
+Pin 6 - Signal 
+
+Pin 8 - Ground
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-CCD-TRV615_Jig_Point_16pin.png" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-CCD-TRV615-Jig-Point.jpg" width="400" height="">
 
 
 # Broadcast Tape Formats
 
 
 These are video-tape formats that have Composite video and or chroma/luma separated tracks on tape instead of colour-under tapes like the consumer~prosumer formats.
-
-
-# SMPTE 1" Type C Decks
-
-
-Wildly found in UK/USA/France 
-
-
-## Sony BVH-3100PS
-
-
-Sony BVH-3100 (Applies to NTSC/PAL/SECAM versions)
-
-Behind the control panel the first card on the top, number 7 VO-16
-
-First test point is on the left hand side TP12 is video FM no capacitor required on initial testing. 
-
-Behind the control panel, you can access a RF test point on the top board (VO-16). It's the first thing on the left, called TP12.
-
-RF Captures have been made without caps, more testing required.
-
-<img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_1.jpg"  width="400" height="">
-
-Test Point Tap
-
-<img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg"  width="400" height="">
-
-
-# SMPTE 1" Type B Decks
-
-
-Widely found in Germany/Mainland Europe 
 
 
 # Umatic Decks
@@ -1023,13 +1017,38 @@ Video RF tap point is TP18 on board RP-8B.
 
 <img src="assets/images/Umatic/Sony-VO-5630/VO-5630_Test-Point.jpg" width="400" height="">
 
-
-# BetaCam Decks
-
+# SMPTE 1" Type C Decks
 
 
-# BetaCam SP Decks
+Wildly found in UK/USA/France 
 
+
+## Sony BVH-3100PS
+
+
+Sony BVH-3100 (Applies to NTSC/PAL/SECAM versions)
+
+Behind the control panel the first card on the top, number 7 VO-16
+
+First test point is on the left hand side TP12 is video FM no capacitor required on initial testing. 
+
+Behind the control panel, you can access a RF test point on the top board (VO-16). It's the first thing on the left, called TP12.
+
+RF Captures have been made without caps, more testing required.
+
+<img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_1.jpg"  width="400" height="">
+
+Test Point Tap
+
+<img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg"  width="400" height="">
+
+
+# SMPTE 1" Type B Decks
+
+
+Widely found in Germany/Mainland Europe 
+
+Decks Yet to be tapped and tested 
 
 
 # Open Reel Formats
@@ -1060,3 +1079,12 @@ Use a capacitor, especially if you want to monitor the composite output at the s
 <img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE_Electronics.jpg" width="400" height="">
 
 <img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Video-RF-Point.jpg" width="400" height="">
+
+
+# BetaCam Decks
+
+Decks Yet to be tapped and tested 
+
+# BetaCam SP Decks
+
+Decks Yet to be tapped and tested 
