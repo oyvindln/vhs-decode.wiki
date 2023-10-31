@@ -40,6 +40,8 @@ The default export will make a `Interlaced Top Field First, FFV1 10-bit 4:2:2 vi
 
 
 - .tbc and extensionless file input
+- S-Video & CVBS TBC file set input support
+- Automatic PCM Muxing for LD-Decode
 - Automatic Timecode from VITC
 - Audio Language & Track Name setting Support
 - PCM Audio profiles for editing support
@@ -91,7 +93,6 @@ For use on Odysee
 You can pick either `x264_web` or `x265_web` depending on how much system/client support of streaming you want.
 
     python3 tbc-video-export.py --ffmpeg-profile x264_web example_decoded_media
-
 
 
 For use on Vimeo for example you can use FFV1 de-interlaced fpr YouTube, this also requires upscaling to there 2160p bracket to prevent low quality encoding as  there SD modes are useless.
