@@ -9,7 +9,7 @@
 - [Diagram Breakdowns](Diagram-Visuals) 
 - [Visual-Comparisons](Visual-Comparisons)
 - [VCR Reports](VCR-reports) / [RF Tap Examples](004-The-Tap-List)
-- [Download & Contribute Test Samples](Submitting-Sample-Data)
+- [Download & Contribute Data](Submitting-&-Downloading-Sample-Data)
 - [Speed Testing](Speed-Testing)
 
 ## Software Installation
