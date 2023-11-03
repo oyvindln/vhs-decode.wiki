@@ -2,6 +2,8 @@ Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wik
 
 Forward Page [Post-Processing Guide](https://github.com/oyvindln/vhs-decode/wiki/Post-Production)
 
+Sub-Page [Jitterbugs TBC-Video-Export Releases Page](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases)
+
 
 # Video Exporting
 
@@ -124,6 +126,7 @@ NTSC:
 PAL:
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
 
 ## Y/C (S-Video) TBC files to video
 
@@ -381,7 +384,9 @@ NTSC:
 
 <img src="assets/images/Post-Processing/AMCDXVideoPatcher_NTSC_SD_Flags.png"  width="600" height="">
 
+
 ## Credits
+
 
 Credit goes to [Jitterbug](https://github.com/JuniorIsAJitterbug) / [Video Dump Channel](https://www.youtube.com/@videodumpchannel/videos) for making the new Python script.
 
@@ -390,6 +395,8 @@ Credit goes to `Wrapscallion (Ty)` on the DD86 Discord for showing me this truly
 
 # Page End 
 
+
+Sub-Page [Jitterbugs TBC-Video-Export Releases Page](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases)
 
 Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide) 
 
