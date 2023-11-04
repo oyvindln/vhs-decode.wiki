@@ -1,4 +1,15 @@
+# Data Repositories
+
+
+[Google Shared Drive Public Samples Folder](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6)
+
+[Decode Team - The Internet Archive](https://archive.org/details/@decode_team_fm_rf_archives)
+
+[DomesDay86 Media - The Internet Archive](https://archive.org/details/@sinns86) / [GitHub Index](https://github.com/happycube/ld-decode/wiki/Disc-images-to-download)
+
+
 # Sample Data Doc
+
 
 There are no limits on length type or content type.
 
@@ -6,15 +17,11 @@ FLAC compressed captures are preferred due to ease of upload and download for th
 
 If possible include VCR/Player/Camera used and or original source of generation if known, feel free to create relevant documents separately in a txt file or md format for this purpose one per each media article, or spreadsheet format for larger file collections.
 
-[Google Shared Drive Public Samples Folder](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6)
-
-[Decode Team - The Internet Archive](https://archive.org/details/@decode_team_fm_rf_archives)
-
 
 ## Submitting Context
 
 
-Please include your notes in a plain text `.txt` or markdown formatted `.md` file, google docs are also allowed but text is preferred. 
+Please include your notes in a plain text `.txt` or markdown formatted `.md` file, google docs are also allowed but standard text data is preferred, due to ease of traslation & migration doing both or all 3 is fine.
 
 
 ## Naming Rules
@@ -24,8 +31,7 @@ Naming should be the following or similar to keep files orderly and easy to copy
 
 Both `-` and `_` are legal separators, ware as `(` & `)` are illegal, so stick to the examples provided below.
 
-Format: 
-Username_Media-Name-MediaType-TV_system-Capture_Type-Bit_Depth-SampleType
+Format: `Username_Media-Name-MediaType-TV_system-Capture_Type-Bit_Depth-SampleType`
 
 Example 1:  `Harrypm_Colourbars_vhs_pal_CX-White-Stock_cxadc.betamax`
 
@@ -91,28 +97,28 @@ Capture Formats
 List of flac compressed naming designators:
 
 
-| Format                | Compressed Extension | Compression Type |
-|-----------------------|----------------------|------------------|
-| Composite             | .cvbs                | FLAC             |   
-| VHS                   | .vhs                 | FLAC             |
-| S-VHS                 | .svhs                | FLAC             |
-| Video8                | .video8              | FLAC             |
-| Umatic                | .umatic              | FLAC             |
-| Umatic SP             | .bvu                 | FLAC             |
-| Hi8                   | .hi8                 | FLAC             |
-| BetaMax               | .betamax             | FLAC             |
-| Video2000             | .v2000               | FLAC             |
-| SMPTE 1” Type C       | .type-c              | FLAC             |
-| SMPTE 1” Type B       | .type-b              | FLAC             |
-| EIAJ                  | .eiaj                | FLAC             |
-| BetaCam               | .betacam             | FLAC             |
+| Format                | Compressed Extension | Compression Type | Channels |
+|-----------------------|----------------------|------------------|----------|
+| Composite             | .cvbs                | FLAC             | 1        |  
+| VHS                   | .vhs                 | FLAC             | 1        |
+| S-VHS                 | .svhs                | FLAC             | 1        |
+| Video8                | .video8              | FLAC             | 1        |
+| Umatic                | .umatic              | FLAC             | 1        |
+| Umatic SP             | .bvu                 | FLAC             | 1        |
+| Hi8                   | .hi8                 | FLAC             | 1        |
+| BetaMax               | .betamax             | FLAC             | 1        |
+| Video2000             | .v2000               | FLAC             | 1        |
+| SMPTE 1” Type C       | .type-c              | FLAC             | 1        |
+| SMPTE 1” Type B       | .type-b              | FLAC             | 1        |
+| EIAJ                  | .eiaj                | FLAC             | 1        |
+| BetaCam               | .betacam             | FLAC             | 2        |
+| BetaCam SP            | .betacamsp           | FLAC             | 2        |
 
-Always include the msps or sample rate of a compressed capture if using the format extension naming method.
+Always include the sample rate of a compressed capture if using the format extension naming method, i.g `20msps 10-bit`.
 
-With Betacam, betacam-y and betacam-c has to be discriminated, unless you have both channels interleaved or somthing, betacam is still in alpha workflow wise. 
+With Betacam, betacam-y and betacam-c has to be discriminated, unless you have both channels interleaved or somthing, betacam is still in alpha workflow wise, now that syncronised CXADC capture is viable.
 
 With βetamax be sure to include if βI βII or βIII speed.
-
 
 Etc more formats will be added as captures are obtained for testing.
 
@@ -166,3 +172,4 @@ Example of a Sha3-512 checksum: `b984fa07139ddaf2a1c4b8c6b2a05ca5c4c0e1119616ce3
 
 Easy to use GUI checksum tools RapidCRC (Windows) GTKHash (Windows & Linux) 
 
+If making optical archives or using the `.ISO` format then look at [Dvdisaster](https://github.com/speed47/dvdisaster#readme) for embedding/creating ECC data and verifying discs.
