@@ -396,47 +396,7 @@ The CX Cards can drop samples if they over heat, with active fans and or heatsin
 
 The DomesDayDuplicator can have issues with ground loops if put ontop of metal VCR lids directly best to insulate them,
 
-EMI interferance from microwaves and raidos can affect any RF capture same for noise on the power line interfering with hardware normally.
-
-
-## Pre export TBC adjustments via ld-analyse
-
-
-ld-analyse can adjust metadata alongside reading it, you can ignore this step however it is useful to learn to make better finer adjusted exports.
-
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in real-time with the ld-chroma-decoder this allows you to play with different chroma decoders and filtering settings on a basic level.
-
-PAL Transform 2D for VHS & 3D for CVBS sources for example.
-
-This is to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `python3 tbc-video-export.py --length 300 input-tbc-name` script to see the real media result.
-
-* Black Level Adjust
-
-* White Level Adjust
-
-<img src="assets/ld-analyse-rev7/ld-analyse_white_&_black-level-adjust.png"  width="400" height="">
-
-You can adjust these sliders and `save` an updated `.json` with these values that the `tbc-video-export.py` script will read.
-
-* Export PNG (Of Current Frame)
-
-* Chroma Gain (Intensity)
-
-* Chroma Phase (Hue Control)
-
-* Luma Noise Reduction (PAL/NTSC)
-
-* Chroma Noise Reduction (NTSC Only)
-
-<img src="assets/ld-analyse-rev7/Adjusting-Chroma-Decoder.png"  width="500" height="">
-
-* Export Dropout Analysis (Open window & screenshot it currently)
-
-* Export Black SNR Analysis (Open window & screenshot it currently)
-
-<img src="assets/ld-analyse-rev7/Dropout-Loss-Analsys.png"  width="500" height="">
-
-<img src="assets/ld-analyse-rev7/Black-SNR-Readout.png"  width="500" height="">
+EMI interferance from microwaves and raidos can affect any RF capture same for noise on the power line interfering with hardware normally, a shielded case for the DomesDayDuplicator is recommended.
 
 
 # Page End
