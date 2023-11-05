@@ -158,7 +158,13 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--sd`, `--sub_deemphasis`  Enables non-linear sub deemphasis. (WIP).
 
+`--skip_chroma` Don't output chroma even for formats that may have it and possibly skip some of the chroma processing.
+
+`--export_raw_tbc` Export a raw TBC without deemphasis applied, intended for filter tuning.
+
+
 ## Dropout Correction & Compensation (DOC)
+
 
 `-D`, `--dod_t`, `--dod_threshold_p` RF Dropout level fraction	Threshold for dropouts in percentage of average (in decimal)
 
