@@ -40,11 +40,44 @@ Now in the real world 8-bit is more then enough for tape formats, its the msps o
 
 This process can be done for low bandwidth formats like HiFi FM signals without much care as only 5msps or less is needed but for video formats its more a stricter practice and the bandwidth also changes between PAL/NTSC systems on a per format basis.
 
+
 ## Compression Rates
 
+40msps 10-bit Packed (DdD) (16-bit) (2.81GB/min) **VHS PAL SP**
+
+| Runtime | File Size |       Storage Medium Note       |
+|---------|-----------|---------------------------------|
+| 45min   | 126.45GB  | 128GB Sony Quad Layer BDXL Max  |
+| 60min   | 168.6GB   |                                 |
+| 75min   | 210.75GB  |                                 |
+| 90min   | 252.9GB   |                                 |
+| 120min  | 337.2GB   |                                 |
+| 150min  | 421.5GB   |                                 |
+| 3-hour  | 505.8GB   |                                 |
+| 240min  | 674.4GB   |                                 |
+| 5-hour  | 843GB     |                                 |
+| 6-hour  | 1011.6GB  |                                 |
+
+40msps 10-bit FLAC compressed (DdD) (16-bit) (1.48GB/min) **VHS PAL SP**
+
+| Runtime | File Size |       Storage Medium Note       |
+|---------|-----------|---------------------------------|
+| 45min   |  66.6GB   |                                 |
+| 60min   |  88.8GB   |                                 |
+| 75min   |  111GB    | 128GB Sony Quad Layer BDXL Max  |
+| 90min   |  133.2GB  |                                 |
+| 120min  |  177.60GB |                                 |
+| 150min  |  222GB    |                                 |
+| 3-hour  |  266.4GB  |                                 |
+| 240min  |  355.2GB  |                                 |
+| 5-hour  |  444GB    |                                 |
+| 6-hour  |  532.8GB  |                                 |
+
+*Rates based off 60sec live capture.
+
+*Rates are relative not absolute
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
-
 
 16msps 8-bit with FLAC compression for **VHS NTSC**
 
@@ -61,18 +94,30 @@ This process can be done for low bandwidth formats like HiFi FM signals without 
 | 5-hour  |  97.2GB   | 100GB M-Disk Max                            |
 | 6-hour  |  116.64GB | 128GB Sony Quad Layer BDXL Max / VHS LP Max |
 
-*16msps does work on PAL samples but can have issues with some edge cases, i.e damaged tapes or dropped sample captures 
+
+*16msps does work on PAL samples but can have issues with some edge cases, i.e damaged tapes or dropped sample captures, 18msps is considered the safe mimium, and 20msps is considerd the hard safe mimium for all VHS flavors, 24msps for SVHS and Video8/
+
+*Rates are relative not absolute
 
 
 # DomesDay Duplicator (DdD)
-
 
     ld-compress DdD-capture.lds
 
 Will just compress your capture to a lossless 40msps 16-bit FLAC file in `.ldf` this is the standard Linux command.
 
+The DdD samples data at 40msps 10-bit 
 
-# Linux Scripts (DomesDayDuplicator 10-bit Packed 40msps Captures)
+You have 2 working capture modes
+
+16-bit Scaled Signed (uncompressed)
+
+10-bit packed (compressed)
+
+10-bit packed is the better option due to space savings before FLAC compression to 16-bit however the data format is not flexible as software expects standard 16-bit/8-bit formatted samples.
+
+
+## Linux Scripts
 
 
 Copy the scripts below into a text document, save and then add `.sh` extension to the end of the file, you can use these in any directory witch the script file is put inside of, you can name the scripts however you like but the below example is clear enough.
@@ -82,6 +127,41 @@ Copy the scripts below into a text document, save and then add `.sh` extension t
 Will make `DdD-capture_NTSC_16msps_8-bit.flac`
 
 The scripts below automatically append the sample rate/bit-depth/TV System accordingly.
+
+
+## `.lds` 10-bit Packed to FLAC
+
+
+There is two drag and drop ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`.
+
+Simply drag and drop your RF capture on the script and it will automatically run the compression commands on your file.
+
+
+## `s16` 16-bit Signed to FLAC 
+
+
+Since this is uncompressed data it is easy to handle, the captures save to `.raw` but should be renamed to `.s16`.
+
+`ffmpeg INPUT.s16 -i -f s16le -ar 40k -ac 1 -acodec flac -compression_level 11 -f ogg OUTPUT.flac`
+
+Drag and Drop Script `16-bit-singed-to-flac.bat`
+
+    @echo off
+    title Compressing : %~n1
+    ffmpeg -i "%~1" -f s16le -ar 40k -ac 1 -acodec flac -compression_level 11 -f ogg "%~dp1%~n1.ldf"
+
+
+## Linux Down-Sampling Scripts
+
+
+### 20msps 8-bit 
+
+    #!/bin/bash
+
+    echo "Conversion of 10-bit 40msps .lds to 8-bit 16msps PAL .flac has 
+    started"
+
+    $1 sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 16000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
 
 
 ### NTSC - VHS/Betamax (16msps 8-bit)
@@ -124,6 +204,38 @@ The scripts below automatically append the sample rate/bit-depth/TV System accor
     ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000 -c 1 -t flac $1_VHS_HiFi_5msps_8-bit.flac sinc -n 2500 0-3050
 
 
+# SoX Commands
+
+
+Inital applicaiton call command
+
+Linux: `sox`
+
+Windows `"C:\Program Files (x86)\sox-14-4-2\sox.exe"`
+
+
+## Export Spectrogram
+
+    sox Input.flac -n spectrogram
+
+SoX can export a handy spectrogram chart of RF & Audio waveform data.
+
+<img src="assets/images/graphics/SoX_Example_Spectrogram.png"  width="600" height="">
+
+
+## 28msps 8-bit to 18msps 8-bit FLAC
+
+    sox -r 286363 -b 8 -c 1 -e unsigned -t raw infile.u8 -b 8 -r 18000 -c 1 -t flac outfile_18msps_8-bit.flac sinc -n 2500 0-8670
+
+## 40msps 8-bit to 18msps 8-bit FLAC
+
+    sox -r 40000 -b 8 -c 1 -e unsigned -t raw infile.u8 -b 8 -r 18000 -c 1 -t flac outfile_18msps_8-bit.flac sinc -n 2500 0-8670
+
+## 40msps 16bit to 10msps 8-bit FLAC
+
+    sox -r 40000 -b 8 -c 1 -e signed -t raw infile.s16 -b 8 -r 10000 -c 1 -t flac outfile_10msps_8-bit.flac sinc -n 2500 0-8670
+
+
 ## Note
 
 
@@ -136,6 +248,8 @@ Video8/Hi8 hifi is in the same modulated signal as video just on different carri
 Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases) rename the folder to `ld-tools-suite-windows` and place it in the `C:/` directory or your boot drives main directory for scripts to work.
 
 Download Windows [scripts for CXADC Captures can be found here!](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
+
+Manual Dwnloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
 
 You will need tools installed as `PATH` which is easy to do with chocolatey.
 
@@ -159,44 +273,6 @@ Install SoX
 
     choco install sox.portable
 
-Manual .exe downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
-
-
-## DomesDayDuplicator
-
-
-10-bit 40msps 
-
-You have 2 working capture modes
-
-16-bit Scaled Signed (uncompressed)
-
-10-bit packed (compressed)
-
-10-bit packed is the better option due to space savings before FLAC compression to 16-bit however the data format is not flexible as software expects 16-bit/8-bit.
-
-
-## `s16` 16-bit Signed to FLAC 
-
-
-Since this is uncompressed data it is easy to handle, the captures save to `.raw` but should be renamed to `.s16`.
-
-`ffmpeg INPUT.s16 -i -f s16le -ar 40k -ac 1 -acodec flac -compression_level 11 -f ogg OUTPUT.flac`
-
-Drag and Drop Script `16-bit-singed-to-flac.bat`
-
-    @echo off
-    title Compressing : %~n1
-    ffmpeg -i "%~1" -f s16le -ar 40k -ac 1 -acodec flac -compression_level 11 -f ogg "%~dp1%~n1.ldf"
-
-
-## `.lds` 10-bit Packed to FLAC
-
-
-There is two drag and drop ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`.
-
-Simply drag and drop your RF capture on the script and it will automatically run the compression commands on your file.
-
 
 # Windows Resampling Scripts 
 
@@ -207,7 +283,7 @@ WIP - Currently there is issues with sox/flac scripting for self contained use.
 # Naming & Formatting Your Files
 
 
-You can rename the .flac to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
+You can rename the .flac to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide).
 
 
 # Page End
