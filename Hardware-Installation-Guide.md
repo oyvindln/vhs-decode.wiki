@@ -34,7 +34,7 @@ This involves simple non-complex surface soldering of an signal and ground wire 
 ### DuPont Pin Method
 
 
-Sony/Sanyo decks normally have 2.54mm pin-header test points
+Sony decks normally have 2.54mm pin-header test points
 
 (These cables can be made at home with RG316 & 26AGW copper wire via soldering iron, crimper & heat shrink)
 
@@ -51,7 +51,7 @@ If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to 
 ### BNC Probe Method
 
 
-BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap.
+BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap. Alternatively, standard Oscilloscope probes set to 1x mode can also be used this manner as they also use standard BNC Connectors. Oscilloscope probes will give some guarantee that the wires and probes are high quality though the probes themselves can also be a bit long and impractical.
 
 [BNC Alligator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
 
@@ -349,6 +349,8 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 `RF C`, `RF Y`, `RF Y+C`, `V RF`, `PB`, `PB.FM`, `V ENV`, `ENV`, `ENVE`, `ENVELOPE`, `VIDEO ENVE`, `VIDEO ENVELOPE`
 
+Note that 'ENVELOPE' in various forms can also sometimes refer to a voltage level signal derived from the FM signal used for auto-tracking so it's important to check with the service manual.
+
 **HiFi Audio FM Signal:**
 
 `HiFi`, `A.PB`, `A FM`, `A.PB.FM`, `Audio FM`, `A-Out`, `A ENV`, `HIFI Envelope`, `FM Mix Out`
@@ -383,9 +385,9 @@ Consumer Decks will have bar style and floating bar style test points with float
 
 Prosumer & Professional decks typically have hook-to and poll-style easy test points to solder to and are easily user accessible.
 
-Sony Decks from VHS to Betamax will have 2.54mm headers for DuPont Connector or breakout jig use.
+Most Sony-made Decks from VHS to Betamax will have 2.54mm headers for DuPont Connector or breakout jig use. Newer Daewoo-made VCRs also used pin headers originally meant to hook up a jig board.
 
-Video8 & Hi8 devices have service jig points via universal flex cables.
+Some Video8 & Hi8 devices have service jig points via universal flex cables.
 
 
 ### Flat Bar Style
@@ -612,12 +614,6 @@ once you know you have a good weld on the signal and ground solder joints this s
 <img src="assets/images/Hardware-Guide/ceramic-in-line.png" width="300" height="">
 
 
-- BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
-
-
-<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg" width="300" height="">
-
-
 ## Bar Style 
 
 
@@ -686,7 +682,7 @@ You can test your test points with a 10-sec capture at this point with no displa
 
 Once your test points have been located depending on your available space you will most likely want to line up your 3.3-100uf range capacitor to the test point holding it down with tweezers or via tape/hot glue.
 
-Polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the negative leg goes into the test point and the positive to your cable.
+Polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the positive leg goes into the test point and the negative to your cable.
 
 
 Lay your capacitor next to for bar style or wrap half around for poll style
