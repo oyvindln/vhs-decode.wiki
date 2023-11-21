@@ -219,15 +219,32 @@ DuPont Connector RF Tap [Female Cable Link](https://www.amazon.com/dp/B09VB9TS89
 
 Top Board, Floating Bar Type Test Point 
 
+Mainboard Tap
+
 J1261 ENV (Video RF)
 
 J1264 GND (Ground)
+
+Direct Head Amp Tap (Tested)
+
+
+TP182 - Video RF 
+
+Shield - Ground
+
+<img src="assets/images/vhs/Sony-SVO-2100/IMG_8228.jpg" width="300" height="">
+
+<img src="assets/images/vhs/Sony-SVO-2100/IMG_8245.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Sony-SVO-2100/IMG_8237.jpg" width="400" height="">
 
 <img src="assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Front.jpg" width="400" height="">
 
 <img src="assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View.jpg" width="400" height="">
 
 <img src="assets/images/vhs/Sony-SVO-2100/Sony-SVO2100-Mainboard-Underside-View-ENV.jpg" width="400" height="">
+
+
 
 
 ## Sony SVO-5800
@@ -739,7 +756,6 @@ J28 - Ground
 <img src="assets/images/vhs/Philips-DVP3345V17/Philips-DVP3345V17-IMG_20230829_213846970.png"  width="600" height="">
 
 
-
 # BetaMax Decks
 
 
@@ -1010,7 +1026,7 @@ Pin 8 - Ground
 <img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-CCD-TRV615_Jig_Point_16pin.png" width="400" height="">
 
 <img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-CCD-TRV615-Jig-Point.jpg" width="400" height="">
-
+ 
 
 # Broadcast Tape Formats
 
