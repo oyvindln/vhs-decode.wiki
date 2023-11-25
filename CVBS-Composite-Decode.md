@@ -3,7 +3,7 @@
 
 This spin-off project uses RAW CVBS captures and uses the signal processing and time base correction code, from vhs-decode & ld-decode there is no de-modulation like FM media.
 
-![cvbs-decode-ld-tools](assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
+![cvbs-decode-ld-tools](https://github.com/oyvindln/vhs-decode/wiki/assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
 
 **CVBS** an abbreviation,
 
@@ -57,15 +57,25 @@ That's it you are ready to use CVBS-Decode!
 
 Currently, this decoder will work just fine with <u>stable signals and live media</u>.
 
+`-A` is mandatory for CVBS-Decode to work.
+
 Example Usage Command:
 
-    ./cvbs-decode --debug --pal -A --cxadc composite-test.u8 composite-test
+    ./cvbs-decode --debug --pal -A --cxadc composite-test_28msps_8-bit.u8 composite-test
 
 To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
-Extract VBI Data to .JSON:
+Export to Video File 
 
-    ld-process-vbi composite-test.tbc
+The [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide/) tool will automatically detect NTSC/PAL input, run ld-dropout correct, and ld-process-vbi and embed the updated .json file inside the mkv, and export a FFV1 10-bit 4:2:2 interlaced file, read the wiki doc for detailed use of its [profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#export-script-features).
+
+Linux & MacOS:
+
+    python3 tbc-video-export.py composite-test.tbc
+
+Windows:
+
+    tbc-video-export.exe composite-test.tbc
 
 
 ## Output
@@ -83,7 +93,6 @@ cvbs-decode outputs 3 files
 ### Inspect TBC and adjust inside ld-analyse
 
     ld-analyse composite-test.tbc
-
 
 ## [Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
 
@@ -156,15 +165,17 @@ Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 ## Issues 
 
 
-Chroma issues with NTSC VHS use `ntsc-phase-comp` with chroma-decoder.
+- Chroma issues with NTSC VHS use `ntsc-phase-comp` with chroma-decoder.
+
+- CVBS-Decode is not like ld-decode or vhs-decode so unstable sources will most likely require tinkering.
+
+- Limited capture hardware (although this is being worked on)
 
 
-CVBS-Decode is not like ld-decode or vhs-decode so unstable sources will most likely require tinkering.
+# Manually exporting to video file
 
 
-# Export to video file
-
-![cvbs-decode-3d](assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png)
+![cvbs-decode-3d](https://github.com/oyvindln/vhs-decode/wiki/assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png)
 
 CVBS-Decode is the same workflow as Laserdisc's in with LD-Decode (without audio etc) using the suite of ld-tools.
 
@@ -197,7 +208,8 @@ PAL
 
     ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
 
-![Example To Update Later](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
+
+![Example To Update Later](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
 
 
 ## FFV1 (4:2:2) (Lossless Compressed)
