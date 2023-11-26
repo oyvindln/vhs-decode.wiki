@@ -35,6 +35,7 @@ VHS-Decode --> Software Demodulation & Timebase Correction --> Composite/S-Video
 
 HiFi Decode --> Software Demodulation --> Noise Filtering --> Lossless 192khz 24-bit FLAC Audio --> Mux to video files.
 
+
 ## Summary
 
 
@@ -56,10 +57,11 @@ Unlike conventional methods software decoding provides not only the visual pictu
 ## Composite & S-Video in a digital format! 
 
 
-| TV System | Full-Frame 4fsc | Frequency      | Frame Rate | Field Rate | TBC Data Rates (Combined)   | 
-|-----------|-----------------|----------------|------------|------------|-----------------------------| 
-| PAL       | 1135x624        | 17727262 Hz    | 25i        | 50i        | 560mbps 4.2GB/min 252GB/hr  |
-| NTSC      | 910x524         | 14318181 Hz    | 29.97i     | 59.94i     | 453mbps 3.4GB/min 204GB/hr  | 
+| TV System | Full-Frame 4fsc | Frequency      | Frame Rate | Field Rate | Data Rate CVBS    | Data Rate Y+C       | 
+|-----------|-----------------|----------------|------------|------------|-------------------|---------------------| 
+| PAL       | 1135x624        | 17727262 Hz    | 25i        | 50i        | 560mbps 4.2GB/min | 280mbps 2.1GB/min   |
+| NTSC      | 910x524         | 14318181 Hz    | 29.97i     | 59.94i     | 453mbps 3.4GB/min | 226.5mbps 1.7GB/min | 
+
 
 Thanks to the [Time Base Corrected Format](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats) ([Wikipedia Write-Up](https://en.wikipedia.org/wiki/Draft:.TBC_Time_Base_Corrected_Format)) 
 
