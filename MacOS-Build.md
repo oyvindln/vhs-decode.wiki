@@ -9,35 +9,38 @@ vhs-decode / ld-decode on MacOS (ARM)
 <img src="assets/images/Hardware/DdD_MacOS_2023-07-15_at_9.09.46_PM.png" width="" height="">
 
 
-# Building The Decoders
+# Building The Decoders (needs verification/testing)
 
 Requirements: 
 
 [Brew](https://docs.brew.sh/Installation) Is needed to pull down the correct packages.
 
-Install Dependencies:
+Install Dependencies (note - python 3.11 is needed as numba does not support python 3.12 yet):
 
-    brew install qt@5 qwt-qt5 ffmpeg python3
+    brew install qt@5 qwt-qt5 ffmpeg python@3.11
 
 ## MacOS (ARM)
 
-2: follow linux build instructions from wiki with the following changes. i personally used a venv but if it doesn't matter to you then you don't have to.
+2: 
 
 Download Decode-Suit
 
     git clone https://github.com/oyvindln/vhs-decode.git vhs-decode
+    cd vhs-decode
 
-Once cloned from git, run this to install package dependencies:
+Once cloned from git, run this to install the python part:
 
-    pip install -r requirements.txt 
+    pip install .
 
-And then install cython as its not inside requirements.txt
-
-    pip install cython 
 
 Then build ld-tools suite:
 
+    mkdir build
+    cd build
+
     cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=5 -DQT_DIR=/opt/homebrew/opt/qt@5/lib/cmake/Qt5 -DQt5_DIR=/opt/homebrew/opt/qt@5/lib/cmake/Qt5 -DQWT_INCLUDE_DIR=/opt/homebrew/opt/qwt-qt5/lib/qwt.framework/Headers -DQWT_LIBRARY=/opt/homebrew/opt/qwt-qt5/lib/qwt.framework
+
+    make -j8
 
 (assuming this is on ARM macOS, iirc x86 macOS has homebrew in a different place)
 
