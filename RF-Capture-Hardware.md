@@ -16,9 +16,11 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 ## CX Card
 
 
-<img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12.jpg"  width="" height="">
+[CX Cards Doc](CX-Cards)
 
-<img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG"  width="" height="">
+<img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12.jpg" width="400" height="">
+
+<img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="400" height="">
 
 
 28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit
@@ -29,9 +31,9 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 
 
-<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG"  width="" height="">
+<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="400" height="">
 
-<img src="assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png"  width="" height="">
+<img src="assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png" width="400" height="">
 
 
 40msps 10-bit 
@@ -40,18 +42,53 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 
 <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg
-"  width="" height="">
+" width="500" height="">
 
 [RTLSDR Page](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
+
 
 # Non-Standardised 
 
 
+## adc_usb3
+
+
+<img src="assets/images/Hardware/SMIRF_Prototype-3D-Render_002.png" width="500" height="">
+
+<img src="assets/images/Hardware/SMIRF_Prototype-3D-Render_003.png" width="500" height="">
+
+[Archive](https://github.com/oyvindln/vhs-decode/wiki/assets/prototype-hardware/adc_usb3_SMIRF-Simultaneous_Multi_Input_RF_Capture.zip)
+
+Prototype duel ADC.
+
+Possible Future Name: Simultaneous Multi Input RF Capture or SMIRF
+
+Cost: 150 Euro +- 25 Euro - JLCPCB/PCBway direct fabrication
+
+PCB: 20-30USD / Parts 50-70USD 
+
+Features 
+
+- Offshelf FX3 USB 3.0 board (same as DdD)
+- External Clock Source Output
+- 6 Extra Aux inputs for audio ADC modules etc
+- Duel ADC / Duel Imput
+- Physically adjustable input filters
+- 12-Bit, 20/40/65msps sampling 
+- AD8138 Driver, Op-Amp / SN74ls541 Buffer / AD9235 ADC
+
+<img src="assets/images/Hardware/SMIRF_Prototype-3D-PCB.png" width="500" height="">
+
 ## RX888 MKII / RX-888 MKII 
 
 
-<img src="assets/images/Hardware/RX888 MKII-2.jpg"  width="" height="">
+<img src="assets/images/Hardware/RX888 MKII-2.jpg" width="400" height="">
 
+LTC2208 ADC - 16-Bit, 130Msps
+
+USB 3.0
+
+Limited capture software support
 
 [Info](https://www.sdr-radio.com/rx-666) / [AliExpress (Global/MSRP)](https://www.aliexpress.com/item/1005003963199464.html) / [Amazon UK](https://www.amazon.co.uk/Jeanoko-Software-Defined-Receiver-Transceivers/dp/B09TNHTGGG) / [Amazon US](https://www.amazon.com/Software-Receiver-Aluminum-Enclosure-1kHz%E2%80%9164Mhz/dp/B09FB425CQ/)
 
@@ -61,11 +98,11 @@ Limited Linux Support, developing slowly, working windows support more testing a
 ## HackRF One 
 
 
-<img src="assets/images/Hardware/Hack_RF_One.jpg"  width="" height="">
+<img src="assets/images/Hardware/Hack_RF_One.jpg" width="400" height="">
 
-<img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg"  width="" height="">
+<img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg" width="400" height="">
 
-<img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg"  width="" height="">
+<img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg" width="400" height="">
 
 
 [Original](https://greatscottgadgets.com/hackrf/one/) / [AliExpress Clone](https://www.aliexpress.com/item/1005003422032409.html?)
@@ -75,14 +112,13 @@ The original has been used by several members for testing but the clones that ar
 
 ## RSP1 / MSI-SDR / Msi2500 / Msi001
 
-
-<img src="assets/images/Hardware/RSP1-MSI-SDR-10kHz-To-2GHz.PNG"  width="" height="">
-
-<img src="assets/images/Hardware/RSP1-SDR.jpg"  width="" height="">
-
-
-
 8-bit 20msps ADC
+
+<img src="assets/images/Hardware/RSP1-MSI-SDR-10kHz-To-2GHz.PNG" width="400" height="">
+
+<img src="assets/images/Hardware/RSP1-SDR.jpg" width="400" height="">
+
+<img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg" width="400" height="">
 
 There is two main physical versions, the physical multi input and the compact DIP switch configurable ones.
 
@@ -123,16 +159,14 @@ With a SNR of 60 dB.
 
 One of the most early open-sorce ADCs eyed by the members of the decode projects during the early hifi days.
 
-[GitHub](https://github.com/EEVengers/ThunderScope)
+[GitHub](https://github.com/EEVengers/ThunderScope) / [CrowdSupply](https://www.crowdsupply.com/eevengers/thunderscope) / [Discord Server](https://discord.gg/pds7k3WrpK)
 
-[CrowdSupply](https://www.crowdsupply.com/eevengers/thunderscope)
-
-[Discord Server](https://discord.gg/pds7k3WrpK)
-
-<img src="assets/images/Hardware/Thunderscope-PCIe-1.jpg"  width="" height="">
+<img src="assets/images/Hardware/Thunderscope-PCIe-1.jpg" width="500" height="">
 
 
-<img src="assets/images/Hardware/Thunderscope-TB4-Front.jpg"  width="" height="">
+<img src="assets/images/Hardware/Thunderscope-TB4-Front.jpg" width="500" height="">
 
 
-<img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg"  width="" height="">
+<img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg" width="500" height="">
+
+
