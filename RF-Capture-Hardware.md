@@ -27,16 +27,24 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 
 
-## DomesDayDuplicator (DdD)
+## DomesDay Duplicator (DdD)
 
+[DomesDay Duplicator Docs](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
+40msps 10-bit
+
+DE0-Nano FPGA / FX3 USB 3.0 Board
+
+- TI ADS825 ADC
+- OPA690 OP-AMP
+- Selectable 4 Positon DIP gain control
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="400" height="">
 
 <img src="assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png" width="400" height="">
 
 
-40msps 10-bit 
+
 
 ## RTLSDR
 
@@ -59,9 +67,9 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 [Archive](https://github.com/oyvindln/vhs-decode/wiki/assets/prototype-hardware/adc_usb3_SMIRF-Simultaneous_Multi_Input_RF_Capture.zip)
 
-Prototype duel ADC.
+Prototype duel ADC - Diginged by [Stefan_O](https://discord.com/channels/665557267189334046/676084498097766451/1176979162536366111) - DD86 Discord
 
-Possible Future Name: Simultaneous Multi Input RF Capture or SMIRF
+Possible Future & Internal Name: **SMIRF** - Simultaneous Multi Input RF Capture.
 
 Cost: 150 Euro +- 25 Euro - JLCPCB/PCBway direct fabrication
 
