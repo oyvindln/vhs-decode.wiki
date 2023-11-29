@@ -25,9 +25,36 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit
 
+This has been further improved with external amplifyers.
+
+<img src="assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
+
+
+## Duel Syncronised ADC CX Card 
+
+
+External crystal timing via an additional board allowed for under 50USD multi card sync.
+
+This uses a [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board, and a [Adafruit Si5351A Clock Generator Breakout Board](https://www.adafruit.com/product/2045).
+
+This also uses a generic [PCM1802](https://www.ti.com/product/PCM1802) based off shelf board for L/R input Linear/HiFi audio capture.
+
+<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-assembled.jpg" width="400" height="">
+
+<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-adapter-card.jpg" width="400" height="">
+
+<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-adapter-revb-card-frontside.jpg" width="400" height="">
+
+
+Clock Speed is controlled by a CLI application.
+
+<img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="500" height="">
+
+<img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="500" height="">
 
 
 ## DomesDay Duplicator (DdD)
+
 
 [DomesDay Duplicator Docs](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
@@ -43,7 +70,7 @@ DE0-Nano FPGA / FX3 USB 3.0 Board
 
 <img src="assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png" width="400" height="">
 
-
+<img src="assets/images/Hardware/DdD-OPA690-Sony-ILCE-6000-2023.03.09-01.56.59.jpg" width="350" height="">
 
 
 ## RTLSDR
@@ -58,14 +85,14 @@ DE0-Nano FPGA / FX3 USB 3.0 Board
 # Non-Standardised 
 
 
-## adc_usb3
+## adc_usb3 / SMIRF
 
 
 <img src="assets/images/Hardware/SMIRF_Prototype-3D-Render_002.png" width="500" height="">
 
 <img src="assets/images/Hardware/SMIRF_Prototype-3D-Render_003.png" width="500" height="">
 
-[Archive](https://github.com/oyvindln/vhs-decode/wiki/assets/prototype-hardware/adc_usb3_SMIRF-Simultaneous_Multi_Input_RF_Capture.zip)
+[KiCad Archive](https://github.com/oyvindln/vhs-decode/wiki/assets/prototype-hardware/adc_usb3_SMIRF-Simultaneous_Multi_Input_RF_Capture.zip)
 
 Prototype duel ADC - Diginged by [Stefan_O](https://discord.com/channels/665557267189334046/676084498097766451/1176979162536366111) - DD86 Discord
 
@@ -87,16 +114,24 @@ Features
 
 <img src="assets/images/Hardware/SMIRF_Prototype-3D-PCB.png" width="500" height="">
 
+
 ## RX888 MKII / RX-888 MKII 
 
 
-<img src="assets/images/Hardware/RX888 MKII-2.jpg" width="400" height="">
+<img src="assets/images/Hardware/RX888-MKII-2.jpg" width="400" height="">
+
+<img src="assets/images/Hardware/RX888-MK-II-Internals.jpg" width="400" height="">
+
 
 LTC2208 ADC - 16-Bit, 130Msps
+
+CYUSB3014
 
 USB 3.0
 
 Limited capture software support
+
+[Taredown & Profromace](https://elekitsorparts.com/some-truths-about-rx-888-mk2-sdr/)
 
 [Info](https://www.sdr-radio.com/rx-666) / [AliExpress (Global/MSRP)](https://www.aliexpress.com/item/1005003963199464.html) / [Amazon UK](https://www.amazon.co.uk/Jeanoko-Software-Defined-Receiver-Transceivers/dp/B09TNHTGGG) / [Amazon US](https://www.amazon.com/Software-Receiver-Aluminum-Enclosure-1kHz%E2%80%9164Mhz/dp/B09FB425CQ/)
 
@@ -119,6 +154,7 @@ The original has been used by several members for testing but the clones that ar
 
 
 ## RSP1 / MSI-SDR / Msi2500 / Msi001
+
 
 8-bit 20msps ADC
 
