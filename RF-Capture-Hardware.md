@@ -33,7 +33,9 @@ This has been further improved with external amplifyers.
 ## Duel Syncronised ADC CX Card 
 
 
-External crystal timing via an additional board allowed for under 50USD multi card sync.
+External crystal timing via an additional board allowed for under 50USD multi card sync, using 2 or more CX Cards.
+
+This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many outher formats.
 
 This uses a [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board, and a [Adafruit Si5351A Clock Generator Breakout Board](https://www.adafruit.com/product/2045).
 
