@@ -34,9 +34,18 @@ Standardised PCB layout and predictable and dependably similar performance, allo
 
 ## Should I buy more than one card?
 
-For Video8/Hi8/SMPTE-C/SMPTE-B/Beta FM RF capture you will only need one card.
 
-If you wish to do Video & HiFi capture for VHS/SVHS/SuperBeta etc then 2 cards or one + an [RTLSDR](RTLSDR) is ideal, or if you want to capture off multiple VCRs or capture Betacam formats you should consider getting as many as you need, but you probably won't need more than 2 cards in most setups but as the CXADC driver now supports upto 256 cards so setups can be scaled as much as you need.
+For Video8/Hi8/SMPTE-C/SMPTE-B/Beta FM RF capture you will only need one card if it has linear audio only.
+
+Buy 2 or more if you wish to do 
+
+- VHS/SVHS/SuperBeta Video + HiFi (now with syncronised timing!)
+- Betacam/Betacam SP/MI/MII/W-VHS duel video channel capture.
+- Have a flexiable setup or do multible decks at the same time.
+
+Owning an [RTLSDR](RTLSDR) is ideal for calibrating HiFi or If you already have a DomesDay Duplicator is a defacto choise.
+
+The CXADC driver now supports upto 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of diffrent signals in the same deck, so zero hardware audio/video drift issues.
 
 
 # Cables & Adapters
@@ -53,7 +62,14 @@ On the white card without physical modification, it's recommended to use the **S
 # How to Improve CX Cards
 
 
+## YouTube Modification Video
+
+
+[![CX-Card-Modification-Guide](https://img.youtube.com/vi/O8pYwFwY9VY/0.jpg)](https://www.youtube.com/watch?v=O8pYwFwY9VY)
+
+
 ## External Amplification
+
 
 Due to the limited abilities and additional noise from the internal digital gain amplifier on the CX chips, using an external RMS amplifier is an affordable way to negate the issue, and is a soft mod to the capture chain in most setups for tape formats.
 
@@ -61,10 +77,20 @@ Due to the limited abilities and additional noise from the internal digital gain
 
 The go to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) / [Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
 
-## YouTube Video
+
+## Cooling Mod 
 
 
-[![CX-Card-Modification-Guide](https://img.youtube.com/vi/O8pYwFwY9VY/0.jpg)](https://www.youtube.com/watch?v=O8pYwFwY9VY)
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height="">
+
+File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad.
+
+Requirements: 
+
+- [Soldering Iron, Bevel/Conical Tip, Flux, 60/40 Solder](Hardware-Installation-Guide#helpful-videos-for-absolute-beginners)
+- [40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) 
+- [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?)
+- [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
 
 
 ## C31 Removal 
@@ -89,33 +115,54 @@ With 3 de-soldering taps and a pair of flush cutters, you can replace the RCA co
 
 ## 40mhz Crystal Mod - (5-25USD)
 
+-  Sampling Speed
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
 
 
-This simple modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips, this mod makes the cards ideal for SVHS/ED-Beta/SMPTE 1" Type-C & LaserDisc capture on a budget.
+This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips, this mod makes the cards ideal for SVHS/ED-Beta/SMPTE 1" Type-C & LaserDisc capture on a budget.
 
 The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004606214571.html?) or `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sorced from most vendors)
 
 **Note:** adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of data.
 
 
-## Cooling Mod 
+# External Clock Mod 
+
+- Software Defined Crystal Rate
+- Hardware Syncroniced Muli-Card Capture
+- Linear/Baseband Audio Capture
+
+The most advanced mod avalible today, using an external cystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
+
+This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many outher formats like VHS or Betamax.
+
+Possible thanks to [cxadc-clock-generator-audio-adc](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc) By Rene Wolf
+
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synbcroised Linear/Refrance audio capture also has a extra input for headswiching timing signals.
 
 
-<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height="">
+- [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
 
-File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad.
+- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for genarating the shared clock source with 5 potential inputs.
 
-Requirements: 
+- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
 
-- [Soldering Iron, Bevel/Conical Tip, Flux, 60/40 Solder](Hardware-Installation-Guide#helpful-videos-for-absolute-beginners)
-- [40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) 
-- [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?)
-- [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
+<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-assembled.jpg" width="400" height="">
+<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-adapter-card.jpg" width="570" height="">
+
+<img src="assets/images/Hardware/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="378" height=""><img src="assets/images/Hardware/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="418" height="">
 
 
-## Advanced & LaserDisc Usage Modification
+Clock Speed & Audio is controlled by a CLI application.
 
+<img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="600" height="">
+
+<img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
+
+
+# LaserDisc Capture
+
+For laserdisc you may want to use the LPF mod (low pass filter) and more information can be read in greater details here:
 
 [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
