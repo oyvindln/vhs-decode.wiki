@@ -83,7 +83,7 @@ Windows:
 
 cvbs-decode outputs 3 files
 
-`filename.tbc`        - Luminance & Chrominance Image Data
+`filename.tbc`        - 4fsc Luminance & Chrominance Image Data
 
 `filename.tbc.json`   - Frame Descriptor Table (Resolution/Dropouts/SNR/Frames/VBI Data)
 
