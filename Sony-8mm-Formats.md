@@ -40,7 +40,7 @@ The Pitch is the thickness of the flex ribbon cable Sony use 0.5mm pitch cables.
 ## RF Capture Jig Setup (Camcorder/Portable Players)
 
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg"  width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="400" height="">
 
 
 On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/High8 tape formats.

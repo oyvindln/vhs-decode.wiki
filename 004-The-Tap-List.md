@@ -867,6 +867,19 @@ At the back of the camcorder, battery area, there is a rubber or plastic grommet
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony-Digital8-DCR-TRV840-Jig-Points.PNG"  width="400" height="">
 
 
+## Sony Digital 8 DCR-TRV238E (Video8 & Hi8) (PAL)
+
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg"  width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-DCR-TRV238E-Jig-Pinout.png"  width="400" height="">
+
+
+1. Pin 6 - PB RF (Video/Audio)
+
+2. Pin 5 - Ground
+
+
 ## Sony Digital8 DCR-TRV355E
 
 
