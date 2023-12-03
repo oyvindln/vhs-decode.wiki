@@ -603,15 +603,20 @@ once you know you have a good weld on the signal and ground solder joints this s
 
 ## DuPont Cables
 
-- BNC Male to DuPont Female cable 
+
+If you wish to not hard modify players or a jig board then you can install a capasitor in-line or use a DC blocker this is very much so helpful with using test probes.
+
+- BNC Male to DuPont Female cable.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.17_04.06.24.JPG" width="300" height="">
 
-
-- In-Line Splice Method adding an ceramic in-line to the signal wire
-
+- In-Line Splice Method adding an ceramic in-line to the signal wire.
 
 <img src="assets/images/Hardware-Guide/ceramic-in-line.png" width="300" height="">
+
+- BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
+
+<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg" width="300" height="">
 
 
 ## Bar Style 
