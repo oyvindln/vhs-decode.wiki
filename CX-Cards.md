@@ -13,7 +13,7 @@ CX White (CX23883-39) S-Video/RCA input.
 # CXADC Driver & CX Card Wiki
 
 
-This page has overview information for in-depth information on the driver and cards click the links below.
+This page has overview information, for more in-depth information on the driver and cards click the links below.
 
 [Driver](https://github.com/happycube/cxadc-linux3/) - Installation/Usage Readme
 
@@ -83,7 +83,11 @@ The go to today is the Analog Devices [AD8367](https://www.analog.com/media/en/t
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height="">
 
-File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad.
+Adding a 40mm heat sync & fan is also recommended. Faster sampling = data output = more heat = shorter hardware life and possible loss of data due to overheating.
+
+File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad on the heatsync.
+
+Silicone is recommended over hot glue due to risk of melting, and ease of removal without damaging parts.
 
 Requirements: 
 
