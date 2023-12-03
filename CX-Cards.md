@@ -135,7 +135,7 @@ The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004
 
 - Software Defined Crystal Rate
 - Hardware Syncroniced Muli-Card Capture
-- Linear/Baseband Audio Capture
+- Hardware Synchronised Linear/Baseband Audio Capture
 
 The most advanced mod avalible today, using an external cystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
 
