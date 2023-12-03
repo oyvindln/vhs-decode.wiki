@@ -30,7 +30,7 @@ Download Decode-Suit
 
 Once cloned from git, run this to install the python part:
 
-    pip install .
+    pip3 install .
 
 
 Then build ld-tools suite:
