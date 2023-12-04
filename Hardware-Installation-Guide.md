@@ -741,9 +741,9 @@ Sony-Hi8-CCD-TRV66E
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Hi8-CCD-TRV66E/Sony-Hi8-CCD-TRV66E_2023.08.06_12.09.51.jpg" width="500" height="">
 
-Sony-Digital8-DCR-TRV840
+Sony-Digital8-DCR-TRV238E
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TVR238E/Sony-Hi8-TVR238E_With_Notes.jpg" width="500" height="">
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="400" height="">
 
 
 -----
