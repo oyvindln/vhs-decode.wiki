@@ -63,7 +63,7 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 ## Jig Method Video8 & Hi8
 
 
-<img src="assets/images/Sony-8mm/Sony-Digital8-TVR238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="500" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="500" height="">
 
 
 On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber grommet or screw down plastic plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/Hi8 tape formats.
