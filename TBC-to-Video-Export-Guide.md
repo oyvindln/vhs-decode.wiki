@@ -38,6 +38,7 @@ Windows
 
 The default export will make a `Interlaced Top Field First, FFV1 10-bit 4:2:2 video file with FLAC audio.` (roughly 70-100 Mb/s), this also applies if you bind drag and drop your file on the windows exe version, ideal for footage without VBI data, but will require [de-interlacing](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) for online use.
 
+
 ## Export Script Features 
 
 
@@ -54,10 +55,12 @@ The default export will make a `Interlaced Top Field First, FFV1 10-bit 4:2:2 vi
 
 The python script will take your `filename.tbc` & `filename_chroma.tbc` and any metadata from the `.json` and create video files for the PAL or NTSC system automatically, and will set timecode based off VITC data if present.
 
+## FFmpeg Profiles
 
-FFmpeg profile based de-interlacing can be done with `bwdif` & `w3dif` (see .json formatting for how to apply it to new profiles) for 50p/59.94p progressive files although [QTGMC](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) is recommended for the best results today.
 
 **NOTE** progressive will be 2x the size of interlaced files.
+
+FFmpeg profile based de-interlacing can be done with `bwdif` & `w3dif` (see the tbc-video-export.json formatting for how to apply it to new profiles) for 50p/59.94p progressive files although [QTGMC](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) is recommended for the best results today.
 
 Define your profile with for example: `--ffmpeg-profile ffv1_8bit_pcm`
 
@@ -78,6 +81,40 @@ Define your profile with for example: `--ffmpeg-profile ffv1_8bit_pcm`
 We have implemented ProRes & PCM audio modes for better support in [NLEs](https://en.wikipedia.org/wiki/Non-linear_editing) such as Davinchi Resolve.
 
 **NOTE** You can make/share you own FFmpeg profiles by editing the `tbc-video-export.json` as needed.
+
+## Chroma-Decoder
+
+
+`--chroma-decoder decoder` 
+
+Select Chroma decoder to use. (default: transform2d for PAL, ntsc2d for NTSC).
+
+Available decoders:
+
+`pal2d`, `transform2d`, `transform3d`, `ntsc1d`, `ntsc2d`
+`ntsc3d`, `ntsc3dnoadapt`
+
+
+## Audio 
+
+
+On tape Audio can be Mono, Stereo, Linear Timecode 
+
+You have 4 possible channels, 2 Linear & 2 HiFi FM - in SVHS and VHS HiFI camcorders and decks this audio is normally mirrored.
+
+LaserDisc has 2 Analog channels which one can be populated with AC-3 or DTS digital this can be 4.0 or 5.1 surround.
+
+Video8/Hi8 can have PCM audio or HiFi Audio.
+
+Video8/Hi8/LaserDisc are always single clocked source capture so will have little to non sync issues
+
+tbc-video-export has a wide range of options to manually mux the audio.
+
+- `--ffmpeg-audio-file Input_file_name.wav` - Audio file to mux with generated video.
+- `--ffmpeg-audio-title title`              - Title of the audio track.
+- `--ffmpeg-audio-language language`        - Language of the audio track i.g `en`, `jpn`, `cn`, `de` etc 
+- `--ffmpeg-audio-offset offset`            - Offset of the audio track. (default: 00:00:00.000)
+
 
 
 ## Editing & Basic Online Usage
@@ -270,7 +307,7 @@ Tapes are 25i PAL / 29.97i NTSC ---> Deinterlacing --> 50p PAL / 59.94p NTSC
 Movies, Anime etc are 12p and 24p content and can use the IVTC/Anime IVTC filters.
 
 
-## [StaxRip](https://github.com/staxrip/staxrip/wiki/) - Your new best media friend
+# [StaxRip](https://github.com/staxrip/staxrip/wiki/) - Your new best media friend
 
 
 [Pre-Made StaxRip Bundle V0.3 - Windows](https://drive.google.com/open?id=1XE_NHKbvzQrS6TcdVpMhSK83U5xL9Ctr&usp=drive_fs) 
@@ -281,6 +318,15 @@ Movies, Anime etc are 12p and 24p content and can use the IVTC/Anime IVTC filter
 StaxRip has FFmpeg, Avisynth+, Vapoursynth and over 40 tools for muxing, subtitling, and audio timing but one thing it has always provided is a decent visual cropping tool and simple start/end cut mode for the most basic of editing.
 
 It's not a 1-click encoder it's a 5 click and your done encoder.
+
+## Basic Usage 
+
+
+Crop - This lets you crop using a mouse wheel or dragging margin (to the pixel level of control)
+
+Cut - Preview --> Set your playing position --> HOME for the start point and END for stop point.
+
+If you set multiple cut points it will chop the video up into one cut with those scenes. 
 
 
 ## Profiles
@@ -314,16 +360,6 @@ Centre - Resolution & Aspect ratio control
 Bottom - First 2 Audio tracks (4 Channels in 2 stereo tracks is all analogue has anyways)
 
 
-## Basic Usage 
-
-
-Crop - This lets you crop using a mouse wheel or dragging margin (to the pixel level of control)
-
-Cut - Preview --> Set your playing position --> HOME for the start point and END for stop point.
-
-If you set multiple cut points it will chop the video up into one cut with those scenes. 
-
-
 ## Always Check and Set Aspect Ratio
 
 If using profiles you only need to flag the aspect ratio correctly before export as this can change sometimes.
@@ -344,6 +380,7 @@ Breakdown:
 
 
 ## DVD & Blu-Ray Mastering 
+
 
 For direct Blu-Ray & DVD mastering ProRes HQ is recommended and supported directly by Sony DVD Architect.
 
@@ -390,7 +427,7 @@ NTSC:
 
 Credit goes to [Jitterbug](https://github.com/JuniorIsAJitterbug) / [Video Dump Channel](https://www.youtube.com/@videodumpchannel/videos) for making the new Python script.
 
-Credit goes to `Wrapscallion (Ty)` on the DD86 Discord for showing me this truly invaluable and easy-to-use cross-platform tool. 
+Credit goes to `Wrapscallion (Ty)` on the DD86 Discord for showing me this truly invaluable and easy-to-use cross-platform tool.
 
 
 # Page End 
