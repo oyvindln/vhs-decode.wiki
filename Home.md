@@ -31,9 +31,9 @@ YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - Ji
 
 RF File of Tape -> [FLAC Compression](RF-Compression-&-Decompression-Guide) -> [Optical Archive](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide#m-disk) or [LTO Tape Archive](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide#lto-linear-tape-open).
 
-VHS-Decode --> Software Demodulation & Timebase Correction --> Composite/S-Video [.TBC Files](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats) --> Chroma-Decoder -> Interlaced Video Files -> [Deinterlacing](Deinterlacing) -> Use on modern devices.
+RF File --> VHS-Decode --> Software Demodulation & Timebase Correction --> Composite/S-Video [.TBC Files](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats) --> Chroma-Decoder -> Interlaced Video Files -> [Deinterlacing](Deinterlacing) -> Use on modern devices.
 
-HiFi Decode --> Software Demodulation --> Noise Filtering --> Lossless 192khz 24-bit FLAC Audio --> Mux to video files.
+RF File --> HiFi Decode --> Software Demodulation --> Noise Filtering --> Lossless 192khz 24-bit FLAC Audio --> Mux to video files.
 
 
 ## Summary
@@ -73,7 +73,7 @@ The data is stored in the 16-bit `GREY16` format and Luminance (Y) files can be 
 
 [LD-Analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) (TBC Inspection Tool)
 
-<img src="assets/images/Post-Processing/ld-analyse-chroma-frame-107-2023-02-23-23-01-21.png"  width="600" height=""> 
+<img src="assets/images/Post-Processing/ld-analyse-chroma-frame-107-2023-02-23-23-01-21.png" width="600" height=""> 
 
 
 ## How it works
@@ -81,7 +81,7 @@ The data is stored in the 16-bit `GREY16` format and Luminance (Y) files can be 
 
 To see more expanded examples see the [The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals).
 
-<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png"  width="800" height="">
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="800" height="">
 
 After FM RF capture analogue media can then be decoded to the Time Base Corrected format this uses [4fsc sampling](Signal-Sampling) in non-square pixels, this provides the full signal area, covering all possible information in the visible and non-visible areas, it also allows backwards support for playback to analogue systems as media see [Analogue Playback](TBC-To-Analouge) for more information.
 
@@ -108,7 +108,7 @@ FM RF Data File -> FLAC Compression (this can be at the original capture rate or
 
 For installation read the installation guides under the wiki tab.
 
-Video FM File (RAW or FLAC) -> [VHS-Decode](RF-Capture-Decoding-Guide) ->  Demodulation & Time Base Correction -> `video.tbc` & `video_chroma.tbc` -> [VBI Data Extraction](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) `ld-process-vbi` -> `ld-analyse` Inspection & adjustment -> [Video Export](Video-Exporting-&-Gen-Chroma-Scripts) Video stream generation -> RGB/YUV Uncompressed Stream -> `gen_chroma_vid.sh` FFmpeg Encode -> Final Interlaced Video File.
+Video FM File (RAW or FLAC) -> [VHS-Decode](RF-Capture-Decoding-Guide) ->  Demodulation & Time Base Correction -> `video.tbc` & `video_chroma.tbc` -> [VBI Data Extraction](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) `ld-process-vbi` -> `ld-analyse` Inspection & adjustment -> [Video Export](Video-Exporting-&-Gen-Chroma-Scripts) Video stream generation -> RGB/YUV Uncompressed Stream -> `tbc-video-export` FFmpeg Encode -> Final Interlaced Video File.
 
 HiFi FM File (RAW or FLAC) -> [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio) -> Demodulation & Noise Reduction -> FLAC 24-bit 192khz audio file (.flac / .wav)
 
@@ -116,18 +116,16 @@ HiFi FM File (RAW or FLAC) -> [HiFi Decode](https://github.com/oyvindln/vhs-deco
 ## Video File Output
 
 
-Standard `760x488 NTSC & 928x576 PAL` / Standard + VBI `760x528 NTSC & 928x616 PAL`
-
-<img src="assets/images/Post-Processing/TV-PC-Levels.png"  width="400" height=""><img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height="">
+| Standard `760x488 NTSC` & `928x576 PAL` | Standard + VBI `760x528 NTSC` & `928x616 PAL`|
+|-----------------------------------------|----------------------------------------------|
+| <img src="assets/images/Post-Processing/TV-PC-Levels.png" width="400" height=""> | <img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height=""> |
+  
 
 The decoded lossless TBC output is then run through the `chroma-decoder` (comb-filter in NTSC speak) which recovers the original colour and can output it as a `RGB` or `YUV` stream. 
 
-Using this stream you can create a [interlaced](Deinterlacing) video file with your Composite or Y/C separated TBC files, and you have a few options for frame size which can be adjusted based on your media type such as media with VBI data, or letterbox cropped media.
+Using this stream you can create a [interlaced](Deinterlacing) video file from your Composite or Y/C separated TBC files, and you have a few options for frame size which can be adjusted based on your media type such as media with VBI data, or letterbox cropped media.
 
-FFmpeg via `tbc-video-export.py or .exe` is used to create a video file, default settings use the lossless compressed archival `FFV1` & `FLAC` codecs for video and audio stored in the reliable `.MKV` (Matroska) container.
-
-However the codec options can be adjusted to something more playback/editing friendly like ProRes HQ with the mov container, however initial flagging is limited so to make a near compliant ProRes file for example you will need to modify it via re-muxing & [AMCDX Video Patcher](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/).
-
+`tbc-video-export` (.py or .exe) is used to create a final starting video file via the Chroma-Decoder & FFmpeg , default settings use the lossless compressed archival `FFV1` & `FLAC` codecs for video and audio stored in the reliable `.MKV` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are avalible from ProRes HQ to 8mbps De-Interlaced Odysee ready files and its easy to add your own via the tbc-video-export.json file.
 
 For viewing media we recommend players such as [VLC](https://www.videolan.org/) or [MPC Mega Pack](https://www.codecguide.com/download_kl.htm) and editing [Lossless Cut](https://github.com/mifi/lossless-cut) & [DaVinci Resolve](https://www.blackmagicdesign.com/nz/products/davinciresolve/) which now supports FFV1 export as of version 18.5!
 
