@@ -69,13 +69,6 @@ Clock Speed & Audio is controlled by a CLI application.
 <img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
 
 
-Clock Speed is controlled by a CLI application.
-
-<img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="500" height="">
-
-<img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="500" height="">
-
-
 ## DomesDay Duplicator (DdD)
 
 
