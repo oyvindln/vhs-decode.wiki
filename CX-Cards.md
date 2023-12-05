@@ -152,10 +152,14 @@ External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainb
 
 - [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
 
-<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-assembled.jpg" width="400" height="">
-<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-adapter-card.jpg" width="570" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
 
-<img src="assets/images/Hardware/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="378" height=""><img src="assets/images/Hardware/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="418" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+
+Audio Inputs and Headswitch Input is on a dedicated bracket you can 3D print.
+
+<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="400" height="">
 
 
 Clock Speed & Audio is controlled by a CLI application.
