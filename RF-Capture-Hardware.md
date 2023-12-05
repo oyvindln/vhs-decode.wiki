@@ -33,19 +33,40 @@ This has been further improved with external amplifyers.
 ## Duel Syncronised ADC CX Card 
 
 
-External crystal timing via an additional board allowed for under 50USD multi card sync, using 2 or more CX Cards.
+- Software Defined Crystal Rate
+- Hardware Syncroniced Muli-Card Capture
+- Hardware Synchronised Linear/Baseband Audio Capture
 
-This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many outher formats.
+The most advanced mod avalible today, using an external cystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
 
-This uses a [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board, and a [Adafruit Si5351A Clock Generator Breakout Board](https://www.adafruit.com/product/2045).
+This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many outher formats like VHS or Betamax.
 
-This also uses a generic [PCM1802](https://www.ti.com/product/PCM1802) based off shelf board for L/R input Linear/HiFi audio capture.
+Possible thanks to [cxadc-clock-generator-audio-adc](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc) By Rene Wolf
 
-<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-assembled.jpg" width="400" height="">
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synbcroised Linear/Refrance audio capture also has a extra input for headswiching timing signals.
 
-<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-mainboard-adapter-card.jpg" width="400" height="">
 
-<img src="assets/images/Hardware/cxadc-clock-generator-audio-adc-adapter-revb-card-frontside.jpg" width="400" height="">
+- [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
+
+- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for genarating the shared clock source with 5 potential inputs.
+
+- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
+
+<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+
+<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+
+Audio Inputs and Headswitch Input is on a dedicated bracket you can 3D print.
+
+<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="400" height="">
+
+
+Clock Speed & Audio is controlled by a CLI application.
+
+<img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="600" height="">
+
+<img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
 
 
 Clock Speed is controlled by a CLI application.
