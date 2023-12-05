@@ -50,11 +50,7 @@ GUI is simple for the DdD it tells you how long it runs just to make sure it's i
 
 Capture runtime limiting and capture time with storage space available is shown in the GUI application.
 
-[Linux Application](https://github.com/harrypm/DomesdayDuplicator)
-
-[Windows Application](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases/)
-
-[More Information](https://www.domesday86.com/?page_id=978) / [How To Aquire?](https://docs.google.com/document/d/1liOpdM6z51AwM5jGLoUak6h9aJ0eY0fQduE5k4TcleU/edit?usp=sharing) / [How to Fabricate & Flash?](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/edit?usp=sharing)
+<img src="https://github.com/happycube/ld-decode/wiki/assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height=""> 
 
 Compressed data output file extension .ldf
 
@@ -62,11 +58,11 @@ Compressed data output file extension .ldf
 ### Software Control Options:
 
 
-40 MHz 16-bit Signed Scaled  Output is .raw **(Recommended Mode To Use For HiFI Currently)**
+40 MHz 16-bit Signed Scaled  Output is `.raw` **(Recommended Mode To Use For HiFI Currently)**
 
-40 MHz 10-bit Packed Unsigned Output is .lds **(Recommended Mode To Use)**
+40 MHz 10-bit Packed Unsigned Output is `.lds` **(Recommended Mode To Use)**
 
-10 Mhz 10-bit Packed Unsigned (4:1) for CD/HIFI capture Output is .cds
+10 Mhz 10-bit Packed Unsigned (4:1) for CD/HIFI capture Output is `.cds` (no support do **not** use this option)
 
 
 ### Compress Capture Down
@@ -139,12 +135,19 @@ For CXADC Use: (Edit based on your capture setup config)
 
 Quickly Export to Video
 
-`python3 tbc-video-export.py YourTapeName`
+Linux/MacOS
+
+    python3 tbc-video-export.py YourTapeName
+
+Windows
+
+    tbc-video-export.exe YourTapeName
 
 The resulting output is:
 
-YourTapeName.mkv
+`YourTapeName.mkv`
 
+In interlaced FFV1 10-bit 4:2:2 Top Field First.
 
 ## Fine Adjustments
 
@@ -153,7 +156,7 @@ With VCRs assuming no major issues you have 2 main controls physical tape guides
 
 A CRT is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with under scan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and under scan modes are preferable, but any old later Sony Trinitron, for example, should work.
 
-<img src="assets/images/Hardware/HV-Shift-WSS-16.9-Sony-ILCE-7RM3-2023.02.01-12.33.43.jpg" width="400" height="300">
+<img src="assets/images/Hardware/HV-Shift-WSS-16.9-Sony-ILCE-7RM3-2023.02.01-12.33.43.jpg" width="400" height="">
 
 
 ## RF & Reference Capture Setup
@@ -200,9 +203,6 @@ There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+
 
 #### Cloud Services That are cost-effective per month
 
-
-[Google Workspace Business Standard](https://workspace.google.com/pricing.html) (*Using Shared Drives Only*) *10USD/m
-
 [Backblase](https://www.backblaze.com/cloud-backup.html) Personal Backup Plan *7USD/m
 
 However, for testing and examples or issues you encounter feel free to store them on the [Public Shared Drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=sharing) please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
@@ -210,17 +210,19 @@ However, for testing and examples or issues you encounter feel free to store the
 
 ## Creating Archives and Preservation
 
+[Media Archive Guide](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide) & [LTO Tape Information](https://github.com/oyvindln/vhs-decode/wiki/LTO-Liner-Open-Tape-Guide)
 
-Currently, we only have M-Disk as a solid archive format widely alliable using the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) these disks are not affected by humidity/thermals/radiation and magnetic forces if stored in a crush-proof environment these disks will last better then factory stamped non-dye disks decades if not upto "1000" years when the polycarbonate plastics start de-bond.
+Currently, we only have M-Disk & DataLifePlus, DM Archive as a solid archive format widely alliable using the standard Blu-Ray format 25GB SL, 50GB DL, 100GB TL (and DVD 4.7GB) also 128GB Sony these discs are not affected by humidity/thermal shifts/radiation and magnetic forces if stored in a crush-proof environment these disks will last better then factory stamped non-dye disks decades if not upto "1000" years when the polycarbonate plastics start de-bond.
 
-Once written all modern DVD/BluRay readers/writers & players support this format which is just a slightly higher power mode to burn (2x mode only), if stored as normal video but for RF data it will only be readable with a reader on a PC/Mac.
+Once written all modern DVD/BluRay readers/writers & players support the UDF data format, which can be read on PC/Mac/Linux/Android and even IOS with some select Blu-Ray readers that have file system traslation modes.
 
 [Amazon US](https://www.amazon.com/gp/product/B017H13DFS/) / [Amazon UK](https://www.amazon.co.uk/gp/product/B011PIJPOC/) has a constant supply.
 
 
 # Reference Diagrams
 
+[Diagrams Visuals Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals)
 
 **Note!** open the image in another tab or download it to view full scale in case of viewing issues.
 
-![](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/VHS-Decode-Diagram-Set-Basics-2022.05.11.png)
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="800" height=""> 
