@@ -91,9 +91,11 @@ DE0-Nano FPGA / FX3 USB 3.0 Board
 
 ## RTLSDR
 
+Used for [HiFi-Decode](003-Audio) & [RTL-SDR Decode](RTLSDR).
 
-<img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg
-" width="500" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="500" height="">
+
+Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/)
 
 [RTLSDR Page](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
