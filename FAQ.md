@@ -51,6 +51,11 @@ What comes out of the VCR's normal video and audio connections in an absolute se
 
 With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analogue and digital domains and every year of updates and provide better gains later down the line.
 
+## Q: How do I get started is there a quick setup guide?
+
+
+A: Yes we have a [Quick Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/Quick-Setup-Guide), but most information in there own full scope pages.
+
 
 ## Q: How resource-intensive is software decoding?
 
@@ -114,6 +119,10 @@ On non-SQPB decks, HiFi/Linear audio will work just fine but the video will have
 
 ## Q: What is a TBC? (Time Base Corrector) & What level of TBC can decode provide?
 
+
+For those who know what a TBC is and or spent too much on one, It beats the FA-310P and TBC-1000/3000, DMR-ES10/15 handling LP and unstable media incredibly well.
+
+
 | Out of sync Analog Frame | Time Base Corrected |
 |--------------------------|---------------------|
 | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_176_family-cut-16msps-8bit.tbc.png" width="1000" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_228_40msps-DdD-raw.tbc.png" width="1000" height=""> |
@@ -123,15 +132,13 @@ A: Analogue video is like paper put through a shredder each frame is a bunch of 
 
 VHS-Decode features the world's first software-defined digital TBC for analogue video media and its **100% free** and **100% open-source developed** jointly with the [ld-decode project](https://github.com/happycube/ld-decode/wiki).
 
-Digital time base correctors typically feature manual but mostly hands-off automatic `video level`, `black level`, `chroma level` & `chroma phase` adjustment alongside `dropout compensation` based on reference RF input, vhs-decode can provide this as well.
+Digital time base correctors typically feature manual but mostly hands-off automatic `video level`, `black level`, `chroma level` & `chroma phase` adjustment alongside `dropout compensation` based on reference RF input, vhs-decode provides its dropout detection data from the RAW RF, and the it can be corrected vis `ld-dropout-correct` after decoding.
 
 Note: VHS-Decode is not a frame-store. (Typically the TBC format can handle progressive frames also)
 
-Automatic signal correction and drop-out detection are built into the decoding process alongside the hands-off TBC that applies to the entire signal a `full-frame TBC in simple conventional terms` with decoded information to a single composite `.tbc` for laserdisc or s-video makes a separate `_chroma.tbc` allowing them to be combined later to a [video file](https://github.com/oyvindln/vhs-decode/wiki/Video-Exporting-&-Gen-Chroma-Scripts).
+Automatic signal correction and drop-out detection are built into the decoding process alongside the hands-off TBC that applies to the entire signal a `full-frame TBC in simple conventional terms` with decoded information to a single Composite `.tbc` for composite modulated formats like Laserdisc/SMPTE-C or S-Video for Colour-Under formats like VHS/Beta etc which makes a separate `_chroma.tbc` allowing colour to be decoded sepratly and combined later to a [video file](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide).
 
 The Time Base Corrected format (TBC) supports stacking, dropout correction, and fixed framerate output after initial decoding and signal correction processing, via `ld-dropout-correct` or even Avisynth manually.
-
-For those who know what a TBC or spent too much on one, It beats the FA-310P and TBC-1000/3000, DMR-ES10/15 handling LP and unstable media incredibly well.
 
 
 ## What is 25i & 29.97i?
@@ -153,28 +160,48 @@ Analog tape is always Interlaced, in Top Field First,
 Digital tape can have progressive but interlacing is almost always Bottom Field First.
 
 
-## Q: How do I get started is there a quick setup guide?
 
-
-A: Yes we have a [Quick Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/Quick-Setup-Guide).
 
 
 ## Q: Why does the colour sometimes look weird in ld-analyse?
 
 
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking but make a short video export with ` python3 tbc-video-export.py` script to see the actual quality.
+As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking.
 
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`.
+
+To see actual quality output ake a short video export with 
+
+Linux/MacOS 
+
+`python3 tbc-video-export.py -l 500 input.tbc` to see the actual quality.
+
+Windows 
+
+`tbc-video-export.exe -l 500 input.tbc`
+
+
+## Q: What are the costs?
+
+
+A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available.
+
+The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc but a duel card setup with external clock should be no more then 100USD total from AliExpress in 2023.
+
+The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost upto 300USD* each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away, but if your a laptop user then the DdD + a [RTLSDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR) is your best option if you don't want to get a 40-60USD Desktop to do captures on.
+
+But its always looking at [RF Hardware Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware) for new and exciting hardware options!
 
 
 ## Q: Do I need a normal capture card or a conventional setup?
 
+Yes, some basic capture setup such as a GV2-USB / DMR-ES10 + BlackMagic SDI etc is recommend, alongside a modern TV or CRT for live monitoring.
 
-A basic capture setup such as a GV2-USB or eqivlent quality plug and play solution is recommend, alongside a TV or CRT for live monitoring.
+SDI or AIO IC based capture devices are recommended as they keep audio/video in sync.
 
-If you can get your hands on a CRT, especially something like a Sony PVM or JVC equivalent it will make your life easier to check for VBI area data, and adjusting of tracking on a VCR/VRT but any basic TV/CRT would allow you to visually adjust the tracking to a acceptable level as well using playback then slow advance or pause + fast forward etc to check if its properly tensioned.
+If you can get your hands on a CRT, especially something like a Sony PVM or JVC equivalent it will make your life easier to check for VBI area data, and adjusting of tracking on a VCR/VTR.
 
-SDI or AIO IC capture devices are recommended as they keep there audio/video in sync.
+But any basic TV/CRT would allow you to visually adjust the tracking to a acceptable level as well using playback then slow advance or pause + fast forward etc to check if the tape is properly tensioned.
 
 
 ## Q: What about Audio Capture?
@@ -182,53 +209,63 @@ SDI or AIO IC capture devices are recommended as they keep there audio/video in 
 
 There is 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM`
 
-The RCA/TRS/XLR outputs on decks are always `Baseband` ready for speaker use or digistation.
+The RCA or Balenced XLR outputs on decks are always `Baseband` ready for speaker use or digistation.
 
-(PCM Digital is on prosumer Sony 8mm & rare SVHS decks) (Linear is also common on Super8/Standard8 film formats)
+PCM Digital primary Sony 8mm 
 
-Video8/Hi8 audio is always HiFi captured on its 1 RF point alongside video/timecode on diffrent carrriers, with PCM being done via FireWire DV25 refrance capture.
+Video8/Hi8 HiFi is always captured on its 1 RF point alongside video/timecode on diffrent carrriers, with PCM being losslessly done via FireWire DV25 refrance capture alongside ideally a S-Video refrance capture as DV25 is too compressed for SD video.
 
 (S)VHS/Beta has 2 seprate signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift.
 
-SMPTE-C, SMPTE-B, EIAJ, Beta/VHS first gen decks are Linear Audio.
 
-For Linear Capture we recommend using a modern refrance capture workflow from an SDI or GV2-USB chain there is not a insane amount of dynamic range to worry about unless you have the [External Clock CX Card Mod](CX-Cards) which has 2 audio channel inputs.
+## Linear Audio
 
-You can also use line inputs or desktop interfaces, this capture method tops out practically speaking at current 32-bit float recorders and desktop interfaces i.g Zoom or SoundDevices units, 48khz is the practical minimum for sampling for 90% of linear tape formats, ensuring solder joints on the decks and using properly made cables is all you can do to affect quality of a linear baseband capture.
+
+SMPTE-C, SMPTE-B, EIAJ alongside Beta/VHS first gen decks are Linear Audio only. (Low end 80s for VHS etc)
+
+For Linear Capture we now recommend [External Clock CX Card Mod](CX-Cards) which has 2 audio channel inputs allowing truly hardware syncronised Linear/HiFi/Video singnals off the same clock source.
+
+If your not using that then a modern refrance capture workflow from an SDI or GV2-USB chain is acceptable, linear does not have a higher dynmic range then any 16/24-bit audio ADC chip can do today.
+
+You can also use line inputs or desktop interfaces, this capture method tops out practically speaking at current 32-bit float recorders and desktop interfaces i.g Zoom or SoundDevices units.
+
+48khz 24-bit is the practical minimum for sampling for 90% of linear tape formats, ensuring solder joints on the decks and using properly made cables, alongside keeping your linear heads as clean as possible, is all you can do to affect quality of a linear baseband capture.
+
+(Fun fact Linear magnetic is also common on Super8/Standard8 film formats, ware as 16/35mm has had digital optical since the 1980s)
+
+
+## HiFi Audio
+
 
 [HiFi-Decode](003-Audio) & [RTL-SDR Decode](RTLSDR)
 
-HiFi FM audio capture is just as easy as video it's just another tap point, thanks to the low cost RTL-SDR units HiFi tracking adjustment and real-time decoding alongside capture is very easy to get into, ware as full HiFi-Decode offers a greater level of processing regradless of inital capture device used.
+HiFi FM audio capture is just as easy as video it's just another tap point, thanks to the low cost RTL-SDR units HiFi tracking adjustment and real-time decoding, alongside capture is very easy to get into, where as full HiFi-Decode offers a greater level of processing as along as the HiFi signal was tracked properly.
 
-However, some decks are better than others, though this is a limit of current software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel of which is yet to be compensated for in software, meaning basband capture is the only viable option on these decks.
+However, some decks are better than others, though this is a limit of current software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel of which is yet to be compensated for in software, meaning basband capture is the only viable option on these decks, as such 90s prosumer decks from Sony/Panasonic are more so ideal for VHS.
 
 
 ## Q: Do I need a separate device for HiFi? 
 
 
-You will need 2 capture devices for real-time single run captures, you can do multiple runs to save cost however with the cost of the RTL-SDR this is practically an non issue today most opt to get just 2 CX Cards for dedicated capture setups. 
+You will need 2 ADC channels so, yes 2 devices [currently....](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware#adc_usb3--smirf)
 
+You have 4 setup options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card` & `CX Card + CX Card With External Timing Mod`
 
-## Q: What are the costs?
-
-
-A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available, the [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc.
-
-The [DomesDayDuplicator (DdD)](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY/) can cost upto 300USD* is each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away.
+We now recommend the last one, but an RTLSDR is a key tool for adjusting HiFi tracking.
 
 
 ## Q: Does VHS-Decode output a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
 
 
-A: It does everything broadcast and consumer TBCs like the FA-310P and TBC-3000 can do and more down to frame or even RF sample-level control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` & `--ct` commands witch correct video colour phase errors and lower noise or the blotchy colour effect providing a very clean image.
+A: It does everything broadcast and consumer TBCs like the FA-310P and TBC-3000 can do and more down to frame or even RF sample-level control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` & `--chroma_trap` commands that correct video colour phase on every single frame and filters the colour signal out of the lumainance one producing a cleaner picture.
 
-| NV-HS950B with TBC on - Conventional | NV-HS950B Decoded RF from ENV Point - VHS-Decode |
+| NV-HS950B Internal TBC - Conventional | NV-HS950B Decoded RF from ENV Point - VHS-Decode |
 |------------------------|-------------------------------------|
-| <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg" width="800" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg" width="800" height=""> |
+| <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg" width="800" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg" width="840" height=""> |
 
-S-Video to Blackmagic Analogue to SDI (*ADV7842 Based Unit*) (720x576)
+S-Video to Blackmagic Analogue to SDI (*ADV7842 Based Unit*) V210 10-bit (720x576)
 
-VHS-Decode with `--ct` `--recheck_phase` (928x576)
+VHS-Decode --> Chroma-Decoder transform2d --> FFV1 10-bit (928x576)
 
 As it's not baked-in like a video file you're not stuck with a fixed quality level or fixed processing just the potential of the media format itself, saving valuable head & tape life and your time.
 
@@ -274,7 +311,7 @@ Under the "VBI Data Extraction & Decoding" tab there is several pages dedicated 
 
 A: If the signal portion is intact, almost any data in the vertical blanking area (VBI) can be inspected via `ld-analyse` and extracted with `ld-process-vbi` after decoding like this [VITC Timecode](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) shown above. 
 
-You can also manually use the full signal 1135x625 PAL & 910x525 NTSC `.tbc` (not the _chroma.tbc) with software like FFmpeg as its just standard `GREY16` raw video data.
+You can also manually use the full signal 1135x625 PAL & 910x525 NTSC `.tbc` (not the _chroma.tbc) [with FFmpeg](https://github.com/oyvindln/vhs-decode/wiki/Command-List#ffmpeg-quick-export-luma-bw-ffv1-mkv) as its just standard `GREY16` raw video data.
 
 
 ## Q: Why does decode only run at 2-14.9fps on x86 hardware and 7-16fps on an M1 Max and M2 Apple Silicone
