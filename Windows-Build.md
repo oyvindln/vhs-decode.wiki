@@ -64,6 +64,8 @@ ld-decode / cvbs-decode - Native Export via `ld-chroma-decoder.exe` will be inte
 
 There is two ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`
 
+*These scripts only work inside the decode folder unless ld-lds-converters path is re-defined.
+
 These 2 take DomesDayDuplicator 10-bit packed 40msps captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB.
 
 There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
@@ -144,6 +146,6 @@ Install FLAC
 
     choco install flac
 
-Install SoX
+Install SoX (Manual Currently)
 
-    choco install sox.portable
+[SoX 14.4.2 Download](https://sourceforge.net/projects/sox/files/sox/14.4.2/)
