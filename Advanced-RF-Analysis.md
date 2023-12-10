@@ -1,5 +1,12 @@
 # Advanced RF Analysis
 
+## Studys & Writeup's
+
+[Rene Wolf - VHS-decode vs Signal degradation](https://gitlab.com/wolfre/vhs-decode-vs-signal-degradation/-/blob/main/README.md?ref_type=heads) - Nov 2023
+
+
+## Reading RF Waveforms
+
 The cool thing you can do with full RF captures is taking advantage of any SDR or Audio Processing tools on the market for inspecting the waveforms.
 
 ## Import Data
