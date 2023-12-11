@@ -3,7 +3,7 @@
 
 Conexant CX2388x-xx is an 2002 era PCI-based chip, today found with a PCIe bridge chip (Asmedia or ITE) in the 1x PCIe desktop card form factor.
 
-With [CXADC](https://github.com/happycube/cxadc-linux3/) it becomes an powerful 28msps 8-bit Analouge to Digital Converter!
+With [CXADC](https://github.com/happycube/cxadc-linux3/) it becomes an powerful 28-40msps 8-bit Analouge to Digital Converter!
 
 ![CX White](https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png)
 
@@ -34,12 +34,13 @@ Standardised PCB layout and predictable and dependably similar performance, allo
 
 ## Should I buy more than one card?
 
+For Video8/Hi8/LaserDisc FM RF capture you will only need one card for Video/Hifi RF.
 
-For Video8/Hi8/SMPTE-C/SMPTE-B/Beta FM RF capture you will only need one card if it has linear audio only.
+For SMPTE-C/SMPTE-B you will only need one card for Video RF but will require a syncronised solution for Audio/Timecode.
 
 Buy 2 or more if you wish to do 
 
-- VHS/SVHS/SuperBeta Video + HiFi (now with syncronised timing!)
+- VHS/SVHS/Betamax/SuperBeta Video + HiFi (now with syncronised timing!)
 - Betacam/Betacam SP/MI/MII/W-VHS duel video channel capture.
 - Have a flexiable setup or do multible decks at the same time.
 
