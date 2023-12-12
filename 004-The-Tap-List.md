@@ -345,20 +345,46 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 ## Panasonic AG-5260 (Compact K-Mech)
 
 
-All test points are accessible on the top board or underside of the board, 10uf cap on Video test point clean and stable both RF and conventional, good SVHS LP playback.
+[User Manual](assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-User-Manual.pdf) / [Service Manual](assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Service-Manual.pdf)
+
+Most test points are accessible on the top board or underside of the board which flips out to the side, 10uf cap on Video test point clean and stable both RF and conventional, good S-VHS LP playback.
 
 The RF Points can be accessed via the top or underside, you can also adjust the head switching position with ease during playback on this unit.
 
-1.  Video ENV TP1 (Top, the front side of the unit)
+1.  Video ENV TP1 (Top, the front side of the unit) 
 
-2.  HiFi ENV TP5 (Top, the back side of the unit)
+2.  HiFi ENV TP5 (Top, the back side of the unit) (Filtered Output Not Usable)
 
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.18.10.jpg" width="800" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.29.43.JPG" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.23.37.jpg" width="800" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.05.JPG" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.15.47.jpg" width="500" height="">
+
+
+Direct Head Amp Taps are needed for full hifi, this allows this deck to do HiFi RF + Linear as audio output is selectable on the front pannel.
+
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Service-Manual-Head-Amp-Noted.PNG" width="500" height="">
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="500" height="">
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg" width="500" height="">
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-23.jpg" width="500" height="">
+
+With the bottom of the shield conrnoer being cut off there is enough space for RG178/RG316 routed out the testing cut out of the main PCB.
+
+### Audio Control
+
+HiFi Output
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-22_HiFi-Stereo.jpg" width="300" height="">
+
+Linear Only Output
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-22_Linear-Stereo.jpg" width="300" height="">
 
 
 ## Note for NV-HD/NV-SD models, the non-european and multi-system variants are sometimes closer to the next year's central europe variant with the same number (excl letter prefix)
@@ -368,6 +394,7 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 
 
 <img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 full.jpg"  width="600" height="">
+
 <img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf.jpg"  width="600" height="">
 
 1. RF C TP TP3001 video RF (main board)
@@ -376,7 +403,9 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 
 ## Panasonic NV-HD620EC
 
+
 <img src="assets/images/vhs/Panasonic-NV-HD620/nv_hd620 full.jpg"  width="600" height="">
+
 <img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf.jpg"  width="600" height="">
 
 1. RF C TP TW3001 video RF (upper left behind luma/chroma pack when seen from the front)
