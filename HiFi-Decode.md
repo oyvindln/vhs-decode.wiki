@@ -1,8 +1,19 @@
 # HiFi Audio Decoding 
 
+
 This page is for the full hifi decoder, for realtime or adjustment decoding you want to look at the [RTLSDR Decode](RTLSDR) page.
 
+
+## Supported Formats 
+
+
+- VHS & SVHS 
+- Video8 & Hi8
+- BetaMax
+
+
 # Capture 
+
 
 HiFi FM signals can be captured with any basic SDR or ADC system its increably low bandwith compared to video so the RTLSDR is a go to for DdD users and anouther CX Card is a go to for desktop or users that want a syncroniced capture setup.
 
@@ -25,6 +36,7 @@ Infile **RF Data**, outfile **Audio Data** must have .wav or .flac extension at 
 
 ## Example Usage Command
 
+
 Linux/MacOS
 
     ./hifi-decode -t 8 -p -f 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
@@ -33,7 +45,9 @@ Windows
 
     decode.exe hifi --threads 8 --system pal --frequency 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
+
 ## TV System
+
 
 `--system` `pal` / `ntsc`
 
@@ -49,12 +63,17 @@ Windows
 
 `--frequency`
 
-### For DomesDayDuplicator Captures:
+`-f 40` - DdD
 
 
-`-f 40`
+### DomesDay Duplicator Users:
 
-**Note:** that 10-bit packed or `.lds` output does not *currently* work you need to use FLAC compressed or `.raw`/`.s16` in 16-bit singed mode you can do this on initial capture within the DdD app or compress/unpack after the fact.
+
+**Note:** You need to use FLAC compressed or capture in 16-bit singed `.raw` and rename it to `.s16`, if capturing in 10-bit packed `.lds`, due to lack of ld-lds-converter intergration the files **not decode** and will require using:
+
+    ld-lds-converter -u input.lds
+    
+To unpack your capture to 16-bit singed, this is very much worth noting for Video8/Hi8 users with 1 RF capture file.
 
 
 ### For CX Card Captures:
@@ -74,7 +93,7 @@ Windows
 
 `--bg` Forces guessing of the carrier bias.
 
-`-t` To set the threads for parallel decoding.
+`-t` To set the threads for parallel decoding. (Can support real-time with enough threads)
 
 `--original` To force the use of vhs-decodes fm demodulation.
 
@@ -86,12 +105,13 @@ Windows
 
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 
-`--h8` Sony 8mm formats, Video8 & Hi8 HiFi tape format
+`--h8` Sony 8mm formats, Video8 & Hi8 HiFi FM.
 
 `--gnuradio` Opens ZMQ REP pipe to GNURadio at port 5555, the sample rate for GNURadio is 8388608 Hz
 
 
 ## HiFi Decode Output Formats
+
 
 | Sample Rate | Bit Depth | Codec | Container | Implimented | 
 |-------------|-----------|-------|-----------|-------------|
@@ -147,12 +167,14 @@ You can fix this by adjusting tracking as you would normally for video and fine-
 # Mixed Video/Audio Signal Capture? (VHS/SVHS)
 
 
-As this idea has been tried sadly to no avail causing interference issues so the only option with currently available hardware is septate capture unless the frequency is shifted with some form of in-the-middle hardware.
+As this idea has been tried sadly to no avail causing interference issues so the only clean option is capture with syncronoied [CX Cards](CX-Cards) or a [RTL-SDR](RTLSDR)unless the frequency is shifted with some form of in-the-middle hardware.
 
-Video8/Hi8 can have PCM which can only be captured with a Digital8 camcorder/deck but HiFi is defacto and captured alongside Video/Timecode as they are on diffrent carriers.
+Video8/Hi8 can have PCM Digital which can only be captured with a Digital8 camcorder/deck but HiFi FM is the standard audio format and captured alongside Video/Timecode as they are on diffrent carriers.
 
 
 # Processing Recommendations?
 
 
 The [EBU R128 Standard](https://github.com/oyvindln/vhs-decode/wiki/Documents) or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFmpeg](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization) tools.
+
+De-poping can be done very effectivly with modern tools like [iZotope RX](https://www.izotope.com/en/products/rx.html)
