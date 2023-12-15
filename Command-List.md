@@ -18,11 +18,22 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
   - [Advanced Frequency Controls](#advanced-frequency-controls)
   - [TV Colour System Setting](#tv-colour-system-setting)
   - [CXADC Sample Rates (Stock)](#cxadc-sample-rates-stock)
-  - [Gen Chroma Script / Chroma Decoder Combined Command-List](#gen-chroma-script--chroma-decoder-combined-command-list)
+
+
+
+- [Gen Chroma Script / Chroma Decoder Combined Command-List](#gen-chroma-script--chroma-decoder-combined-command-list)
   - [Basic Operation](#basic-operation)
   - [Image Colour Control](#image-colour-control)
   - [Image Colour Format & Frame Size Output Control](#image-colour-format--frame-size-output-control)
   - [Vertical Framing Adjustment](#vertical-framing-adjustment)
+
+-----------
+
+- [HiFi Decode](#hifi-decode)
+  - [Usage](#usage-1)
+  - [TV System](#tv-system)
+  - [HiFi Decode Sample Rate Commands](#hifi-decode-sample-rate-commands)
+  - [HiFi Decode Control Options](#hifi-decode-control-options)
 
 -----------
 
@@ -32,14 +43,6 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
   - [Set TV System](#set-tv-system)
   - [Decode Control](#decode-control)
   - [Export CVBS to Video](#export-cvbs-to-video)
-
-------------
-
-- [HiFi Decode](#hifi-decode)
-  - [Usage](#usage-1)
-  - [TV System](#tv-system)
-  - [HiFi Decode Sample Rate Commands](#hifi-decode-sample-rate-commands)
-  - [HiFi Decode Control Options](#hifi-decode-control-options)
 
 -----------
 
@@ -57,6 +60,7 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 - [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
 
+
 # VHS Decode Command List
 
 
@@ -65,7 +69,9 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 `-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc (or [CXADC desgnators](Command-List#cxadc-sample-rates-stock)) the default is 40msps 16-bit the rate the DomesDayDuplicator uses (decoder is 8-bit/16-bit agnostic & 10-bit packed is unpacked automatically) 
 
-`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR` (default is VHS) [Tape Formats List](Tape-Format-Support-List) Note: `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
+`--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR` (default is VHS) [Tape Formats List](Tape-Format-Support-List) 
+
+**Note:** `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows for native use of lower sample rates i.e 16-28msps and faster decoding.
 
@@ -190,7 +196,7 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `-T`	If set to 0 or 1, force use of video track phase.
 
-`--high_boost`	Multiplier for boost to high RF frequencies	uses default if not specified, can improve if black streaks are appearing in decodes. (Subject to change)
+`--high_boost`	Multiplier for boost to high RF frequencies	uses default if not specified, can improve if black streaks are appearing in decodes, at cost of sharpness. (May change)
 
 NTSC VHS Tape with high frequency dropouts
 
@@ -234,12 +240,27 @@ Tape corrected with `--high_boost 5`
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
 
-## Gen Chroma Script / Chroma Decoder Combined Command-List
+----------------------
+
+TBC to Video File Scripts & Tools
+
+----------------------
+
+
+# TBC-Video-Export
+
+
+This script is an more advanced evolution of the `gen_chroma_vid.sh` script, `tbc-video-export.py` & `tbc-video-export.exe` with bringing corssplatform and a full suite of automation features for tape decoding and laserdisc decoding.
+
+allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
+
+
+# Gen Chroma Script / Chroma Decoder Combined Command-List
 
 
 This script allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
 
-**Simple Use Example:** `python3 tbc-video-export.py input-tbc-name`
+**Simple Use Example:** `gen_chroma_vid.sh input-tbc-name`
 
 Outputs an FFV1 10-bit 4:2:2 .mkv video file to the same directory as the TBC file.
 
@@ -288,13 +309,15 @@ Specify the length (number of frames to process)
 
 Pixel formats (colour encoding) are currently:
 
-`-p` or `--output-format` <output-format> (FFmpeg output formats; default yuv422p10le "4:2:2 10bit")
+`-p` or `--output-format` <output-format> 
+
+(FFmpeg output formats; default yuv422p10le "4:2:2 10bit")
 
 RGB - `RGB48` (RGB 16-16-16)
 
-8-Bit 4:2:2 - yuv420p
+8-Bit 4:2:2 - `yuv420p`
 
-8-Bit 4:4:4 -  yuv444p
+8-Bit 4:4:4 -  `yuv444p`
 
 10-Bit 4:2:2 - `yuv422p10le`
 
@@ -374,7 +397,7 @@ This produces an image like this on SVHS allowing you to see or manually read da
 ### 16:9 Widescreen Letterbox Crop
 
 
-These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a `928x432 PAL` & `760x432 NTSC`Image ideal for scaling/de-interlacing to 720p 50/60p for Blu-Ray mastering.
+These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a `928x432 PAL` & `760x432 NTSC` Image ideal for scaling/de-interlacing to 1280x720p 50/60p for Blu-Ray mastering.
 
 PAL:
 
@@ -387,7 +410,9 @@ NTSC:
 
 ![Walking-Around-Garden-QTGMC](assets/images/Post-Processing/Munday-Walking-Around-Garden-Letter-Box-Crop.png)
 
+
 ## Gen Chroma Script - Chroma Decoder Control
+
 
 `--decoder` <decoder>  Manually sets chroma decoder to use (default is automatic)
 
@@ -503,7 +528,13 @@ Extract VBI Data to .JSON:
 
     ld-process-vbi composite-test.tbc
 
+Export to Video 
+
+You can use tbc-video-export or [ld-chroma-decoder](#ld-chroma-decoder-export-commands) manually.
+
+
 ## Set Input Frequency
+
 
 Just like vhs-decode & ld-decode the default is 40msps 8-bit/10-bit/16-bit input.
 
@@ -551,9 +582,8 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 
 `--notch_q` defines the Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
-## Export CVBS to Video 
 
-See [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
+
 
 
 
@@ -563,10 +593,20 @@ See [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
 ## Usage
 
 
-In-file **RF Data**, TV System, out-file **Audio Data** must have an `.wav` or `.flac` extension manually at the end.
+In-file **RF Data** has to be raw 8-bit or 16-bit i,g s16 or u8.
+
+TV System, NTSC or PAL system speeds.
+
+out-file **Audio Data** must have an `.wav` or `.flac` extension manually at the end.
 Example:
 
-    ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.lds hifi-decode-output.flac
+Linux/MacOS
+
+    ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+
+Windwos 
+
+    decode.exe hifi -p --cxadc HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
 
 ## TV System
@@ -582,7 +622,7 @@ Example:
 
 `f` Manual Input Hz, MHz, GHz.
 
-`-f` 40 For DomesDayDuplicator
+`-f` 40 For DomesDayDuplicator 
 
 `--cxadc`    28.6 MHz/8-bit  (8fsc)
 
@@ -615,6 +655,10 @@ Example:
 `--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
 
 
+
+
+
+
 # LD-Decode
 
 
@@ -622,7 +666,9 @@ Example:
 
 `--debug`         enable verbose logging
 
+
 ## Input/Output Arguments
+
 
 `-t threads`, `--threads threads` number of CPU threads to use
 
@@ -646,7 +692,9 @@ Example:
 
 `--start_fileloc start_fileloc` jump to precise sample # in the file
 
+
 ## TV System
+
 
 `--PAL`, `-p`, `--pal`     Source is in PAL format
 
@@ -668,7 +716,9 @@ Example:
 
 `--audio_filterwidth`   FREQ Analog audio filter width
 
+
 ## Decoder Control
+
 
 `--noAGC`               Disable AGC
 
@@ -734,6 +784,7 @@ Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
 
 
 ## Note 
+
 
 For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
 
