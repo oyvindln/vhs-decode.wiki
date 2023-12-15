@@ -19,8 +19,9 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
   - [TV Colour System Setting](#tv-colour-system-setting)
   - [CXADC Sample Rates (Stock)](#cxadc-sample-rates-stock)
 
+-----------
 
-
+- [TBC-Video-Export](#tbc-video-exort-tool)
 - [Gen Chroma Script / Chroma Decoder Combined Command-List](#gen-chroma-script--chroma-decoder-combined-command-list)
   - [Basic Operation](#basic-operation)
   - [Image Colour Control](#image-colour-control)
@@ -59,6 +60,11 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 - [Useful Data Handling Commands](#useful-data-handling-commands)
 
 - [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
+
+
+
+
+
 
 
 # VHS Decode Command List
@@ -240,20 +246,30 @@ Tape corrected with `--high_boost 5`
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
 
-----------------------
-
-TBC to Video File Scripts & Tools
-
-----------------------
 
 
-# TBC-Video-Export
+
+
+
+
+
+
+# TBC Video Export Tool
 
 
 This script is an more advanced evolution of the `gen_chroma_vid.sh` script, `tbc-video-export.py` & `tbc-video-export.exe` with bringing corssplatform and a full suite of automation features for tape decoding and laserdisc decoding.
 
-allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
+- Runs ld-process-vbi, ld-dropout-correct
+- Supports both CVBS & S-Video TBC Sets
+- Supports auto audio muxing & ld-decode output
+- Supports VITC timecode 
+- Clear readout dialog of encode process
+- Correctly flagged interlaced and progressive video files
+- FFmpeg Profiles
 
+It has its own doc as its parimary intended to automate the majorty of long-hand manual command arguments
+
+[tbc-video-export doc](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
 
 # Gen Chroma Script / Chroma Decoder Combined Command-List
 
@@ -510,6 +526,19 @@ NTSC
     ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 760:526 -r 60000/1001 "output.mkv"
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 # CVBS Composite Decode
 
 
@@ -587,6 +616,9 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 
 
 
+
+
+
 # HiFi Decode
 
 
@@ -653,6 +685,7 @@ Windwos
 `--h8` Sony 8mm Video8 & Hi8 tape formats HiFi FM (Not PCM)
 
 `--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
+
 
 
 
@@ -767,6 +800,18 @@ You can use mkfifo to create a named pipe to overcome this.
 Example: mkfifo link.u8
 
 `flac -d u8capture.flac --force-raw-format --endian=little --sign=unsigned -o link.u8 -f |vhs-decode link.u8 out/u8capture`
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # ld-chroma-decoder Export Commands 
