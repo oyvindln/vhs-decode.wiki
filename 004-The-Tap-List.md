@@ -5,21 +5,22 @@ This list contains a large library of images and details on "RF Taps" community 
 
 You can help expand this list via posting your VCR setup in the [DD86 Discord](https://discord.com/invite/pVVrrxd), [Sub-Reddit](https://www.reddit.com/r/vhsdecode/) or via emailing harry@opcomedia.com directly.
 
+
 ## Notes 
 
 
-For step by step instructions and general guidance on RF Tapping please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) 
+For step by step instructions and general guidance on RF Tapping please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide).
 
 
-There are 4 types of RF taps you will observe
+There are 4 types of RF taps you will observe:
 
 * Test Point + Capacitor on a Bar/Floating-Bar/Poll/Hook Type Points.
 
-* 2.54mm Header to Dupont Connector used on most Sony VCRs. [Best Example](#sony-slv-677hf)
+* 2.54mm Header to DuPont Connector used on most Sony VCRs. [Best Example](#sony-slv-677hf)
 
 * Jig-Hookup for some camcorders Video8/Hi8/Digital8 there is a 0.5mm pitch (16/18/20 Pin) ribbon cable slot as observed with the [Sony DCR-TRV840](#sony-digital8-dcr-trv840-video8--Hi8-ntsc) camcorder.
 
-* Head Amplifier Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000) & [NV-HS950B](#panasonic-nv-hs950b) for examples for this.
+* Direct Head Amplifier Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000) & [NV-HS950B](#panasonic-nv-hs950b) for examples for this.
 
 
 ## Index 
@@ -846,6 +847,7 @@ http://www.palsite.com/slf1tech.html
 
 ## Sony SL-2710
 
+
 RF info:
 
 Video RF tap points are pins #3 & 4 (signal & ground) located near the head drum
@@ -872,6 +874,12 @@ Various captures attached for reference with variable info in file names
 <img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_RF_Video_Tap_Point.JPG"  width="400" height="">
 
 
+
+
+
+
+
+
 # Sony 8mm
 
 
@@ -880,6 +888,9 @@ Various captures attached for reference with variable info in file names
 
 ## Sony Digital8 DCR-TRV840 (Video8 & Hi8) (NTSC)
 
+Also Applys to, DCR-738E.
+
+[User Manual](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony_Digital8_DCR-TRV240_DCR-TRV340_DCR-TRV740_DCR-TRV840_User_Manual.pdf) / [Service Manual](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony-Digital8-DCR-TRV840_DCR-738E_Service_Manual.pdf)
 
 [Jig Method](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#jig-method) 20pin Jig Used
 
@@ -1018,6 +1029,9 @@ Pin 6 - Ground
 
 
 
+
+
+
 # Hi8
 
 
@@ -1058,6 +1072,8 @@ Pin 8 is Ground
 ## Sony Hi8 CCD TRV615
 
 
+[User Manual](https://github.com/oyvindln/vhs-decode/assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-User-Manual.pdf) / [Service Manual](https://github.com/oyvindln/vhs-decode/assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Video8-Hi8_CCD-TRV15_TRV15E_TRV15EP_TRV15PK_TRV25_TRV25PK_TRV35_TRV35E_TRV65_TRV65PK_TRV85_TRV93_TRV215_TRV61.pdf)
+
 `XR` Era Camcorder 
 
 16 Pin Jig
@@ -1066,15 +1082,31 @@ Pin 6 - Signal
 
 Pin 8 - Ground
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-CCD-TRV615_Jig_Point_16pin.png" width="400" height="">
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615_Jig_Point_16pin.png" width="400" height="">
 
-<img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-CCD-TRV615-Jig-Point.jpg" width="400" height="">
- 
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Jig-Point.jpg" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Top.jpg" width="400" height="">
+
+
+
+
+
+
+
 
 # Broadcast Tape Formats
 
 
 These are video-tape formats that have Composite video and or chroma/luma separated tracks on tape instead of colour-under tapes like the consumer~prosumer formats.
+
+
+
+
+
+
+
+
 
 
 # Umatic Decks
@@ -1111,6 +1143,15 @@ Video RF tap point is TP18 on board RP-8B.
 
 <img src="assets/images/Umatic/Sony-VO-5630/VO-5630_Test-Point.jpg" width="400" height="">
 
+
+
+
+
+
+
+
+
+
 # SMPTE 1" Type C Decks
 
 
@@ -1137,6 +1178,8 @@ Test Point Tap
 <img src="assets/images/SMPTE-Type-C/Sony-BVH-3100PS/BVH-3100PS_2.jpg"  width="400" height="">
 
 
+
+
 # SMPTE 1" Type B Decks
 
 
@@ -1145,10 +1188,20 @@ Widely found in Germany/Mainland Europe
 Decks Yet to be tapped and tested 
 
 
+
+
+
+
+
+
+
+
+
 # Open Reel Formats
 
 
 These are formats that are non-cassette based like film reels and are manually laced onto a take-up reel for playback or recording, and pre-dates most formats you will see or know about in most common use.
+
 
 
 # EIAJ 1/2
@@ -1173,6 +1226,16 @@ Use a capacitor, especially if you want to monitor the composite output at the s
 <img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE_Electronics.jpg" width="400" height="">
 
 <img src="assets/images/EIAJ/Sony-AV-3670CE/Sony-AV-3670CE-Video-RF-Point.jpg" width="400" height="">
+
+
+
+
+
+
+
+
+
+
 
 
 # BetaCam Decks
