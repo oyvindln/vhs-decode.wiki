@@ -344,6 +344,7 @@ If your VCR was serviced likely there are some pen marks on the board at test po
 
 ## Test Point Names
 
+These are the relative names, you may also want to look for `chroma amp` and `audio amp` when tracing paths from a IC chip.
 
 **Video FM RF Signal:**
 
@@ -362,12 +363,12 @@ Note that 'ENVELOPE' in various forms can also sometimes refer to a voltage leve
 **Follow the yellow brick road (The Contrasting Line Indicators)**
 
 
-<img src="assets/images/Hardware-Guide/Panasonic-NV-HD630-Head-Amplifyer-Scematic.jpg" width="800" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic_NV_HD_630_Service_Manual_RF_Tap_Path_Page_66.png" width="800" height="">
 
 
 In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 but be TW1 on the boards label or silkscreen.
 
-For example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point.
+For example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point, even then some test points for HiFi may be filtered like they are on AG decks requring you to tap from the head amplifyer board directly.
 
 There is always contrasting arrows showing the signal path on service manual diagrams, trace the line to find test points along the signal path.
 
@@ -420,7 +421,7 @@ Some Video8 & Hi8 devices have service jig points via universal flex cables.
 <img src="assets/images/Hardware-Guide/Pad-Style-TP-2023.01.02_14.58.58.jpg" width="500" height="">
 
 
-### Header Pin (2.25mm) "DuPont"
+### Header Pin (2.54mm) "DuPont"
 
 
 <img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png" width="300" height="">
@@ -458,7 +459,9 @@ Bulkhead Heavy Crimp (Ideal for pre-crimped cables)
 ## **SMA**
 
 
-Is a flat external-sided, threaded locking connector found in almost all common consumer RF devices such as 4G/5G, Wifi Dongles, Handset radio units a small and versatile connector for internal use not the most physically strong for external use.
+Is a flat external-sided, threaded locking connector found on almost all common consumer RF devices such as 4G/5G, Wifi Dongles, Handset radio units a small and versatile connector for internal use 
+
+**NOTE:** SMA is not the most physically strong for external use, unlike BNC/TNC you will see on Yaggi antennas and outher such RF equipment.
 
 
 **Note**
