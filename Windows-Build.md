@@ -28,6 +28,8 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use rele
 
 Setting `.tbc` files to always open with ld-analyse via `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode or ld-tools folder `always use this app to open .tbc files` and your done!
 
+Dark mode for ld-analyse can be run with `ld-analyse -style fusion` via CMD, or you can modify a shortcut for it.
+
 
 ## Usage
 
@@ -36,9 +38,7 @@ Setting `.tbc` files to always open with ld-analyse via `right click --> open wi
 
 You can also use `CMD` Command Prompt / `Powershell` directly and just `cd` to the directory.
 
-Once your inside `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` for the respective decoders.
-
-    Options are vhs, ld, cvbs, hifi
+Once your inside `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` / `hifi` for the respective decoders.
 
 Example:
 
@@ -64,9 +64,9 @@ ld-decode / cvbs-decode - Native Export via `ld-chroma-decoder.exe` will be inte
 
 There is two ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`
 
-*These scripts only work inside the decode folder unless ld-lds-converters path is re-defined.
+These 2 scripts DomesDayDuplicator 10-bit packed 40msps captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB.
 
-These 2 take DomesDayDuplicator 10-bit packed 40msps captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB.
+**NOTE:** These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
 
 There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
