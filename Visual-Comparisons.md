@@ -62,3 +62,5 @@ Pinnacle 710 USB 8mbps MPEG2 vs VHS-Decode 2023
 <img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/7/old.png" width="482" height=""><img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/7/new.png" width="488" height="">
 
 <img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/8/old.png" width="482" height=""><img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/8/new.png" width="488" height="">
+
+<img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/9/old.png" width="482" height=""><img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/9/new.png" width="488" height="">
