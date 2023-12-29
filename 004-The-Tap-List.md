@@ -54,11 +54,11 @@ There are 4 types of RF taps you will observe:
 ## Panasonic NV-HS950B
 
 
-K-Deck HiFi VCR
+K-Mech S-VHS HiFi VCR 90s era
 
 **NOTE!** The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in the images.
 
-**NOTE!** This is a direct tap testing deck you do not need to directly tap the head amplifier but you can if you want.
+**NOTE!** This is a direct tap testing deck, you do not need to directly tap the head amplifiers but if you do it will require a capacitor added in-line.
 
 4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers by sliding them across the edge.
 
