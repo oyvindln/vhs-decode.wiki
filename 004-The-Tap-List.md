@@ -443,7 +443,9 @@ Marked in order
 
 This unit used for the tap photos is the 3rd revision of testing, having duel hifi taps and a external ground added for testing in most cases you will only need one hifi point and chassis ground will work fine but in edge cases you might need external grounding.
 
-CVBS/Composite Test Point to BNC
+CVBS/Composite Test Point is easy to add a BNC for standard CVBS out without using SCART.
+
+Stock [AD8367](https://www.aliexpress.com/item/1005004251551614.html) amplifyer works with test points, for CX Card use.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="400" height="">
 
