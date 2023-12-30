@@ -39,7 +39,7 @@
    - [Capture Naming Guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
    - [RF Compression Guide](RF-Compression-&-Decompression-Guide)
    - [RF Analysis Guide](Advanced-RF-Analysis)
-- [RF Decoding Guide](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
+- [RF Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide)
    - [ld-analyse Guide](ld-analyse-User-Guide)
    - [ld-tools Suite](ld-decode-tools)
    - [Audio & HiFi Decoding](003-Audio)
