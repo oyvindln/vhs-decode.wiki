@@ -28,7 +28,7 @@
 ## Hardware Installation
 
 - [Hardware Installation Guide](Hardware-Installation-Guide)
-- [Finding RF Locations](RF-Tapping)
+- [Finding RF Locations](Hardware-Installation-Guide#test-point-names)
 - [The Tap List Example VCR's](004-The-Tap-List)
 
 ## Software Usage
@@ -39,13 +39,12 @@
    - [Capture Naming Guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
    - [RF Compression Guide](RF-Compression-&-Decompression-Guide)
    - [RF Analysis Guide](Advanced-RF-Analysis)
-- [Decode Basic Use](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
+- [RF Decoding Guide](https://github.com/oyvindln/vhs-decode#decoding-rf-captures)
    - [ld-analyse Guide](ld-analyse-User-Guide)
    - [ld-tools Suite](ld-decode-tools)
-   - [Composite (CVBS) Decode](CVBS-Composite-Decode)
    - [Audio & HiFi Decoding](003-Audio)
 - [Exporting to Video Files](TBC-to-Video-Export-Guide)
-- [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
+   - [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
 
 ## VBI Data Extraction & Decoding
 
@@ -79,13 +78,13 @@
 ## Technical
 
 - [Technical Standards Data]()
-- [TBC JSON Metadata](JSON-metadata-format)
+- [TBC Format & JSON Metadata](JSON-metadata-format)
 - [File & Data Formats](File-&-Data-Formats)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
 
 ## Other Decoders
 
-- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage)
+- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/hifi-decode)
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 - [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
