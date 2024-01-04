@@ -54,11 +54,11 @@ There are 4 types of RF taps you will observe:
 ## Panasonic NV-HS950B
 
 
-K-Deck HiFi VCR
+K-Mech S-VHS HiFi VCR 90s era
 
 **NOTE!** The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in the images.
 
-**NOTE!** This is a direct tap testing deck you do not need to directly tap the head amplifier but you can if you want.
+**NOTE!** This is a direct tap testing deck, you do not need to directly tap the head amplifiers but if you do it will require a capacitor added in-line.
 
 4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers by sliding them across the edge.
 
@@ -443,7 +443,9 @@ Marked in order
 
 This unit used for the tap photos is the 3rd revision of testing, having duel hifi taps and a external ground added for testing in most cases you will only need one hifi point and chassis ground will work fine but in edge cases you might need external grounding.
 
-CVBS/Composite Test Point to BNC
+CVBS/Composite Test Point is easy to add a BNC for standard CVBS out without using SCART.
+
+Stock [AD8367](https://www.aliexpress.com/item/1005004251551614.html) amplifyer works with test points, for CX Card use.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="400" height="">
 

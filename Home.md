@@ -7,7 +7,7 @@ Inside this wiki and its pages, you will find everything! from easy-to-understan
 
 VHS-Decode is part of a family of software sharing the same tools.
 
-[CVBS (Composite) Decode](CVBS-Composite-Decode) / [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage) / [RTLSDR HiFi Decode](RTLSDR) / [LaserDisc Decode](https://github.com/happycube/ld-decode) / [CD-Decode](https://github.com/happycube/cd-decode) / [FL2K TBC Player](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue)
+[CVBS (Composite) Decode](CVBS-Composite-Decode) / [HiFi Decode](HiFi-Decode) / [RTLSDR HiFi Decode](RTLSDR) / [LaserDisc Decode](https://github.com/happycube/ld-decode) / [CD-Decode](https://github.com/happycube/cd-decode) / [FL2K TBC Player](TBC-To-Analogue)
 
 Don't know half the words used or things are? 
 
