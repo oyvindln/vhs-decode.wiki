@@ -6,8 +6,14 @@ A collection of technical breakdowns and explainers about FM RF signals.
 
 ## Nyquist Shannon Sampling
 
+
 [Interactive Webpage](http://195.134.76.37/applets/AppletNyquist/Appl_Nyquist2.html)
 
+[Analogue to Digital Converter ADC](https://www.electronics-tutorials.ws/combination/analogue-to-digital-converter.html)
+
+[D/A and A/D | Digital Show and Tell - Monty Montgomery](https://www.youtube.com/watch?v=cIQ9IXSUzuM)
+
+[Introduction to ADC and DAC](https://www.youtube.com/watch?v=HicZcgdGxZY&)
 
 
 ## FM RF Signals 
@@ -74,7 +80,7 @@ Right: if the bandwidth is limited around each signal, the transition is forced 
 - Detect Vertical Sync Pulse to define sync
 
 
-it starts out by trying to detect an approximate sync/blank level (using the level from the format specs as a starting point/reference), then looks for where the half-way point between sync tip/0 ire are crossed, then tries to determine what type each detected pulse is. 
+It starts out by trying to detect an approximate sync/blank level (using the level from the format specs as a starting point/reference), then looks for where the half-way point between sync tip/0 ire are crossed, then tries to determine what type each detected pulse is. 
 
 Then it tries to first detect where the vertical sync is by looking for the vertical sync pulse sequence (depending on format). 
 
@@ -132,3 +138,52 @@ Subtract (10) from (6); that's the second (nonlinear) de-emphasis step
 Output: (11)
 
 There are certainly more elegant ways to implement this, especially making the parameter choice more convenient. Anyway, the basic idea is that the second (dynamic) de-emphasis step reduces the HF part of the luma signal (just like the first static step), but now the amount of reduction depends on the instantaneous level of this same HF part (signal 9). Imagine in step 10 you just take the high-pass filtered luma and subtract it as-is from the (statically) de-emph'd luma (signal 6) - that's the same as simply low-pass filtering (6) with the inverse of (3) and you lose all HF detail. By level-dependent scaling of (10) you can control how much of the HF part you subtract, i.e. most of it when the HF-level is low (e.g. noise) and none of it when the HF-level is high (e.g. bright/dark edge). The nonlinear scaling approach in step 9 is a simple empirical approximation which seems to work reasonably well. This can (and should) be replaced if someone comes across the actual specs of the expander circuits used for the different tape formats (including the shape of filter 3) and a smart way to implement it digitally...
+
+
+## Intervidual Head Capture 
+
+
+[DomesDay86 Discord Note](https://discord.com/channels/665557267189334046/782578245408653313/1192172101495443526)
+
+1st try was tapping before the head amp, didn't work very well, the signal is weak and the circuit is balanced. I ended up completely disconnecting the head from the VCR. This meant tracking was solely by the control track, and no auto envelope tracking was done. 
+
+2nd try was i rigged up a manual head selection switch to send a constant signal to the head amp IC rather than the square wave head switch signal, and did a 2 pass capture, one of each head. Then decoded and combined the resulting tbc files.  This mostly worked but there are obvious drawbacks for 2 pass captures and not sure the auto tracking was working.
+
+3rd try was going to be on an older vcr that has amplified test points for each individual head (pre all in one head amp IC).  However, VCR arrived in too poor of condition to bother with.  The video was distorted and it ate my best test tape.  Further, these types of VCRs in working condition are kind of rare, and this one at least doesn't have hifi.  Therefore, even if it did work, the info isn't very helpful for others as obtaining such VCR is difficult to impossible. 
+
+It just seemed that if you wanted to do it, moving the head switch is just way less work and supported on lots of VCRs. (edited)
+
+@rewolf
+I just had a thought: what if you change the time of the head switch, i.e. move it forward or delay it ... would this improve the few distorted lines at the bottom? could you push it to the top blanking of the next frame even?
+
+
+
+
+The 2 pass method.  Note that the color below the normal headswitch location is still not correct. The software doesn't handle that currently.
+
+The decoded individual head pictures are illustrative of what each head captures, and you can easily ascertain the overlap
+
+<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Frontcut_1_2.png" width="800" height="">
+
+<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image.png" width="400" height="">
+
+<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image_Decoded_Colour.png" width="400" height="">
+
+
+
+## Why Not use more bit depth?
+
+
+https://discord.com/channels/665557267189334046/665834485975351307/1192297281953734677
+
+In tape world sampling (msps) > bit-depth for vhs. 
+
+You don't have much choice in bit depth - either 8bit (ubiquitous), 10bit (tricky), 12bit (expensive) or 16bit (unobtainable); you have much more flexibility with sampling rate as was already mentioned (and what's the best trade-off). 
+
+Bit depth corresponds to dynamic range of your signal, and that depends on the noise floor of your recording. Noise is still noise even if you record it with higher resolution. For most VHS tapes, the noise floor doesn't warrant more than 256 dynamic levels (8bit). Higher quality recordings (V8, Hi8, SVHS) may benefit from a higher dynamic range (more bits) and also higher sampling rates due to higher bandwidth, but in general anything beyond 12bit is complete overkill for analog video. 
+
+If you only do VHS, you'll be perfectly fine with an 8bit CX card, so don't worry about it. Mostly, the purpose of "more bits" is to give some leeway for the signal preamp: in order to use "all the bits", your RF signal amplitude must exactly fit into the min/max voltage range of your ADC. 
+
+Of course you want to avoid clipping, so there is some safety margin which costs some fraction of a bit; or if you can't really control the preamp or only in coarse steps, then the signal will be either clipping or very weak. 
+
+With a 12bit ADC, your signal can be as small as ~6% of the full range and you still get 8bits of resolution. So it's entirely a practical consideration and you don't need more bits if you condition your signal properly..
