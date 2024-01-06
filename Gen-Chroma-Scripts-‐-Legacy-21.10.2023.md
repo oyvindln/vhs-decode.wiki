@@ -158,7 +158,7 @@ This produces an image like this allowing you to read VBI data, however, if your
 
 Sets the output to full-frame of composite video signal 1135x625 PAL & 910x525 NTSC **Experimental**
 
-[![Panasonic-NV7-Humid-Tropics-Biome-VITC-Full-Frame](assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i.jpg)](https://odysee.com/@vhs-decode:7/vhs-decode-full-frame-pal-2022:9)
+[![Panasonic-NV7-Humid-Tropics-Biome-VITC-Full-Frame](assets/images/VITC/Eden_Project_Demo_Tape_VHS_SP_deinterlaced_Video_Levels.png)](https://odysee.com/@vhs-decode:7/vhs-decode-full-frame-pal-2022:9)
 
 ----
 
