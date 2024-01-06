@@ -25,9 +25,10 @@ Its a complex concept involving (C6H1O5)n & C3H8O
 
 Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, press on the drum **lightly** and hand rotate **slowly** **don't go up and down** and always **gently pull away** from drum once you have rotated for 10 seconds repeat until clean.
 
-Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads the fibres will tare them off they are fine however for linear audio heads, that's it really clean heads and lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
+Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads directly as the fibres will tare them off they are fine however for linear audio heads, that's it really clean heads and ensure lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
 
 VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm camcorders MG Chem chamois sticks are the goto.
+
 
 # Capture Device Support
 
@@ -72,8 +73,7 @@ If possible direct coupling is the best method with the DdD, but 1m of 50Ohm cab
 
 If amplifiers are employed internally/externally directly after or before the RF Tap then 2-3m cabling can be used without issues.
 
-**NOTE:** RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however.
-
+**NOTE:** RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however, a shielded DdD case and ideally an all metal PC case is ment to be providing shielding for the CX Cards.
 
 ## File Handling & Indexing
 
@@ -340,11 +340,11 @@ There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu.ba
 # Windows 7~11 Usage - DomesDayDuplicator
 
 
-[Download ld-tools Suite For Windows](https://github.com/oyvindln/vhs-decode/releases)
+[Download Decode Suite For Windows](https://github.com/oyvindln/vhs-decode/releases)
 
-Rename the extracted folder ld-tools-suite-windows and place it inside your C drives main directory, inside then pin ld-analyse to your task bar as its the only GUI app currently.
+Rename the extracted folder ld-tools-suite-windows and place it inside your C drives main directory, inside then pin ld-analyse to your task bar as its the only GUI app currently but to use dark mode `ld-analyse.exe -style fusion` has to be run via Terminal or CMD.
 
-[DdD Capture App For Windows](https://github.com/TokugawaHeavyIndustries/DomesdayDuplicator-WinBuild/releases)
+[DdD Capture App For Windows](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
 Put the ld-tools for windows build files into your capture directory, and open as CMD terminal
 
