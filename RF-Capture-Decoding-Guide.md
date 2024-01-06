@@ -1,3 +1,8 @@
+Previous Page [RF Capture Guide](RF-Capture-Guide)
+
+Next Page [Exporting To Video Files](Video-Exporting-&-Gen-Chroma-Scripts)
+
+
 # Welcome to the 21st, its the future.
 
 
@@ -21,11 +26,15 @@ Do you need to have a basic understanding of a VCR does and what a TBC does?
 # What does decoding do?
 
 
-For Video make a 4fsc sampled Composite `.tbc` and or a additinal `_chroma.tbc` for S-Video extention ready for chroma-decoding to standard video files.
+For FM Video this creates a 4fsc sampled Composite `.tbc` or S-Video `.tbc` & `_chroma.tbc` pair ready for inspection inside ld-analyse during and after decoding, then its chroma-decoded to standard video files in the Next Page [TBC-Video-Export Guide](TBC-to-Video-Export-Guide).
 
-For Audio make a PCM sampled audio stream compressed to FLAC so a `.flac` audio file ready for playback or muxing into your final video files.
+ld-decode produces only a Composite `.tbc` and `.pcm` for stereo/mono analog audio, `.efm` for digital data, and digital audio data is decoded to `.dts` or `.ac3` with `ld-efm-decoder`.
 
-ld-decode has `.pcm` for analog, `.efm` for digital data that is decoded to `.dts` or `.ac3` for audio if present this can also be outher data.
+For FM Audio (HiFi-Decode & RTLSDR)
+
+HiFi-Decode Produces a 192khz PCM sampled audio stream 2:1 compressed with FLAC so a `.flac` audio file ready for playback or muxing into your final video files.
+
+RTLSDR-Decode is a realtime GNURadio based decoder/encode script that creates a 8msps `.u8` RF file, a 48khz `.flac` audio file and decodes the signal live with a 1-3sec delay.
 
 
 # Running the decoders 
@@ -43,7 +52,11 @@ The prefix to run these decoders are as such:
 
 `cd vhs-decode` - Enter the directory
 
-Call the decoder with `vhs-decode` or `./vhs-decode` to run locally.
+Call the decoder with `vhs-decode` or `./vhs-decode` to run locally for example.
+
+Example:
+
+`./vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
 
 
 ## Windows
@@ -53,17 +66,13 @@ Call the decoder with `vhs-decode` or `./vhs-decode` to run locally.
 
 Followed by universal arguments you can read the [Full Command List](Command-List) for there use and effects.
 
+Example:
 
-## Example:
+`decode.exe vhs --system pal --threads 8 -Turkish_Video_AG5620_2023-12-06_02-28-09.lds Turkish_Video_AG5620_2023-12-06_02-28-09`
 
+<img src="assets/images/Gifs/Windows-Terminal-VHS-Decode.gif" width="800" height="">
 
-Windows
-
-`decode.exe vhs --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
-
-Linux
-
-`vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
+VHS is the assumed format by default, and 40msps the DdD rate is assumed by default, but these defaults should never be taken for granted as its bad habit when dealing with outher formats, but are helpful for short hand quick use.
 
 
 ## Mandatory Settings
@@ -91,7 +100,8 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 
 There is 2 ways to write commands, long hand and short hand such as `--tape_format` & `--tf` or `-f` & `--frequency` each version is documented together in the commandlist master doc.
 
-`--debug` should be left on always if unless you truly need speed.
+`--debug` for a slight speed hit gives more logging and better error reporting.
+
 
 
 ## VHS-Decode:
@@ -114,25 +124,31 @@ Example Long:  `./ld-decode --system pal --threads 8 DdD_8.5_Gain.ldf First_Deco
 Example Short: `decode.exe ld -p -t 8 DdD_8.5_Gain.ldf First_Decoded_LD`
 
 
-
 ## CVBS-Decode:
 
 
+CVBS-Decode, decodes raw RF captured composite signals, you capture the normal composite video signal out of a device, in raw RF values then save it to file.
+
 `-A` - Automatic is mandatory for decoding ot work currently.
 
-Example Long:  `./cvbs-decode --debug --threads 8 -p -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
+Example Long:  `./cvbs-decode --debug --threads 8 --system pal -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
 
-Example Short: `decode.exe cvbs --debug --threads 8 -p -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
+Example Short: `decode.exe cvbs --debug -t 8 -p -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
+
+
+You have full control over the baseband processing, fine control over how colour is processed with virtual vector scope and scan-line ossiliscope with the chroma-decoder in ld-analyse, you have a full 625/525 lines of image information to work with.
 
 
 ## HiFi-Decode:
 
 
-HiFi-Decode is a single command decoder for HiFi RF to make playable FLAC files
+HiFi-Decode provides the FM audio decoding for VHS, SVHS, BetaMax, Video8, Hi8 
 
-Example Long:  `./HiFi-decode -p -t 8 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode_192khz.flac`
+A single command decoder for HiFi RF to make playable FLAC files
+
+Example Long:  `./HiFi-decode --system pal -t 8 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode_192khz.flac`
  
-Example Short: `decode.exe hifi --system pal --threads 8 `
+Example Short: `decode.exe hifi -p -t 8  HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode_192khz.flac`
 
 
 ## RTL-SDR Decode:
@@ -140,7 +156,18 @@ Example Short: `decode.exe hifi --system pal --threads 8 `
 
 Primiative version of HiFi-Decode using a GNURadio script, using plug and play USB SDR units, such as the RTLSDR.
 
+Ideal for testing HiFi tap points or tracking/physical calibration, and capture for DdD users.
+
 Entirely GUI based and self contained read its doc here [RTLSDR](RTLSDR).
+
+
+## Audio Alinement
+
+
+This can be dome manaully to a refracne capture in a editing application or autmatically.
+
+
+`Linear.wav` / `tbc-media.json` / `hifi_decode_192khz.wav` 
 
 
 ## Notes
@@ -166,7 +193,9 @@ This covers Closed Captions, VITC Timecode & VITS Test Signals currently.
 
 TBC-Video-Export automatically runs this and embeds the `.json` into mkv files for safety.
 
+
 # Viewing TBC Files in ld-analyse
+
 
 [Full Wiki Page For ld-analyse](ld-analyse-User-Guide)
 
@@ -186,7 +215,11 @@ There is 2 ways to assess the quality of a decode.
 ## Black Signal To Noise Ratio 
 
 
-<img src="https://user-images.githubusercontent.com/56382624/215228239-d6aa11fe-e001-494c-9246-a4a9f95c180e.png"  width="400" height="">
+<img src="assets/ld-analyse-rev7/Black-SNR-Readout.png"  width="550" height="">
+
+
+(Open window & screenshot it currently)
+
 
 Visually you can tell how noisy the signal is by how black the VBI space is if its a clear grey colour this means a high SNR.
 
@@ -203,6 +236,13 @@ Sudden dips in the graph are ware there are dropouts, interference or weak signa
 `20~30 dB` - Weak Signal
 
 `10~20 dB` - Poor Signal 
+
+
+## Export Dropout Analysis 
+
+(Open window & screenshot it currently)
+
+<img src="assets/ld-analyse-rev7/Dropout-Loss-Analsys.png"  width="600" height="">
 
 
 ## Visually Checking
@@ -228,16 +268,17 @@ Clean Macrovison Example
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/Clean-Decoded-Macrovision_2023-03-25_04-43-09.tbc.png" width="800" height="">
 
 
-## Pre export TBC adjustments via ld-analyse
+## Adjusting your TBC in ld-analyse
 
-
-ld-analyse can adjust JSON metadata alongside reading it, you can ignore this step however it is useful to learn to make better finer adjusted exports.
 
 As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in real-time with the ld-chroma-decoder this allows you to play with different chroma decoders and filtering settings on a basic level.
 
+With ld-analyse can adjust JSON metadata alongside reading it, you can ignore this step however it is useful to learn to make better finer adjusted exports.
+
+
 PAL Transform 2D for VHS & 3D for CVBS sources for example.
 
-This is to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `python3 tbc-video-export.py --length 300 input-tbc-name` script to see the real media result.
+This is to the same effect as [SoX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `python3 tbc-video-export.py --length 300 input-tbc-name` script to see the real media result.
 
 * Black Level Adjust
 
@@ -247,9 +288,26 @@ You can adjust these sliders and `save` an updated `.json` with these values tha
 
 You can manually set the 16:9 Flag for widescreen content (`iswidescreen` inside the `.json`)
 
-<img src="assets/ld-analyse-rev7/ld-analyse_white_&_black-level-adjust.png"  width="400" height="">
+<img src="assets/ld-analyse-rev7/ld-analyse_ld-analyse_white_&_black-level-adjust-dark.png"  width="400" height="">
 
-* Export PNG (Of Current Frame)
+
+
+## Vector Scope & Chroma Decoder 
+
+
+**NOTE**: Final output will be determend by fully running the chroma-decoder so run a 10sec test export.
+
+For media with test bar signals you can select 75% or 100% bars you can adjust your image with the chroma-decoder.
+
+<img src="assets/ld-analyse-rev7/ld-analyse_75_bars_vectorscope.png"  width="500" height="">
+
+
+| EBU 75% Colour Bars | EBU 100% Colour Bars | SMPTE 75% Color Bars | SMPTE 100% HDTV Color Bars |
+|---------------------|----------------------|----------------------|----------------------------|
+| <img src="assets/images/Test-Patterns/EBU_Colorbars_75.png"  width="500" height=""> | <img src="assets/images/Test-Patterns/EBU_Colourbars_100.png"  width="500" height=""> | <img src="assets/images/Test-Patterns/SMPTE_Colourbars_75.png"  width="500" height=""> | <img src="assets/images/Test-Patterns/SMPTE_Color_Bars_HD_100_16_9.png"  width="700" height=""> |
+
+
+<img src="assets/ld-analyse-rev7/Chroma_Decoder_Config_PAL.png" width="300" height=""> <img src="assets/ld-analyse-rev7/Chroma_Decoder_Config_NTSC.png" width="300" height="">
 
 * Chroma Gain (Intensity)
 
@@ -259,49 +317,16 @@ You can manually set the 16:9 Flag for widescreen content (`iswidescreen` inside
 
 * Chroma Noise Reduction (NTSC Only)
 
-<img src="assets/ld-analyse-rev7/Adjusting-Chroma-Decoder.png"  width="500" height="">
-
-* Export Dropout Analysis (Open window & screenshot it currently)
-
-* Export Black SNR Analysis (Open window & screenshot it currently)
-
-<img src="assets/ld-analyse-rev7/Dropout-Loss-Analsys.png"  width="500" height="">
-
-<img src="assets/ld-analyse-rev7/Black-SNR-Readout.png"  width="500" height="">
-
-
 
 ## Resource Usage 
 
 
 Chroma-Decoder can use around 20GB~33GB of ram with FFmpeg it will work with less.
 
-decoders however are cpu bound and will use normally less then 500MB of ram, and up to 4-6 threads. 
+decoders however are cpu bound and will use normally less then 500MB of ram, and up to 6 threads. 
 
 
-------------
-
-Previous Page [RF Capture Guide](RF-Capture-Guide)
-
-Next Page [Exporting To Video Files](Video-Exporting-&-Gen-Chroma-Scripts)
-
-
-
--------------
-
-
-# Summary Overview
-
-
-## CVBS-Decode 
-
-
-CVBS-Decode, decodes raw RF captured composite signals, you capture the normal composite video signal out of a device, in raw RF values then save it to file.
-
-You have full control over the baseband processing, fine control over how colour is processed with virtual vector scope and scan-line ossiliscope with the chroma-decoder, you have a full 625/525 lines of image information to work with.
-
-
-## HiFi-Decode
+## HiFi-Decode Notes
 
 
 There is the full [`hifi-decode`](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode) and the universal [`RTLSDR HiFi-Decode`](RTLSDR) which is a GNU radio script. 
@@ -318,21 +343,27 @@ Linear Audio will have to be captured via standard ADC solutions, such as line i
 As decent quality conventional capture workflow hardware is mandatory on the linear audio front, this can range from an GV2-USB to an Blackmagic Analog to SDI setup or Zoom F3 field recorders for example, but modern 24-bit ADCs in basic recorders are very affordable and higher SNR then linear tape audio in most cases.
 
 
-## LD-Decode (LaserDisc Decoding)
+## Format Notes
 
 
-It all started with Laserdisc, the TBC format, software time base correction, software VBI data processing, everything we have today is built off the initial drive to capture preserve and decode the BBC 1986 Domes Day Discs.
+Tape decoding can be broken into 3 types.
 
-This decoder is also bundled inside the vhs-decode repository.
+Composite Modualted - Is always 1 TBC 
+
+Colour-Under - Is 2 TBC files or a Y + C S-Video Pair
+
+VHS, SVHS, Betamax, Umatic, Umatic SP, EIAJ, Video8, Hi8, Philips VCR, Video2000 - Colour Under
+
+SMPTE-A, SMPTE-B, SMPTE-C, 2" Quaduplex, LaserDisc - Composite Modualted
+
+Betacam, Betacam SP, W-VHS - Duel Channel Component (Support not yet implimented)
+
+W-VHS / HDVS, Hi-Vision are all under the MUSE system that we need more samples of.
 
 
-## VHS-Decode
+# Page End 
 
 
-Tape decoding can decode a wide range of formats VHS, SVHS, Betamax, Umatic, Umatic SP, SMPTE-C/B, EIAJ, Video8, Hi8, Philips VCR 
+Previous Page [RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
 
-Future support for 2" Quaduplex, Video 2000 is comming. 
-
-Betacam, Betacam SP, W-VHS - is possible but we need clock locked samples! 
-
-Any analogue FM RF tape format is support viable thanks to duel clock locked CX Cards, the DomesDay Duplicator and new ADC hardware always being developed.
+Next Page [TBC-Video-Export Guide](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
