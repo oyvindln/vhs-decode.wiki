@@ -319,6 +319,17 @@ If you select YC and Y or C, the YC line will dim to allow easier viewing of the
 
 ## Vectorscope
 
+**NOTE**: Final output will be determend by fully running the chroma-decoder so run a 10sec test export.
+
+For media with test bar signals you can select 75% or 100% bars you can adjust your image with the chroma-decoder.
+
+<img src="assets/ld-analyse-rev7/ld-analyse_75_bars_vectorscope.png"  width="500" height="">
+
+
+| EBU 75% Colour Bars | EBU 100% Colour Bars | SMPTE 75% Color Bars | SMPTE 100% HDTV Color Bars |
+|---------------------|----------------------|----------------------|----------------------------|
+| <img src="assets/images/Test-Patterns/EBU_Colorbars_75.png"  width="500" height=""> | <img src="assets/images/Test-Patterns/EBU_Colourbars_100.png"  width="500" height=""> | <img src="assets/images/Test-Patterns/SMPTE_Colourbars_75.png"  width="500" height=""> | <img src="assets/images/Test-Patterns/SMPTE_Color_Bars_HD_100_16_9.png"  width="700" height=""> |
+
 The vectorscope shows the colour information within the current frame.
 
 Colour information within composite video is represented using two coordinates, U and V, for each point in the image. The vectorscope is a scatterplot of the U and V colour coordinates for all the samples in the frame. An image consisting of a single solid colour will show a single blob on the vectorscope, and an image consisting of patches of several different colours will show a blob for each colour (with faint lines between them for the transitions between colours).
@@ -393,9 +404,11 @@ Many LaserDisc players use this kind of noise reduction. For command-line decodi
 
 There are separate tabs for PAL- and NTSC-specific options. In both cases, there are some options that control how chroma (colour) and luma (brightness) information are separated - the chroma filter - and then some that control how chroma information is turned into actual colours.
 
+
 ### PAL
 
-![](assets/ld-analyse-rev7/ld-analyse_ChromaPAL.png)
+
+<img src="assets/ld-analyse-rev7/Chroma_Decoder_Config_PAL.png" width="300" height=""> 
 
 The 'Chroma filter' radio buttons let you select between three different chroma filters, corresponding to `pal2d`, `transform2d` and `transform3d` at the command line. PalColour is a simple PAL-D decoder, like most monitors, that will give reasonably good results on very poor quality or nonstandard video. The others use the BBC's high-quality Transform PAL algorithm: Transform PAL 2D uses a single field, and Transform PAL 3D uses multiple fields for better quality (but is slower).
 
@@ -405,9 +418,12 @@ The 'Transform threshold' slider controls how Transform PAL identifies chroma in
 
 Normally the output of Transform PAL is fed through PalColour's PAL-D decoder to produce colour output. 'Use Simple PAL decoder' uses a PAL-S decoder instead - it produces better vertical colour resolution, but it's sensitive to phase errors in the input (producing "Hanover bars", where adjacent pairs of lines have different hue).
 
+
 ### NTSC
 
-![](assets/ld-analyse-rev7/ld-analyse_ChromaNTSC.png)
+
+<img src="assets/ld-analyse-rev7/Chroma_Decoder_Config_NTSC.png" width="300" height="">
+
 
 The 'Chroma filter' radio betters let you choose between three different chroma filters, corresponding to `ntsc1d`, `ntsc2d` and `ntsc3d` at the command line. The 1D decoder is a simple notch filter, producing very poor quality output. The 2D decoder is an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field. The 3D decoder uses a heuristic that combines information from lines across five fields. 3D will give the best results, particularly for material like animation that often has repeated content between fields, but it's much slower than 2D.
 
