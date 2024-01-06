@@ -884,6 +884,7 @@ Various captures attached for reference with variable info in file names
 
 # Sony 8mm
 
+## **WARNING** 8mm camcorders can be finnicky and not all deal with having a load connected to the rf test point well, so do not expect smooth sailing here. If you have no experience with soldering/electronics attempting to do RF capture of 8mm may therefore prove challenging. VCRs tend to be easier to work with but those tend to be very expensive and also usually require a fair bit of service as many of the models often have issues with both electronics and mechanical faults. Sony's newer 8mm camcorders can already give excellent results with conventional capture so the gains from rf capture may not be as large as with other formats.
 
 # Digital8
 
