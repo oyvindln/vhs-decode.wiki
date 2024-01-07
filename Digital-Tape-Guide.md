@@ -79,7 +79,13 @@ Sony `HDCAM SR`
 
 <img src="assets/images/meterials-handling-guide/HDCAM_SR_Tape_459x343.jpg"  width="300" height="">
 
+Sony: `XDCAM Optical`
+
+<img src="assets/images/meterials-handling-guide/Sony-PD23SL-XDCAM-Professional-Disc.png" width="150" height=""><img src="assets/images/meterials-handling-guide/sony_pfd50dlax_pfd_50_xdcam_professional_disc_1248450.png" width="150" height=""><img src="assets/images/meterials-handling-guide/sony_pfd100tlax_pfd_100_xdcam_professional_disc_1248451.png" width="150" height=""><img src="assets/images/meterials-handling-guide/sony_pfd128qlwx_quad_layer_write_once_disc_xdcam_1248452.png" width="150" height="">
+
+
 ------------------
+
 
 
 # Data Cartridges
@@ -91,7 +97,7 @@ Ampex: DST Large/Medium/Small
 
 Sony: DAT, DLT, SDLT, DTF, AIT, SAIT, SAIT-2
 
-Sony: XDCAM (Optical), Sony Optical Disc Archive
+Sony: Sony Optical Disc Archive
 
 IBM: LTO 1~9+ (LTO8 Current) (Most common for the last 20 years)
 
@@ -103,13 +109,15 @@ Tandberg: RDX (SSD Hot Swap desktop system)
 ## Workflow Overview 
 
 
-DV/DVCam
+There is 3 steps, Identification, Ingest and then processing.
 
-Capture (Ingest) --> File On System --> Analyse --> Split By Date Information --> Mux or Transcode to MKV Archive.
+DV/DVCam/DVCPro etc 
+
+`FireWire Data Trasfer` --> `File On System` --> `Analyse` --> `Split By Date Information` --> `Mux or Transcode to MKV Archive`.
 
 HDV
 
-Capture (Ingest) --> File On System --> Split By Date Information --> Mux or Transcode to MKV Archive.
+`FireWire Data Trasfer` --> `File On System` --> `Split By Date Information` --> `Mux or Transcode to MKV Archive`
 
 
 ## Format Resolution & Framerate Standards
@@ -129,9 +137,9 @@ Full-HD: 1920x1080i / 1920x1080p (25i/29.97i) (25p/29.97p/50p/59.94p/60p) (24p P
 ## Format Notes
 
 
-Interlaced Field Order: Is always BFF with digital tape formats, normally TFF with analogue tape formats.
+Interlaced Field Order: Is nearly always BFF with digital tape formats, normally TFF with analogue tape formats.
 
-Timecode is always `Sub-Code Timecode` unless Final Cut is used or it is run through Adobe Media Encoder then it's muxed to `QuickTime Timecode` which is clear to all editors and metadata tools.
+Timecode is always `Sub-Code Timecode` unless Final Cut is used for import or it is run through Adobe Media Encoder then it's muxed to `QuickTime Timecode` which is clear to all editors and metadata tools.
 
 With DV/MiniDV Audio is either `12-bit 32khz` or `16-bit 48khz` normally in Stereo but most formats has 4 PCM digital channels like analogue tape could have with Linear+HiFi.
 
@@ -145,7 +153,7 @@ Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc 
 
 HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not original steam data for recorded media as such camera's lack timecode over HDMI which was standardised around 2010 and all newer equipment started to support it.,
 
-`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture, but this method extacts RCTC date/timecode data to standard anciliary streams.
+`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture, but the DV25 FireWire stream method extacts RCTC date/timecode data to standard anciliary streams.
 
 The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is the chroma-subsampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 (50-60mbps) uses 4:2:2. 
 
@@ -166,6 +174,7 @@ Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/
 Its that simple, how the file is handled either to a untouched or muxed state is dependent on software used `.dv`, `.avi` are DV & HDV uses `.m2t` for original untouched audio and video streams.
 
 With DV/HDV if files are saved to `.mov` & `.mkv` they are being muxed, the best example is files transferred with Final Cut which breaks each recording into a separate file by date and muxes the original date an timecode to QuickTime TC in the `.mov` container and audio saved in `32-bit` rather then original.
+
 
 ## Data Sizes
 
@@ -193,7 +202,6 @@ Consumer Camcorders & Compact Devices: `FW400 Mini - 4 pin`
 <img src="assets/images/Hardware/FireWire_Chart.png"  width="300" height="">
 
 
-
 ### Mac: 
 
 
@@ -207,6 +215,8 @@ Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderB
 
 <img src="assets/images/Hardware/FireWire-800-to-400-pin.jpg"  width="200" height="">
 
+These also work on some Windows PCs with thunderblot 3 today.
+
 
 ### Windows, Linux & Hackintosh: 
 
@@ -216,13 +226,13 @@ Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderB
 <img src="assets/images/Hardware/Pinnacle-710-USB-2.0-Externals.png"  width="300" height="">
 
 
-`StarTec Firewire 400 cards`
+`StarTec Firewire 400 cards PCIe 1x`
 
 
 <img src="assets/images/Hardware/StarTech-Firewire-400-Card.png"  width="300" height="">
 
 
-`Generic TI based Firewire 400 cards`, 
+`Generic TI based Firewire 400 cards PCIe 1x`, 
 
 
 <img src="assets/images/Hardware/Generic-Firewire-800-&-400-Combo-Card.png"  width="300" height="">
@@ -250,106 +260,138 @@ You can also use a computer to record an live camera feed stream to file, with a
 Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these units are very high (200-300 USD/GBP/EUR+) compared to the affordable interface cards and adapters for computer systems.
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
 
 
 Digital pro formats without a direct to file interface, fall into SDI capture territory.
 
-Mac:
-
-`Blackmagic Ultra Studio (Thunderblot 3)`, `Blackmagic Decklink`
+`SDI Out` ---> `SDI Card`  ---> `YUV Stream Out` ---> `YUV File.`
 
 
-Windows, Linux & Hackintosh: 
+## Hardware
 
-`Blackmagic SDI, Decklink Cards`
+
+## USB 3.0 (Universal)
+
+[`U-TAP SDI - AJA`](https://www.aja.com/products/u-tap-sdi):
+
+<img src="assets/images/Conventional/AJA-U-TAP-SDI-USB-3.0.png"  width="300" height="">
+
+[`Magewell USB SDI Gen 2`](https://www.magewell.com/products/usb-capture-sdi-gen-2):
+
+<img src="assets/images/Conventional/Magewell-SDI-USB.PNG"  width="300" height="">
+
+[`Magewell USB AIO`](https://www.magewell.com/products/usb-capture-aio):
+
+<img src="assets/images/Conventional/Magewell-USB-Capture-AIO.PNG"  width="300" height="">
+
+Mini-PCIe/M.2 
+
+`Magewell & Blackmagic M.2/mPCIe Laptop Size SDI cards`
+
+
+### Thunderblot (MacOS*):
+
+*Normally limited, with newer software and TB3/TB4 laptops windows support is appearing.
+
+`Blackmagic Ultra Studio (Thunderblot 3)`
+
+<img src="assets/images/Conventional/blackmagic_ultra_studio_mini.png"  width="300" height="">
+
+`Blackmagic Ultra Studio HD (Thunderblot 3)`
+
+<img src="assets/images/Conventional/blackmagic_ultrastudio_hd_mini.png"  width="300" height="">
+
+
+## PCIe Desktop (Windows, Linux & Hackintosh):
+
+
+`Blackmagic Decklink`
+
+Cheepest most readily avalible SDI/HDMI capture cards with modern drivers.
+
+*Note on there monitor out/playout modes for the decklink 4k video formats have to be V210/DVCPro50 or simmerly complient flagged formats.
+
+<img src="assets/images/Conventional/blackmagic-decklink_mini.png"  width="300" height="">
+
+`Blackmagic Intensity Pro 4K`
+
+An ADV based I/O Card ideal for live compoent and back to analog playout with V210 mov files.
+
+<img src="assets/images/Conventional/blackmagic_Intensity_Pro_4K.png"  width="500" height="">
 
 `AJA Kono 3 (New and older lines)`
 
+<img src="assets/images/Conventional/aja_kona_3_&_breakout_box.jpg"  width="500" height="">
+
+
 `Magewell PCie Cards`
-
-
-`Magewell USB 3.0, & AIO USB 3.0`, `Magewell & Blackmagic M.2/mPCIe Laptop Size SDI cards`
 
 Dedicated External: 
 
-`AJA`, `Atmos`, `Blackmagic` - All have SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc, however capture via a PC is more practical.
+[`AJA`](https://www.aja.com/products/ki-pro-ultra-12g), [`Atmos`](https://www.atomos.com/), [`Blackmagic`](https://www.blackmagicdesign.com/products/blackmagicvideoassist) - All make SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc.
+
+**However capture via a desktop is more practical and more codec flexible as there is no lossless compressed options**
 
 
-## Capture & Archive format
+# Capture & Archive format
 
 
-V210 4:2:2 - YUV Uncompressed Standard
-
-V410/R410 4:4:4 - HDCAM/HDCAM SR (Master RAW Tapes)
-
-Audio: PCM 24-bit (48khz)
+## Inital Capture
 
 
-- Archive 
+With SDI capture workflows the defacto standard is V210 YUV 4:2:2 Uncompressed in mov or avi containers alongside PCM 24/16-Bit 48khz audio.
 
-Video: FFV1 10-bit 4:2:2 or 4:4:4 - Lossless Compressed 
+HDCAM/HDCAM SR when used in a master tape setting, can have 4:4:4 content this can be ingested with V410/R410 or sometimes even ProRes 4444XQ. 
+
+SDI to HDMI workflows are genareally to be avoided as this will destory all ancillary data in the conversion, such as timecode.
+
+
+## Archive 
+
+
+Most SDI based setups will not use V-Record/VirtualDub2 so will require re-muxing to a archive suitable format,
+
+Video: FFV1 10-bit 4:2:2 or 4:4:4 - Lossless Compressed (This can be dropped to 8-bit depending on origin)
 
 Audio: FLAC 24-bit 48khz - Lossless Compressed 
 
 
-# Media Capture & Handling Software 
+# Handling Software 
 
 
 SDI Based Systems:
 
-This normally falls native capture applications from the hardware makers, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like [V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) or FFmpeg Commandline.
-
-## Linux:
+This normally falls native capture applications from the hardware makers i.g AJA, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like [V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) or FFmpeg Commandline.
 
 
-`DVgrab` this will capture streams directly to `.dv` files with original metadata, it can also record from live or "camera" mode from camcorders! 
-
-Example: `dvgrab -rewind -autosplit -timestamp` - Will re-wind the current tape, import and name files automatically.
+## Universal:
 
 
-## Windows:
+[AMCDX Video Patcher](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Download](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) (PC/MacOS/Linux) - Metadata Correction 
 
+<img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="400" height="">
 
-`Adobe Premiere Pro`
+[DVRescue](https://mediaarea.net/DVRescue) - Hit and miss for "working out of box" its meant to have a full suit of tools but as of writing this guide only analysis features have worked.
 
-<img src="assets/images/Post-Processing/Adobe_Premiere_Pro_DV_&_HDV_Import.png"  width="400" height="">
-
-`Sony Vegas`
-
-Image needed of current Magex suite*
-
-`WinDV`
-
-<img src="assets/images/Post-Processing/WinDV_Example_01.png"  width="400" height="">
-
-`Scenalyzer Live 4.0`
-
-<img src="assets/images/Post-Processing/Scenalyzer_Live_4.0_Home_No_Tape.png"  width="400" height="">
-
-`HDV Split`, `HDV Data Monitor`
-
-<img src="assets/images/Post-Processing/HDV_Split_Portable_Capturing.png"  width="400" height=""><img src="assets/images/Post-Processing/HDV_Split_Portable_Sences_Splitting.png"  width="400" height="">
-
-
-<img src="assets/images/Post-Processing/HDV_Data_Monitor_No_Camara.png"  width="400" height="">
-
-
-Mac:
-
-`Final Cut Pro`
-
-<img src="assets/images/Post-Processing/Final_Cut_Pro_HDV_Import_2023-08-23_16.38.26.png"  width="400" height="">
-
-Muxes the DV/HDV stream into the `.mov` container with QuickTime TC and automatic by date splitting.
-
-Universal:
-
-`DVRescue` - Hit and miss for "working out of box" its meant to have a full suit of tools but as of writing this guide only analysis features have worked.
-
-[FFmpeg](https://ffmpeg.org/) - Direct Muxing & Encoding
-
-Command Line & Bash Scripts
+[FFmpeg](https://ffmpeg.org/) - Direct Muxing & Encoding - Command Line & Bash Scripts
 
 [V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) - 3rd Party Capture & Control for Blackmagic and DV/HDV systems.
 
@@ -377,13 +419,47 @@ Cutting, Splitting, Splitting by Date Code (Takes DVanalyse Data)
 
 <img src="assets/images/Post-Processing/Mediainfo_Digital_Tape_Guide.png"  width="400" height="">
 
-[AMCDX Video Patcher](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Download](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) (PC/MacOS/Linux) - Metadata Correction 
 
-<img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="400" height="">
+## Windows:
+
+
+[Media Info Lite](https://www.majorgeeks.com/files/details/mediainfo_lite.html)
+
+Lightweight version of media info with context menu option when right clicking files, and easy save to txt for info.
+
+`Adobe Premiere Pro`
+
+<img src="assets/images/Post-Processing/Adobe_Premiere_Pro_DV_&_HDV_Import.png"  width="400" height="">
+
+`Sony Vegas`
+
+Image needed of current Magex suite*
+
+`WinDV`
+
+<img src="assets/images/Post-Processing/WinDV_Example_01.png"  width="400" height="">
+
+`Scenalyzer Live 4.0`
+
+<img src="assets/images/Post-Processing/Scenalyzer_Live_4.0_Home_No_Tape.png"  width="400" height="">
+
+`HDV Split`, `HDV Data Monitor`
+
+<img src="assets/images/Post-Processing/HDV_Split_Portable_Capturing.png"  width="400" height=""><img src="assets/images/Post-Processing/HDV_Split_Portable_Sences_Splitting.png"  width="400" height="">
+
+<img src="assets/images/Post-Processing/HDV_Data_Monitor_No_Camara.png"  width="400" height="">
 
 [DV Date](https://www.videohelp.com/software/DVdate)
 
 <img src="assets/images/Post-Processing/dvdate_dvcam.png"  width="400" height="">
+
+## MacOS:
+
+`Final Cut Pro`
+
+<img src="assets/images/Post-Processing/Final_Cut_Pro_HDV_Import_2023-08-23_16.38.26.png"  width="400" height="">
+
+Muxes the DV/HDV stream into the `.mov` container with QuickTime TC and automatic by date splitting.
 
 
 ## How to Process Tapes?
@@ -410,7 +486,7 @@ The example here is an Adobe Premier Pro `.avi` capture which only breaks files 
 
 This data can be read with [DVAnalyse](https://mediaarea.net/DVAnalyzer)
 
-<img src="assets/images/Post-Processing/DV_Analyzer_File_Summary.png"  width="800" height="">
+<img src="assets/images/Post-Processing/DV_Analyzer_File_Summary.png"  width="650" height="">
 
 
 [LossLess Cut](https://github.com/mifi/lossless-cut) is now a fully viable option that preserves original metadata and is cross platform.
@@ -457,7 +533,7 @@ And so rename the files in this case `Cats_Test_Tape_2002-01-05_11-35-36.avi`
 
 ## Muxing to MKV (Windows)
 
-These scripts will take your MiniDV Files and convert them for archive use, copy to a text file and save it as a `.bat` and drag and drop the files you wish yo process onto the script file.
+These scripts will take your DV tape Files and convert them for archive use, copy to a text file and save it as a `.bat` and drag and drop the files you wish yo process onto the script file.
 
 Video is 1:1 copy, audio is re-encoded to 16-bit FLAC 48khz. 
 
@@ -547,7 +623,9 @@ HD:
 
     ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
+
 ## Using FFmpeg with digital tapes 
+
 
 Conform all audio to 
 
@@ -579,6 +657,31 @@ Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompress
 
 `-map 1 -map_metadata 0 -c copy -movflags use_metadata_tags` maps mov metadata flags.
 
+
+## Colr & CLAP Atom Setting
+
+
+This is for altering the flagging data inside the `mov`, `mp4` & `mxf` containers.
+
+This is the reason why proper mastered media will only show above the active headswich area when displayed on a TV/System with standard video flag support.
+
+AMCDX Video Patcher [Live Link](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Link](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) This tool is dead simple to use and allows you to correctly flag recordings colour/timecode information, this allows files to be hardware & industry standard software compatible.
+
+Example of a blank and correctly flagged progressive exports for NTSC & PAL using ProRes HQ / V210.
+
+Blank:
+
+<img src="assets/images/Post-Processing/AMCDXVideoPatcher_Blank.png"  width="600" height="">
+
+PAL:
+
+<img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="600" height="">
+
+NTSC:
+
+<img src="assets/images/Post-Processing/AMCDXVideoPatcher_NTSC_SD_Flags.png"  width="600" height="">
+
+
 ## Preserving Timecode & Flagging 
 
 Ancillary Data can be a pain so `AMCDX Video Patcher` allows us to manually take the metadata values we can read from files with tools like `Media Info` and update the values in our final processed file if its an `.mov`, `.mp4` or `.mxf`.
@@ -599,20 +702,32 @@ Timecode: `-timecode 01:20:10:00`
 
 Creation Date: `-metadata creation_time="2001-04-29T11:27:04Z"` 
 
---------
-
-Note this handy `.bat` convert all in a directory script for modern MP4/MOV files like XAVC files from Sony A7/A6000 line etc this will transcode PCM audio to FLAC and also copy standard ancillary timecode.
+Note this handy `.bat` convert all in a directory script for modern progressive MP4/MOV/M2TS files like XAVC files from Sony A7/A6000 line etc this will transcode PCM audio to FLAC and also copy standard ancillary timecode.
 
 
     for %%a in ("*.MP4") do ffmpeg -i "%%a" -c:v copy -c:a flac -c:d copy -map_metadata 0:s:2 -map_metadata 0:s:1 -map_metadata 0:s:0 -y "%%~na.mkv"
     pause
 
 
-## Archive Media
+## Archival of Media
 
-For media archival this falls to 1 MiniDV per 25GB Optical Disc, but for larger tapes you will need 50/100/128GB discs and or to split files, we recommend Winrar/Zzip for this task as it can automatically split files to 20GB for example leaving a little space for ECC data from [dvdsasater](https://github.com/speed47/dvdisaster#readme).
+
+For media archival this falls to LTO Tape or Optical really, NAS/RAID arrays can work but they are not really cold store archives and to properly transfer and archive a medium it must have at least one cold backup.
+
+For example 1x MiniDV will fit on a 25GB Optical Disc alongside notes and photos of the physical tape.
+
+Blu-Ray / Blu-Ray BDXL 50/100/128GB Archival grade discs are readily avalible today.
+
+
+If using only smaller discs you can split files, we recommend [Winrar](https://www.win-rar.com/download.html?&L=0)/[7zip](https://www.7-zip.org/) or on Linux [P7zip](https://p7zip.sourceforge.net/) for this task as it can automatically split files to 20GB for example.
+
+With little or extra space left over on discs this leaves room for ECC data from [dvdsasater](https://github.com/speed47/dvdisaster#readme) and a optical disc tool kit of the software to extract and re-combine split archives for example.
+
+DataLifePlus / M-Disc - Blu-Ray discs are recommended due to archival grade plastics bonding and in-orgnaic meterials.
+
 
 ---------
+
 
 Sub-Page [Deinterlacing](Deinterlacing)
 
