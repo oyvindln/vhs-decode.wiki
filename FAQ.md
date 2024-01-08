@@ -170,15 +170,15 @@ As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guid
 
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`.
 
-To see actual quality output ake a short video export with 
+To see actual quality output ake a short 500 frame video export with the following:
 
 Linux/MacOS 
 
-`python3 tbc-video-export.py -l 500 input.tbc` to see the actual quality.
+    python3 tbc-video-export.py -l 500 input.tbc
 
 Windows 
 
-`tbc-video-export.exe -l 500 input.tbc`
+    tbc-video-export.exe -l 500 input.tbc
 
 
 ## Q: What are the costs?
@@ -207,11 +207,11 @@ But any basic TV/CRT would allow you to visually adjust the tracking to a accept
 ## Q: What about Audio Capture?
 
 
-There is 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM`
+There is 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM Digital`
 
 The RCA or Balenced XLR outputs on decks are always `Baseband` ready for speaker use or digistation.
 
-PCM Digital primary Sony 8mm 
+PCM digital is mainly found on Hi8 and rare SVHS tapes.
 
 Video8/Hi8 HiFi is always captured on its 1 RF point alongside video/timecode on diffrent carrriers, with PCM being losslessly done via FireWire DV25 refrance capture alongside ideally a S-Video refrance capture as DV25 is too compressed for SD video.
 
@@ -338,10 +338,10 @@ A: As JVC prosumer to rackmount decks generally don't apply much amplification o
 They may be fancy for standard playback but in reality, not the best option between inflated prices and the requirement to add amplifiers on each test point to achieve an optimal signal for capture.
 
 
-## Q: Can this be used on Windows & Mac systems. 
+## Q: Can this be used on Windows & Mac systems? 
 
 
-Yes we have full decoding support for Linux/Windows/MacOS.
+Yes we have full decoding & media export support for Linux/Windows/MacOS.
 
 [Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
 
@@ -352,12 +352,12 @@ Capture on windows is limited to the DomesDayDuplicator and other SDR units unle
 MacOS is limited to DomesDayDuplicator or other SDR units.
 
 
-## Q: Can the lossless .TBC files be played back to Composite/S-Video?
+## Q: Can I playback my tbc files a TV or CRT?
 
 
-A: Yes using an ADC (Analogue to digital converter)
+A: Yes using an Analogue to Digital converter (DAC) just like audio files to headphones/speakers.
 
-Using the FL2K VGA adapters (10USD) and breakout cables we have achieved this for more information read [TBC-Analogue page](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue).
+Using the FL2K VGA adapters (10USD+-) and breakout cables we have achieved this for more information read [TBC-Analogue page](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue).
 
 You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded video files and make a single Composite or S-Video separated file.
 
@@ -369,7 +369,7 @@ While we do share the same concept and basic scope of abilities it ends past the
 
 Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proprietary RF Capture & FPGA Processing boards --> Digital Files.
 
-VHS-Decode: FM RF Taps --> Off-Shelf Amplifier Boards --> Open-Source RF Capture via any generic ADC/SDR system to Digital files --> Open-Source Software Video & Audio Processing --> Digital Files.
+VHS-Decode: FM RF Taps --> Open-Source Amplifier Boards --> Open-Source RF Capture via any generic ADC/SDR system to Digital files --> Open-Source Software Video & Audio Processing --> Digital Files.
 
 Thanks to the [External Clock CX Card Mod](CX-Cards) we now can say we surpass there "RF Direct Trasfer" offerings.
 
@@ -405,7 +405,7 @@ The decoded TBC files can be deleted after decoding, but always note the command
 
 If you have a lot of tapes over 100+ hours worth, an 2-4TB M.2 NVME drives are ideal for capture and compressing and an 8-22TB (WD/Seagate Sucked Drives are a cheep and good option) for working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space.
  
-`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data and can be expanded on or edited via human or AI programming tools in the future, so you are better off focusing on archiving the compressed and possibly down-sampled FM RF captures to M-Discs, DM Archive, or even Sony Optical Archive etc they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more in [Media Archival Guide](Media-Archival-Guide)
+`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data and can be expanded on or edited via human or AI programming tools in the future, so you are better off focusing on archiving the compressed FM RF captures to archival grade optical discs such as M-Disc, DM Archive, DataLifePlus Blu-Ray media they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more into it on the [Media Archival Guide](Media-Archival-Guide).
 
 
 ### Compressed Captures Sizes & Quality
@@ -441,3 +441,12 @@ A standard BD-R 25GB M-Disk for example costs around 5USD cost (25USD per 5 pack
 8TB 3.5inch drives costing only 90-130USD a unit for server-grade or NAS-grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers prices are based off SATA drives)
 
 BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Disk Blu-Ray)
+
+
+## Why do most videos of VHS and outher analog footage look terrible on YouTube?
+
+
+`Black Bias Macroblock Encoding`, as you will notice darker colours will be more blocky and "crunched" by compression artifacts.
+
+But in the 4k to 8k brackets the bitrate is higher and macroblocks are much harder to see outside of pure black images, so videos are best upscaled to 2160p or "4k" bracket i.g `2880x2176` after being QTGMC de-interlaced or IVTC if 24p media and here is some example settings with `spline16` upscaling and QTGMC configured to `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`.
+
