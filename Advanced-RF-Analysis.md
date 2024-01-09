@@ -1,5 +1,6 @@
 # Advanced RF Analysis
 
+
 ## Studys & Writeup's
 
 [Rene Wolf - VHS-decode vs Signal degradation](https://gitlab.com/wolfre/vhs-decode-vs-signal-degradation/-/blob/main/README.md?ref_type=heads) - Nov 2023
@@ -7,9 +8,12 @@
 
 ## Reading RF Waveforms
 
+
 The cool thing you can do with full RF captures is taking advantage of any SDR or Audio Processing tools on the market for inspecting the waveforms.
 
+
 ## Import Data
+
 
 Import -> RAW Data
 
@@ -28,19 +32,30 @@ Sample Rate ->
 1790000 10cxadc3 17.9 MHz/16-bit
 
 
+## Example of a frame of VHS
+
+
+<img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/3-equals-1-frame-waveform-cutting.png" width="1000" height="">
+
+
+
 ## Adobe Audition 
+
 
 View -> Show Spectral Frequency Display (Shift+D)
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Adobe_Audition_Main_Window.png" width="800" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Adobe_Audition_Main_Window.png" width="600" height="">
 
-# Inspect Data 
+
+# Inspect Data
+
 
 Then you can use normal visual inspection to determine if it's signal is too low or too high.
 
 It's recommended to use 8/16bit FLAC compressed or uncompressed 8/16bit captures for this task and set your cache directory to a location with enough space or you will possibly zero-fill a drive.
 
 ## Audacity
+
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Audacity_Main_Window.png" width="800" height="">
 
@@ -50,7 +65,9 @@ Right-click on the left-hand side to change settings and enable the spectrograph
 
 You can change the settings according to the sample rate used for the capture.
 
+
 # ld-analyse
+
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Post-Processing/ld-analyse-line-ossiliscope-2022-11-30-08-27-47.png" width="800" height="">
 
