@@ -180,8 +180,6 @@ The original has been used by several members for testing but the clones that ar
 
 <img src="assets/images/Hardware/RSP1-SDR.jpg" width="400" height="">
 
-<img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg" width="400" height="">
-
 There is two main physical versions, the physical multi input and the compact DIP switch configurable ones.
 
 [AliExpress Compact DIP Bare](https://www.aliexpress.com/item/1005004898879316.html?)
