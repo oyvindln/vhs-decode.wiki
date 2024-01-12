@@ -3,8 +3,9 @@
 
 The Internet archive is a massive archival library hosted across the world, mostly backing up webpages and assets.
 
-
 Example: [Dialog 2001 Archive](https://archive.org/details/dialog-2001-vhs-capture)
+
+
 
 ## Proper Wording 
 
@@ -42,7 +43,7 @@ An FM RF archive, needs to have a few basic things to be easily indexed and disc
 ## Stopping Derivatives
 
 
-The site will automatically try to waste space and create `derivatives` low quality mp3/mp4 files of what it thinks is audio and video we do not want this, as they are low quality and waste there space and users time who want to download the archive.
+The site will automatically try to waste space and create `derivatives` low quality mp3/mp4 files of what it thinks is audio and video we do not want this, as it wastes there space and users time who want to download the archive.
 
 To kill this problem simply do the following:
 
@@ -54,15 +55,16 @@ Containing Inside of it:
 
 `CAT.ALL`
 
-Save file inside your archive folder, if you upload this to older archives this will remove the derivatives genarated.
+Save file inside your archive folder, if you upload this to older archives this will remove the derivatives already generated.
 
+[Derivatives IA Doc](https://archive.org/help/derivatives.php)
 
 # Uploading Your Archive 
 
 
 Once you have organised your files locally and all your assets are in order you can upload your archive.
 
-- Web Upload
+- [Web Upload](https://archive.org/create/)
 - [Torrent Upload](https://help.archive.org/help/archive-bittorrents/#:~:text=Starting%20in%202011%2C%20the%20Internet,are%20available%20for%20the%20Torrent.)
 
 Web Upload is drag & drop via there site, slow and quite unreliable at times.
