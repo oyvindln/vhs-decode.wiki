@@ -230,3 +230,20 @@ One of the most early open-sorce ADCs eyed by the members of the decode projects
 <img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg" width="500" height="">
 
 
+## Hantek Ossiliscopes
+
+[HanTek SDR](https://github.com/steve-m/hantek-sdr)
+
+[First Discord Notation](https://discord.com/channels/665557267189334046/782578245408653313/1195292273013948466)
+
+PSO2020 [Wiki](https://sigrok.org/wiki/Hantek_PSO2020) / [AliExpress](https://www.aliexpress.com/item/1005006035963552.html?)
+
+8-bit 30MSPS
+
+[Cypress FX2](https://www.infineon.com/cms/en/product/universal-serial-bus/usb-2.0-peripheral-controllers/ez-usb-fx2lp-fx2g2-usb-2.0-peripheral-controller) / [AD9288](http://www.analog.com/en/products/analog-to-digital-converters/ad-converters/ad9288.html)
+
+Software;
+
+sigrok-firmware-fx2lafw with librtlsdr modifyed for continous write mode.
+
+This can also apply to the 6022BE a duel input BNC ossilicope.
