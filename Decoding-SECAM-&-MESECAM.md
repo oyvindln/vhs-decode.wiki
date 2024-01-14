@@ -7,7 +7,7 @@ GNU radio based graph to convert SECAM based TBC files of the vhs-decode project
 
 Combination with original mkv file possible to benefit from dropout correction.
 
-The graph is based on Gnuradio 3.10
+The graph is based on GnuRadio 3.10
 
 Download the Graph & Script here:
 
@@ -17,49 +17,61 @@ Download the Graph & Script here:
 ## Quick usage guide
 
 
-- Load both tbc files into the graph, set output file
+- Load both tbc files into the graph, set output file.
   
-- Run graph, adjust fieldstart parameter (value 0 or 2) if necessary
+- Run graph, adjust `fieldstart` parameter (value 0 or 2) if necessary.
   
-- Use bash script to combine with dropout corrected mkv file create by gen_chroma_vid script
+- Use bash script to combine with dropout corrected video file by tbc-video-export tool or gen_chroma_vid script.
 
 
 
 ## Graphs
 
 
-Color values are set to properly decode color of TBC files who were decoded by using the MESECAM option in vhs-decode. Also MESECAM option should be the preferred one for decoding, as there are less color streaks in the decoded video.
+Colour values are set to properly decode colour of TBC files who were decoded by using the MESECAM option in vhs-decode. 
+
+Also MESECAM option should be the preferred one for decoding, as there are less colour streaks in the decoded video.
 
 
 ## Usage
 
 
-Load the graph in GnuRadio Companion. As file sources select the \*.tbc and \*\_chroma.tbc files. At the very right of the graph define the output-file. It defaults to YUV.bin.
+Load the graph in GnuRadio Companion. As file sources select the \*.tbc and \*\_chroma.tbc files. At the very right of the graph define the output-file. 
+
+It defaults to YUV.bin.
 
 Run the graph. 
 
-There is a color video preview in the graph. It will slow down the conversion, but it's highly recommend to use it, as you can live check if the video flaps to pink at some point.
+There is a colour video preview in the graph. It will slow down the conversion, but it's highly recommend to use it, as you can live check if the video flaps to pink at some point.
 
-In the next step use the bash script to merge the gen_chroma_vid made ffv1 mkv file with the gnuradio created yuv file.
+In the next step use the bash script to merge the luma ffv1 mkv file with the gnuradio created yuv file.
 If field offset is 0:
+
 ```
-./secam_to_yuv.sh -l gen_chroma_vid.mkv -c YUV.bin
+./secam_to_yuv.sh -l luma-video-file.mkv -c YUV.bin
 ```
+
 Add -o as parameter if the field offset is 2.
+
 ```
 ./secam_to_yuv.sh -l gen_chroma_vid.mkv -c YUV.bin -o
 ```
-The script also crops the YUV.bin to the same dimensions and cutout as it would be from the gen_chroma_vid script. So the chroma and luma planes from the normal ld-chroma-decoder and the gnuradio graph output are aligned.
+
+The script also crops the YUV.bin to the same dimensions and cutout as it would be from the exported video. So the chroma and luma planes from the normal ld-chroma-decoder and the gnuradio graph output are aligned.
 
 
-It's also possible to create a standalone MKV file out of the YUV file. Cropping can be omnited if needed.
+It's also possible to create a standalone MKV file out of the YUV file. 
+
+Cropping can be omnited if needed.
+
 ```
-ffmpeg -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt470bg" -color_trc "gamma28" -colorspace "bt470bg" -video_size 1185x624 -r 25 -i YUV.bin -filter:v "crop=928:576:183:46, setdar=1856/1383" -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 output.mkv
+ffmpeg -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt470bg" -color_trc "bt709" -colorspace "bt470bg" -video_size 1185x624 -r 25 -i YUV.bin -filter:v "crop=928:576:183:46, setdar=1856/1383" -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 output.mkv
 ```
 
 If you're not able to use the bash script take this one-liner to directly merge the YUV file from Gnuradio with the gen_chroma_vid generated file.
+
 ```
-ffmpeg -y -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt470bg" -color_trc "gamma28" -colorspace "bt470bg" -video_size 1185x624 -r 25 -i "videofromgnuradio" -ss 0.00 -i "videofromgenvidscript" -filter_complex "[0:v]format=yuv444p, crop=928:576:183:46, setdar=1856/1383[chroma]; [1:v]format=yuv422p10le, setdar=1856/1383[luma]; [chroma][luma]mergeplanes=0x100102:yuv422p10le[v]" -map 1:a? -c:a copy -map '[v]' -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 "video_merged.mkv"
+ffmpeg -y -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt470bg" -color_trc "bt709" -colorspace "bt470bg" -video_size 1185x624 -r 25 -i "videofromgnuradio" -ss 0.00 -i "videofromgenvidscript" -filter_complex "[0:v]format=yuv444p, crop=928:576:183:46, setdar=1856/1383[chroma]; [1:v]format=yuv422p10le, setdar=1856/1383[luma]; [chroma][luma]mergeplanes=0x100102:yuv422p10le[v]" -map 1:a? -c:a copy -map '[v]' -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 "video_merged.mkv"
 ```
 
 
@@ -74,7 +86,9 @@ ffmpeg -y -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt
 This is an experimental solution to decode SECAM video from the vhs / ld-decode project. A flaw where the right border is pink has been fixed with a workaround.
 
 Depending on the input file also the whole video window can get overpainted by this. The cause and a solution is yet unknown.
-The demodulation and filtering of color is very basic. There can be a lot of sparks in the color (secam fire), depending on how good or bad the SNR of the decoded input is.
+The demodulation and filtering of color is very basic. 
+
+There can be a lot of sparks in the color (secam fire), depending on how good or bad the SNR of the decoded input is.
 
 No dropout compensation is present, as this is something usually done by the ld-decode components. But it can be added for the luma (Y) component, see the merge color section.
 
