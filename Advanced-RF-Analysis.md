@@ -35,7 +35,7 @@ Sample Rate ->
 ## Example of a frame of VHS
 
 
-<img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/3-equals-1-frame-waveform-cutting.png" width="1000" height="">
+<img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/Munday_Demo_Tape_3-equals-1-frame-waveform-cutting.png" width="1000" height="">
 
 
 
