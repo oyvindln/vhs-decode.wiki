@@ -157,20 +157,21 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 <img src="assets/images/logos/Video_8_Logo.png" width="140" height="">
 
 
-| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
-|-------------|------------|------------|-----------|--------------------|------------------|
-| Sony Video8 | 280 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
-| Sony Video8 | 280 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Video Decoding Support | HiFi Audio Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------------|-----------------------------|
+| Sony Video8 | 280 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes                         |
+| Sony Video8 | 280 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
 
 ## HI8
 
 <img src="assets/images/logos/Hi8_logo.png" width="180" height="">
 
 
-| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
-|-------------|------------|------------|-----------|--------------------|------------------|
-| Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*             |
-| Sony Hi8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*             |
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Video Decoding Support | HiFi Audio Decoding Support |
+|-------------|------------|------------|-----------|--------------------|------------------------|-----------------------------|
+| Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes                         |
+| Sony Hi8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
+
 
 *Colour (chorma) decoding needs improvements.
 
