@@ -93,7 +93,7 @@ There are 2 standard `.grc` GNU radio scripts are provided below.
 ## RTL SDR Sample Rates
 
 
-The max sample rate of the RTLSDR is 3.2MSPS or 1.6Mhz of bandwidth.
+The max sample rate of the RTLSDR is 3.2 MSPS I/Q or 3.2 MHz of total bandwidth.
 
 You can change this with the `sample_rate` module. (Bottom Left)
 
