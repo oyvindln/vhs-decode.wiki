@@ -1,6 +1,6 @@
 Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide) 
 
-Forward Page [Post-Processing Guide](https://github.com/oyvindln/vhs-decode/wiki/Post-Production)
+Forward Page [Post Processing](https://github.com/oyvindln/vhs-decode/wiki/Post-Processing-Guide)
 
 Sub-Page [Jitterbugs TBC-Video-Export Releases Page](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases)
 
@@ -378,11 +378,6 @@ The example here is `2 sRGB photos taken of 2 displays`
 
 
 
-# Post Processing
-
-
-
-
 ## Colr & CLAP Atom Setting
 
 
@@ -406,9 +401,11 @@ Firstly, the correct way to word a video involving the projects is to state its 
 
 Its always best to separate the hardware archival method from the current software generated video files when representing the projects.
 
-RF capture files are the archive, not the decode results as they can always be improved so never be considered a "final".
+RF capture files are the archive, not the decode results as they can always be improved so never be considered a "final" so if possible its recommended to always share source FLAC compressed RF on [The Internet Archive](The-Internet-Archive).
 
 To upload anything on YouTube you will need to upscale to the 2160p or "4k" bracket `2880x2176` to avoid horrible macro blocking due to forced re-compression its best toy start with your lossless FFV1 10-bit and do this afterwards as you will need to de-interlace.
+
+Here is 2 example scripts but QTGMC is normally better and IVTC for 24p wrapped media.
 
 PAL
 
@@ -426,7 +423,7 @@ You can pick either `x264_web` or `x265_web` depending on how much system/client
     tbc-video-export --profile x264_web example_decoded_media
 
 
-Notes
+### Notes
 
 Odysee uses direct streaming, no transcode/re-encoding so care has to be taken with client side playback issues, i.g non phone users.
 
