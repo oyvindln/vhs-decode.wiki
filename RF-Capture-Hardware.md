@@ -232,7 +232,7 @@ One of the most early open-sorce ADCs eyed by the members of the decode projects
 
 ## Hantek Ossiliscopes
 
-[HanTek SDR](https://github.com/steve-m/hantek-sdr)
+[HanTek SDR](https://github.com/steve-m/sigrok-firmware-fx2lafw)
 
 [First Discord Notation](https://discord.com/channels/665557267189334046/782578245408653313/1195292273013948466)
 
