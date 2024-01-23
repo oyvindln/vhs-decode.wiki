@@ -100,25 +100,22 @@ Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA 
 [RTLSDR Page](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
 
-# Non-Standardised 
 
+# Currently Being Standardised
 
-## adc_usb3 / SMIRF
+## MISRC - Multi Input Simultaneous Raw RF Capture
 
+Formerly called adc_usb3 / **SMIRF** - Simultaneous Multi Input RF Capture. - [DD86 Discord](https://discord.com/channels/665557267189334046/676084498097766451/1176979162536366111)
 
-<img src="assets/images/Hardware/SMIRF_Prototype-3D-Render_002.png" width="500" height="">
-
-<img src="assets/images/Hardware/SMIRF_Prototype-3D-Render_003.png" width="500" height="">
+[GitHub](https://github.com/Stefan-Olt/MISRC) [GitHub Wiki](https://github.com/Stefan-Olt/MISRC/wiki)
 
 [KiCad Archive](https://github.com/oyvindln/vhs-decode/wiki/assets/prototype-hardware/adc_usb3_SMIRF-Simultaneous_Multi_Input_RF_Capture.zip)
 
-Prototype duel ADC - Diginged by [Stefan_O](https://discord.com/channels/665557267189334046/676084498097766451/1176979162536366111) - DD86 Discord
+PCB: 20-30USD / Parts 100-120USD
 
-Possible Future & Internal Name: **SMIRF** - Simultaneous Multi Input RF Capture.
+Mainboard + FX3 USB 3.0 board
 
-Cost: 150 Euro +- 25 Euro - JLCPCB/PCBway direct fabrication
-
-PCB: 20-30USD / Parts 50-70USD 
+[PCBway Order Link](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0.html)
 
 Features 
 
@@ -127,10 +124,15 @@ Features
 - 6 Extra Aux inputs for audio ADC modules etc
 - Duel ADC / Duel Imput
 - Physically adjustable input filters
-- 12-Bit, 20/40/65msps sampling 
+- 12-Bit, 20/40/65msps sampling
 - AD8138 Driver, Op-Amp / SN74ls541 Buffer / AD9235 ADC
 
-<img src="assets/images/Hardware/SMIRF_Prototype-3D-PCB.png" width="500" height="">
+<img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height="">
+
+
+
+# Non-Standardised 
+
 
 
 ## RX888 MKII / RX-888 MKII 
