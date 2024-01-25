@@ -134,7 +134,8 @@ Using this stream you can create a [interlaced](Deinterlacing) video file from y
 
 `tbc-video-export` is the cross platform tool used to create a final starting video file via the Chroma-Decoder & FFmpeg. 
 
-The default output is a lossless compressed archival ready `FFV1` & `FLAC` video and audio in the reliable `.MKV` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are available from ProRes HQ to 8mbps De-Interlaced Odysee ready files and its easy to add your own via the tbc-video-export.json file at any time.
+The default output is lossless compressed archival ready `FFV1` & `FLAC` video and audio streams in the reliable `.mkv` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are available from ProRes HQ to 8mbps De-Interlaced Odysee ready files and its easy to add your own via the tbc-video-export.json file at any time.
+
 
 ## Software Post Processing
 
