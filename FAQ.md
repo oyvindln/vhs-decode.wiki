@@ -54,7 +54,20 @@ With VHS-Decode the saying ''we'll fix it in post'' has never been more true bec
 ## Q: How do I get started is there a quick setup guide?
 
 
+We have a basic YouTube video!
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
+ <img src="http://img.youtube.com/vi/Xb128g617sg/hqdefault.jpg" alt="Watch the video" width="500" height="" border="" />
+</a>
+
+
 A: Yes we have a [Quick Setup Guide](https://github.com/oyvindln/vhs-decode/wiki/Quick-Setup-Guide), but most information in there own full scope pages.
+
+The workflow of 1-2-3 docs is as follows:
+
+[RF Capture Guide](RF-Capture-Guide) --> [FLAC Compression Guide](RF-Compression-&-Decompression-Guide) --> [Decoding Guide](RF-Capture-Decoding-Guide) --> [TBC-Video-Export](TBC-to-Video-Export-Guide) --> [Post Processing](Post-Processing-Guide) --> [Media Archival Guide](Media-Archival-Guide).
+
+Each guide will have sub-pages or docs that expand on subjects relating to that part of the workflow.
 
 
 ## Q: How resource-intensive is software decoding?
