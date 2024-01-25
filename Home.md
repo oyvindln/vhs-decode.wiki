@@ -15,6 +15,12 @@ Don't know half the words used or things are?
 
 ## VHS-Decode Example Videos
 
+We have a overview YouTube video!
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
+ <img src="http://img.youtube.com/vi/Xb128g617sg/hqdefault.jpg" alt="Watch the video" width="500" height="" border="" />
+</a>
+
 Odysee [Offical VHS-Decode](https://odysee.com/@vhs-decode:7) - TheRealHarrypm
 
 Odysee [The Rewinding](https://odysee.com/@therewinding:4) - MrCarter
@@ -120,20 +126,22 @@ HiFi FM File (RAW or FLAC) -> [HiFi Decode](https://github.com/oyvindln/vhs-deco
 |-----------------------------------------|----------------------------------------------|
 | <img src="assets/images/Post-Processing/TV-PC-Levels.png" width="400" height=""> | <img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height=""> |
   
+For viewing media we recommend players such as [Media Player Classic](https://www.codecguide.com/download_kl.htm) or [VLC](https://www.videolan.org/).
 
 The decoded lossless TBC output is then run through the `chroma-decoder` (comb-filter in NTSC speak) which recovers the original colour and can output it as a `RGB` or `YUV` stream. 
 
 Using this stream you can create a [interlaced](Deinterlacing) video file from your Composite or Y/C separated TBC files, and you have a few options for frame size which can be adjusted based on your media type such as media with VBI data, or letterbox cropped media.
 
-`tbc-video-export` (.py or .exe) is used to create a final starting video file via the Chroma-Decoder & FFmpeg , default settings use the lossless compressed archival `FFV1` & `FLAC` codecs for video and audio stored in the reliable `.MKV` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are avalible from ProRes HQ to 8mbps De-Interlaced Odysee ready files and its easy to add your own via the tbc-video-export.json file.
+`tbc-video-export` is the cross platform tool used to create a final starting video file via the Chroma-Decoder & FFmpeg. 
 
-For viewing media we recommend players such as [VLC](https://www.videolan.org/) or [MPC Mega Pack](https://www.codecguide.com/download_kl.htm) and editing [Lossless Cut](https://github.com/mifi/lossless-cut) & [DaVinci Resolve](https://www.blackmagicdesign.com/nz/products/davinciresolve/) which now supports FFV1 export as of version 18.5!
+The default output is a lossless compressed archival ready `FFV1` & `FLAC` video and audio in the reliable `.MKV` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are available from ProRes HQ to 8mbps De-Interlaced Odysee ready files and its easy to add your own via the tbc-video-export.json file at any time.
+
+## Software Post Processing
 
 
-## Software Deinterlacing 
+- [Lossless Cut](https://github.com/mifi/lossless-cut) & [DaVinci Resolve](https://www.blackmagicdesign.com/nz/products/davinciresolve/) are recommended For editing.
 
-
-[Interlacing & Deinterlacing](Deinterlacing)
+- [Interlacing & Deinterlacing Guide](Deinterlacing)
 
 After the interlaced video files are created they can then be de-interlaced quickly with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif) but today with deinterlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC) can be easily used inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) with a few clicks providing a very high-quality motion accurate progressive video files.
 
@@ -150,13 +158,14 @@ VHS-Decode beats out Panasonics & JVC's prosumer and professional internal TBC c
 
 ## Features
 
-
+* Cross Platform Support
 * Software Time Base Correction 
 * Full Post Signal Decoding Control
 * Advanced dropout detection and concealment
 * Advanced VBI Data Reader (Metadata Extraction)
 * Backwards Support to analogue systems.
 * Wide scope of tape formats supported.
+* Easy profile based video file exporting.
 
 
 ## Limitations
