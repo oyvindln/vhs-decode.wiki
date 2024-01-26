@@ -1,7 +1,7 @@
 # Windows Native Builds 
 
 
-![VHS-Decode-Windows-2023](assets/ld-analyse-rev7/VHS-Decode-Windows-2023.png)
+<img src="https://github.com/oyvindln/vhs-decode/assets/images/VHS-Decode-Windows-Overview-2023.png" width="800" height="">
 
 
 ## Downloads
