@@ -1,8 +1,16 @@
 # Windows Native Builds 
 
 
-<img src="https://github.com/oyvindln/vhs-decode/assets/images/VHS-Decode-Windows-Overview-2023.png" width="800" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs-decode-gui/VHS-Decode-Windows-Overview-2023.png" width="800" height="">
 
+
+## YouTube Video
+
+Basic rundown of how to use the workflow:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
+ <img src="http://img.youtube.com/vi/Xb128g617sg/hqdefault.jpg" alt="Watch the video" width="500" height="" border="" />
+</a>
 
 ## Downloads
 
@@ -12,6 +20,7 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use rele
 [Download Here](https://github.com/oyvindln/vhs-decode/releases/)
 
 [Read The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
+
 
 ## Dependencies
 
