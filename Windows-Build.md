@@ -60,31 +60,35 @@ Commands are all the same as Linux all normal docs apply for usage and handling.
 
 ## Exporting Video
 
+To make a basic export simply run the export tool inside the folder via CMD or drag and drop.
 
-`tbc-video-export.exe Input.tbc` 
+    tbc-video-export.exe Input.tbc
 
-Now handles all of this and is part of the [Standard Export Guide](TBC-to-Video-Export-Guide)
-
-ld-decode / cvbs-decode - Native Export via `ld-chroma-decoder.exe` will be intergrated into tbc-video-export at some point.
+This will make a FFV1 10-bit 4:2:2 .mkv file for any CVBS or S-Video type TBC file set please read the [Standard Export Guide](TBC-to-Video-Export-Guide) for useage on profiles for more codec options and audio muxing.
 
 
 ## Compressing FM RF Captures
 
 
-There is two ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`
+There is `ld-compress.bat`, `ld-compress-nvidia-gpu.bat`, `s16-to-flac.bat`
 
-These 2 scripts DomesDayDuplicator 10-bit packed 40msps captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB.
+The first 2 scripts take DomesDay Duplicator 40msps 10-bit packed captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB basically `.lds` to `.ldf` in simple terms.
 
 **NOTE:** These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
 
-There is also [CXADC Compression Scripts](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
+There is also [Compression Scripts for CX Card captures](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
 
 ## Issues & Level of Support
 
 
-Windows builds are fully working to decode video, extract VBI data with `ld-process-vbi` inspect with `ld-analyse` and even [playback the TBC files with the FL2K USB 3.0 adapters](TBC-to-Analogue). HiFi-Decode in the windows builds is a work in progress, RTLSDR decode is universsally supported.
+Windows builds are fully working to decode FM and CVBS video, hifi audio, process EFM data from laserdiscs, extract VBI data with `ld-process-vbi` inspect tbc files with `ld-analyse` and even playback the TBC files with the [FL2K USB 3.0 adapters](TBC-to-Analogue) is possible.
 
+RTLSDR Decode is also fully supported with GNU-Radio installed. 
+
+Note: 26.01.2024 the current build does not have hifi-decode fully updated for universal flac input but will be on the next build 
+
+The DomesDay Duplicator can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however.
 
 ### ld-decode (LaserDiscs)
 
