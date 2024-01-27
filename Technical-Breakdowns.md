@@ -16,6 +16,29 @@ A collection of technical breakdowns and explainers about FM RF signals.
 [Introduction to ADC and DAC](https://www.youtube.com/watch?v=HicZcgdGxZY&)
 
 
+## Sampling & Downsampling
+
+Tony Anderson:
+
+There needs to be a strong distinction made between acquisition and storage.  This is very important.  
+
+You can't only consider "the signal you want to capture", but must also consider the stray and errant signals that are always present in the real world.  
+
+You can "store" VHS at 16/18/20 msps, but only after running it through a software filter in SoX or GNURadio. 
+
+Unless you have an effective 8mhz or 9mhz physical (hardware) low pass filter, you are going to get aliasing. I repeat "you are going to get aliasing". 
+
+How much depends on the setup and varies from setup to setup. You "might possibly" end up with a perfect VCR in a location with no errant EMI, but that is going to be the exception and not the norm.  You can "store" the VHS captures at 20msps AFTER software low pass filtering.
+
+In ADC design, you generally want a hardware filter that is strong well before nyquist of the sampling rate.  Look at the sample rate of the ddd and filter curve.  The cx card on board filter is very weak, it will not filter signals over 10mhz that much.  the sxlp13+ will not either, as that is in the passband. 
+imagine trying to audio record only your friends voice in a crowded room.
+
+
+going further, let's say you wanted to capture at a lower sample rate and were going to get a hardware low pass filter to do it (i've tried this, have the sxlp8+).  Mini-circuits has the sxlp8+, which is what you'd need for VHS, however, at 10mhz (nyquist of 20msps), it's only at -6.61db. 
+
+That's not enough, you want more attenuation than that at nyquist. I like >  -30db at nyquist.   In the analog domain, filters have slopes.
+
+
 ## FM RF Signals 
 
 
@@ -140,7 +163,7 @@ Output: (11)
 There are certainly more elegant ways to implement this, especially making the parameter choice more convenient. Anyway, the basic idea is that the second (dynamic) de-emphasis step reduces the HF part of the luma signal (just like the first static step), but now the amount of reduction depends on the instantaneous level of this same HF part (signal 9). Imagine in step 10 you just take the high-pass filtered luma and subtract it as-is from the (statically) de-emph'd luma (signal 6) - that's the same as simply low-pass filtering (6) with the inverse of (3) and you lose all HF detail. By level-dependent scaling of (10) you can control how much of the HF part you subtract, i.e. most of it when the HF-level is low (e.g. noise) and none of it when the HF-level is high (e.g. bright/dark edge). The nonlinear scaling approach in step 9 is a simple empirical approximation which seems to work reasonably well. This can (and should) be replaced if someone comes across the actual specs of the expander circuits used for the different tape formats (including the shape of filter 3) and a smart way to implement it digitally...
 
 
-## Intervidual Head Capture 
+## Individual Head Capture 
 
 
 [DomesDay86 Discord Note](https://discord.com/channels/665557267189334046/782578245408653313/1192172101495443526)
