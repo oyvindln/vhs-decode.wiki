@@ -9,9 +9,13 @@ DdD   10-bit Packed (10-bit unsigned integers)
 
 DdD   16-bit Signed
 
+MISRC 32-bit word file (2x 40msps 12-bit channels + 8-bit aux interleaved)
+
 
 # Context of Extension Formats
 
+
+`.bin`      - MISRC RAW 32-bit interleaved word file (extracted to s16 signed or u16 unsigned)
 
 `.lds`      - DDD 10-bit Packed or 16-bit Signed 40msps
 
@@ -57,7 +61,7 @@ Archives have been standardised to 40msps 8/10/16 bit & 20msps / 16msps 8-bit co
 
 TBC Acronym, Time Base Corrected .TBC is a lossless digital file format containing time base corrected digitized composite signal.
 
-A TBC retimes a video signal to make video lines (like a shredded piece of paper) more accurately the same length when displayed i.e correcting the time base of each line/field this fixes wobbly or skuied images as observed on lower-quaility and or out of calibration VCRs the lines vary in length across the picture.
+A TBC retimes a video signal to make video lines (like a shredded piece of paper) more accurately the same length when displayed i.e correcting the time base of each line/field this fixes wobbly or skuied images as observed on lower-quality and or out of calibration VCRs the lines vary in length across the picture.
 
 The software decoders are <u>not a frame store</u> so what you get is what you get, fully dropped frames of signal data just don't exist.
 
@@ -69,7 +73,7 @@ The time base corrected file or files are created directly after the signal de-m
 
 Decoding takes the 2 channels chrominance and luminance (C & Y) and creates separate TBC files for each respectively this allows for very clinical post adjustments and the ability to remove Croma entirely if unstable and or source is black and white media for example.
 
-Originally developed for LD-Decode, the TBC format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values or `GREY16`, however the chrominance (colour data) and luminance (image data) are separated for tape decoding as these are seprated signals on the [colour-under-tape formats] this allows more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the two TBC files in real time for FFMPEG to take and encode to a normal video file.
+Originally developed for LD-Decode, the TBC format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values or `GREY16`, however the chrominance (colour data) and luminance (image data) are separated for tape decoding as these are separated signals on the [colour-under-tape formats] this allows more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the two TBC files in real time for FFMPEG to take and encode to a normal video file.
 
 
 ## Full-Frame
@@ -123,7 +127,7 @@ Digital TBC is an uncompressed 16-bit `GREY16` header-less video with the `.TBC`
 | PAL         | 17727262 Hz | 560 Mbit/s | 4:3 or 16:9  | 625                     | 928                       | 576          | 25i        | 50         |
 
 
-Half lines dont *currenty* exsist in the TBC format, so there is padding effectivly an extra dummy line included.
+Half lines dont *currenty* exsist in the TBC format, so there is padding effectively an extra dummy line included.
 
 NTSC is 526 lines and PAL is 626.  
 
@@ -145,7 +149,7 @@ To encode a black and white luminance only (greyscale) with video use the chroma
 
 This gives you an uncompressed YUY 4:2:2 video file
 
-`python3 tbc-video-export.py tapename.tbc Output_Name.mov`
+`tbc-video-export tapename.tbc Output_Name`
 
 This gives you a Lossless Compressed FFV1 YUY 4:2:2 encoded colour video file in the .mkv container.
 
@@ -156,11 +160,11 @@ Full-Frame output is 100-130mbps
 **Note!** the experimental full 1135x625 PAL 910x525 NTSC frame output currently has issues with frame order and it's a few pixels off this will be improved in the future.
 
 
-# Genarating Test Data
+# Generating Test Data
 
 
 [Vapoursynth Colourbars](https://github.com/ifb/vapoursynth-colorbars)
 
-[ld-chroma-encoder](ld-decode-tools.md)
+[ld-chroma-encoder](ld-decode-tools)
 
 [HackTV](https://github.com/fsphil/hacktv)

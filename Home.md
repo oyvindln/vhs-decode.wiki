@@ -15,11 +15,13 @@ Don't know half the words used or things are?
 
 ## VHS-Decode Example Videos
 
+
 We have a overview YouTube video!
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
- <img src="http://img.youtube.com/vi/Xb128g617sg/hqdefault.jpg" alt="Watch the video" width="500" height="" border="" />
+ <img src="assets/images/video-thumbnails/decode-basic-video-thumbnail-1-2024.png" alt="Watch the video" width="500" height="" border="" />
 </a>
+
 
 Odysee [Offical VHS-Decode](https://odysee.com/@vhs-decode:7) - TheRealHarrypm
 
@@ -27,17 +29,25 @@ Odysee [The Rewinding](https://odysee.com/@therewinding:4) - MrCarter
 
 YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - Jitterbug
 
+
 ## Concept of Software Decoding
+
 
 *Bypass all non-essential hardware, and process it all in software directly.* 
 
 *Capture today decode tomorrow!*
 
-[Practically Any VCR/VTR](004-The-Tap-List#index) --> [FM RF Capture](RF-Capture-Guide) --> Universal RF File of Video/HiFi Signals 
+[Practically Any VCR/VTR](004-The-Tap-List#index) --> [FM RF Capture](RF-Capture-Guide) --> [Universal RF File of Video/HiFi Signals](File-&-Data-Formats)
 
-RF File of Tape -> [FLAC Compression](RF-Compression-&-Decompression-Guide) -> [Optical Archive](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide#m-disk) or [LTO Tape Archive](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide#lto-linear-tape-open).
+-------
+
+[RF File of Tape](File-&-Data-Formats) --> [FLAC Compression](RF-Compression-&-Decompression-Guide) --> [Optical Archive](Media-Archival-Guide) or [LTO Tape Archive](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide#lto-linear-tape-open).
+
+-------
 
 RF File --> VHS-Decode --> Software Demodulation & Timebase Correction --> Composite/S-Video [.TBC Files](https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats) --> Chroma-Decoder -> Interlaced Video Files -> [Deinterlacing](Deinterlacing) -> Use on modern devices.
+
+-------
 
 RF File --> HiFi Decode --> Software Demodulation --> Noise Filtering --> Lossless 192khz 24-bit FLAC Audio --> Mux to video files.
 
@@ -106,6 +116,7 @@ VCR/VTR Player --> FM Test Points --> Capacitor (0.1uf to 10uf) --> Cabling 50Oh
 RF Tap --> RF Capture Hardware (CX Card or DdD) -> 8-bit or 16-bit RF Samples --> RF Data File --> Software Chain.
 
 **Note** Sony's Video8 & Hi8 is only 1 RF signal point that contains Video/FM HiFI/RCTC-Timecode
+
 
 ## The Software Side
 
