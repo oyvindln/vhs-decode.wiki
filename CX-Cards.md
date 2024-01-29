@@ -3,9 +3,10 @@
 
 Conexant CX2388x-xx is an 2002 era PCI-based chip, today found with a PCIe bridge chip (Asmedia or ITE) in the 1x PCIe desktop card form factor.
 
-With [CXADC](https://github.com/happycube/cxadc-linux3/) it becomes an powerful 28-40msps 8-bit Analouge to Digital Converter!
+With [CXADC](https://github.com/happycube/cxadc-linux3/) it becomes an powerful 28-40msps 8-bit Analogue to Digital Converter!
 
-![CX White](https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png)
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png" width="500" height="">
+
 
 CX White (CX23883-39) S-Video/RCA input.
 
@@ -15,38 +16,38 @@ CX White (CX23883-39) S-Video/RCA input.
 
 This page has overview information, for more in-depth information on the driver and cards click the links below.
 
-[Driver](https://github.com/happycube/cxadc-linux3/) - Installation/Usage Readme
-
-[Wiki](https://github.com/happycube/cxadc-linux3/wiki/) - General Information and hardware information
+- [Driver](https://github.com/happycube/cxadc-linux3/) - Software Installation & Usage
+- [Wiki](https://github.com/happycube/cxadc-linux3/wiki/) - Detailed Hardware Information
 
 
 # Ware do I buy a CX Card?
 
 
-Recommended card type: [White CX23883-39](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX2388x-Cards#cx-white-card-rca-s-video) 
+Recommended card type: [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) 
 
-AliExpress is currently the best supplier of the [CX White Card](https://www.aliexpress.com/item/1005005186457820.html) at 20~30 USD.
+AliExpress is currently the best supplier of the [CX White Card](https://www.aliexpress.com/item/1005005186457820.html) at 16~30 USD.
 
 **Why PCIe 1x Cards and not any old PCI card?**
 
-Standardised PCB layout and predictable and dependably similar performance, allowing for easy modification and standardised guides and sample comparison.
+Hardware standardization makes it easier to support the software/hardware interoperability for RF Capture. A standardized PCB layout, with predictable and dependably similar performance, allows for easy modification, standardized guides, and sample comparison.
 
 
 ## Should I buy more than one card?
 
-For Video8/Hi8/LaserDisc FM RF capture you will only need one card for Video/Hifi RF.
 
-For SMPTE-C/SMPTE-B you will only need one card for Video RF but will require a syncronised solution for Audio/Timecode.
+For Video8/Hi8/LaserDisc FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
+
+For SMPTE-C/SMPTE-B you will only need one card for Video RF but will require a synchronised solution for Audio/Timecode.
 
 Buy 2 or more if you wish to do 
 
-- VHS/SVHS/Betamax/SuperBeta Video + HiFi (now with syncronised timing!)
-- Betacam/Betacam SP/MI/MII/W-VHS duel video channel capture.
-- Have a flexiable setup or do multible decks at the same time.
+- VHS/SVHS/Betamax/SuperBeta Video + HiFi (now with synchronised timing!)
+- Betacam/Betacam SP/MI/MII/W-VHS dual video channel capture.
+- Have a flexible setup or do multiple decks at the same time.
 
-Owning an [RTLSDR](RTLSDR) is ideal for calibrating HiFi or If you already have a DomesDay Duplicator is a defacto choise.
+Owning an [RTLSDR](RTLSDR) is ideal for calibrating HiFi while servicing or adjusting an VCR, or If you already have a DomesDay Duplicator it's a defacto addition for HiFi FM capture.
 
-The CXADC driver now supports upto 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of diffrent signals in the same deck, so zero hardware audio/video drift issues.
+The CXADC driver now supports upto 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
 
 
 # Cables & Adapters
@@ -66,29 +67,44 @@ On the white card without physical modification, it's recommended to use the **S
 ## YouTube Modification Video
 
 
-[![CX-Card-Modification-Guide](https://img.youtube.com/vi/O8pYwFwY9VY/0.jpg)](https://www.youtube.com/watch?v=O8pYwFwY9VY)
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=O8pYwFwY9VY" target="_blank">
+ <img src="assets/images/video-thumbnails/CX-Card-Modification-1-2023.PNG" alt="Watch the video" width="500" height="" border="" />
+</a>
+
 
 
 ## External Amplification
 
 
-Due to the limited abilities and additional noise from the internal digital gain amplifier on the CX chips, using an external RMS amplifier is an affordable way to negate the issue, and is a soft mod to the capture chain in most setups for tape formats.
+The CX chips have an internal digital gain amplifier, which if used, can generate unwanted self noise. To mitigate this, you may use an external amplifier to increase the amplitude before it gets to the card, this can also compensate for longer cabling if unavoidable.
+
+An external RMS amplifier is an affordable way to negate the issue and is a soft mod to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5V or 12V connections. 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
-The go to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) / [Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+The off shelf go-to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) based boards / [Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+
+There is also other amplifiers available that are more fine tuned for FM capture with the CX Cards.
+
+[ADA4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) based board by Rene Wolf 
+
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Itewreed/hd630-eg_ada-amp_01.png" width="400" height="">
 
 
 ## Cooling Mod 
 
 
-<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height="">
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="345" height="">
 
-Adding a 40mm heat sync & fan is also recommended. Faster sampling = data output = more heat = shorter hardware life and possible loss of data due to overheating.
 
-File the standard mounts down as not to touch board compoents and glue heatsync/fan unit onto chip, Do NOT forget to use thermal paste and or a pad on the heatsync.
+Adding a 40x40mm heat sink & fan is also recommended. 
 
-Silicone is recommended over hot glue due to risk of melting, and ease of removal without damaging parts.
+Faster sampling data output = more heat = shorter hardware life and possible loss of capture data due to overheating.
+
+File the heat sink's mounts down, so as not to touch board components. Secure the heat sink & fan unit onto the chip. Do NOT forget to use thermal paste and/or thermal pad on the heat sink, putting tape around the metal is also a good idea but be sure not to obstruct the chip.
+
+Silicone is recommended over hot glue due to the risk of melting, and ease of removal without damaging parts.
 
 Requirements: 
 
@@ -100,11 +116,16 @@ Requirements:
 
 ## C31 Removal 
 
+Features:
+
+- Improved signal to noise ratio
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-C31-Removed-Sony-ILCE-7RM3-2023.05.13-13.23.54.jpg"  width="400" height="">
 
 
-Note lable on the white card picture above these cards have a bridging capasitor on pad C31 this bridges the 2 input pads for RCA/BNC connectors, and causes worse captures, its best to remove with a iron tap both sides then lightly pressure from one side to kock it off the 2 pads its soldered to, or remove with a gental twist with tweezers/plyers.
+Note label on the white card picture above these cards have a bridging capacitor on pad C31 this bridges the 2 input pads for RCA/BNC connectors, and causes worse captures due to adding signal reflections.
+
+Its best to always remove either with a iron tap both sides then lightly pressure from one side to knock it off the 2 pads its soldered to, or remove with a gentle twist with tweezers/plyers.
 
 
 ## RCA to BNC Replacement
@@ -113,43 +134,56 @@ Note lable on the white card picture above these cards have a bridging capasitor
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-BNC-Mod-Sony-ILCE-7RM3-2023.05.13-13.47.03.jpg"  width="400" height="">
 
 
-With 3 de-soldering taps and a pair of flush cutters, you can replace the RCA connector and or add another input with BNC which is a lot more reliable and flexible than RCA.
+With de-soldering and a pair of flush cutters, you can replace the RCA connector and or add another input with BNC which is a lot more reliable and flexible than RCA.
 
 [AliExpress](https://www.aliexpress.com/item/32872810479.html) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [eBay](https://www.ebay.com/itm/324731878335) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU)
 
 
-## 40mhz Crystal Mod - (5-25USD)
+## Crystal Mod - (5-25USD)
 
--  Sampling Speed
+Features:
+
+- Increased Sampling Speed
+
+**Note:** This can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice.
+
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
 
 
-This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips, this mod makes the cards ideal for SVHS/ED-Beta/SMPTE 1" Type-C & LaserDisc capture on a budget.
+
+This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips.
+
+This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc capture on a budget.
 
 The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004606214571.html?) or `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sorced from most vendors)
 
-**Note:** adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of data.
+**Note:** Adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
+
+**Note:** Not all crystals are perfect and some can be defective and dramatically out of spec.
 
 
-# External Clock Mod 
+# External Clock Mod
+
+
+The most advanced mod available today, using an external crystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
+
+Features:
 
 - Software Defined Crystal Rate
 - Hardware Syncroniced Muli-Card Capture
-- Hardware Synchronised Linear/Baseband Audio Capture
+- Additional ADC for Synchronised Linear/Baseband Audio Capture
 
-The most advanced mod avalible today, using an external cystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
-
-This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many outher formats like VHS or Betamax.
+This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
 Possible thanks to [cxadc-clock-generator-audio-adc](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc) By Rene Wolf
 
-External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synbcroised Linear/Refrance audio capture also has a extra input for headswiching timing signals.
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for headswiching timing signals.
 
 
 - [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
 
-- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for genarating the shared clock source with 5 potential inputs.
+- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for generating the shared clock source with 5 potential inputs.
 
 - [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
 
@@ -171,6 +205,7 @@ Clock Speed & Audio is controlled by a CLI application.
 
 
 # LaserDisc Capture
+
 
 For laserdisc you may want to use the LPF mod (low pass filter) and more information can be read in greater details here:
 
