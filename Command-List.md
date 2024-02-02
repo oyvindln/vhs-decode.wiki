@@ -21,15 +21,6 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 -----------
 
-- [TBC-Video-Export](#tbc-video-exort-tool)
-- [Gen Chroma Script / Chroma Decoder Combined Command-List](#gen-chroma-script--chroma-decoder-combined-command-list)
-  - [Basic Operation](#basic-operation)
-  - [Image Colour Control](#image-colour-control)
-  - [Image Colour Format & Frame Size Output Control](#image-colour-format--frame-size-output-control)
-  - [Vertical Framing Adjustment](#vertical-framing-adjustment)
-
------------
-
 - [HiFi Decode](#hifi-decode)
   - [Usage](#usage-1)
   - [TV System](#tv-system)
@@ -56,6 +47,13 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
   - [TBC Control](#tbc-control)
 
 ------------
+
+- [TBC-Video-Export](#tbc-video-exort-tool)
+  - [Legacy Gen Chroma Script](#legacy-gen-chroma-script--chroma-decoder-combined-command-list)
+  - [Basic Operation](#basic-operation)
+  - [Image Colour Control](#image-colour-control)
+  - [Image Colour Format & Frame Size Output Control](#image-colour-format--frame-size-output-control)
+  - [Vertical Framing Adjustment](#vertical-framing-adjustment)
 
 - [Useful Data Handling Commands](#useful-data-handling-commands)
 
@@ -246,18 +244,16 @@ Tape corrected with `--high_boost 5`
 `--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
 
 
-
-
-
-
-
-
-
-
 # TBC Video Export Tool
 
+[tbc-video-export doc](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
 
-This script is an more advanced evolution of the `gen_chroma_vid.sh` script, `tbc-video-export.py` & `tbc-video-export.exe` with bringing corssplatform and a full suite of automation features for tape decoding and laserdisc decoding.
+Installed via PIP on Linux:
+
+    pip install tbc-video-export
+
+
+This script is an more advanced evolution of the `gen_chroma_vid.sh` script, `tbc-video-export.py` & `tbc-video-export.exe` with bringing corss-platform and a full suite of automation features for tape decoding and laserdisc decoding.
 
 - Runs ld-process-vbi, ld-dropout-correct
 - Supports both CVBS & S-Video TBC Sets
@@ -267,11 +263,10 @@ This script is an more advanced evolution of the `gen_chroma_vid.sh` script, `tb
 - Correctly flagged interlaced and progressive video files
 - FFmpeg Profiles
 
-It has its own doc as its parimary intended to automate the majorty of long-hand manual command arguments
+It has its own doc as its parimary intended to automate the majorty of long-hand manual command arguments metadata and audio muxing.
 
-[tbc-video-export doc](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
 
-# Gen Chroma Script / Chroma Decoder Combined Command-List
+# Legacy Gen Chroma Script / Chroma Decoder Combined Command-List
 
 
 This script allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
@@ -284,6 +279,7 @@ Outputs an FFV1 10-bit 4:2:2 .mkv video file to the same directory as the TBC fi
 
 
 ## Basic Operation
+
 
 `-i` or `--input`                                 
 
@@ -393,6 +389,8 @@ Range's
 Sets output to full-frame of composite video signal `1135x625 PAL` & `910x525 NTSC` **Experimental**
 
 [![Panasonic-NV7-Humid-Tropics-Biome-VITC-Full-Frame](assets/images/VITC/Eden_Project_Demo_Tape_VHS_SP_deinterlaced_Video_Levels.png)](https://odysee.com/@vhs-decode:7/vhs-decode-full-frame-pal-2022:9)
+
+
 ### Standard + VBI (Full Vertical Blanking Top Area)
 
 These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x528 NTSC`
@@ -481,7 +479,6 @@ You will see the `HH:MM:SS:FF` counter at the bottom of `ld-analyse` when viewin
 
 
 ##### Extract VITC from a video file with a VBI area.
-
 
     ffmpeg -i input.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
 
@@ -640,6 +637,9 @@ Windwos
 
     decode.exe hifi -p --cxadc HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
+## GUI
+
+`--ui` Enables GUI mode 
 
 ## TV System
 
@@ -773,7 +773,7 @@ Windwos
 
 `--verboseVITS`         Enable additional JSON fields
 
-`--NTSC_color_notch_filter`, `-N`    Mitigate interference from analogue audio in reds in NTSC captures
+`--NTSC_color_notch_filter`, `-N`   Mitigate interference from analogue audio in reds in NTSC captures
 
 `--V4300D_notch_filter`, `-V`       LD-V4300D PAL/digital audio captures: remove spurious ~8.5mhz signal
 
@@ -802,18 +802,6 @@ Example: mkfifo link.u8
 `flac -d u8capture.flac --force-raw-format --endian=little --sign=unsigned -o link.u8 -f |vhs-decode link.u8 out/u8capture`
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 # ld-chroma-decoder Export Commands 
 
 
@@ -822,6 +810,10 @@ Example: mkfifo link.u8
 The chroma-decoder can use over 20GB of ram if available and can run in real-time on fairly modern systems.
 
 The decoder has lots of options that can be tweaked but the list of pre-made commands below will get you started with a good basic export with proper interlaced flagging.
+
+
+## CVBS (Composite) TBC files to video
+
 
 Use `ld-chroma-decoder -h` to list all the options available to the decoder.
 
@@ -842,6 +834,7 @@ For standard output this list of export commands is provided you only need to ch
   - [Y4M (4:4:4) (Uncompressed)](#y4m-444-uncompressed)
   - [V410 (4:4:4) (Uncompressed)](#v410-444-uncompressed)
   - [ProRes 4444QX (4:4:4) (Visually Lossless)](#prores-4444qx-444-visually-lossless)
+
 
 
 ## [Active + VBI Area](https://github.com/oyvindln/vhs-decode/wiki/Command-List#vertical-framing-adjustment)
