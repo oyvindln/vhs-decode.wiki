@@ -43,7 +43,7 @@
    - [ld-tools Suite](ld-decode-tools)
    - [Audio & HiFi Decoding](003-Audio)
 - [Exporting to Video Files](TBC-to-Video-Export-Guide)
-   - [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
+- [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
 
 ## VBI Data Extraction & Decoding
 
@@ -60,8 +60,8 @@
 
 - [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 - [Ruxpin-Decode & TV Teddy Tapes](Ruxpin-Decode-TV-Teddy)
-- [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
-- [Tony's GNU Tools](https://github.com/tandersn/GNRC-Flowgraphs)
+- [Tony's GNU Radio For Dummies Guide](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
+- [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs)
 - [DomesDay Duplicator Utilities](DomesDayDuplicator-Utils)
 - [ld-decode Utilities](ld-decode-utilities)
 
