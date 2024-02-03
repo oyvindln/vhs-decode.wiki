@@ -8,14 +8,14 @@ This page is for the full hifi decoder, for realtime or adjustment decoding you 
 
 
 - VHS & SVHS 
-- Video8 & Hi8
+- Video8 & Hi8 (HiFi is captured alongside Video FM)
 - BetaMax
 
 
 # Capture 
 
 
-HiFi FM signals can be captured with any basic SDR or ADC system its increably low bandwith compared to video so the RTLSDR is a go to for DdD users and anouther CX Card is a go to for desktop or users that want a syncroniced capture setup.
+HiFi FM signals can be captured with any basic SDR or ADC system its incredibly low bandwidth compared to video so the [RTLSDR Decode](RTLSDR) is a go to for [DdD](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) but the [CX Card](CX-Cards)synchronised capture setup is a growing go-to standard.
 
 
 # HiFi Decode
@@ -23,7 +23,7 @@ HiFi FM signals can be captured with any basic SDR or ADC system its increably l
 
 HiFi decode converts the FM signal into standard digital audio in a simple 1-command decode workflow.
 
-`RF Input` --> `Demodulation` --> `Optional Noise Reduction` --> `192khz 24bit FLAC Audio File`
+`RF Input` --> `Demodulation` --> `Optional Noise Reduction` --> `48khz 24bit FLAC Audio File`
 
 FLAC Compressed & RAW Uncompressed Captures 8-bit or 16-bit are supported.
 
@@ -39,11 +39,18 @@ Infile **RF Data**, outfile **Audio Data** must have `.wav` or `.flac` extension
 
 Linux/MacOS
 
-    ./hifi-decode -t 8 -p -f 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+    hifi-decode -t 8 -p -f 40 --audio_rate 48000 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
 Windows
 
-    decode.exe hifi --threads 8 --system pal --frequency 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+    decode.exe hifi --threads 8 --system pal --audio_rate 48000 --frequency 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+
+With GUI 
+
+    decode.exe hifi --ui input.u8 output.flac
+
+<img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height=""><img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-main-menu-dropdown.png"  width="389" height="">
+
 
 
 ## TV System
@@ -65,11 +72,15 @@ Windows
 
 `-f 40` - DomesDay Duplicator (DdD)
 
+`-f 8`  - RTLSDR
+
+`-f 10` - CX Card Clock Gen Setup
+
 
 ### DomesDay Duplicator Users:
 
 
-**Note:** You need to use FLAC compressed or capture in 16-bit singed `.raw` and rename it to `.s16`, if capturing in 10-bit packed `.lds`, due to lack of ld-lds-converter intergration the files **not decode** and will require using:
+**Note:** You need to use FLAC compressed or capture in 16-bit singed `.raw` and rename it to `.s16`, if capturing in 10-bit packed `.lds`, due to lack of ld-lds-converter integration the files **not decode** and will require using:
 
     ld-lds-converter -u input.lds --debug --unpack --input input.lds --output output_40msps_16-bit.s16
     
@@ -96,7 +107,19 @@ To unpack your capture to 16-bit singed, this is very much worth noting for Vide
 ## HiFi Decode Control Options
 
 
+`--audio_rate` Audio rate in Hz i.g `44100`, `48000`, `96000`, `192000` (48Khz recommended)
+
+`--audio_mode` Audio mode:
+
+- `s`   stereo 
+- `mpx` stereo with mpx
+- `l`   left channel
+- `r`   right channel
+- `sum` mono sum
+
 `--gain` Sets Amplitude size/volume useful for avoiding clipping. (i.g `0.5` = 50%) (default is `1.0`)
+
+`--ui` Opens GUI (requires input/output files to be set)
 
 `--bg` Forces guessing of the carrier bias.
 
@@ -116,22 +139,18 @@ To unpack your capture to 16-bit singed, this is very much worth noting for Vide
 
 `--gnuradio` Opens ZMQ REP pipe to GNURadio at port 5555, the sample rate for GNURadio is 8388608 Hz
 
-`--overwrite` Overwrites local file if named file already exsists.
+`--overwrite` Overwrites local file if named file already exists.
 
 
 ## HiFi Decode Output Formats
 
 
-| Sample Rate | Bit Depth | Codec | Container | Implimented | 
-|-------------|-----------|-------|-----------|-------------|
-| 192khz      | 24-bit    | FLAC  | .FLAC     | Yes         |
-| 192khz      | 24-bit    | PCM   | .WAV      | No          |
-| 192khz      | 16-bit    | FLAC  | .FLAC     | No          |
-| 192khz      | 16-bit    | PCM   | .WAV      | No          |
-| 48khz       | 24-bit    | FLAC  | .FLAC     | No          |
-| 48khz       | 24-bit    | PCM   | .WAV      | No          |
-| 48khz       | 16-bit    | FLAC  | .FLAC     | No          |
-| 48khz       | 16-bit    | PCM   | .WAV      | No          |
+| Sample Rate | Bit Depth | Codec | Container |
+|-------------|-----------|-------|-----------|
+| 192khz      | 24-bit    | FLAC  | .FLAC     |
+| 96khz       | 24-bit    | FLAC  | .FLAC     |
+| 48khz       | 24-bit    | FLAC  | .FLAC     |
+| 44.1khz     | 24-bit    | FLAC  | .FLAC     |
 
 
 ## HiFi Decode Notes
@@ -143,23 +162,34 @@ With `--bg` you will see something like the following as it guesses and finds th
 
     L carrier found at 1.65 MHz, R carrier found at 1.80 MHz
 
+#### Standard Output
+
+    - Decoding speed: 3063 kFrames/s (0.19x)
+    - Audio position: 0:00:01.349
+    - Wall time     : 0:00:07.048
+    Progress [#                                       ] 1.93%
+
 
 #### Good Calibration / Tape In Spec
 
 
-    Decoding speed: 7889 kFrames/s
-    Bias L 7.07 kHz, R 5.29 kHz (good player/recorder calibration)
-    Progress [##########################              ] 65.54%
+    - Decoding speed: 2637 kFrames/s (0.16x)
+    - Audio position: 0:01:02.014
+    - Wall time     : 0:06:16.213
+    Bias L 7.27 kHz, R 0.10 kHz (good player/recorder calibration)
+    Progress [##################################      ] 85.16%
 
 
 #### Bad Calibration / Tape Recorded Out of Spec
 
 
-    Decoding speed: 7889 kFrames/s
-    Bias L -10.00 kHz, R -0.33 kHz
-    WARN: the player or the recorder may be uncalibrated and/or
-    the standard and/or the sample rate specified are wrong
-    Progress [##                                      ] 4.93%
+     Decoding speed: 2627 kFrames/s (0.16x)
+     Audio position: 0:00:12.055
+     Wall time     : 0:01:13.427
+    ias L -10.00 kHz, R -10.00 kHz
+    ARN: the player or the recorder may be uncalibrated and/or
+    he standard and/or the sample rate specified are wrong
+    Progress [#######                                 ] 16.62%%
 
 
 For example, in a badly calibrated VCR, the left channel is noisy and the right is clean, you can check this by selecting left or right playback in VLC with quick test captures.
