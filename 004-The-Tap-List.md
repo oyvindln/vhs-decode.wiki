@@ -3,7 +3,9 @@
 
 This list contains a large library of images and details on "RF Taps" community members have done to get signals out of there VCRs, VTRs, Camcorders & Open-Reel systems for FM RF capture, varying from probes to more permanent BNC installs.
 
-You can help expand this list via posting your VCR setup in the [DD86 Discord](https://discord.com/invite/pVVrrxd), [Sub-Reddit](https://www.reddit.com/r/vhsdecode/) or via emailing harry@opcomedia.com directly.
+## You can help expand this list!
+
+Via posting your VCR setup in the [DD86 Discord](https://discord.com/invite/pVVrrxd), [Sub-Reddit](https://www.reddit.com/r/vhsdecode/) or via emailing harry@opcomedia.com directly.
 
 
 ## Notes 
@@ -852,7 +854,12 @@ http://www.palsite.com/slf1tech.html
 
 RF info:
 
-Video RF tap points are pins #3 & 4 (signal & ground) located near the head drum
+Video RF tap points are located near the head drum:
+
+
+- Pin 3 signal
+- Pin 4 ground
+
 
 If signal is low, turning knobs to the right of tap points and returning to their original positions may improve output.
 
@@ -884,14 +891,27 @@ Various captures attached for reference with variable info in file names
 
 # Sony 8mm
 
-## **WARNING** 8mm camcorders can be finnicky and not all deal with having a load connected to the rf test point well, so do not expect smooth sailing here. If you have no experience with soldering/electronics attempting to do RF capture of 8mm may therefore prove challenging. VCRs tend to be easier to work with but those tend to be very expensive and also usually require a fair bit of service as many of the models often have issues with both electronics and mechanical faults. Sony's newer 8mm camcorders can already give excellent results with conventional capture so the gains from rf capture may not be as large as with other formats.
+
+# <span style="color:red">**WARNING!!**</span>
+
+[Dedicated Sony 8mm Wiki Page](Sony-8mm-Formats)
+
+8mm camcorders can be finnicky and not all units deal with having a load connected to the RF test point very well, so do not expect smooth sailing here [without reading the hardware guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#step-03-installing-a-capacitor-on-your-rf-tap) as a decoupling cap (10uf) can be required.
+
+If you have no experience with soldering/electronics attempting to do RF capture of 8mm may therefore prove challenging. VCRs tend to be easier to work with but those tend to be very expensive and also usually require a fair bit of service as many of the models often have issues with both electronics and mechanical faults. 
+
+Sony's newer 8mm camcorders can already give excellent results with lossless conventional capture (Via S-Video) if cleaned and in good head condition so the gains from FM RF capture may not be as large as with other formats as there is no VBI data from camcorder media, however for deck recorded Video8/Hi8 this might not apply but RCTC data can only be easily extracted via FireWire.
+
+
 
 # Digital8
 
 
 ## Sony Digital8 DCR-TRV840 (Video8 & Hi8) (NTSC)
 
-Also Applys to, DCR-738E.
+Also Applys to,  DCR-TRV738E, DCR-TRV740, and DCR-TRV740E.
+
+NOTE: May require 10uf cap, DCR-TRV740 does.
 
 [User Manual](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony_Digital8_DCR-TRV240_DCR-TRV340_DCR-TRV740_DCR-TRV840_User_Manual.pdf) / [Service Manual](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV840/Sony-Digital8-DCR-TRV840_DCR-738E_Service_Manual.pdf)
 
@@ -973,6 +993,23 @@ Pin 6 - Ground
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV480/Sony-Digital8-DCR-TRV480-Front-Top.jpg"  width="400" height="">
 
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV480/Sony-Digital8-DCR-TRV480_Jig.jpg"  width="400" height="">
+
+
+## Sony Digital8 DCR-TRV460
+
+
+Apply's to DCR-TRV360/TRV361/TRV460/TRV460E/TRV461E.
+
+16-pin JIG 
+
+Pin 2 - Signal
+
+Pin 6 - Ground
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV460/Sony-Digital8-DCR-TRV460-16-pin-jig-10uf-cap.jpg" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV460/Sony-Digital8-DCR-TRV460-Test-Points.png" width="400" height="">
+
 
 
 # Video 8 
