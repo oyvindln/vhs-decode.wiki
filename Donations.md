@@ -1,7 +1,7 @@
 ## Donations
 
 
-If you would like to donate to Harry Munday for his efforts with daily documentation of the project and writing the wiki, and guides you can [donate via PayPal here](https://www.paypal.com/donate/?hosted_button_id=5LDFLEY5HZMLY).
+If you would like to donate to Harry Munday for his efforts with daily documentation of the project and writing the wiki, and guides you can donate via [PayPal](https://www.paypal.com/donate/?hosted_button_id=5LDFLEY5HZMLY) or [Ko-Fi](https://ko-fi.com/harrypm).
 
 If you would like to donate hardware to be personally documented, and or modified for use with the project feel free to reach out to harry@opcomedia.com.
 
