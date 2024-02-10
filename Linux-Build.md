@@ -45,7 +45,7 @@ Install VHS-Decode:
 
 Build and install vhs-decode via pipx
 
-    pipx install .
+    pipx install .[hifi_gui]
 
 Compile and Install ld-tools suite: (Required)
 
