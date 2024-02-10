@@ -66,11 +66,11 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="500" height="">
 
 
-On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber grommet or screw down plastic plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/Hi8 tape formats.
+On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber, screw, clip  plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin flat ribbon connectors with a 0.5mm pitch, with readily available and generic cables and jigs being available this is the go-to method for Video8/Hi8 tape formats, RF capture also only requires 1 ADC like LaserDisc.
 
 Simply visually check your pin amount and buy the correct jig with the links below.
 
-Check the service manual to see what pins have the RF signal, and your ready to go, however a cap may be needed in-line like any RF capture method. 
+Check the service manual to see what pins have the RF signal, and your ready to go, however a capacitor may be needed in-line like any RF capture method. 
 
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/1005005548802645.html?) / [Type 2 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
@@ -117,7 +117,8 @@ Optional but worth it for anything related to electronic's work
 * [Automatic Wire Strippers](https://www.aliexpress.com/item/1005005066526041.html?)
 * [A Basic True RMS Digital Multi Meter](https://www.aliexpress.com/item/1005004990905634.html?) (DMM)
 
-Modern Combo DMMs like the [OWON HDS2102S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://www.aliexpress.com/item/1005002278032000.html?) / [Link 2](https://www.aliexpress.com/item/1005003764438360.html) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
+Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1]([lovense](https://www.aliexpress.com/item/1005004686020795.html?)) / [Link 2](https://www.aliexpress.com/item/1005005300888993.html?) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
+
 
 ## Building a Soldering Kit
 
@@ -137,6 +138,13 @@ Here's the PINECIL with a built-up kit.
 Here's the Rhaegon RJ2090 iron with what comes in the box. (Solder/Flux/Tweezers/Cleaning Spouge)
 
 <img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg" width="600" height="">
+
+A fancy but immense lifespan saving item is a de-soldering vacuum station if you ever plan to remove THT/Though Hole components this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring loaded solder sucker.
+
+[Video on the KATSU-Desoldering Station](https://www.youtube.com/watch?app=desktop&v=tfuXHNDy3zU)
+
+
+<img src="assets/images/Hardware-Guide/KATSU-Desoldering-Rework-Station-140W.jpg" width="600" height="">
 
 
 ## Extra Soldering Iron Tips
@@ -200,7 +208,9 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 **Note** A clean & tinned soldering tip is a happy long lasting tip.
 
-**Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax decks.
+**Note** Sponge cleaners will thermally damage tips, stick to using brass wire ball style cleaners as much as possible.
+
+**Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with many VHS/SVHS/Betamax/Video8/Hi8/Digital8 units.
 
 
 ## Cleaning Supplies
@@ -506,6 +516,14 @@ Sharthand for Japan Solderless Terminal, widly used on japan based electroncis a
 <img src="assets/images/Cables-&-Connectors/JST-Connectors-Set.jpg" width="700" height="">
 
 Credit to Matthew Millman for the image and wonderful guide on the history and crimping these types of connectors that can be found [here](https://www.mattmillman.com/info/crimpconnectors/common-jst-connector-types/).
+
+
+## JMC Connector
+
+Semi obscure today but was widely used in 1990s stacked electronics and for test points with "push in" jig modules, these are mostly found on Video8 camcorders.
+
+
+<img src="assets/images/Cables-&-Connectors/JMC-Connector.jpg" width="300" height="">
 
 
 ## Header Pin "Jig Breakout Boards"
