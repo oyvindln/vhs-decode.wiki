@@ -106,20 +106,20 @@ Super8 Movies are typically 18fps wrapped in 25i/29.97i etc
 ## What deinterlacer filters are there today?
 
 
-
 A filter is a scripted processing method in basic terms this tells a processing software toolset like FFmpeg or Avisynth for example do x thing to y stored frame and so on. 
 
-You have FFmpeg, Avisynth, Avisynth+, AviSynth Neo, Vapoursynth.
+You have FFmpeg, [Avisynth](http://avisynth.nl/index.php/Main_Page), [Avisynth+](https://avs-plus.net/), AviSynth Neo, [Vapoursynth](https://www.vapoursynth.com/).
 
 (Note: AviSynth Neo has KTGMC which is Nvidia GPU Accelerated QTGMC)
 
+
 -------------
 
-QTGMC - via StaxRip or Avisynth+ tools. (50p/59.94p)
+QTGMC - via [StaxRip](https://github.com/staxrip/staxrip/releases), [Hybrid](https://www.selur.de/downloads) (50p/59.94p)
 
 IVTC / AnimeIVTC via StaxRip or Avisynth+ tools (to 24p/18p etc)
 
-BWDIF/W3DIF via FFmpeg or any FFmpeg, based tool. (to 50p/59.94p)
+BWDIF/W3DIF/NNEDI via FFmpeg or any FFmpeg, based tool. (to 50p/59.94p)
 
 DaVinci Resolves "Neural Engine" de-interlacer. (Still causes vertical artefacts)
 
