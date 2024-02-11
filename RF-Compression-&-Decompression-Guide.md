@@ -176,26 +176,6 @@ Note: also needs to be validated when it comes to bit depth so recommend not usi
 
     $1 sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 16000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
 
-
-### NTSC - VHS (16msps 8-bit)
-
-    #!/bin/bash
-
-    echo "Conversion of 10-bit 40msps .lds to 8-bit 16msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 16000 -c 1 -t flac $1_16msps_8-bit.flac sinc -n 2500 0-7650
-
-
-### PAL - VHS (18msps 8-bit)
-
-    #!/bin/bash
-
-    echo "Conversion of 10-bit 40msps .lds to 8-bit 18msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000 -c 1 -t flac $1_18msps_8-bit.flac sinc -n 2500 0-8670
-
 ## VHS HiFi FM Audio - (S)VHS-HiFi 40msps to 10msps 8-bit 
 
     #!/bin/bash
