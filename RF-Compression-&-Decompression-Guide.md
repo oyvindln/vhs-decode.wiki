@@ -154,7 +154,7 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
 ## Linux Down-Sampling Scripts
 
 The signal can be downsampled to save some space though this could potentially be risky if not enough headroom is left over
-Note: also needs to be validated when it comes to bit depth so recommend not using for lds now.
+**Note: needs to be validated when it comes to bit depth so NOT recommend for now other than for hifi.**
 
 
 ###  24msps NTSC/PAL 8-bit
