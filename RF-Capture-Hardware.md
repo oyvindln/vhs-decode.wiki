@@ -242,7 +242,7 @@ PSO2020 [Wiki](https://sigrok.org/wiki/Hantek_PSO2020) / [AliExpress](https://ww
 
 8-bit 30MSPS
 
-[Cypress FX2](https://www.infineon.com/cms/en/product/universal-serial-bus/usb-2.0-peripheral-controllers/ez-usb-fx2lp-fx2g2-usb-2.0-peripheral-controller) / [AD9288](http://www.analog.com/en/products/analog-to-digital-converters/ad-converters/ad9288.html)
+[Cypress FX2](https://www.infineon.com/cms/en/product/universal-serial-bus/usb-2.0-peripheral-controllers/ez-usb-fx2lp-fx2g2-usb-2.0-peripheral-controller) / [AD9288](https://www.analog.com/media/en/technical-documentation/data-sheets/AD9288.pdf)
 
 Software;
 
