@@ -3,11 +3,13 @@
 
 This is Video8, Hi8 and its transition/phase out format Digital8.
 
-
 For Digital8 and DV25 capture read [Digital Tape Guide](Digital-Tape-Guide).
+
 
 ## Sony 8mm Capture 
 
+> [!WARNING]  
+> Not alll 3.5mm TRSS to A/V or L/R/CVBS/GND cables are correct pinout for Sony Camcorders, always check that video is not being sent on the audio connection cable this will cause issues with both standard capture and FM RF capture.
 
 Overview
 
@@ -53,6 +55,9 @@ Check the service manual to see what pins have the RF signal. A cap may be requi
 
 
 # Digital8
+
+> [!WARNING]  
+> Ensure never to "hot plug" FireWire if doing duel capture this can damage equipment, if detection issues then turn camcorder off, then on again, but only plug/unplug live firewire with the playback device off. 
 
 
 Digital8 Camcorders had backwards Support for Video8 and Hi8 and could digitise them to a DV25 stream via firewire which it natively uses for recording.
@@ -137,12 +142,13 @@ Again if you are outside the US these are the camcorders for you, and if you can
 | DCR-TR7100E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
 | DCR-TRV738E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
 | DCR-TRV320E | [User Manual](https://www.manualslib.com/manual/157846/Sony-Handycam-Dcr-Trv320e.html)  | Not Indexed    | Yes                  | Yes                | Unknown           | No              |
-| DCR-TRV330E | Not Indexed  | Not Indexed    | Yes                  | Yes                | Unknown           | No              |
-| DCR-TRV340E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
-| DCR-TRV460E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
-| DCR-TRV461E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
-| DCR-TRV238E | Not Indexed  | Not Indexed    | Yes                  | Yes                | 20pin 0.5mm Pitch | Yes Direct      | 
-| DCR-TRV239E | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                 |
+| DCR-TRV330E  | Not Indexed  | Not Indexed    | Yes                  | Yes                | Unknown           | No                 |
+| DCR-TRV340E  | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                    |
+| DCR-TRV460E  | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                    |
+| DCR-TRV461E  | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                    |
+| DCR-TRV238E  | Not Indexed  | Not Indexed    | Yes                  | Yes                | 20pin 0.5mm Pitch | Yes Direct         | 
+| DCR-TRV239E  | Not Indexed  | Not Indexed    | Yes                  |                    |                   |                    |
+| DCR-TRV8000E | Indexed      | Not Indexed    | Yes                  | Yes                | 20pin 0.5mm Pitch | Yes 10uf Cap Added |
 
 
 Not confirmed.
@@ -235,7 +241,9 @@ With the O-drive, the tape is wound counter clockwise around the head drum with 
 
 With the U drive, 2 pins loop the tape around the head drum from both sides and "write" a "U". The F drive is a further development of the U drive. It has a more stable capstan shaft and also offers the option of very fast tape rewinding of just 1 minute (90s cassette) without wrapping around the head drum (tape protection). Some other weaknesses of the U drive have also been skilfully improved!                                                 
 
+
 ## References 
+
 
 Thanks to [Bob Hennessey](https://transfervideotapes.com/digital8-camcorders-with-8mm-and-hi8-playback/) & [Frank Hirsinger](http://www.1ivanka.de/) for there charts, materials and collected manuals.
 
