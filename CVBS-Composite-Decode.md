@@ -3,7 +3,8 @@
 
 This spin-off project uses RAW CVBS captures and uses the signal processing and time base correction code, from vhs-decode & ld-decode there is no de-modulation like FM media.
 
-![cvbs-decode-ld-tools](https://github.com/oyvindln/vhs-decode/wiki/assets/ld-analyse-rev7/ld-analyse-cvbs-windows.png)
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs-decode-gui/CVBS-Decode-Windows-Overview-2023.png" width="800" height="">
+
 
 **CVBS** an abbreviation,
 
@@ -21,17 +22,24 @@ Composite analogue video signals have been used from the pre-digital era to earl
 ## CVBS Resolution Standards
 
 
-| Signal Format | Resolution | Field System | TV System | Aspect Ratio | RF Capture Support | Decoding Support |
-|---------------|------------|--------------|-----------|--------------|--------------------|------------------|
-| CVBS          | 525 Lines  | Interlaced   | 525 NTSC  | 4:3 / 16:9   | Yes*               | Yes*             |
-| CVBS          | 625 Lines  | Interlaced   | 625 PAL   | 4:3 / 16:9   | Yes*               | Yes*             |
-| CVBS 240p     | 240 Lines  | Progressive  | NTSC      | 4:3 / 16:9   | Yes*               | Yes*             |
-| CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Yes*             |
-| 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested       |
+
+| Signal Format | Resolution | Field System | TV System | Aspect Ratio | RF Capture Support | Video Decoding Support |
+| ------------- | ---------- | ------------ | --------- | ------------ | ------------------ | ---------------------- |
+| CVBS          | 525 Lines  | Interlaced   | 525 NTSC  | 4:3 / 16:9   | Yes*               | Yes*                   |
+| CVBS          | 625 Lines  | Interlaced   | 625 PAL   | 4:3 / 16:9   | Yes*               | Yes*                   |
+| CVBS          | 655 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implimented |
+| CVBS          | 405 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implimented |
+| CVBS          | 819 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implimented |
+| CVBS 240p     | 240 Lines  | Progressive  | NTSC      | 4:3 / 16:9   | Yes*               | Work in Progress       |
+| CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Work in Progress       |
+| 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested             |
+
 
 
 # Capturing RAW CVBS
 
+
+[MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture) Has support for native RAW Composite/CVBS and S-Video capture in 12-bit (16-bit singed or unsigned). 
 
 [CX Cards](CX-Cards) can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, **however** if the card is in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
 
@@ -43,9 +51,9 @@ There is also using a T adaptor to feed a secondary signal via waveform generato
 ## Installation
 
 
-`cvbs-decode` is inside the vhs-decode install.
+`cvbs-decode` is included inside the vhs-decode install, and is ready to go on self contained builds.
 
-However you might need to do:
+However for Linux you might need to do:
 
     python3 setup.py build_ext --inplace
 
@@ -57,31 +65,20 @@ That's it you are ready to use CVBS-Decode!
 
 Currently, this decoder will work just fine with <u>stable signals and live media</u>.
 
-`-A` is mandatory for CVBS-Decode to work.
+> [!NOTE]  
+>`-A` is mandatory for CVBS-Decode to work.
 
 Example Usage Command:
 
-    ./cvbs-decode --debug --pal -A --cxadc composite-test_28msps_8-bit.u8 composite-test
+    cvbs-decode --debug --pal -A --cxadc composite-test_28msps_8-bit.u8 composite-test
 
 To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
-Export to Video File 
 
-The [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide/) tool will automatically detect NTSC/PAL input, run ld-dropout correct, and ld-process-vbi and embed the updated .json file inside the mkv, and export a FFV1 10-bit 4:2:2 interlaced file, read the wiki doc for detailed use of its [profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#export-script-features).
-
-Linux & MacOS:
-
-    python3 tbc-video-export.py composite-test.tbc
-
-Windows:
-
-    tbc-video-export.exe composite-test.tbc
+## File Output
 
 
-## Output
-
-
-cvbs-decode outputs 3 files
+cvbs-decode only outputs 3 files
 
 `filename.tbc`        - 4fsc Luminance & Chrominance Image Data
 
@@ -90,14 +87,38 @@ cvbs-decode outputs 3 files
 `filename.log`        - Timecode Indexed Action/Output Log
 
 
-### Inspect TBC and adjust inside ld-analyse
+## Inspect TBC and adjust inside ld-analyse
 
-    ld-analyse composite-test.tbc
+    ld-analyse composite.tbc
 
-## [Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
+<img src="assets/ld-analyse-rev7/ld-analyse_main_smpte_bars_pal.png" width="800" height="">
 
 
-Click the link for the full list, the below are just basic usage commands only.
+
+## Export to Video File 
+
+
+The [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide/) tool will automatically detect NTSC/PAL input, it can also run `ld-dropout correct` & `ld-process-vbi` and will embed the updated .json file inside the mkv, and export a FFV1 10-bit 4:2:2 interlaced file, read the wiki doc for detailed use of its [profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#export-script-features).
+
+Linux & MacOS:
+
+    tbc-video-export composite-test.tbc
+
+Windows:
+
+    tbc-video-export.exe composite-test.tbc
+
+You can also manually export via the [chroma-decoder directly](ld-chroma-decoder).
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png" width="600" height="">
+
+
+
+
+## Command List
+
+
+Click the [here](https://github.com/oyvindln/vhs-decode/wiki/Command-List) for the full list, the below are just basic usage commands only.
 
 
 ## Set Input Frequency
@@ -157,9 +178,9 @@ The Composite signal is stored in a single `.tbc`
 
 This is a lossless digital file of the entire baseband composite signal like a D2/D3 digital tape.
 
-Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)
+`Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)`
 
-Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
+`Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)`
 
 
 ## Issues 
@@ -167,112 +188,6 @@ Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)
 
 - Chroma issues with NTSC VHS use `ntsc-phase-comp` with chroma-decoder.
 
-- CVBS-Decode is not like ld-decode or vhs-decode so unstable sources will most likely require tinkering.
-
-- Limited capture hardware (although this is being worked on)
+- CVBS-Decode is not like ld-decode or vhs-decode so highly unstable sources will most likely require tinkering.
 
 
-# Manually exporting to video file
-
-
-![cvbs-decode-3d](https://github.com/oyvindln/vhs-decode/wiki/assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png)
-
-CVBS-Decode is the same workflow as Laserdisc's in with LD-Decode (without audio etc) using the suite of ld-tools.
-
-`ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
-
-The chroma-decoder can use over 20~35GB of ram if available and can run faster then real-time on fairly modern systems.
- 
-The decoder has lots of options that can be tweaked but the list of pre-made commands below will get you started with a good basic export with proper interlaced flagging.
-
-Use `ld-chroma-decoder -h` to list all the options available to the decoder.
-
-Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
-
-## Note 
-
-For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
-
-## Pre-Made Command List
-
-## Full Vertical Export (VBI Area)
-
-Y4M Only* you can use these 2 commands. (Will be resolved with tbc-video-export later)
-
-
-NTSC
-
-    ld-chroma-decoder --ffll 1 --lfll 259 --ffrl 2 --lfrl 525 --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
-
-PAL
-
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
-
-
-![Example To Update Later](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
-
-
-## FFV1 (4:2:2) (Lossless Compressed)
-
-NTSC
-
-    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
-
-PAL
-
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
-
-
-## V210 (4:2:2) (Uncompressed)
-
-NTSC
-
-    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
-
-PAL
-
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v210 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
-
-----
-
-## ProRes HQ (4:2:2) (Visually Lossless)
-
-NTSC
-
-    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
-
-PAL
-
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv422p10le -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
-
-## Y4M (4:4:4) (Uncompressed)
-
-NTSC
-
-    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc OUTPUT.mov
-
-PAL
-
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc OUTPUT.mov
-
-
-## V410 (4:4:4) (Uncompressed)
-
-NTSC
-
-    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
-
-PAL
-
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v v410 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
-
-## ProRes 4444XQ (4:4:4) (Visually Lossless)
-
-
-NTSC
-
-    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
-
-PAL
-
-    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
