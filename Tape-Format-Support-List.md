@@ -58,9 +58,10 @@ SECAM / MUSECAM
 | CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Yes*             |
 | 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested       |
 
-*Capture is currently only viable via CX Cards and CXADC currently (Other SDR units can work)
+*Capture is currently only reliable with the [MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture)
 
-*Decoding is currently **Experimental**
+Capture is possible via [CX Cards](CX-Cards) currently (Other SDR units may also work with the correct input filter range)
+
 
 # VHS
 
@@ -150,9 +151,21 @@ More Samples & Testing Required!
 
 # Sony 8mm
 
+
 Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
+Video8/Hi8 Runtime & File Sizes
+
+| Format  | Time Minutes | Time Hours | DdD 10-bit Packed 40msps .lds | DdD 16-bit FLAC 40msps .ldf |
+|---------|--------------|------------|-------------------------------|-----------------------------|
+| PAL-SP  | 120 minutes  | 2 Hours    | 400GB +-                      | 150GB +-                    |
+| PAL-LP  | 240 minutes  | 4 Hours    | 700GB +-                      | 250GB +-                    |
+| NTSC-SP | 150 minutes  | 2.5 Hours  |                               |                             |
+| NTSC-LP | 300 minutes  | 5 Hours    |                               |                             |
+
+
 ## Video8
+
 
 <img src="assets/images/logos/Video_8_Logo.png" width="140" height="">
 
@@ -162,7 +175,9 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 | Sony Video8 | 280 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes                         |
 | Sony Video8 | 280 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
 
+
 ## HI8
+
 
 <img src="assets/images/logos/Hi8_logo.png" width="180" height="">
 
@@ -172,10 +187,6 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 | Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes                         |
 | Sony Hi8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
 
-
-*Colour (chorma) decoding needs improvements.
-
-*In development, filtering work required only Luma is working properly currently.
 
 
 # EIAJ
@@ -200,6 +211,7 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 *Requires --fallback_vsync currently
 
+
 # 1" SMPTE Type B
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
@@ -208,7 +220,9 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 | Type B      | 430 Lines  | 525 NTSC  | Yes                | Not implemented  |
 | Type B      | 430 Lines  | 625 SECAM | Yes                | Not implemented  |
 
+
 # Philips VCR 
+
 
 <img src="assets/images/logos/Philips_Video_Cassette_Recording_VCR_Logo.png" width="150" height="">
 
@@ -223,7 +237,9 @@ Sony's portable consumer format had both camcorders and a limited range of VCRs.
 
 # Philips N1700
 
+
 # Philips Video 2000
+
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
@@ -235,6 +251,7 @@ Samples Required!
 
 
 # BetaCam
+
 
 <img src="assets/images/logos/Betacam_logo.png" width="250" height="">
 
@@ -250,6 +267,7 @@ RF capture requires duel cards for Luma / Chroma signals this will most likely b
 
 
 # BetaCam SP
+
 
 <img src="assets/images/logos/Betacam_sp_logo.png" width="250" height="">
 
