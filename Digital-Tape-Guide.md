@@ -7,14 +7,16 @@ Why? because while digital tapes are the least complex for ingest they still req
 ## Idiot Proofing 
 
 
-**Please use the "Save" tab when handling tapes** in camcorders as it's too easy to wipe and or break segments by overwriting timecode/datecode information that will be gone forever.
+> [!IMPORTANT]  
+> **Please use the "Save" tab when handling tapes** in camcorders as it's too easy to wipe and or break segments by overwriting timecode/datecode information that will be gone forever.
 
 <img src="assets/images/meterials-handling-guide/Sony_ILCE-6000_2023.07.24_13.46.14.JPG"  width="300" height="">
 
+> [!WARNING]  
+>**NEVER hot plug DV cameras** This means always power them off before hooking up to a PCI/PCIe/Native FireWire port, this is not an issue with Thunderbolt adapters that are current limited, but full spec ports can send 12V 5A the wrong way so be careful...
 
-**NEVER hot plug DV cameras** This means always power them off before hooking up to a PCI/PCIe/Native FireWire port, this is not an issue with Thunderbolt adapters that are current limited, but full spec ports can send 12V 5A the wrong way so be careful...
-
-**`The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units`** anything that's just a generic Chinese cable could damage your device, some select Panasonic models could use USB Mini-B transfer but never used the firewire port in that manner and the `Sony DCR-TRV75E` is the only exception... 
+> [!WARNING]  
+>**`The only "Firewire to USB" devices are the old Pinnacle Studio USB 2.0 units`** anything that's just a generic Chinese cable could damage your device, some select Panasonic models could use USB Mini-B transfer but never used the firewire port in that manner and the `Sony DCR-TRV75E` is the only exception... 
 
 <img src="assets/images/meterials-handling-guide/USB-FireWire-Cable.png"  width="200" height="">
 
@@ -127,6 +129,10 @@ PAL SD: 720x576  (625i25) (25fps in 50 fields or 50i)
 
 NTSC SD: 720x480 (525i29.97) (29.97fps in 59.94 fields or 59.94i)
 
+PAL IMX: 720x612
+
+NTSC IMX: 720x512
+
 HDV 1080: 1440x1080i / 1440x1080p (25i/29.97i & 25p/29.94p Sony/Cannon) (24p Pulldown)
 
 HDV 720p: 1280x720p (25p/29.94p & 50p/59.94p Panasonic/JVC/Cannon) 
@@ -149,11 +155,11 @@ Pro Audio is normally `16-bit 48khz` / `20-bit 48khz` / `24-bit 48khz`.
 
 Colour Space: NTSC `smpte170m` / PAL `bt470bg` / HDTV `bt709`
 
-Full tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc per tape with a full suite of tools included.
+Full MiniDV and Digital8 tapes will be 19.5GB to 20.1GB of data so you can use a single 25GB M-Disc per tape with a full suite of tools included or ECC data.
 
-HDV era equipment has HDMI output normally `4:2:2 8-bit` for live feeds and scaled if 1440x1080 however this is not original steam data for recorded media as such camera's lack timecode over HDMI which was standardised around 2010 and all newer equipment started to support it.,
+HDV era equipment normally has HDMI output `4:2:2 8-bit` for live feeds off the sensor, scaled to 1920x1080 from 1440x1080 however this is not original steam data for recorded media as such camera's, there is also a lack timecode over HDMI which was standardised around 2010 and all newer equipment started to support it.,
 
-`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture, but the DV25 FireWire stream method extacts RCTC date/timecode data to standard anciliary streams.
+`Video8`/`HI8` will be converted to a DV25 stream inside a Digital8 camcorder or deck with backwards playback support though RF capture is better for preserving these formats and S-Video is recommended for standard capture, but the DV25 FireWire stream method extracts RCTC date/timecode data to standard ancillary streams.
 
 The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is the chroma-subsampling which is 4:2:0 PAL / 4:1:1 NTSC and HDV however uses MPEG2 and 4:2:0 only and of note DVCPro50 (50-60mbps) uses 4:2:2. 
 
@@ -165,7 +171,7 @@ The Bitrate of DV/HDV is 25-30mbps only thing that changes is DV/DVCam codec is 
 # Capture Workflows
 
 
-Camcorder/VCR --> FireWire (IEEE 1394) "i. LINK" / "DV" interface --> Computer/Recorder --> Original Digital File --> DVrescue Dropout & Error Analysis `.xml` --> Notes logbook.txt --> Archival To Optical.
+Camcorder/VCR --> FireWire --> Computer/Recorder --> Digital File Stream --> `.dv` or `.avi` files --> DVrescue Dropout & Error Analysis `.xml` --> Notes logbook.txt --> Archival To Optical.
 
 Camcorder/VCR --> Serial Digital Interface (SDI) --> Computer/Recorder --> V210/PCM File (.avi or .mov) --> Lossless Compress to FFV1/FLAC (.mkv)
 
@@ -177,6 +183,8 @@ With DV/HDV if files are saved to `.mov` & `.mkv` they are being muxed, the best
 
 
 ## Data Sizes
+
+The DV codec known as DV25 is 25mbps to 30mbps 4:2:0 PAL and 4:1:1 NTSC.
 
 DV-Large - (29.7GB) - 50GB Optical Disc
 
@@ -191,28 +199,34 @@ MiniDV/Digital8 (14GB SP / 21.3GB LP) - 25GB Optical Disc
 ## DV, DVCAM, HDV, DVC, DVCPro, DVCProHD - Firewire
 
 
-The formats all use FireWire (IEEE 1394) "DV" interface which can do 800mbps & 400mbps. 
+The formats all use `FireWire` - Also Called `IEEE 1394`, `DV`, `i. LINK` interface which can do 800mbps & 400mbps. 
 
-`FW800 - 9 pin` / `FW400 - 6 pin` / `FW400 Mini - 4 pin` 
+It has 3 cable/port types `FW800 - 9 pin` / `FW400 - 6 pin` / `FW400 Mini - 4 pin` 
 
 VCR/VRT & Prosumer Camcorders: `FW400 - 6 pin`
 
 Consumer Camcorders & Compact Devices: `FW400 Mini - 4 pin` 
 
+FW400 = 400mbps
+
+FW800 = 800mbps 
+
+
 <img src="assets/images/Hardware/FireWire_Chart.png"  width="300" height="">
 
+FireWire also carries 12v 3A of power **this is why hot plugging can kill equipment.**
+
+------------------
 
 ### Mac: 
 
 
 Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderBolt.
 
-`USB Type-C Thunderbolt 3 to Thunderbolt 2` --> 
+`USB Type-C Thunderbolt 3 to Thunderbolt 2` --> `Thunderbolt 2 to Firewire 800` --> `Firewire 800 9pin to 400 4pin Cable`
 
-<img src="assets/images/Hardware/Apple-TB3-TB2-FireWire-800-Adapter-Sony-ILCE-7RM3-2023.08.18-04.05.16.JPG"  width="400" height="">
 
-`Thunderbolt 2 to Firewire 800` --> `Firewire 800 9pin to 400 4pin Cable`
-
+<img src="assets/images/Hardware/Apple-TB3-TB2-FireWire-800-Adapter-Sony-ILCE-7RM3-2023.08.18-04.05.16.JPG"  width="500" height="">
 <img src="assets/images/Hardware/FireWire-800-to-400-pin.jpg"  width="200" height="">
 
 These also work on some Windows PCs with thunderblot 3 today.
@@ -221,29 +235,19 @@ These also work on some Windows PCs with thunderblot 3 today.
 ### Windows, Linux & Hackintosh: 
 
 
+
+`StarTec Firewire 400 cards PCIe 1x` | `Generic TI based Firewire 400 cards PCIe 1x` | `ExpressCard to Firewire (1x PCIe).`
+
+
+<img src="assets/images/Hardware/StarTech-Firewire-400-Card.png" width="300" height=""><img src="assets/images/Hardware/Generic-Firewire-800-&-400-Combo-Card.png" width="300" height=""><img src="assets/images/Hardware/StarTech-ExpressCard-1x-Firewire800.png" width="300" height="">
+
 `Pinnacle Studio USB 2.0 to Firewire (Windows XP Only)`
 
 <img src="assets/images/Hardware/Pinnacle-710-USB-2.0-Externals.png"  width="300" height="">
 
 
-`StarTec Firewire 400 cards PCIe 1x`
-
-
-<img src="assets/images/Hardware/StarTech-Firewire-400-Card.png"  width="300" height="">
-
-
-`Generic TI based Firewire 400 cards PCIe 1x`, 
-
-
-<img src="assets/images/Hardware/Generic-Firewire-800-&-400-Combo-Card.png"  width="300" height="">
-
-
-`ExpressCard to Firewire 800 or 400 for laptops.`
-
-<img src="assets/images/Hardware/StarTech-ExpressCard-1x-Firewire800.png"  width="300" height="">
-
-
 ### External Recorders:
+
 
 Firewire interface is like HDMI/SDI its a constant video stream with an added play/advance/rewind command system during its final production run days of 2007-2010 external dedicated units came out to upgrade camcorders to Cfast/CompactFlash cards to match there DSLR workflow counter parts.
 
@@ -272,12 +276,11 @@ Sony, DataVideo, MCE, SoundDevices all made recorders however the cost of these 
 
 
 
+# SDI - Serial Digital Interface 
 
+This covers:
 
-
-
-
-# D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
+## D1, D2, D3, D5, DigiBeta, BetaCam SX, MPEG IMX, HDCAM, HDCAM SR - SDI 
 
 
 Digital pro formats without a direct to file interface, fall into SDI capture territory.
@@ -288,90 +291,93 @@ Digital pro formats without a direct to file interface, fall into SDI capture te
 ## Hardware
 
 
-## USB 3.0 (Universal)
-
-[`U-TAP SDI - AJA`](https://www.aja.com/products/u-tap-sdi):
-
-<img src="assets/images/Conventional/AJA-U-TAP-SDI-USB-3.0.png"  width="300" height="">
-
-[`Magewell USB SDI Gen 2`](https://www.magewell.com/products/usb-capture-sdi-gen-2):
-
-<img src="assets/images/Conventional/Magewell-SDI-USB.PNG"  width="300" height="">
-
-[`Magewell USB AIO`](https://www.magewell.com/products/usb-capture-aio):
-
-<img src="assets/images/Conventional/Magewell-USB-Capture-AIO.PNG"  width="300" height="">
-
-Mini-PCIe/M.2 
-
-`Magewell & Blackmagic M.2/mPCIe Laptop Size SDI cards`
-
-
-### Thunderblot (MacOS*):
-
-*Normally limited, with newer software and TB3/TB4 laptops windows support is appearing.
-
-`Blackmagic Ultra Studio (Thunderblot 3)`
-
-<img src="assets/images/Conventional/blackmagic_ultra_studio_mini.png"  width="300" height="">
-
-`Blackmagic Ultra Studio HD (Thunderblot 3)`
-
-<img src="assets/images/Conventional/blackmagic_ultrastudio_hd_mini.png"  width="300" height="">
-
-
 ## PCIe Desktop (Windows, Linux & Hackintosh):
 
 
-`Blackmagic Decklink`
+`Blackmagic Decklink Recorder`
 
-Cheepest most readily avalible SDI/HDMI capture cards with modern drivers.
+Cheapest most readily available SDI/HDMI capture cards with modern drivers.
 
-*Note on there monitor out/playout modes for the decklink 4k video formats have to be V210/DVCPro50 or simmerly complient flagged formats.
+*Note on there monitor out/playout modes for the decklink 4k video formats have to be V210/DVCPro50 or similarly compliant flagged formats.
 
-<img src="assets/images/Conventional/blackmagic-decklink_mini.png"  width="300" height="">
+<img src="assets/images/Conventional/blackmagic-decklink_mini.png" width="400" height="">
 
-`Blackmagic Intensity Pro 4K`
-
-An ADV based I/O Card ideal for live compoent and back to analog playout with V210 mov files.
-
-<img src="assets/images/Conventional/blackmagic_Intensity_Pro_4K.png"  width="500" height="">
 
 `AJA Kono 3 (New and older lines)`
 
-<img src="assets/images/Conventional/aja_kona_3_&_breakout_box.jpg"  width="500" height="">
+<img src="assets/images/Conventional/aja_kona_3_&_breakout_box.jpg" width="500" height="">
 
 
 `Magewell PCie Cards`
 
-Dedicated External: 
+## USB 3.0 (Universal)
 
-[`AJA`](https://www.aja.com/products/ki-pro-ultra-12g), [`Atmos`](https://www.atomos.com/), [`Blackmagic`](https://www.blackmagicdesign.com/products/blackmagicvideoassist) - All make SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2 or 4:4:4 etc.
+[U-TAP SDI - AJA](https://www.aja.com/products/u-tap-sdi) | [Magewell USB SDI Gen 2](https://www.magewell.com/products/usb-capture-sdi-gen-2) | 
+[Magewell USB AIO](https://www.magewell.com/products/usb-capture-aio)
 
-**However capture via a desktop is more practical and more codec flexible as there is no lossless compressed options**
+<img src="assets/images/Conventional/AJA-U-TAP-SDI.png" width="300" height=""><img src="assets/images/Conventional/Magewell-SDI-USB.PNG" width="300" height=""><img src="assets/images/Conventional/Magewell-USB-Capture-AIO.PNG" width="300" height="">
+
+
+## Mini-PCIe/M.2 
+
+
+These are capture cards ideal for embedded systems, modified laptops or compact PC systems.
+
+
+`Blackmagic SDI/HDMI mPCIe & M.2` | `Magewell M.2 Eco SDI`
+
+<img src="assets/images/Conventional/decklink_micro_mini_pcie_m.2.png" width="300" height=""><img src="assets/images/Conventional/Magewell_Eco_Capture_Quad_SDI_M-2_2.png" width="300" height="">
+
+
+## Thunderblot:
+
+
+*Normally limited to macOS, with newer software and TB3/TB4 laptops windows support is appearing for Windows.
+
+`Blackmagic Ultra Studio (Thunderblot 3)` | `Blackmagic Ultra Studio HD (Thunderblot 3)`
+
+
+<img src="assets/images/Conventional/blackmagic_ultra_studio_mini.png" width="300" height=""><img src="assets/images/Conventional/blackmagic_ultrastudio_hd_mini.png" width="300" height="">
+
+
+## Dedicated External Recorders
+
+
+This is more a if you have one it works option as SDI input recorders that can do ProRes/DNxHD/HEVC 10-bit 4:2:2. 
+
+
+> [!IMPORTANT]  
+> **Capture via a desktop is more practical and more codec flexible as there is no lossless compressed options outside of 4444XQ on most units.**
+
+
+[AJA Recorders](https://www.aja.com/products/ki-pro-ultra-12g) | [Atomos Recorders](https://www.atomos.com/) |  [Blackmagic Recorders](https://www.blackmagicdesign.com/products/blackmagicvideoassist)
+
+
+<img src="assets/images/Conventional/aja_ki_pro_ultra_12g.png" width="300" height=""><img src="assets/images/Conventional/Atomos-Shogun-Flame.png" width="250" height=""><img src="assets/images/Conventional/Blackmagic_Video_Assist_7_Inch_Pannel.png" width="300" height="">
+
 
 
 # Capture & Archive format
 
 
-## Inital Capture
+## Initial Capture
 
 
 With SDI capture workflows the defacto standard is V210 YUV 4:2:2 Uncompressed in mov or avi containers alongside PCM 24/16-Bit 48khz audio.
 
 HDCAM/HDCAM SR when used in a master tape setting, can have 4:4:4 content this can be ingested with V410/R410 or sometimes even ProRes 4444XQ. 
 
-SDI to HDMI workflows are genareally to be avoided as this will destory all ancillary data in the conversion, such as timecode.
+SDI to HDMI workflows are generally to be avoided as this will destroy all ancillary data in the conversion, such as timecode.
 
 
 ## Archive 
 
 
-Most SDI based setups will not use V-Record/VirtualDub2 so will require re-muxing to a archive suitable format,
+Most users getting into SDI may not have a higher end workstation able to encode lossless compressed codecs in real-time using software like V-Record/VirtualDub2 so will require re-muxing to a archive suitable format after initial ingest capture.
 
-Video: FFV1 10-bit 4:2:2 or 4:4:4 - Lossless Compressed (This can be dropped to 8-bit depending on origin)
+`Video: FFV1 10-bit 4:2:2 or 4:4:4` - Lossless Compressed (This can be dropped to 8-bit depending on origin)
 
-Audio: FLAC 24-bit 48khz - Lossless Compressed 
+`Audio: FLAC 24-bit 48khz` - Lossless Compressed 
 
 
 # Handling Software 
@@ -379,7 +385,8 @@ Audio: FLAC 24-bit 48khz - Lossless Compressed
 
 SDI Based Systems:
 
-This normally falls native capture applications from the hardware makers i.g AJA, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like [V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) or FFmpeg Commandline.
+This normally falls native capture applications from the hardware makers i.g AJA, or VirtualDub2, Blackmagic can also use FFmpeg directly with software like [V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) or FFmpeg Command line.
+
 
 
 ## Universal:
@@ -393,9 +400,6 @@ This normally falls native capture applications from the hardware makers i.g AJA
 
 [FFmpeg](https://ffmpeg.org/) - Direct Muxing & Encoding - Command Line & Bash Scripts
 
-[V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) - 3rd Party Capture & Control for Blackmagic and DV/HDV systems.
-
-<img src="assets/images/Post-Processing/vrecord_settings_GUI.png"  width="400" height="">
 
 [LossLess Cut](https://github.com/mifi/lossless-cut)
 
@@ -435,6 +439,7 @@ Lightweight version of media info with context menu option when right clicking f
 
 Image needed of current Magex suite*
 
+
 `WinDV`
 
 <img src="assets/images/Post-Processing/WinDV_Example_01.png"  width="400" height="">
@@ -453,13 +458,32 @@ Image needed of current Magex suite*
 
 <img src="assets/images/Post-Processing/dvdate_dvcam.png"  width="400" height="">
 
+
 ## MacOS:
+
 
 `Final Cut Pro`
 
 <img src="assets/images/Post-Processing/Final_Cut_Pro_HDV_Import_2023-08-23_16.38.26.png"  width="400" height="">
 
 Muxes the DV/HDV stream into the `.mov` container with QuickTime TC and automatic by date splitting.
+
+[V-Record](https://github.com/amiaopensource/vrecord/tree/main/Resources/Documentation) - 3rd Party Capture & Control for Blackmagic and DV/HDV systems.
+
+`DVRescue` & `V-Record`
+
+Ingest Control Window
+
+<img src="assets/images/Post-Processing/vrecord_settings_GUI.png"  width="400" height="">
+
+Monitoring Window 
+
+<img src="assets/images/Post-Processing/V-Record-Live-Monitor-1.png"  width="400" height=""><img src="assets/images/Post-Processing/V-Record-Live-Monitor-2.png"  width="400" height="">
+
+
+
+# Capture 
+
 
 
 ## How to Process Tapes?
@@ -473,7 +497,7 @@ It is recommended when re-encoding lossy codecs like DV/HDV etc to always encode
 
 It's recommended to break files by date cuts, and save each file's metadata with `Media Info` to a .TXT file so the original metadata is human readable.
 
-For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC compressed audio, unless you have vrecord setup then directly capture lossless compressed to save time.
+For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC compressed audio, unless you have V-Record setup then directly capture lossless compressed to save time.
 
 
 ## Splitting DV Files
@@ -530,8 +554,8 @@ The result is all sub-clips are exported by date code.
 And so rename the files in this case `Cats_Test_Tape_2002-01-05_11-35-36.avi`
 
 
-
 ## Muxing to MKV (Windows)
+
 
 These scripts will take your DV tape Files and convert them for archive use, copy to a text file and save it as a `.bat` and drag and drop the files you wish yo process onto the script file.
 
@@ -588,7 +612,9 @@ If your not editing the files or playing them on limited hardware use the archiv
 
 Replace `bwdif` with `bwdif_cuda` if you want to use NVidia GPU accelerated encoding. 
 
+
 ## BDWIF with ProRes HQ (.mov) (Ready to Edit)
+
 
 PAL:
 
@@ -663,26 +689,19 @@ Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompress
 
 This is for altering the flagging data inside the `mov`, `mp4` & `mxf` containers.
 
-This is the reason why proper mastered media will only show above the active headswich area when displayed on a TV/System with standard video flag support.
+This is the reason why proper mastered media will only show above the active head switch area when displayed on a TV/System with standard video flag support.
 
 AMCDX Video Patcher [Live Link](https://mogurenko.com/2021/01/29/amcdx-video-patcher-v0-6-7/) / [Archive Link](https://drive.google.com/open?id=1oZbpRDxrBZlvx-nl1FgK722InqhyeLKC) This tool is dead simple to use and allows you to correctly flag recordings colour/timecode information, this allows files to be hardware & industry standard software compatible.
 
 Example of a blank and correctly flagged progressive exports for NTSC & PAL using ProRes HQ / V210.
-
-Blank:
-
-<img src="assets/images/Post-Processing/AMCDXVideoPatcher_Blank.png"  width="600" height="">
-
-PAL:
-
-<img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="600" height="">
-
-NTSC:
-
-<img src="assets/images/Post-Processing/AMCDXVideoPatcher_NTSC_SD_Flags.png"  width="600" height="">
+ 
+| Blank:                                                                                       | PAL:                                                                                                      | NTSC:                                                                                                |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Blank.png"  width="600" height=""> | <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="600" height=""> | <img src="assets/images/Post-Processing/AMCDXVideoPatcher_NTSC_SD_Flags.png"  width="600" height=""> |
 
 
 ## Preserving Timecode & Flagging 
+
 
 Ancillary Data can be a pain so `AMCDX Video Patcher` allows us to manually take the metadata values we can read from files with tools like `Media Info` and update the values in our final processed file if its an `.mov`, `.mp4` or `.mxf`.
 
@@ -712,7 +731,13 @@ Note this handy `.bat` convert all in a directory script for modern progressive 
 ## Archival of Media
 
 
-For media archival this falls to LTO Tape or Optical really, NAS/RAID arrays can work but they are not really cold store archives and to properly transfer and archive a medium it must have at least one cold backup.
+For media archival this falls to 
+
+- LTO Tape
+- Optical (Blu-Ray)
+- NAS/RAID HDD arrays 
+
+Proper cold store archives are key to be made as soon as possible after ingest and inspection, before committing to a large transfer its best to run the numbers are prepare cold storage beforehand. 
 
 For example 1x MiniDV will fit on a 25GB Optical Disc alongside notes and photos of the physical tape.
 
