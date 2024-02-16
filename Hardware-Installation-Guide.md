@@ -13,9 +13,9 @@ Firstly see if your VCR or similar has been added to the list or just want real-
 ## Soldering-Free Setups
 
 
-While soldering is **encouraged and quite easy in practice** as the vast majority of VCRs without 2.54mm headers have easy to get at standard bar/floating bar test points, so the soldering method opens up the most decks but the need to directly solder onto a VCR is not always needed, however it can make a nice clean practical upgrade with safe locking BNC ports.
+While soldering is **encouraged and quite easy in practice** as the vast majority of VCRs without 2.54mm headers have easy to get at standard bar/floating bar test points, so the soldering method allows for 99% of decks to be tapped for RF capture, but the need to directly solder onto a VCR is not always required however it can make a clean and practical upgrade with safe locking BNC ports at the back.
 
-It can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one, but either way you go a clean setup requires proper cables and a proper electrical connection and soldering and melting/drilling a whole and adding a bulkhead protects the internal test points from snagged cables and the like.
+It can be scary to some and to get started, we understand some people might not want to take an iron to there VCR, especially a higher-end one and practicing basic soldering beforehand and reading this doc fully is highly recommended, however either way you go a clean setup requires proper cables and a proper electrical connection and soldering and melting/drilling a hole and adding a bulkhead protects the internal test points from snagged cables and the like.
 
 Either way you go however this **does not mean** you can neglect the basics of cleaning your VCR heads, guides and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and regular cleaning below is a document on that.
 
@@ -28,7 +28,19 @@ This involves simple non-complex surface soldering of an signal and ground wire 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="400" height="">
+
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="600" height="">
+
+
+### Pushpin Method 
+
+
+Adjacent to the soldering method for prosumer decks, the pin push method is simply just wedging an capacitor leg into the FPC or flex connector pins, a middle-man approach allows you to just solder to the grounding shield exterior and not touch any components of value with the iron. 
+
+
+<img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg" width="500" height="">
+
 
 
 ### DuPont Pin Method
@@ -511,7 +523,7 @@ Credit to Matthew Millman for the image and wonderful guide on the history and c
 ## JST Connector 
 
 
-Sharthand for Japan Solderless Terminal, widly used on japan based electroncis and crtically Laserdisc Players.
+Shorthand for Japan Solderless Terminal, widely used on japan based electronics and critically Laserdisc Players.
 
 <img src="assets/images/Cables-&-Connectors/JST-Connectors-Set.jpg" width="700" height="">
 
@@ -522,6 +534,7 @@ Credit to Matthew Millman for the image and wonderful guide on the history and c
 
 Semi obscure today but was widely used in 1990s stacked electronics and for test points with "push in" jig modules, these are mostly found on Video8 camcorders.
 
+- [You can see an index of part versions here](https://www.jst.com/products/automotive-connectors/jmc-connector/)
 
 <img src="assets/images/Cables-&-Connectors/JMC-Connector.jpg" width="300" height="">
 
