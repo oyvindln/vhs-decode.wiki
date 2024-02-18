@@ -300,7 +300,7 @@ Solution: Visually adjust tracking and re-capture.
 
 02. **Weak RF Signal Output**
 
-Solution: Try increasing the gain or add a 10-100uf 16v electrolytic or polymer capacitor to the RF test point before cabling, negative leg on test point positive on cable to your tap point, and or an amplifier.
+Solution: Try increasing the gain or add a 10-100uf 16v electrolytic or polymer capacitor to the RF test point before cabling, positive leg on test point negative on cable and or an amplifier.
 
 03. **Hard Dropouts** (large white lines across the whole frame)
 
