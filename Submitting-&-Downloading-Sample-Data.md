@@ -1,5 +1,6 @@
 # Data Repositories
 
+[Sample Dump Telegram Channel](https://t.me/decodeteam)
 
 [Google Shared Drive Public Samples Folder](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6)
 
