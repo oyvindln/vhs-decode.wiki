@@ -1,7 +1,7 @@
 # HiFi Audio Decoding 
 
 
-This page is for the full hifi decoder, for realtime or adjustment decoding you want to look at the [RTLSDR Decode](RTLSDR) page.
+This page is for the full HiFi decoder, for realtime or adjustment decoding you want to look at the [RTLSDR Decode](RTLSDR) page.
 
 
 ## Supported Formats 
@@ -11,11 +11,14 @@ This page is for the full hifi decoder, for realtime or adjustment decoding you 
 - Video8 & Hi8 (HiFi is captured alongside Video FM)
 - BetaMax
 
+> [!NOTE]  
+> Video8/Hi8 can have PCM Digital which can only be captured with a Digital8 camcorder/deck but HiFi FM is the standard audio format and captured alongside Video/Timecode as they are on different carriers.
+
 
 # Capture 
 
 
-HiFi FM signals can be captured with any basic SDR or ADC system its incredibly low bandwidth compared to video so the [RTLSDR Decode](RTLSDR) is a go to for [DdD](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) but the [CX Card](CX-Cards)synchronised capture setup is a growing go-to standard.
+HiFi FM signals can be captured with any basic SDR or ADC system its incredibly low bandwidth compared to video so the [RTLSDR Decode](RTLSDR) is a go to for [DdD](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) users, however the [CX Card synchronised capture setup](Clockgen-Mod) is a growing go-to standard as formats like VHS/Betamax/SMPTE-C require secondary ADCs for HiFi FM & Linear.
 
 
 # HiFi Decode
@@ -75,21 +78,6 @@ With GUI
 `-f 8`  - RTLSDR
 
 `-f 10` - CX Card Clock Gen Setup
-
-
-### DomesDay Duplicator Users:
-
-
-**Note:** You need to use FLAC compressed or capture in 16-bit singed `.raw` and rename it to `.s16`, if capturing in 10-bit packed `.lds`, due to lack of ld-lds-converter integration the files **not decode** and will require using:
-
-    ld-lds-converter -u input.lds --debug --unpack --input input.lds --output output_40msps_16-bit.s16
-    
-To unpack your capture to 16-bit singed, this is very much worth noting for Video8/Hi8 users with 1 RF capture file.
-
-
-## Using FLAC Compressed Captures Via Pipe
-
-    ld-ldf-reader input-hifi.flac | hifi-decode - --pal -f 40 --audio_rate 48000 Decoded_Output.flac
 
 
 ### For CX Card Captures:
@@ -203,17 +191,26 @@ You can fix this by adjusting tracking as you would normally for video and fine-
 [VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HiFi decoding tool. (Ouputs 16-bit 192khz PCM)
 
 
-# Mixed Video/Audio Signal Capture? (VHS/SVHS)
-
-
-As this idea has been tried sadly to no avail causing interference issues so the only clean option is capture with syncronoied [CX Cards](CX-Cards) or a [RTL-SDR](RTLSDR)unless the frequency is shifted with some form of in-the-middle hardware.
-
-Video8/Hi8 can have PCM Digital which can only be captured with a Digital8 camcorder/deck but HiFi FM is the standard audio format and captured alongside Video/Timecode as they are on diffrent carriers.
-
-
 # Processing Recommendations?
 
 
 The [EBU R128 Standard](https://github.com/oyvindln/vhs-decode/wiki/Documents) or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFmpeg](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization) tools.
 
-De-poping can be done very effectivly with modern tools like [iZotope RX](https://www.izotope.com/en/products/rx.html)
+De-poping can be done very effectively with modern tools like [iZotope RX](https://www.izotope.com/en/products/rx.html).
+
+
+# Older Version Notes
+
+### DomesDay Duplicator Users:
+
+
+**Note:** You need to use FLAC compressed or capture in 16-bit singed `.raw` and rename it to `.s16`, if capturing in 10-bit packed `.lds`, due to lack of ld-lds-converter integration the files **not decode** and will require using:
+
+    ld-lds-converter -u input.lds --debug --unpack --input input.lds --output output_40msps_16-bit.s16
+    
+To unpack your capture to 16-bit singed, this is very much worth noting for Video8/Hi8 users with 1 RF capture file.
+
+
+## Using FLAC Compressed Captures Via Pipe
+
+    ld-ldf-reader input-hifi.flac | hifi-decode - --pal -f 40 --audio_rate 48000 Decoded_Output.flac
