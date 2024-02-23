@@ -1,3 +1,8 @@
+Back Page [Decoding RF Data](RF-Capture-Decoding-Guide)
+
+Sub Page's [Digital Tape Guide](Digital-Tape-Guide) & [Conventional Digitisation Guide](Conventional-Digitisation-Guide)
+
+
 # Post Processing 
 
 
@@ -5,28 +10,139 @@ This doc goes over what and how you can post-process your video files.
 
 This is a in-drafting doc not a final workflow doc as the export tool could integrate most common modern workflows.
 
+You will most likely want to start at the [Deinterlacing](https://github.com/oyvindln/vhs-decode/wiki/https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) doc which is the first thing you need to know after producing some decoded data.
 
-You will most likey want to start at the [Deinterlacing](https://github.com/oyvindln/vhs-decode/wiki/https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) doc which is the first thing you need to know after producing a decode.
+
+## Key
+
+
+> [!NOTE]  
+> Highlights information that users should take into account, even when skimming.
+
+> [!IMPORTANT]  
+> Crucial information necessary for users to succeed.
+
+> [!WARNING]  
+> Critical content demanding immediate user attention due to potential risks.
+
+
+# Universal Information 
+
+
+This guide assumes you are using FFV1 or V210 (10-bit 4:2:2) files that are uncompressed or lossless compressed data, as you never want to in any capture chain go to lossy formats while in post production only when mastering files to lower quality "disro" or distributable copies should that be done for fixed standard systems or limited support systems such as web streaming or optical formats.
+
+> [!IMPORTANT]  
+> Native camera media i.g ENG/Consumer/Sports you will want to use deinterlacing filters like QTGMC, ware as animated or film media you will want to use IVTC filters.
+
+Playback tools 
+
+- [MPC](https://codecguide.com/download_kl.htm)
+- [MPV](https://mpv.io/)
+- [VLC](https://www.videolan.org/)
+
+Media Server Tools 
+
+- [Jellyfin](https://jellyfin.org/)
+
+Metadata Tools 
+
+- [MediaInfo](https://mediaarea.net/en/MediaInfo)
+- [MediaInfo Lite](https://www.majorgeeks.com/files/details/mediainfo_lite.html) (Windows context menu quicktool)
+- [DVanalyse](https://mediaarea.net/DVAnalyzer) (Lossless Cut Supports Extracted Timecode Data)
+
+
+# Windows 
+
+
+StaxRip, Hybrid
+
+
+
+# MacOS 
+
+
+Hybrid
+
+
+# Linux 
+
+
+Hybrid, Vapoursynth Direct 
+
+Install Hybrid 
+
+First add the repository to your package manager
+
+    add-apt-repository ppa:djcj/hybrid
+
+Update 
+
+    apt-get update
+
+Install Vapoursynth Editor
+
+    apt-get install vapoursynth-editor
+
+
+
 
 # Index 
 
 
-De-Interlacing
+Deinterlacing
 
-Interlaced to 24p or 23.97p
+25i & 29.97i
 
-Interlaced to 50p PAL / 59.94p NTSC 
+50p | 59.94p | 24p | 23.97p
 
 
-## De-Noising
+# Deinterlacing 
 
-Video Denoiser Filters & NTSC AI Decode
 
-Up-Scaling
+Tools 
 
-Mastering For Web 
+Automated:
 
-Mastering for DVD & Blu-Ray
+StaxRip, Hybrid
+
+
+Manual/Advanced Scripting
+
+AvsPMod
+
+
+
+# De-Noising
+
+
+Topas Labs?
+
+Just No it damages original details, and if you have watched the Stargate SG1 re-mastered Blu-Rays you wonder why people want to get there hands on the original Betacam tapes intended for broadcast use, they ruined the source material, there is a clear line between cleaning up sensor noise and utterly destroying the native look of actual film grain. 
+
+
+## cvbs-ai-decode
+
+
+Vurnk11's personal denoiser project, that's fairly effective for NTSC.
+
+[Repo](https://github.com/vrunk11/cvbs-ai-decode) / [Downloads](https://github.com/vrunk11/cvbs-ai-decode/releases)
+
+
+| 3D decoding from ld-decode | AI Y/C separation + 2d chroma decoding | AI Y/C separation + 3D decoding on luma + 2D chroma decoding |
+|----------------------------|----------------------------------------|--------------------------------------------------------------|
+| <img src="https://github.com/vrunk11/cvbs-ai-decode/raw/main/demo/demo_frame/Metalica/YC/color/aiyc_color_2525.png" width="470" height=""> | <img src="https://github.com/vrunk11/cvbs-ai-decode/raw/main/demo/demo_frame/Metalica/YC/color/3D_color_2525.png" width="470" height=""> | <img src="https://github.com/vrunk11/cvbs-ai-decode/raw/main/demo/demo_frame/Metalica/YC/color/aiyc_3Dluma_color_2525.png" width="400" height=""> |
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -54,13 +170,21 @@ We recommend use of genuine `DataLifePlus`/`M-Disc`/`DM-Archive`/`Sony 128GB` op
 ## YouTube Upload 
 
 
-Firstly, the correct way to word a video involving the projects is to state its an `FM RF Capture` that is decoded with `VHS-Decode`, `LD-Decode` and or `HiFi-Decode` etc for example.
+Firstly, the correct way to word a video involving the projects is to state its an `FM RF Capture` that is decoded with `VHS-Decode`, `LD-Decode` and or `HiFi-Decode` etc for example best not to conflate wording this causes no end of issues for new users.
 
 Its always best to separate the hardware archival method from the current software generated video files when representing the projects.
 
 RF capture files are the archive, not the decode results as they can always be improved so never be considered a "final".
 
-To upload anything on YouTube you will need to upscale to the 2160p or "4k" bracket `2880x2176` to avoid horrible macro blocking due to forced re-compression its best toy start with your lossless FFV1 10-bit and do this afterwards as you will need to de-interlace.
+
+*Now that's all out of the way*
+
+
+To upload anything on YouTube you will need to upscale to the 2160p or "4k" bracket personally I have been using a `2880x2176` scale avoid horrible macro blocking due to forced re-compression.
+
+There is 2 ways to do this `Spline16` or `Spline64` filters in StaxRip/Hybrid
+
+or FFmpeg:
 
 PAL
 
@@ -71,16 +195,18 @@ NTSC
 `ffmpeg.exe -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
 
 
-For use on Odysee
+## Odysee Upload
+
+> [!NOTE]  
+> Odysee uses direct streaming, no transcode/re-encoding so care has to be taken with client side playback issues, i.g non phone users.
+
+If just doing quick or already synchronised source encodes then you can just use the tbc-video-export web profile in most cases.
+
 
 You can pick either `x264_web` or `x265_web` depending on how much system/client support of streaming you want.
 
     tbc-video-export --profile x264_web example_decoded_media
 
-
-Notes
-
-Odysee uses direct streaming, no transcode/re-encoding so care has to be taken with client side playback issues, i.g non phone users.
 
 # Tools
 
@@ -108,12 +234,10 @@ QTGMC de-interlacing experience, and full colour grading and post production abi
 
 [Pre-Made StaxRip Bundle V0.3 - Windows](https://drive.google.com/open?id=1XE_NHKbvzQrS6TcdVpMhSK83U5xL9Ctr&usp=drive_fs) 
 
-(Linux & Wine setup guide coming soon.... here is everything you need up-front one simple windows package with a set of basic templates and a handy list of encoding profiles)
 
+StaxRip has `FFmpeg`, `Avisynth+`, `Vapoursynth` and over 40 tools for muxing, subtitling, and audio timing but one thing it has always provided is a decent visual cropping tool and simple in-cut and out-cut mode for the most basic of chop together editing.
 
-StaxRip has `FFmpeg`, `Avisynth+`, `Vapoursynth` and over 40 tools for muxing, subtitling, and audio timing but one thing it has always provided is a decent visual cropping tool and simple start/end cut mode for the most basic of editing.
-
-It's not a 1-click encoder it's a 5 click and your done encoder.
+It's not a 1-click encoder it's a 5 click and your ready for production encoder.
 
 
 ## Basic Usage 
@@ -121,7 +245,7 @@ It's not a 1-click encoder it's a 5 click and your done encoder.
 
 Crop - This lets you crop using a mouse wheel or dragging margin (to the pixel level of control)
 
-Cut - Preview --> Set your playing position --> HOME for the start point and END for stop point.
+Cutting - Preview --> Set your playing position --> HOME for the start point and END for stop point.
 
 If you set multiple cut points it will chop the video up into one cut with those scenes. 
 
@@ -200,8 +324,13 @@ De-interlacing can be done via FFmpeg, StaxRip, Hybrid, or any Vapursynth/Avisyn
 
 FFmpeg has: W3DIF, BDWIF, NEDDI
 
-## BDWIF Based Deinterlacing
 
+## FFmpeg Based Deinterlacing
+
+
+Using only FFmpeg filters is considered very limited but a a good exercise in knowing what filters can be used 
+
+For digital video sources bwdif/w3fdif do a wonderful job on HD era content.
 
 `bwdif` stands for "Bob Weaver Deinterlacing Filter"
 
@@ -258,3 +387,8 @@ The default value is all.
 `-pix_fmt p010le`      - 10-bit 4:2:0
 
 
+# Page End
+
+Back Page [Decoding RF Data](RF-Capture-Decoding-Guide)
+
+Sub Page's [Digital Tape Guide](Digital-Tape-Guide) & [Conventional Digitisation Guide](Conventional-Digitisation-Guide)
