@@ -10,8 +10,8 @@ Via posting your VCR setup in the [DD86 Discord](https://discord.com/invite/pVVr
 
 ## Notes 
 
-
-For step by step instructions and general guidance on RF Tapping please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide).
+> [!IMPORTANT]  
+> For step by step instructions and general guidance on RF Tapping please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide).
 
 
 There are 4 types of RF taps you will observe:
@@ -58,25 +58,26 @@ There are 4 types of RF taps you will observe:
 
 K-Mech S-VHS HiFi VCR 90s era
 
-**NOTE!** The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in the images.
 
-**NOTE!** This is a direct tap testing deck, you do not need to directly tap the head amplifiers but if you do it will require a capacitor added in-line.
+> [!NOTE]  
+> The head amplification board may have cracked solder joints even if serviced the amplification module & shielding should be removed for inspection & properly reflowed with flux and 99% Isopropanol brushing clean the area if cracked like in the images.
+
 
 4 Philips screws on the sides pull outwards and lift from the back sides, metal is stamped so be careful not to slice fingers by sliding them across the edge.
 
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.49.36.JPG" width="800" height="">
 
-<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG" width="400" height="">
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG" width="530" height=""><img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG" width="400" height="">
 
-<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.19.30.JPG" width="400" height="">
-
-<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG" width="400" height="">
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2022.10.12-01.58.34.JPG" width="500" height="">
 
 Standard test point tap this can fit a 25v 10uf cap nicely inside the removable TBC module easy access to a solder-able surface for grounding, then thread RG178 cable through the plastic mounting gap to a BNC.
 
 
 ### Direct Head Amplifier Tap Example 01
 
+> [!NOTE]  
+> This is a direct tap testing deck, you do not need to directly tap the head amplifiers but if you do it will require a capacitor added in-line, and the pin wedge method will be easier.
 
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg" width="600" height="">
 
@@ -86,11 +87,13 @@ Standard test point tap this can fit a 25v 10uf cap nicely inside the removable 
 
 Requires a 10uf capacitor in-line for SVHS RF captures on direct taps the signal is just too low otherwise.
 
-03. Test Point TL3001 RF C (VIDEO ENVE) Requires 10uf cap. (VHS/SVHS Work)
+03. Test Point TL3001 RF-C (VIDEO ENVE) Requires 10uf cap. (VHS/SVHS Work)
 
 04. Test Point TP2001 RF Head Switching (H.SW)
 
-05. Test Point TW4S02 HIFI Audio Tap (Left Side)
+5.  Test Point TW4502 HiFi RF (Bottom Left Side)
+
+6.  Test Point TWGND Ground next to HiFi RF
 
 
 ## Panasonic NV-HS1000
@@ -322,7 +325,7 @@ pal/secam/ntsc Thomson vp-4650
 ## Panasonic AG-MD830
 
 
-<img src="assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG"  width="400" height="">
+<img src="assets/images/vhs/Panasonic-AG-MD830/Panasonic-AG-MD830-Overview-Sony-ILCE-7RM3-2022.10.12-19.04.01.JPG"  width="500" height="">
 
 1.  Video PB TP6 (Test)
 2.  HiFi - Currently Unknown
@@ -333,7 +336,7 @@ Due to the removable back service panel easy bulkhead space for 2-6 BNC's.
 ## Panasonic AG-7150 (Professional 3U Rackmount Player)
 
 
-<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG" width="400" height="">
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG" width="800" height="">
 
 1.  Video board 1, TP4 ENV - Video RF (works with and without caps good signal) 
 
@@ -371,11 +374,7 @@ Direct Head Amp Taps are needed for full hifi, this allows this deck to do HiFi 
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Service-Manual-Head-Amp-Noted.PNG" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="500" height="">
-
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg" width="500" height="">
-
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-23.jpg" width="500" height="">
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg" width="400" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-23.jpg" width="550" height="">
 
 With the bottom of the shield conrnoer being cut off there is enough space for RG178/RG316 routed out the testing cut out of the main PCB.
 
@@ -390,7 +389,8 @@ Linear Only Output
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-22_Linear-Stereo.jpg" width="300" height="">
 
 
-## Note for NV-HD/NV-SD models, the non-european and multi-system variants are sometimes closer to the next year's central europe variant with the same number (excl letter prefix)
+> [!NOTE]  
+> for NV-HD/NV-SD models, the non-European and multi-system variants are sometimes closer to the next year's central Europe variant with the same number (excl letter prefix).
 
 
 ## Panasonic NV-HD610EC
