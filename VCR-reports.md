@@ -1,7 +1,7 @@
-# VCR Reports 
+# VCR Reports
 
 
-This page is for inital and long term notes about VCR testing however not to be confused with [The Tap List](004-The-Tap-List.md) that has more upto-date information and images of many VCRs that dont *yet* have reports.
+This page is for initial and long term notes about VCR testing however not to be confused with [The Tap List](004-The-Tap-List.md) that has more upto-date information and images of many VCRs that don't *yet* have reports.
 
 
 # (S)VHS PAL
@@ -37,7 +37,7 @@ This page is for inital and long term notes about VCR testing however not to be 
     - Jitterbug, damaged deck? tested good signal for video RF required 10uf cap on test point.
 
 - [JVC-BR-S622U](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#jvc-br-s622u)
-    - adam_r / Ack Ack, tested will with amplifyers and 10uf caps added to test points.
+    - adam_r / Ack Ack, tested will with amplifiers and 10uf caps added to test points.
 
 ## Panasonic Consumer / Prosumer Models
 
@@ -68,10 +68,10 @@ This page is for inital and long term notes about VCR testing however not to be 
 
 - [Panasonic AG-7150, AG-7350](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-7150-professional-3u-rackmount-player) 
     - Harrypm, First board V1, TP4 ENV Video with TP Ground next to it under plastic cover tests fine without any caps needed in-line with VHS, ( need to do SVHS SP) via DdD 2.02 Gain and 1x probe, Audio board A2 TP707 (TP4707 In manual) underneath plastic retaining clamp, left channel is low (high pass filter?).
-    - Rene Wolf, Head head amplfyer tap with amplifyer board, and duel sync CX White (CX23883-39), HiFi working via direct taps. 
+    - Rene Wolf, Head head amplifier tap with amplifier board, and duel sync CX White (CX23883-39), HiFi working via direct taps. 
 
 - [Panasonic AG-7350](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-7150-professional-3u-rackmount-player) 
-    -  Harrypm, Same as Panasonic AG-7150 for playback (just recording to tape componets are populated on the A/V boards, and head amplifer pins)
+    -  Harrypm, Same as Panasonic AG-7150 for playback (just recording to tape components are populated on the A/V boards, and head amplifier pins)
 
 - Panasonic AG-7650
     - Harrypm, Testing to be done. (notation)
@@ -115,13 +115,13 @@ This page is for inital and long term notes about VCR testing however not to be 
 ## VCR's
 
 - [Sony Video8 EV-A60](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-video8-ev-a60-ntsc)
-    - Titan91, 2.54mm headder pins DuPont Tap.
+    - Titan91, 2.54mm header pins DuPont Tap.
 
 
 ## Camcorders
 
 
-Sony cacmorders are tapped via jig points [Sony 8mm Formats](https://github.com/oyvindln/vhs-decode/wiki/Sony-8mm-Formats), this can also apply to some Samsung units too.
+Sony camcorders are tapped via jig points [Sony 8mm Formats](https://github.com/oyvindln/vhs-decode/wiki/Sony-8mm-Formats), this can also apply to some Samsung units too.
 
 - [Sony HI8 CCD-TRV318]()
 
@@ -134,6 +134,9 @@ Sony cacmorders are tapped via jig points [Sony 8mm Formats](https://github.com/
 
 - [Sony HI8 CCD-TRV328]()
     - kaliohelix#5414, Direct solder to AGC pin, Due to the AGC (Automatic Gain Control IC) the signal output level of the Raw RF is very strong no capacitors or resistors are required in line for solid captures to be made on the CX or DdD.
+
+- [Sony Digital8 DCR-TR8000E]()
+    - harrypm, required 10uf cap, solid reliable signal at 8.5 gain on the DdD, black SNR of 45-48 dB on tapes tested with current code as good if not better then S-Video reference, Uses a 20 pin 0.5mm FPC for tap, pin 5 PB RF, Pin 6 GND.
 
 
 # Of Interest - Harry Munday
@@ -160,3 +163,9 @@ RMT-V197/V197A/V197B/V198/V198A/V198K/V198J/V199/V199A
 SLV-E580EE/E580EG/E630AE/E630NP/E727VC/E730B/E730EX/E730NC/E730NP/E730UX/E730VC/E730VP/E735B/E735NC/E735VC/E780EE/E780EG/E780EN * All model names SLV- E580, E630, E727, E730, E735, E780  E580EE E580EG  RMT-V220B/V221D/V223/V223A/V223B/V224/V224C SLV-E780 E580 E630 E630AE E630NP  E727 E730 E727VC E730B E730EX E730NC E730NP E730UX E730VC E730VP AEP Model French Model East European Model SLV-E580EE/E780EE Middle European Model SLV-E580EG/E780EG/E780EN North European Model SLV-E730NC/E735NC Irish Model Spanish Model SLV-E630NP/E730NP German Model SLV-E727VC/E730VC/E730VP/E735VC E735 E735B E780EE E735NC E780EG E735VC E780EN.
 
 200mVp-p +- 500mVp-p
+
+
+# Page End
+
+
+Next Page [The Tap List](004-The-Tap-List)

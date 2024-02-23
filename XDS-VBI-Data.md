@@ -1,4 +1,8 @@
+Back Page [Identifying VBI Data](Identifying-vbi-data)
+
+
 # XDS Data
+
 
 This is a signalling standard used by [PBS](https://www.pbs.org/) for analogue TV Transmissions
 
@@ -6,7 +10,9 @@ This is a signalling standard used by [PBS](https://www.pbs.org/) for analogue T
 
 PBS had an encoding box built by Soft Touch for all PBS stations to encode the time-of-day, call letters, and "network" onto line 21 field 2 (EDS/XDS info)
 
+
 ## Examples 
+
 
 [Example Data](https://drive.google.com/open?id=1ziZq4v9w0jLAyWIbkM46dtDMW1VdPLRr)
 
@@ -14,15 +20,20 @@ PBS had an encoding box built by Soft Touch for all PBS stations to encode the t
 
 [Video Clip](https://user-images.githubusercontent.com/56382624/218397758-1cc520be-acdf-434a-a564-c4e9d2d76ac4.mp4)
 
+
 ## Extracting Data 
 
+
 ### Tools
+
 
 FFmpeg & [QCTools](https://mediaarea.net/QCTools/Download)
 
 [CC_Decoder](https://github.com/CordySmith/cc_decoder/tree/master/bin)
 
-### Processs 
+
+### Process 
+
 
 As a very hacky and manual workaround, I managed to decode the PBS time by:
 
@@ -56,7 +67,9 @@ CHANNEL 3
 
 Unfortunately the Local Time Zone field appears to be wrong. It's saying -16 daylight instead of -8 standard.  
 
-## Refrances 
+
+## References 
+
 
 Closed Caption Disassembly Documentation: XDS [Live](http://www.theneitherworld.com/mcpoodle/SCC_TOOLS/DOCS/CC_XDS.HTML) / [Archive](https://web.archive.org/web/20230627074532/http://www.theneitherworld.com/mcpoodle/SCC_TOOLS/DOCS/CC_XDS.HTML)
 
@@ -68,7 +81,9 @@ https://github.com/CordySmith/cc_decoder
 
 https://mediaarea.net/QCTools/Download
 
+
 ## Notes
+
 
 ## PBS Time and XDS
 
@@ -91,3 +106,8 @@ Example from drfsupercenter — 20/01/2023 18:12
 
 
 <https://discordapp.com/channels/665557267189334046/687532251868823553/1066067285674037369>
+
+
+# Page End
+
+Back Page [Identifying VBI Data](Identifying-vbi-data)

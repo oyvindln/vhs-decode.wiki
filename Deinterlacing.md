@@ -1,7 +1,15 @@
+Back Page [Decoding RF Data](RF-Capture-Decoding-Guide)
+
+Sub Page's [Digital Tape Guide](Digital-Tape-Guide) & [Conventional Digitisation Guide](Conventional-Digitisation-Guide)
+
+Next Page [Post Processing Guide](Post-Processing-Guide)
+
+
 # The Joy of Analogue Compression
 
 
 Interlacing was originally intended and is to this still to this day of writing the first edition, still used for analogue & digital TV transmission systems as it takes half the signal and data bandwidth to transmit or encode interlaced then full progressive video frames this is why 1080i is still common even in the 2020s with HDTV 1440x1080i for example.
+
 
 ## Is there something I'm missing?
 
@@ -55,6 +63,7 @@ letter first = frame rate, letter second = frame rate for progressive, field rat
 
 ## Example 1080i to 576i Composite
 
+
 Interlaced Image (4:3 Anamorphic - White lines are [WSS](https://github.com/oyvindln/vhs-decode/wiki/Wide-Screen-Signalling))
 
 <img src="assets/images/Post-Processing/Interlaced-Frame-00.30.778.png"  width="400" height="">
@@ -72,7 +81,7 @@ De-Interlaced (De-Squeezed 16:9)
 
 Digital Video and HD Algorithms and Interfaces 2nd Edition (Charles Poynton 2012-02-07) (PDF Page 173)
 
-<img src="assets/images/refrance-media/Charles-Poynton/Digital-Video-And-HD-Algorithems-and-interfaces-2nd-Edition-2012/Page-173.png" width="" height="">
+<img src="assets/images/refrance-media/Charles-Poynton/Digital-Video-And-HD-Algorithems-and-interfaces-2nd-Edition-2012/Page-173.png" width="600" height="">
 
 
 ## What is a Deinterlacer?
@@ -157,7 +166,7 @@ Pull down deinterlacing applies to film or more accurately telecine content, but
 ## 3:2 Pull-Down
 
 
-<img src="assets/images/graphics/1200px-3_2_pulldown.png" width="" height="">
+<img src="assets/images/graphics/1200px-3_2_pulldown.png" width="400" height="">
 
 
 Indicates that one 23.976fps film frame is shown for 3 fields, the next for 2 fields.  (Each field lasts 1/59.94th of a second)
@@ -180,3 +189,13 @@ Sometimes referred to as `12:1` or `24:1` Pulldown, is used to convert 24fps vid
 Although not as common a method for standards conversion as simply speeding up the video by approximately 4%, it doesn't result in the slight pitch difference for the audio either.
 
 Like any pulldown pattern that doesn't repeat all fields, it results in a slight amount of judder due to a single Field being displayed longer than the 11 before or after, however it's less noticeable than in NTSC's 2:3 Pulldown, in which every fifth field is repeated.
+
+
+# Page End 
+
+
+Back Page [Decoding RF Data](RF-Capture-Decoding-Guide)
+
+Sub Page's [Digital Tape Guide](Digital-Tape-Guide) & [Conventional Digitisation Guide](Conventional-Digitisation-Guide)
+
+Next Page [Post Processing Guide](Post-Processing-Guide)
