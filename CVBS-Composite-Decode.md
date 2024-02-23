@@ -27,9 +27,9 @@ Composite analogue video signals have been used from the pre-digital era to earl
 | ------------- | ---------- | ------------ | --------- | ------------ | ------------------ | ---------------------- |
 | CVBS          | 525 Lines  | Interlaced   | 525 NTSC  | 4:3 / 16:9   | Yes*               | Yes*                   |
 | CVBS          | 625 Lines  | Interlaced   | 625 PAL   | 4:3 / 16:9   | Yes*               | Yes*                   |
-| CVBS          | 655 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implimented |
-| CVBS          | 405 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implimented |
-| CVBS          | 819 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implimented |
+| CVBS          | 655 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implemented |
+| CVBS          | 405 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implemented |
+| CVBS          | 819 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implemented |
 | CVBS 240p     | 240 Lines  | Progressive  | NTSC      | 4:3 / 16:9   | Yes*               | Work in Progress       |
 | CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Work in Progress       |
 | 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested             |
@@ -39,7 +39,10 @@ Composite analogue video signals have been used from the pre-digital era to earl
 # Capturing RAW CVBS
 
 
-[MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture) Has support for native RAW Composite/CVBS and S-Video capture in 12-bit (16-bit singed or unsigned). 
+> [!IMPORTANT]  
+>28msps+ is recommended for sampling CVBS signals directly.
+
+[MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture) Has support for native RAW Composite/CVBS and S-Video capture in 12-bit (16-bit 40msps singed or unsigned samples). 
 
 [CX Cards](CX-Cards) can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, **however** if the card is in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
 
@@ -94,11 +97,10 @@ cvbs-decode only outputs 3 files
 <img src="assets/ld-analyse-rev7/ld-analyse_main_smpte_bars_pal.png" width="800" height="">
 
 
-
 ## Export to Video File 
 
 
-The [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide/) tool will automatically detect NTSC/PAL input, it can also run `ld-dropout correct` & `ld-process-vbi` and will embed the updated .json file inside the mkv, and export a FFV1 10-bit 4:2:2 interlaced file, read the wiki doc for detailed use of its [profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#export-script-features).
+The [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide/) tool will automatically detect NTSC/PAL input, it can also run `ld-dropout correct` & `ld-process-vbi` and will embed the updated .json file inside the mkv, and export a FFV1 10-bit 4:2:2 interlaced file, read the wiki doc for detailed use of its [profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles).
 
 Linux & MacOS:
 
@@ -108,12 +110,11 @@ Windows:
 
     tbc-video-export.exe composite-test.tbc
 
-You can also manually export via the [chroma-decoder directly](ld-chroma-decoder).
-
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png" width="600" height="">
 
 
-
+> [!NOTE]  
+> You can also manually export via the [chroma-decoder directly](ld-chroma-decoder) for any single composite type .tbc media type such as LD/CVBS/SMPTE-C.
 
 ## Command List
 
@@ -132,7 +133,7 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 `--cxadc` 28.6 MHz/8-bit (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
 
-`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data (Not Recommeded for capture due to up-sampling)
+`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data (Not Recommended for capture due to up-sampling)
 
 `--10cxadc` 14.3 MHz/16-bit (4fsc) Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode
 
