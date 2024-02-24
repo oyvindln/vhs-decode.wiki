@@ -9,15 +9,16 @@
 Basic rundown of how to use the workflow:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
- <img src="http://img.youtube.com/vi/Xb128g617sg/hqdefault.jpg" alt="Watch the video" width="500" height="" border="" />
+ <img src="assets/images/video-thumbnails/decode-basic-video-thumbnail-1-2024.png" alt="Watch the video" width="500" height="" border="" />
 </a>
+
 
 ## Downloads
 
 
 The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use release.
 
-[Download Here](https://github.com/oyvindln/vhs-decode/releases/)
+[Download Binaries Here](https://github.com/oyvindln/vhs-decode/releases/)
 
 [Read The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
 
@@ -25,19 +26,9 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use rele
 ## Dependencies
 
 
-[Microsoft Visual C++ 2022 Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) to be installed (Often already installed by other apps)
+- [Microsoft Visual C++ 2022 Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) to be installed (Often already installed by other apps)
 
-&
-
-[GNU Radio Companion](https://wiki.gnuradio.org/index.php/InstallingGR)
-
-
-# Quality of Life Improvements 
-
-
-Setting `.tbc` files to always open with ld-analyse via `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode or ld-tools folder `always use this app to open .tbc files` and your done!
-
-Dark mode for ld-analyse can be run with `ld-analyse -style fusion` via CMD, or you can modify a shortcut for it.
+- [GNU Radio Companion](https://wiki.gnuradio.org/index.php/InstallingGR)
 
 
 ## Usage
@@ -53,90 +44,15 @@ Example:
 
     decode.exe vhs --frequency 16 --system pal family-cut-16msps-8bit.flac Windows-Test-Decode-2023
 
-**NOTE**
-
-Commands are all the same as Linux all normal docs apply for usage and handling.
-
-
-## Exporting Video
+> [!NOTE]  
+> Decoder commands long and short from are all universal, all normal docs apply for usage and handling.
 
 To make a basic export simply run the export tool inside the folder via CMD or drag and drop.
 
     tbc-video-export.exe Input.tbc
 
-This will make a FFV1 10-bit 4:2:2 .mkv file for any CVBS or S-Video type TBC file set please read the [Standard Export Guide](TBC-to-Video-Export-Guide) for useage on profiles for more codec options and audio muxing.
+This will make a FFV1 10-bit 4:2:2 .mkv file for any CVBS or S-Video type TBC file set please read the [Standard Export Guide](TBC-to-Video-Export-Guide) for usage on profiles for more codec options and audio muxing.
 
-
-## Compressing FM RF Captures
-
-
-There is `ld-compress.bat`, `ld-compress-nvidia-gpu.bat`, `s16-to-flac.bat`
-
-The first 2 scripts take DomesDay Duplicator 40msps 10-bit packed captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB basically `.lds` to `.ldf` in simple terms.
-
-**NOTE:** These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
-
-There is also [Compression Scripts for CX Card captures](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
-
-
-## Issues & Level of Support
-
-
-Windows builds are fully working to decode FM and CVBS video, hifi audio, process EFM data from laserdiscs, extract VBI data with `ld-process-vbi` inspect tbc files with `ld-analyse` and even playback the TBC files with the [FL2K USB 3.0 adapters](TBC-to-Analogue) is possible.
-
-RTLSDR Decode is also fully supported with GNU-Radio installed. 
-
-Note: 26.01.2024 the current build does not have hifi-decode fully updated for universal flac input but will be on the next build 
-
-The DomesDay Duplicator can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however.
-
-### ld-decode (LaserDiscs)
-
-
-- [x] Capture (Via DdD)
-- [x] Decoding
-- [x] Video Export
-
-**NOTE** RF capture is standardised around the DomesDayDuplicator (DdD) and its windows app all core tools required is fully working.
-
-**NOTE** Some users might have slight RF drop issues on some builds of windows with the DdD.
-
-### cvbs-decode (Composite Video)
-
-
-- [x] Capture (CXADC - Linux USB Live Install)
-- [x] Decoding
-- [x] Video Export
-
-Same as ld-decode in terms of one signal to one TBC file, however capture is only standardised with the CX Cards so SDR/ADC units with 28msps+ need to be vetted for windows side capture, but capture can be done today via Linux Live install.
-
-**Note!** DomesDayDuplicator (Rev 3) does not work for CVBS capture.
-
-
-### vhs-decode (Tape Media)
-
-
-- [x] Capture (Via DdD)
-- [x] Decoding
-- [x] Video Export
-
-
-`ld-chroma-decoder.exe` / [FFmpeg Command](https://github.com/oyvindln/vhs-decode/wiki/Command-List#ffmpeg-quick-export-luma-bw-ffv1-mkv) can export B/W Luma full-frame or active area directly.
-
-Composite formats like SMPTE 1" Type C are 1 TBC file however.
-
-
-### hifi-decode
-
-
-Note there is [RTLSDR Decode](RTLSDR) & [HiFi-Decode](HiFi-Decode)
-
-- [x] Capture (DdD/RTL-SDR)
-- [x] Decoding to Audio (GNURadio/WSL2)
-
-HiFi-Decode is intergrated into the windows build now but not fully tweaked yet.
-
-Capture can be done with GNURadio/RTLSDR and hifi-decode can be used in WSL2, or you can install dependencys manually if the current build is not working.
 
 ## Install FFmpeg/SoX/FLAC inside windows
 
@@ -159,17 +75,60 @@ Install FLAC
 
     choco install flac
 
-Install SoX (Manual Currently)
-
-[SoX 14.4.2 Download](https://sourceforge.net/projects/sox/files/sox/14.4.2/)
+Install [SoX 14.4.2](https://sourceforge.net/projects/sox/files/sox/14.4.2/) manually. 
 
 
-## Building on windows (WIP)
-
-### Python parts (vhs-decode/ld-decode/cvbs-decode/hifi-decode)
+# Quality of Life Improvements 
 
 
-#### Installing dependencies
+Setting `.tbc` files to always open with ld-analyse via `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode or ld-tools folder `always use this app to open .tbc files` and your done!
+
+Dark mode for ld-analyse can be run with `ld-analyse -style fusion` via CMD, or you can modify a shortcut for it.
+
+
+## Compressing FM RF Captures
+
+
+There is `ld-compress.bat`, `ld-compress-nvidia-gpu.bat`, `s16-to-flac.bat`
+
+The first 2 scripts take DomesDay Duplicator 40msps 10-bit packed captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB basically `.lds` to `.ldf` in simple terms.
+
+**NOTE:** These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
+
+> [!NOTE]  
+>There is also [Compression Scripts for CX Card captures](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
+
+
+## Issues & Level of Support
+
+
+Windows builds are fully working for ld-decode, vhs-decode, cvbs-decode, hifi-decode. Alongside ld-tools and tbc-video-export.
+
+The workflows are mirroring the native Linux experience with standard RAW or FLAC compressed RF data files, tbc file reading viewing and metadata exporting, and encoding and export to video files is a fluid "copy-paste" experience today for basic use.
+
+Analogue playback (CVBS/S-Video) for TBC files is also somewhat supported via [FL2K USB 3.0 adapters](TBC-to-Analogue).
+
+[RTLSDR Decode](RTLSDR) is also fully supported as GNU-Radio has universal platform support.
+
+CVBS & S-Video RAW capture can be provided via the [MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture).
+
+> [!WARNING]  
+>The DomesDay Duplicator can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however.
+
+> [!NOTE]  
+>The DomesDayDuplicator (Rev 3) does not work for CVBS capture.
+
+> [!NOTE]  
+> The use of Linux via Live USB or dedicated secondary install on a SSD is recommended for capture however decoding/compressing/export can be done all windows side without issue today.
+
+
+# Manually Building on Windows (WIP)
+
+
+###  Python parts (vhs-decode/ld-decode/cvbs-decode/hifi-decode)
+
+
+## Installing dependencies
 
 
 Install Git:
@@ -181,14 +140,18 @@ https://www.python.org/downloads/windows/
 
 Install the version of Microsoft Visual Studio that corresponds to the version of python (using the wrong version will cause linker failures when building cython modules.) For Python 3.11 and 3.12 that is Visual Studio 17.x meaning the latest release will work.
 
-###### Not needed now but noted here as they can be installed as part of MSVC
+> [!NOTE]  
+>Not needed now but noted here as they can be installed as part of MSVC
+
 CMake (Can be installed bundled as part of recent versions of MSVC):
 https://cmake.org/
 
 vcpkg (Can be installed bundled as part of recent versions of MSVC):
 https://vcpkg.io/en/
 
+
 #### Downloading source and building
+
 
 Launch the git gui, chose ```https://github.com/oyvindln/vhs-decode.git``` as source and your preferred location to store the source code on your system as destination (note the source will be stored in the root of this folder) and click clone.
 
@@ -202,7 +165,9 @@ Now, navigate to the source folder you checked out earlier with ```cd```. Once t
 
 You only have to use the MSVC tools command prompt when building the package, otherwise you can simply open a normal powershell session and activate the python virtual environment with ```path\to\virtual\environment\Scripts\activate``` to be able to run vhs-decode/ld-decode etc as the MSVC tools promt is only needed for the C compiler for compiling the cython modules.
 
+
 #### Building cython modules in-place
+
 
 - For running the tools from the source directory and/or making pyinstaller packages
 
@@ -210,7 +175,8 @@ From the MSVC tools command prompt, with the virtual environment activated eithe
 ```python setup.py build_ext --inplace``` in the source directory.
 
 
-### Bulding Tools
+### Building Tools
+
 
 Install needed tools:
 
@@ -223,7 +189,7 @@ https://cmake.org/
 vcpkg (Can be installed bundled as part of recent versions of MSVC):
 https://vcpkg.io/en/
 
-navigate to the vhs-decode source folder and open a powershell session.
+Navigate to the vhs-decode source folder and open a powershell session.
 
 Replace the paths in the command in the next line with corrects paths for your system
 If you installed vcpkg via visual studio the first one is likely correct if you used the default install location, if not you have to modify it. If you did not install vcpkg via visual studio there may be some extra steps to set it up.
