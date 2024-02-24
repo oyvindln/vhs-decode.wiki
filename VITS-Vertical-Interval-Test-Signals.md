@@ -1,18 +1,27 @@
 # What is VITS?
 
+
 **V**ertical **I**nterval **T**est **S**ignals
 
 Not to be confused with [Test Patterns](Test-Patterns-&-Test-Signals) VITS is a test signal that has information for white level, black level and can be used to re-calibrate signal to noise ratio metadata.
 
-![VITS-001](assets/images/VITS/brady2_F1277_crop_resize_200x3000percent.png)
+Standard View
 
-![VITS-001](assets/images/VITS/Christmas_Box_97_break2_Hot_Pockets_grabber1_cvbs.LP.png)
+<img src="assets/images/VITS/Christmas_Box_97_break2_Hot_Pockets_grabber1_cvbs.LP.png"  width="500" height="">
+
+Expanded View
+
+<img src="assets/images/VITS/brady2_F1277_crop_resize_200x3000percent.png"  width="500" height="">
+
 
 # Useful Resources 
 
+
 [Detailed Interactive Breakdown](http://www.kmlab.co.jp/menu_16_vits.html)
 
+
 # Using it in ld-process-vits
+
 
 This application performs an analysis of the VITS (Vertical Interval Test Signals) and recalculates the white and black SNR values in the metadata.  Note that any TBC file will already have this metadata provided by ld-decode.  
 
@@ -41,3 +50,7 @@ Arguments:
   input                     Specify input TBC file
 
 ```
+
+# Page End
+
+Back Page [Identifying VBI Data](Identifying-vbi-data)

@@ -1,23 +1,26 @@
-# RF Capture Guide
-
-
 Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
+
+
+# RF Capture Guide
 
 
 This guide go's over what options you have for [FM RF](Acronyms-Guide) (Frequency Modulated Radio Frequency) capture and best practices.
 
 RF Capture in practice is very simple.
 
-
-This guide assumes 2 things:
+## This guide assumes 2 things:
 
 You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server chassis.
+
+You have followed setup docs for your operating system and or hardware.
 
 
 # Cleaning
 
+> [!IMPORTANT]  
+>It cant be stated enough a clean drum/mech = cleaner more reliable captures.
 
 Its a complex concept involving (C6H1O5)n & C3H8O
 
@@ -27,19 +30,36 @@ Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, 
 
 Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads directly as the fibres will tare them off they are fine however for linear audio heads, that's it really clean heads and ensure lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
 
-VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm camcorders MG Chem chamois sticks are the goto.
+VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm camcorders chamois swabs are a go to.
 
 
 # Capture Device Support
 
 
-| Media RF Type    | DdD Support | CX Card Support | RTLSDR Support |
-|------------------|-------------|-----------------|----------------|
-| Video FM RF      | Yes         | Yes             | No             |
-| HiFi FM RF       | Yes         | Yes             | Yes            |
-| CVBS RF          | No          | Yes*            | No             |
+Hardware:
 
-*CX Cards support CVBS capture with `sixdb` off and `level` set to 0. 
+| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support | 
+|-------------------|-------------|-----------------|----------------|---------------|
+| Microsoft Windows | Yes*        | No*             | Yes            | Yes           |
+| Apple MacOS       | Yes         | No              | Yes            | Yes           |
+| Apple MacOS ARM   | Yes         | No              | Yes            | Yes           |
+| Linux             | Yes         | Yes             | Yes            | Yes           | 
+| Linux Arm         | No          | Yes*            | Yes            | Yes           | 
+
+*CX Cards driver may be implemented for windows in the future.
+
+*DdD has sample drop issues on Windows at times. 
+
+Media:
+
+| Media RF Type    | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
+|------------------|-------------|-----------------|----------------|---------------|
+| Video FM RF      | Yes         | Yes             | No             | Yes           |
+| HiFi FM RF       | Yes         | Yes             | Yes            | Yes           |
+| CVBS RF          | No          | Yes*            | No             | Yes           |
+
+
+*CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with a external amplifier also.
 
 The RTLSDR does not have enough bandwidth for FM video.
 
@@ -59,11 +79,13 @@ The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
 
 <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg"  width="600" height="">
 
-[RTLSDR](RTLSDR) is an affordable SDR radio that can capture HiFi signals for realtime decoding and saving to file. 
+[RTLSDR](RTLSDR) is an affordable SDR radio that can capture HiFi signals for real-time decoding and saving to file. 
+
 
 # Example Setup & Workflow
 
-![](assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png)
+
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="" height="">
 
 
 # Cabling
@@ -73,7 +95,8 @@ If possible direct coupling is the best method with the DdD, but 1m of 50Ohm cab
 
 If amplifiers are employed internally/externally directly after or before the RF Tap then 2-3m cabling can be used without issues.
 
-**NOTE:** RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however, a shielded DdD case and ideally an all metal PC case is ment to be providing shielding for the CX Cards.
+> [!NOTE]  
+> RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however, a shielded DdD case and ideally an all metal PC case is meant to be providing shielding for the CX Cards.
 
 ## File Handling & Indexing
 
@@ -97,7 +120,7 @@ Many people don't know or care about checksums but they are used every signal da
 ## Sampling Rates to use 
 
 
-MSPS is the rate at which we sample high bandwith analog signals like video.
+MSPS is the rate at which we sample high bandwidth analogue signals like video.
 
 
 | **Type PAL/NTSC** | **Minimum ADC Rate Required** | Safe Capture ADC Rate |
@@ -128,17 +151,22 @@ MSPS is the rate at which we sample high bandwith analog signals like video.
 ## CX Cards & CXADC
 
 
-[Copy Paste install setup](https://github.com/happycube/cxadc-linux3#readme)
+[Standard Setup Docs](https://github.com/happycube/cxadc-linux3#readme)
+
+[Multi-Card Setup Docs](Clockgen-Mod)
+
 
 Currently there are no modified Windows drivers so this is limited to a [Linux live install](https://www.youtube.com/watch?v=pwWfJwlZLWg) on a USB drive or a full install on a local drive in your system If you want to stick to windows and WSL2 for most stuff then the live USB option is your best bet with a internal drive formatted in exFat for captures allowing you to hop back and forth between systems without issues,
 
 **Note you will want to disconnect your windows boot drive either way you go to avoid issues.**
 
-These cards have a digital gain control of 0-31 range with a 6db "digital boost" option you want your digitally controlled gain around level 0-10 and 6dB set to off almost always to have a clean as possible capture as higher gain introduces internal noise from the CX Chips, though this varies based off signal strenth of what your capturing.
+These cards have a digital gain control of 0-31 range with a 6db "digital boost" option you want your digitally controlled gain around level 0-10 and 6dB set to off almost always to have a clean as possible capture as higher gain introduces internal noise from the CX Chips, though this varies based off signal strength of what your capturing.
 
-**NOTE** if gain is set above level 0 & sixdb is used you cant capture raw composite or CVBS on the cards though on modulated signals from VHS/BetaMax etc this does not matter as much.
+> [!NOTE]  
+> If gain is set above level 0 & sixdb is used you cant capture raw composite or CVBS on the cards though on modulated signals from VHS/BetaMax etc this does not matter as much.
 
-Ideally you use an external amplifier and or upgrade the crystal to get better performance on these CX Cards if you want the absolute best out of them its worth the small investment.
+> [!NOTE]  
+>Ideally you can use an external amplifier and or upgrade the crystal or use the clockgen mod to get better performance on these CX Cards if you want the absolute best out of them its worth the small investment.
 
 
 ## Using CX Cards with the CXADC Driver
@@ -158,6 +186,18 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 
 ![CXADC-CLI](assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif)
 
+## CX Cards & Clockgen 
+
+Example:
+
+`./cxadc-vhs-sync-capture.sh /home/harry/Desktop`
+
+
+<img src="assets/cxadc-clockgen-mod/cxadc-sync-capture.gif"  width="500" height="">
+
+The Resulting Output:
+
+<img src="assets/cxadc-clockgen-mod/cxadc-sync-capture-output.PNG"  width="600" height="">
 
 ## Driver Config
 
@@ -218,7 +258,7 @@ If an RMS amplifier is employed set your gain level manually between `0~10` for 
 
 [Harry's Docs Fork](https://github.com/harrypm/CX-Card-GUI-Capture-App)
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="400" height="500">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="400" height="">
 
 
 ## FLAC Compress Capture
@@ -228,11 +268,6 @@ See the CXADC FLAC Compression Doc [here](https://github.com/happycube/cxadc-lin
 
 Windows scripts for CXADC Captures can be found [here](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
-
-## CX Card - Duel Capture
-
-
-As CX Card drivers can be loaded on a per card basis you can capture off 2-16 cards at the same time in one system (driver supports upto 256 cards)
 
 
 ## Preview The Live Signal
@@ -260,7 +295,7 @@ Modulated HiFi Signal
 ## Fix Ownership
 
 
-Use chmod command on your installation directory's and or the driver files under dev/cxadc if permissions are broken and you need to `sudo su` to enter root to even oprate it. (<kbd>CTRL</kbd> + <kbd>D</kbd>)
+Use chmod command on your installation directory's and or the driver files under dev/cxadc if permissions are broken and you need to `sudo su` to enter root to even operate it. (<kbd>CTRL</kbd> + <kbd>D</kbd>)
 
     sudo chmod -R 777 home/vhs-decode
 
@@ -271,6 +306,7 @@ Use chmod command on your installation directory's and or the driver files under
 
 ## DomesDayDuplicator
 
+- [Linux Install](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
 The domes day duplicator or DdD is limited to just 1 RF device per system but is entirely USB 3.0 based allowing for universal support with modern systems of all formats and sizes.
 
@@ -278,13 +314,14 @@ Today the GUI application has 1024 sample amplitude readout this tells you if an
 
 This is a 47 Second Rolling RMS Readout (During Capture Only)
 
-![DdD-GUI-Amplitude-Readout](assets/images/Hardware/DdD-Capture-App-Harry-Mint-Cinimon-2023-01-10-09-51-36.png)
+<img src="assets/images/Hardware/DdD-VHS-FM-RF-Messuerment.gif" width="400" height=""><img src="assets/images/Hardware/DdD-Capture-App-Harry-Mint-Cinimon-2023-01-10-09-51-36.png" width="440" height="">
 
-![DdD Gain DIP 2](assets/images/Hardware/DdD-VHS-FM-RF-Messuerment.gif)
 
 0 - Nothing (No movement)
 
 0.1 - Something
+
+0.180 - Acceptable
 
 0.3~0.8 Good Signal
 
@@ -334,19 +371,20 @@ To compress your 10-bit packed captures on Linux use this command
 
 `ld-compress input.lds`
 
-There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu.bat` with the ld-tools windows suite.
+There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu.bat` with the windows download bundle.
 
 
 # Windows 7~11 Usage - DomesDayDuplicator
 
+- [Install Windows Terminal](https://apps.microsoft.com/detail/9n0dx20hk701)
+- [Download Decode Suite For Windows](https://github.com/oyvindln/vhs-decode/releases)
+- [DdD Capture App For Windows](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
-[Download Decode Suite For Windows](https://github.com/oyvindln/vhs-decode/releases)
 
-Rename the extracted folder ld-tools-suite-windows and place it inside your C drives main directory, inside then pin ld-analyse to your task bar as its the only GUI app currently but to use dark mode `ld-analyse.exe -style fusion` has to be run via Terminal or CMD.
+Rename the extracted folder decode and place it inside your C drives main directory or some ware you wont be moving it around, inside then pin ld-analyse to your task bar as its the only dedicated GUI app, but to use dark mode `ld-analyse.exe -style fusion` has to be run via Terminal or CMD.
 
-[DdD Capture App For Windows](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
-Put the ld-tools for windows build files into your capture directory, and open as CMD terminal
+Put the decode for windows build files into your capture directory, and open as CMD terminal
 
 If this is a secondary drive it will be `cd /d J:\vhs-decode` for example.
 
@@ -392,11 +430,14 @@ There has yet to be full docs for current Intel hardware.
 ## Issues 
 
 
-The CX Cards can drop samples if they over heat, with active fans and or heatsinks this is a easy physical fix.
+> [!WARNING]  
+>The CX Cards can drop samples if they over heat, with active fans and or heatsinks this is a easy physical fix.
 
-The DomesDayDuplicator can have issues with ground loops if put ontop of metal VCR lids directly best to insulate them,
+> [!WARNING]  
+>The DomesDayDuplicator can have issues with ground loops if put on top of metal VCR lids directly best to insulate them,
 
-EMI interferance from microwaves and raidos can affect any RF capture same for noise on the power line interfering with hardware normally, a shielded case for the DomesDayDuplicator is recommended.
+> [!WARNING]  
+>EMI interference from microwaves and radios can affect any RF capture same for noise on the power line interfering with hardware normally, a shielded case for the DomesDayDuplicator is recommended.
 
 
 # Page End

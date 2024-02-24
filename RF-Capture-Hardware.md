@@ -25,25 +25,25 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit
 
-This has been further improved with external amplifyers.
+This has been further improved with external amplifiers.
 
 <img src="assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
 
-## Duel Syncronised ADC CX Card 
+## Duel Synchronised ADC CX Card 
 
 
 - Software Defined Crystal Rate
-- Hardware Syncroniced Muli-Card Capture
+- Hardware Synchronised Multi-Card Capture
 - Hardware Synchronised Linear/Baseband Audio Capture
 
-The most advanced mod avalible today, using an external cystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
+The most advanced mod available today, using an external crystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
 
-This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many outher formats like VHS or Betamax.
+This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
 Possible thanks to [cxadc-clock-generator-audio-adc](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc) By Rene Wolf
 
-External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synbcroised Linear/Refrance audio capture also has a extra input for headswiching timing signals.
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for headswiching timing signals.
 
 
 - [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
@@ -57,7 +57,7 @@ External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainb
 
 <img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
 
-Audio Inputs and Headswitch Input is on a dedicated bracket you can 3D print.
+Audio inputs and head switch input is on a dedicated bracket you can 3D print.
 
 <img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="400" height="">
 
@@ -80,7 +80,7 @@ DE0-Nano FPGA / FX3 USB 3.0 Board
 
 - TI ADS825 ADC
 - OPA690 OP-AMP
-- Selectable 4 Positon DIP gain control
+- Selectable 4 Position DIP gain control
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="400" height="">
 
@@ -119,10 +119,10 @@ Mainboard + FX3 USB 3.0 board
 
 Features 
 
-- Offshelf FX3 USB 3.0 board (same as DdD)
+- Off shelf FX3 USB 3.0 board (same as DdD)
 - External Clock Source Output
 - 6 Extra Aux inputs for audio ADC modules etc
-- Duel ADC / Duel Imput
+- Duel ADC / Duel Input
 - Physically adjustable input filters
 - 12-Bit, 20/40/65msps sampling
 - AD8138 Driver, Op-Amp / SN74ls541 Buffer / AD9235 ADC
@@ -151,7 +151,7 @@ USB 3.0
 
 Limited capture software support
 
-[Taredown & Profromace](https://elekitsorparts.com/some-truths-about-rx-888-mk2-sdr/)
+[Taredown & Performance](https://elekitsorparts.com/some-truths-about-rx-888-mk2-sdr/)
 
 [Info](https://www.sdr-radio.com/rx-666) / [AliExpress (Global/MSRP)](https://www.aliexpress.com/item/1005003963199464.html) / [Amazon UK](https://www.amazon.co.uk/Jeanoko-Software-Defined-Receiver-Transceivers/dp/B09TNHTGGG) / [Amazon US](https://www.amazon.com/Software-Receiver-Aluminum-Enclosure-1kHz%E2%80%9164Mhz/dp/B09FB425CQ/)
 
@@ -219,7 +219,7 @@ With a SNR of 60 dB.
 ## ThunderScope 
 
 
-One of the most early open-sorce ADCs eyed by the members of the decode projects during the early hifi days.
+One of the most early open-source ADCs eyed by the members of the decode projects during the early hifi days.
 
 [GitHub](https://github.com/EEVengers/ThunderScope) / [CrowdSupply](https://www.crowdsupply.com/eevengers/thunderscope) / [Discord Server](https://discord.gg/pds7k3WrpK)
 
@@ -232,7 +232,7 @@ One of the most early open-sorce ADCs eyed by the members of the decode projects
 <img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg" width="500" height="">
 
 
-## Hantek Ossiliscopes
+## Hantek Oscilloscopes
 
 [HanTek SDR](https://github.com/steve-m/sigrok-firmware-fx2lafw)
 
@@ -246,6 +246,6 @@ PSO2020 [Wiki](https://sigrok.org/wiki/Hantek_PSO2020) / [AliExpress](https://ww
 
 Software;
 
-sigrok-firmware-fx2lafw with librtlsdr modifyed for continous write mode.
+sigrok-firmware-fx2lafw with librtlsdr modified for continuous write mode.
 
 This can also apply to the 6022BE a duel input BNC ossilicope.
