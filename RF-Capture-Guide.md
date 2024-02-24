@@ -138,14 +138,20 @@ MSPS is the rate at which we sample high bandwidth analogue signals like video.
 | Beta 1            | 18msps                        | 20msps                |
 | Beta 2/3          | 18msps                        | 20msps                |
 | Super Beta        | 24msps                        | 40msps                |
-| BetaCam           | 28msps                        | 40msps                |
-| BetaCam SP        | 28msps                        | 40msps                |
+| Betacam           | 28msps                        | 40msps                |
+| Betacam SP        | 28msps                        | 40msps                |
 | ED Beta           | 28msps                        | 40msps                |
 | LaserDisc         | 40msps                        | 40msps                |
+| DigiBeta          | SDI - V210 Digital YUV        |                       |
 | DigiBeta SX       | SDI - V210 Digital YUV        |                       |
 | D1                | SDI - V210 Digital YUV        |                       |
 | D2                | SDI - V210 Digital YUV        |                       |
 | D3                | SDI - V210 Digital YUV        |                       |
+
+
+For `SDI - V210 Digital YUV` Read the [Digital Tape Guide](Digital-Tape-Guide)
+
+DigiBeta = Digital Betacam
 
 
 ## CX Cards & CXADC
@@ -198,6 +204,18 @@ Example:
 The Resulting Output:
 
 <img src="assets/cxadc-clockgen-mod/cxadc-sync-capture-output.PNG"  width="600" height="">
+
+
+## FLAC Compress Captures
+
+
+> [!NOTE]  
+>FLAC Compression can reduce file sizes by 40-60% and are still decode supported! 
+
+See the CXADC FLAC Compression Doc [here](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
+
+Windows scripts for CXADC Captures can be found [here](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
+
 
 ## Driver Config
 
@@ -261,12 +279,7 @@ If an RMS amplifier is employed set your gain level manually between `0~10` for 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="400" height="">
 
 
-## FLAC Compress Capture
 
-
-See the CXADC FLAC Compression Doc [here](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
-
-Windows scripts for CXADC Captures can be found [here](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
 
 

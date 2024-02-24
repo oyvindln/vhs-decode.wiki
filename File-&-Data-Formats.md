@@ -61,7 +61,7 @@ Archives have been standardised to 40msps 8/10/16 bit & 20msps / 16msps 8-bit co
 
 TBC Acronym, Time Base Corrected .TBC is a lossless digital file format containing time base corrected digitized composite signal.
 
-A TBC retimes a video signal to make video lines (like a shredded piece of paper) more accurately the same length when displayed i.e correcting the time base of each line/field this fixes wobbly or skuied images as observed on lower-quality and or out of calibration VCRs the lines vary in length across the picture.
+A TBC retimes a video signal to make video lines (like a shredded piece of paper) more accurately the same length when displayed i.e correcting the time base of each line/field this fixes wobbly or skewed images as observed on lower-quality and or out of calibration VCRs the lines vary in length across the picture.
 
 The software decoders are <u>not a frame store</u> so what you get is what you get, fully dropped frames of signal data just don't exist.
 
@@ -127,7 +127,7 @@ Digital TBC is an uncompressed 16-bit `GREY16` header-less video with the `.TBC`
 | PAL         | 17727262 Hz | 560 Mbit/s | 4:3 or 16:9  | 625                     | 928                       | 576          | 25i        | 50         |
 
 
-Half lines dont *currenty* exsist in the TBC format, so there is padding effectively an extra dummy line included.
+Half lines don't *currently* exist in the TBC format, so there is padding effectively an extra dummy line included.
 
 NTSC is 526 lines and PAL is 626.  
 
