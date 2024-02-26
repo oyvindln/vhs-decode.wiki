@@ -1,8 +1,14 @@
-## Get the ld-tools suite for Windows
+# Windows Sub-System For Linux 
 
-TBC file inspection & handling can be done inside Windows natively.
+> [!NOTE]
+>You can find the latest decode suite ready to go self contained binarys for Windows [here](https://github.com/oyvindln/vhs-decode/releases).
 
-You can find the latest build for Windows [here](https://github.com/oyvindln/vhs-decode/releases)
+> [!IMPORTANT]
+>This doc is now considered legacy with the current workflow, but will be updated and maintained on request. 
+
+
+# Installation
+
 ## Enable WSL2 (Windows Sub-System For Linux)
 
 Tested on Ubuntu 20.04 & 22.04.1 LTS, On Windows 10.
