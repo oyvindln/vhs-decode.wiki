@@ -1,8 +1,11 @@
 # Material Handling Guide
 
+
 This guide has a clear set of standards for handling tape media and its digital counterparts.
 
+
 ## Forward
+
 
 Hello! Harry here so people ask what is the "Archivist" segment is in my nickname, well its materials handling (and my methodology of event coverage) but this document focuses on tape handling and the digital files generated after.
 
@@ -12,22 +15,29 @@ For long term storage tape should be vacuum packed and kept in an temp stable en
 
 # Chapter 1: The Basics
 
+
 ## What do you have?
+
 
 video master. the archival master, the exhibition copy or a viewing copy?
 
 In consumer terms this is mostly first genaration copy, and second genaration copy, for chomercail tapes this is a viewing copy.
 
+
 ## What format are you dealing with?
+
 
 Masters for consumer media is normally (S)-VHS-C SP / (S)-VHS-C LP or a mix of the two this is uncommon for Video8 & Hi8 tapes.
 
+
 ## Is media protected?
+
 
 This is a 2 term question, is there a locking or "do not write" tab broken or slid into the lock position.
 
 
 ## Physical Handling
+
 
 When inserting an tape ensure proper in injection with 2 fingers at both sides and push until there is no longer tension.
 
@@ -61,7 +71,9 @@ When using a VCR at speed to strip the mould off while most will end up in your 
     Full-Face Respirator (40mm NATO)
     40mm NATO ABEKP2P3 Rated Filter (Clean P3 layer After Use)
 
+
 ##### Decontamination:
+
 
 Keep Gloves **On** after handling contaminated material, if using disposable FFP2~FFP3 filters take them off with gloves then dispose of gloves taking them off inwards of each then bin or incinerate.
 
@@ -85,11 +97,15 @@ FFP3 Disposable masks are around 5-10 USD/GBP per mask.
 
 For more info read the ISO/NSN/NIOSH standards here:
 
+
 ## Cleaning Tapes
+
 
 Cleaning the top of tapes is important most mould will build-up on the rim of a tape, rather then the surface of tapes.
 
+
 ## Wet to Dry Method
+
 
 Using a sacrificial VCR make 2 rods one with a wet-wipe with 99.9% IPA or de-ionised water and one with dry wipe or microfiber cloth run for 5-8 seconds at a time and swap repeat for both sides of the media.
 
@@ -231,3 +247,5 @@ Testing Protocol Revision 001 In Place as of 2022
 RF -> Capture -> 4 point test 10sec each -> TBC Generation -> Metadata Export -> Dropout Inspection -> ld-analyse -> Signal To Noise and Quality Checking -> Dropout Correction Test -> Gen Chroma Export Test
 
 MKV - FFV1 10bit 4:2:2 70-100mbps interlaced file
+
+
