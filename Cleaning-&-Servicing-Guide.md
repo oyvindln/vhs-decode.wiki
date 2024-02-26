@@ -6,13 +6,16 @@ Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 Next Page [RF Capture Guide](RF-Capture-Guide)
 
 
-## This goes over how to clean and service:
+## This Guide Covers:
+
 
 VHS, Beta
 
 Video8, Hi8, MiniDV 
 
+
 ## Key
+
 
 > [!NOTE]  
 > Highlights information that users should take into account, even when skimming.
@@ -23,7 +26,9 @@ Video8, Hi8, MiniDV
 > [!WARNING]  
 > Critical content demanding immediate user attention due to potential risks.
 
+
 # Servicing VCRs
+
 
 This breaks down into 3 category's
 
@@ -140,6 +145,9 @@ You can also get
 
 Chamois Sticks/Swabs are just pieces of plastic with a glued on chamois mostly now worth the amount you pay as they are the same fine grade as your average lint free nail wipes.
 
+> [!NOTE]  
+> The In-line capacitor method on RF signal points is generally a coverall at the 10uf mark, but anything in the 3.3uf-100uf range can work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax/Video8/Hi8/Digital8 decks/camcorders, though it should be noted non-polarised ceramic/polymer caps are now recommended over electrolytic as what leg is used does not matter.
+
 
 ## Example Videos 
 
@@ -151,7 +159,6 @@ Cleaning a VHS Head Drum
 Cleaning a Camcorder (Video8/Hi8/Digital8/MiniDV)
 
 [![Camcorder Cleaning](http://img.youtube.com/vi/1KCz59TCy8E/0.jpg)](https://www.youtube.com/watch?v=1KCz59TCy8E "Camcorder Cleaning")
-
 
 
 ## Cleaning
@@ -183,25 +190,22 @@ De-soldering, apply flux, apply copper braid and then iron at 280-340c to all jo
 
 Cracked Joints Example on a head amplifier module to the head drum of a VHS VCR.
 
-<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg" width="600" height="">
+<img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-7RM3-2021.11.26-06.53.37_Inked.jpg" width="400" height="">
 
-<img src="assets/images/Soldering-Guide/Proper-THT-Joints.png" width="600" height="">
+> [!NOTE]  
+> Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors/cable and small PCBs steady while soldering or inspecting them.
+
+<img src="assets/images/Soldering-Guide/Proper-THT-Joints.png" width="400" height="">
 
 Video:
 
 [![Basic Solder Reflow](http://img.youtube.com/vi/VLubdi6aC3g/0.jpg)](https://www.youtube.com/watch?v=VLubdi6aC3g "Basic Solder Reflow")
 
+> [!NOTE]  
+> The PINCEL/TS101 is recommended as it can run off USB-C PD or DC power and tips can be hot swapped on the fly, however ensure use of a grounded to earth USB-C power supply or run a external one if direct DC when working with sensitive parts.
 
-## Notes
-
-
-**Note** Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
-
-**Note** The PINCEL/TS101 is recommended as it can run off USB-C PD or DC power and tips can be hot swapped on the fly, however ensure use of a grounded to earth USB-C power supply or run a external one if direct DC when working with sensitive parts.
-
-**Note** A clean & tinned soldering tip is a happy long lasting tip. (Tin tips for good heat trasfurance and for protecting it after use)
-
-**Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax decks, though it should be noted non-polarised ceramic/polymer caps are now recommended over electrolytic as what leg is used does not matter.
+> [!NOTE]  
+> A clean & tinned soldering tip is a happy long lasting tip a light coat of solder or tinning is for good heat transference and for protecting the iron from oxidisation after use, alongside using brass wire ball and never sponge cleaners.
 
 
 # Page End
