@@ -163,8 +163,9 @@ The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004
 **Note:** Not all crystals are perfect and some can be defective and dramatically out of spec.
 
 
-# External Clock Mod
+# External Clock Mod (Clockgen Mod)
 
+[Simple Wiki Version](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 
 The most advanced mod available today, using an external crystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
 
