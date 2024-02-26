@@ -1,24 +1,44 @@
+Previous Page [RF Capture Guide](RF-Capture-Guide)
+
+Sub-Page [Material Handling Guide](Material-Handlin-Guide)
+
+Next Page [Media Archival Guide](Media-Archival-Guide)
+
+
+
+
 # Why a Naming Guide?
+
 
 Due to ever growing format support and the agnostic, openly standardised methods, the ability to accurately handle, store, communicate and collaborate with sample data is key but also helps you the end user in the long run.
 
 As such this naming guide has been expanded into a basic data management guide.
 
-You can submit sample data in single folders/files or even in mass to the [public shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6)
+You can submit sample data in single folders/files or even in mass to the [The Internet Archive](https://archive.org/) with an account, or in single file format via [Telegram](https://t.me/decodeteam), there is also the [public shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6) that has TBs of example samples.
+
 
 # The Key Simple Stuff
 
-FLAC compressed final captures are preferred for archival, and long term storage with context provided in both the name and the extension, the decoders are RAW/FLAC file agnostic same with bit-depth so as long as the correct sample rate is known alongside the TV system you are good to go.
 
-Add VCR/Player/Camera used and or original source of media generation if known this keeps track of what came from ware.
-
-External .txt or .md or .pdf for supporting documentation files are recommended also screen snips of Black SNR/Dropouts from `ld-analyse` if not the entire `.JSON` alongside.
+FLAC compressed files are preferred for archival, and long term storage with context provided in both the name and the extension, the decoders are RAW/FLAC file agnostic same with bit-depth so as long as the correct sample rate is known alongside the TV system you are good to go.
 
 Image data of the physical cassette for easy high resolution scans of labels use a flatbed scanner at 1200dpi although 600dpi or a phone photo will work if that's all you have.
 
-Tools recommended for windows users is [Everything](https://www.voidtools.com/downloads/) & [WinDirStat](https://windirstat.net/) these make life easier when doing mass file management.
+Notation of VCR/Player/Camera used and or original source of media generation if known this keeps track of what came from ware.
+
+External `.txt` or `.md` or `PDF` for supporting documentation files are recommended.
+
+Add VCR/Player/Camera used and or original source of media generation if known this keeps track of what came from ware.
+
+> [!TIP]
+> Always backup your `JSON` files as that's your source metadata for any decoded data, and can be used to extract visual graphs or other key information later.
+
+> [!TIP]
+>[Everything](https://www.voidtools.com/downloads/) & [WizzTree](https://diskanalyzer.com/) these 2 simple tools make life easier when doing mass file management for Windows users. 
+
 
 ## Checksums
+
 
 The point of checksums today is to verify a clean file upload or download and backups are still clean, this is both a data corruption/manipulation detection system but an foundation for offline or archival storage systems, if you cant verify something is wrong early it could be too late to recover.
 
@@ -26,13 +46,17 @@ Key value in doing this is confirming data moved from HDD/SSD system to system a
 
 [RapidCRC](https://ov2.eu/programs/rapidcrc-unicode) / [TeraCopy](https://www.codesector.com/teracopy) - Windows GUI Tools
 
-[GTKHash](https://github.com/tristanheaven/gtkhash) - Linux GUI Tool
+[GTKHash](https://github.com/tristanheaven/gtkhash) - Universal Platform GUI Tool
 
 How this works is it computes a unique hash value for every single byte of data this looks like the following:
 
-CRC: `2E462BD1`
+CRC: 
 
-SHA3-512:`9C6269C2D26B37B6086CDFC443FA31B20FF9BF5D68A12299FB3E9A275FA36DC8D6CFD32ABCBBFD43C64DEA5947F8BD7E70C84420CDCA85AEEA56654B0202097C`
+`2E462BD1`
+
+SHA3-512:
+
+`9C6269C2D26B37B6086CDFC443FA31B20FF9BF5D68A12299FB3E9A275FA36DC8D6CFD32ABCBBFD43C64DEA5947F8BD7E70C84420CDCA85AEEA56654B0202097C`
 
 MD5 is small enough to embed into file names for quick check.
 
@@ -42,7 +66,9 @@ An combination of CRC/MD5 & Sha3-512 is recommended for data integrity validatio
 
 Although FLAC/RAW files have an degree of redundancy and the time base corrected files are header-less so a few bit flips wont destroy captures easily this process is more about ensuring the `.json` & supporting files remain in tact.
 
+
 ## Formatting Captures:
+
 
 Both `-` and `_` are legal separator, spaces in file names is a hassle with Linux and UNIX systems so its best to avoid them all together on RF data as it avoids conflicts and allows copy pasting.
 
@@ -50,31 +76,37 @@ For sample sharing just add an username tag (typically discord etc) to the begin
 
 **MediaName - MediaType - TV System - VCR_Name - Capture_Device - Gain - BitDepth - SampleRate**
 
+
+Tape format should always stated in the file name if `.ldf`/`.flac`/`.s16`/`.u16`/`.u8` standard extensions are used.
+
+
 #### Example 1: User Submission   
 
-Harrypm-Dialog_2001-vhs-pal-DdD-gain-2.02-Panasonic_AG7150-2022-12-11_04-37-13.lds
+Harrypm-Dialog_2001-vhs-pal-DdD-gain-2.02-Panasonic_AG7150-2022-12-11_04-37-13.flac
 
 #### Example 2:
 
-Dialog_2001-svhs-ntsc-Panasonic_AG1980P-CX_Blue_Stock-gain22-cxadc3-2022-12-11.vhs
+Spiderman-vhs-ntsc-Panasonic_AG1980P-CX_Blue_Stock-gain22-cxadc-2022-12-11.vhs
 
 #### Example 3:
 
-THX_Disk-ld-pal-CX_White_Modified-Gain5-8-bit-20mhz-2022-12-11.u8
+vhs-test-pal-CX_White_Modified-Gain5-8-bit-20msps-2022-12-11.flac
 
 #### Example 4:
 
 EBU_Colourbars-vhs-pal-Panasonic_950B-16msps-8bit-2022-12-11.vhs
 
-Tape type should always be in file name if the .vhs or .svhs or new format extensions are not used i.e the .ldf/.flac/.u16/.u8 etc
+
 
 ## CXADC Designators:
 
+
 Stock CX Card captures can use the CXADC Designators.
 
-`--cxadc`    28.6 MHz/8-bit  (8fsc)
 
-`--cxadc3`   35.8 MHz/8-bit  (10fsc) (No longer recommended for capture)
+`--cxadc`    28.6 MHz/8-bit  (8fsc) 
+
+`--cxadc3`   35.8 MHz/8-bit  (10fsc) (Not recommended, as this just up-samples data)
 
 `--10cxadc`  14.3 MHz/16-bit (4fsc) (Technically 4fsc NTSC*)
 
@@ -84,13 +116,23 @@ Stock CX Card captures can use the CXADC Designators.
 
 40msps 8-bit - Modified CX Card (40Mhz Crystal Mod decodes automatically)
 
+> [!IMPORTANT]  
+> 28msps & 40msps modes are the recommended for CX Cards sub 20msps is never recommended for initial signal capture.
+
+> [!CAUTION]
+> --10cxadc & --10cxadc3 does not meet current standards for VHS or higher grade format and can not be considered an archival grade capture if used to sample formats.
+
+
 ## DomesDayDuplicator Designators
+
 
 `.LDS` 40msps Non-Compressed
 
 `.LDF` 40msps FLAC Compressed
 
+
 ## FLAC Compressed Naming Designator's
+
 
 VHS    -  .vhs
 
@@ -108,9 +150,12 @@ Hi8  -  .hi8
 
 Video2000 - .v2000
 
+
 ## Information Calculation
 
+
 ### Decode Runtime & Progress:
+
 
 Frames: 63500
 
@@ -118,7 +163,9 @@ Frames: 63500
 
 2,540 ÷ 60 = 42.33 (Minutes.Seconds)
 
+
 ### Sample Calculation:
+
 
 Seconds Times MSPS i.e 40/20/28 and so on.
 
@@ -126,7 +173,9 @@ Seconds: 1817
 
 40 x 1817 = 72,680 * Samples
 
+
 ### Compression Ratio & Percentage Calculation:
+
 
 158,209,146,880 Bytes - Uncompressed
 
@@ -142,15 +191,20 @@ For Percentage: Uncompressed Divided By Compressed Times 100
 
 Percentage: 303.6436235148109
 
+
 # Formatting An Index File
+
 
 Now you know how to get the basic information of your captures, you need some level of formatting this is a basic example used for home media archives going onto discs for archive.
 
+
 # Index file example:
+
 
 ## Media Information:
 
-(Append photos in DNG/JPEG if any)
+
+(Append photos in DNG/JPEG if any of tape label/cassette)
 
 Cassette: (S)VHS or (S)VHS-C (etc)
 
@@ -176,7 +230,9 @@ Head switch: Normal / Moved
 
 (this is if you want the bottom lines recovered by moving the head switching position or ''the distorted line'' at the bottom of analogue tapes)
 
+
 ## RF Capture Information:
+
 
 RF Video Start Point: (If multiple formats cut points should be noted due to decoders fixed format mode though this is only really an issue with VHS/S-VHS)
 
@@ -201,7 +257,9 @@ xxxxx
 Resampled: (Size after 16~24msps 8-bit resampling)
 9.902.103 KB
 
+
 ## Notes Section:
+
 
 From simple to the smallest detail
 
@@ -217,3 +275,13 @@ HH:MM:SS:FF (Hours Minutes Seconds Frames)
 If the decoded TBC/Video is included then you will want to include the version of vhs-decode/hifi-decode used to process it.
 
 `git log` inside the vhs-decode directory and copy the last commit information.
+
+
+# Page End 
+
+
+Previous Page [RF Capture Guide](RF-Capture-Guide)
+
+Sub-Page [Material Handling Guide](Material-Handlin-Guide)
+
+Next Page [Media Archival Guide](Media-Archival-Guide)
