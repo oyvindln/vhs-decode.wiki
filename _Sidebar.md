@@ -71,7 +71,7 @@
 - [Archiving Data & Tapes Properly](Media-Archival-Guide)
 - [Digital Tape Transfer Guide](Digital-Tape-Guide)
 - [Cleaning & Servicing Guide](Cleaning-&-Servicing-Guide)
-- [Materials Handling Guide]()
+- [Materials Handling Guide](Material-Handling-Guide)
 - [Harry's ProRes Encoding Guide](https://github.com/oyvindln/vhs-decode/wiki/ProRes-The-Definitive-FFmpeg-Guide)
 - [Deinterlacing Basics](Deinterlacing)
 
