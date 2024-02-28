@@ -35,3 +35,21 @@ Resampling on windows
 ld-lds-converter & SoX
 
 C:\decode\ld-lds-converter -i "%~1" | sox -r 40000000 -b 16 -c 1 -e signed -t raw - -b 8 -r 18000000 -e unsigned -c 1 -t raw - sinc -n 2500 0-8650000 | flac -8 --sample-rate=18000 --sign=unsigned --channels=1 --endian=little --bps=8 - -o "%~n1_18msps_8-bit.flac"
+
+
+
+## Truncation Compression
+
+
+https://discord.com/channels/665557267189334046/665834485975351307/1203054029668753538
+
+if you did resampling, you can truncate like this to achieve the better compresison without volume change. If it was downsampling, you'd want input + 1 bits.
+
+Truncate to 9 bits: ffmpeg -i diehard.wav -af volume=volume=0.0078125:precision=fixed,volume=volume=128:precision=fixed diehard_re.wav
+Truncate to 10 bits: ffmpeg -i diehard.wav -af volume=volume=0.015625:precision=fixed,volume=volume=64:precision=fixed diehard_re.wav
+Truncate to 11 bits: ffmpeg -i diehard.wav -af volume=volume=0.03125:precision=fixed,volume=volume=32:precision=fixed diehard_re.wav
+Truncate to 12 bits: ffmpeg -i diehard.wav -af volume=volume=0.0625:precision=fixed,volume=volume=16:precision=fixed diehard_re.wav
+Truncate to 13 bits: ffmpeg -i diehard.wav -af volume=volume=0.125:precision=fixed,volume=volume=8:precision=fixed diehard_re.wav
+
+
+so if you did a 12 bit MISRC capture, then resampled it to 20 MHz, you'd want the 13 bit one
