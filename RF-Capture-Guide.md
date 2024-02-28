@@ -125,21 +125,21 @@ MSPS is the rate at which we sample high bandwidth analogue signals like video.
 
 | **Type PAL/NTSC** | **Minimum ADC Rate Required** | Safe Capture ADC Rate |
 |-------------------|-------------------------------|-----------------------|
-| VHS               | 18msps                        | 20msps                |
+| VHS               | 18msps                        | 28msps                |
 | SVHS              | 24msps                        | 28msps                |
-| Video 8           | 18msps                        | 24msps                |
-| Hi8               | 20msps                        | 28msps                |
+| Video 8           | 20msps                        | 28msps                |
+| Hi8               | 28msps                        | 28msps                |
 | UMatic            | 24msps                        | 28msps                |
-| UMatic SP         | 24msps                        | 28msps                |
-| EIAJ              | 18msps                        | 20msps                |
-| Philips VCR       | 18msps                        | 20msps                |
-| Philips V2000     | 18msps                        | 20msps                |
-| 1’’ Type C        | 28msps                        | 40msps                |
-| Beta 1            | 18msps                        | 20msps                |
-| Beta 2/3          | 18msps                        | 20msps                |
+| UMatic SP         | -                             | 28msps                |
+| EIAJ              | 18msps                        | 28msps                |
+| Philips VCR       | 18msps                        | 28msps                |
+| Philips V2000     | 18msps                        | 28msps                |
+| 1’’ Type C        | -                             | 40msps                |
+| Beta 1            | 24msps                        | 28msps                |
+| Beta 2/3          | 18msps                        | 28msps                |
 | Super Beta        | 24msps                        | 40msps                |
-| Betacam           | 28msps                        | 40msps                |
-| Betacam SP        | 28msps                        | 40msps                |
+| Betacam           | -                             | 40msps                |
+| Betacam SP        | -                             | 40msps                |
 | ED Beta           | 28msps                        | 40msps                |
 | LaserDisc         | 40msps                        | 40msps                |
 | DigiBeta          | SDI - V210 Digital YUV        |                       |
