@@ -43,6 +43,7 @@ This process can be done for low bandwidth formats like HiFi FM signals without 
 
 ## Compression Rates
 
+
 40msps 10-bit Packed (DdD) (16-bit) (2.81GB/min) **VHS PAL SP**
 
 | Runtime | File Size |       Storage Medium Note       |
@@ -73,13 +74,14 @@ This process can be done for low bandwidth formats like HiFi FM signals without 
 | 5-hour  |  444GB    |                                 |
 | 6-hour  |  532.8GB  |                                 |
 
-*Rates based off 60sec live capture.
-
-*Rates are relative not absolute
-
-[Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
+> [!NOTE]
+> - Rates based off 60sec live capture.
+> - Rates are relative not absolute
 
 16msps 8-bit with FLAC compression for **VHS NTSC**
+
+[Imgsli Slider Comparison 54msps vs 16msps](https://imgsli.com/MTQ5ODI1)
+
 
 | Runtime | File Size |             Storage Medium Note             |
 |---------|-----------|---------------------------------------------|
@@ -95,9 +97,14 @@ This process can be done for low bandwidth formats like HiFi FM signals without 
 | 6-hour  |  116.64GB | 128GB Sony Quad Layer BDXL Max / VHS LP Max |
 
 
-*16msps does work on PAL samples but can have issues with some edge cases, i.e damaged tapes or dropped sample captures, 18msps is considered the safe mimium, and 20msps is considerd the hard safe mimium for all VHS flavors, 24msps for SVHS and Video8/
+> [!CAUTION]
+> 16msps does work on PAL samples but can have issues with some cases, i.e damaged tapes or dropped sample captures, 18msps is considered the bare minimum, and 20msps is considered the hard safe minimum for all VHS flavours, at least a minimum of 24msps for SVHS and Video8.
 
-*Rates are relative not absolute
+> [!NOTE]
+> Compression rates are relative not absolute.
+
+> [!NOTE]
+> Video8/Hi8 is a single modulated signal, video & hifi are just on different carriers so you use 1 file for both video/hifi decoding like LaserDiscs, down sampling is not recommended for the formats at this time.
 
 
 # DomesDay Duplicator (DdD)
@@ -114,7 +121,8 @@ You have 2 working capture modes
 
 10-bit packed (compressed)
 
-10-bit packed is the better option due to space savings before FLAC compression to 16-bit however the data format is not flexible as software expects standard 16-bit/8-bit formatted samples.
+> [!NOTE]
+> 10-bit packed inital capture is the better option due to space savings before FLAC compression to 16-bit however the data format is not flexible as software expects standard 16-bit/8-bit formatted samples.
 
 
 ## Linux Scripts
@@ -153,11 +161,13 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
 
 ## Linux Down-Sampling Scripts
 
-The signal can be downsampled to save some space though this could potentially be risky if not enough headroom is left over
-**Note: needs to be validated when it comes to bit depth so NOT recommend for now other than for hifi.**
+
+> [!NOTE]
+> - FM signals can be down sampled to save some space though this could potentially be risky if not enough headroom is left over.
+> - Only stable media that is within spec of the format is recommended to ever be down sampled.
 
 
-###  24msps NTSC/PAL 8-bit
+### 40msps to 24msps 8-bit - NTSC/PAL 
 
     #!/bin/bash
 
@@ -167,16 +177,16 @@ The signal can be downsampled to save some space though this could potentially b
     ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000 -c 1 -t flac $1_24msps_8-bit.flac sinc -n 2500 0-9400
  
 
-### 20msps NTSC/PAL VHS 8-bit 
+### 40msps to 20msps 8-bit - NTSC/PAL VHS 
 
     #!/bin/bash
 
     echo "Conversion of 10-bit 40msps .lds to 8-bit 20msps PAL .flac has 
     started"
 
-    $1 sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 16000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
+    $1 sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 20000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
 
-## VHS HiFi FM Audio - (S)VHS-HiFi 40msps to 10msps 8-bit 
+### 40msps to 10msps 8-bit (S)VHS-HiFi
 
     #!/bin/bash
 
@@ -218,16 +228,11 @@ SoX can export a handy spectrogram chart of RF & Audio waveform data.
     sox -r 40000 -b 8 -c 1 -e signed -t raw infile.s16 -b 8 -r 10000 -c 1 -t flac outfile_10msps_8-bit.flac sinc -n 2500 0-8670
 
 
-## Note
-
-
-Video8/Hi8 hifi is in the same modulated signal as video just on different carriers so you use 1 file for both video/hifi decoding.
-
 
 ## RF Compression & Resampling Commands - Windows Users
 
 
-Download [ld-tools for windows](https://github.com/oyvindln/vhs-decode/releases) rename the folder to `ld-tools-suite-windows` and place it in the `C:/` directory or your boot drives main directory for scripts to work.
+Download [ld-tools/tbc-tools](https://github.com/oyvindln/vhs-decode/releases) rename the folder to `ld-tools-suite-windows` and place it in the `C:/` directory or your boot drives main directory for scripts to work.
 
 Download Windows [scripts for CXADC Captures can be found here!](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
