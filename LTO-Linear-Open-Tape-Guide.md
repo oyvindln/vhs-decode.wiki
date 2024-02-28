@@ -1,4 +1,4 @@
-# LTO Tape Master Guide 
+# Linear Open Tape Master Guide 
 
 
 This a guide tossed together during a crisis adoption of the LTO5 tape format, starting during June 2023 going over the efforts to deploy LTO archival on Windows 10, Linux Mint & Windows Server 2016, archiving software found, consuming guides, collecting scripts and developing workflows to help others in the process.
@@ -13,6 +13,9 @@ As of 2023 LTO4 and older is effectively dead in the support tree mess that is L
 
 LTO Tape is a linear, mass produced industry archival format, using affixed media sizes, and generation to generation replaceable reading/writing hardware.
 
+<img src="assets/lto-wiki/tapes/LTO5-Fujifilm-Sony_ILCE-6000_2024.02.28_12.10.55.png"  width="300" height="">
+
+
 The fixed outer dimensions are 102.0 × 105.4 × 21.5 mm using injection-moulded plastics, a 3 piece shell
 
 <img src="assets/lto-wiki/tapes/Sony_LTO_Ultrium_3_Data_cartridge_LTX400G_-_details.jpg"  width="500" height="">
@@ -21,11 +24,14 @@ RFID Chip with MAM Code Data
 
 <img src="assets/lto-wiki/tapes/LTO-3_cartridge_memory_chip.jpg"  width="300" height="">
 
+
 # Rules of Using LTO
 
-- Never Zero Fill Tape Drives, Leave 10% of space with LTFS
+
+- Never Zero Fill Tape Drives, leave about 10% of space with LTFS.
 - After writing LTO Tapes using LTFS, eject and lock the tape before further reading to prevent header data damage.
-- Never open-air store tapes in high humidity air, always store in a cold, dry place or vacuum packed.
+- Never open-air store tapes in high humidity air, always store in a cold, dry place but ideally vacuum or "vac-packed".
+
 
 # LTO Hardware Interface Software
 
@@ -40,6 +46,7 @@ RFID Chip with MAM Code Data
 - Tandberg Drivers for Windows
 - HP Firmware Tools
 - LTFS Copy GUI (Chinese)
+
 
 # Table 'o LTO
 
@@ -101,29 +108,34 @@ Windows XP/7/10/11 support really is not there for many Fibre HBA cards, only Wi
 USB 3.0/3.1 like M.2 NVME adapters just has a controller IC emulating an SAS controller, unitex and ibm have 
 
 
-# Format User Notes 
+# Format Overview Notes 
 
 
 Tapes can not be degaussed externally it will make tapes unusable.
 
-Tapes are barcoded, and have internal memory chips. 
+Tapes are barcoded, and have internal memory RFID chips, that track there use life and ID codes.
 
-External drives are dumb shells with power supply's, any drive will work inside them if the interface is the same. 
+External drive bays are dumb shells with power supply's, any drive will work inside them if the interface is the same. 
 
-Drives should be cleaned after 40 to 50 running hours or 13 to 16 LTO5 full tape writes.
+Drives should be cleaned after 40 to 50 running hours or 13 to 16 LTO5 full tape writes, or if any tape read/write errors suddenly occur.
 
 Drives can be manually cleaned, they are not airtight units just like a digital video tape VCR only difference is the head/heads are a static module which moves up and down tape is moved on 2 independent motors to control tension 
 
-Fibre Channel HBA's have little to zero support for Windows, only Windows Server 2012 or newer is a viable option outside of Linux.
 
 # MAM Barcodes 
 
-<img src="assets/images/meterials-handling-guide/Sony_ILCE-6000_2023.07.24_13.46.14.JPG"  width="300" height="">
+
+<img src="assets/images/meterials-handling-guide/Sony_ILCE-6000_2023.07.24_13.46.14.JPG"  width="400" height="">
 
 LTO Tapes have a physical write lock and a barcode label and a RFID data chip as a pass-by and in-reader Id code system.
 
 This code can be overwritten or used to auto-rename formatted cartages.
 
+> [!TIP]  
+> If you would like to create/print your own [thanks to the wonderful auto generator by PBS Proxmox](https://pbs.proxmox.com/docs/lto-barcode/index.html) making ready for printing to label paper or standard paper index sheets is easy.
+
+
+<img src="assets/lto-wiki/lables/pbs-proxmox-docs-lto-barcode-2024.png"  width="300" height="">
 
 
 # Visual Examples
@@ -132,9 +144,12 @@ This code can be overwritten or used to auto-rename formatted cartages.
 ## Internals 
 
 
-<img src="assets/lto-wiki/internals/IBM-LTO-repair-4-e1393008318675.jpg" width="400" height="">
+> [!TIP]
+> Manually cleaning can be far cheaper then cleaning tapes, and mandatory for major contamination.
 
-<img src="assets/lto-wiki/internals/repairing-of-lto-tape-drives-500x500.png" width="400" height="">
+LTO drives are based around a single linear head.
+
+<img src="assets/lto-wiki/internals/IBM-LTO-repair-4-e1393008318675.jpg" width="400" height=""><img src="assets/lto-wiki/internals/repairing-of-lto-tape-drives-500x500.png" width="400" height="">
 
 
 # Interfaces 
@@ -145,11 +160,14 @@ This code can be overwritten or used to auto-rename formatted cartages.
 
 Fibre Channel Host Bus Adapters, come in 4G and 8G versions, fixed module or SFP removable modules which house the RX/TX lasers for send/receive each module has 2 pairs of LC connector terminated fibres.
 
-<img src="assets/lto-wiki/interfaces/SFP-Fiber-Channel-Host-Bus-Adapter-FC-HBA.jpg" width="400" height="">
+> [!WARNING]  
+> Fibre Channel HBA's have little support for Windows, only Windows Server 2012 or newer is a viable option for a majority of cheep cards you can get off eBay etc outside of Linux, please ensure your card is supported before wasting time and money.
 
-<img src="assets/lto-wiki/interfaces/fiber-optic-connectors-chart-4-simple-diagram.jpg" width="400" height="">
 
-<img src="assets/lto-wiki/interfaces/Sony_ILCE-7RM3_2023.08.05_15.52.31.JPG" width="400" height="">
+<img src="assets/lto-wiki/interfaces/SFP-Fiber-Channel-Host-Bus-Adapter-FC-HBA.png" width="400" height=""><img src="assets/lto-wiki/interfaces/Sony_ILCE-7RM3_2023.08.05_15.52.31.JPG" width="500" height="">
+
+<img src="assets/lto-wiki/interfaces/fiber-optic-connectors-chart-4-simple-diagram.jpg" width="500" height="">
+
 
 
 ## SAS Cards
@@ -179,6 +197,7 @@ Internal M8087 to External SFF8088
 
 
 ## SCSI
+
 
 LTO1-4 Used the SCSI interface.
 
@@ -291,7 +310,9 @@ External enclosures are also interchangeable, if you're going the external route
 # HP LTFS 
 
 
-After starting out with IBM software its quite clear that HP's suite is a bit more refined, while things are in there own 
+After starting out with IBM software its quite clear that HP's suite is a bit more refined:
+
+Mostly thanks to having an actual log output while preforming actions!
 
 
     LTFS15000I Starting mkltfs, HPE StoreOpen Software version 3.5.0, log level 2
@@ -347,7 +368,7 @@ After starting out with IBM software its quite clear that HP's suite is a bit mo
 [P5 Archive](https://www.archiware.com/products/p5-archive)
 
 
-## Indexing Tools 
+## Free Indexing Tools 
 
 
 [Yet Another Tape Manager (YATM)](https://github.com/samuelncui/yatm#readme)
@@ -364,11 +385,8 @@ After starting out with IBM software its quite clear that HP's suite is a bit mo
 
 
 
-https://www.bedroomlan.org/tools/tape-labels/
-
-
-
 ## Manual Indexing Tools 
+
 
 git-annex
 
@@ -377,6 +395,7 @@ Manual Directory Tools For Archive
 Windows CMD in a folder `dir /a /s /b > File_List.csv`
 
 https://community.spiceworks.com/how_to/160065-list-all-files-from-folders-and-subfolders-in-windows-and-export-it-to-csv
+
 
 
 ## Calculators 
@@ -435,7 +454,8 @@ Unload/Eject Button
 
 
 
-# References
+# References & Links
+
 
 Official IBM Software Links [Windows](https://www.ibm.com/support/fixcentral/swg/selectFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Windows&function=all) / [Linux](https://www.ibm.com/support/fixcentral/swg/downloadFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Windows&function=fixId&fixids=IBM_LTFS_Single_Drive_Edition_for_Windows_2.4.5.1_10503&includeRequisites=1&includeSupersedes=0&downloadMethod=http) / [MacOS](https://www.ibm.com/support/fixcentral/swg/downloadFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Mac+OSX&function=fixId&fixids=IBM_LTFS_Single_Drive_Edition_for_OS_X_2.4.5.1_10503&includeRequisites=1&includeSupersedes=0&downloadMethod=http)
 
@@ -471,3 +491,4 @@ https://blog.benjojo.co.uk/post/lto-tape-backups-for-linux-nerds
 
 https://answers.sap.com/questions/2405255/the-barcode-functionality-in-mam.html
 
+https://www.bedroomlan.org/tools/tape-labels/
