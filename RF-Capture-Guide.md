@@ -1,5 +1,7 @@
 Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
+
+
 Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
 
@@ -44,7 +46,7 @@ Hardware:
 | Apple MacOS       | Yes         | No              | Yes            | Yes           |
 | Apple MacOS ARM   | Yes         | No              | Yes            | Yes           |
 | Linux             | Yes         | Yes             | Yes            | Yes           | 
-| Linux Arm         | No          | Yes*            | Yes            | Yes           | 
+| Linux Arm         | No          | Yes*            | Yes            | Yes           |
 
 *CX Cards driver may be implemented for windows in the future.
 
@@ -85,7 +87,17 @@ The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
 # Example Setup & Workflow
 
 
-<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="" height="">
+`Right-Click --> Open in new tab`
+
+> [!CAUTION]  
+> VHS, SVHS, BetaMax is 2 RF Test Points - HiFi RF & Video RF
+
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="400" height="">
+
+> [!NOTE]
+> Video8, Hi8 & LaserDisc are signal test point RF capture formats, Video/HiFi are on separate carriers on 1 capture file.
+
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Sony-8mm-Expanded-Master.png" width="400" height="">
 
 
 # Cabling
@@ -124,22 +136,22 @@ MSPS is the rate at which we sample high bandwidth analogue signals like video.
 
 
 | **Type PAL/NTSC** | **Minimum ADC Rate Required** | Safe Capture ADC Rate |
-|-------------------|-------------------------------|-----------------------|
-| VHS               | 18msps                        | 20msps                |
+| ----------------- | ----------------------------- | --------------------- |
+| VHS               | 18msps                        | 28msps                |
 | SVHS              | 24msps                        | 28msps                |
-| Video 8           | 18msps                        | 24msps                |
-| Hi8               | 20msps                        | 28msps                |
+| Video 8           | 20msps                        | 28msps                |
+| Hi8               | 28msps                        | 28msps                |
 | UMatic            | 24msps                        | 28msps                |
-| UMatic SP         | 24msps                        | 28msps                |
-| EIAJ              | 18msps                        | 20msps                |
-| Philips VCR       | 18msps                        | 20msps                |
-| Philips V2000     | 18msps                        | 20msps                |
-| 1’’ Type C        | 28msps                        | 40msps                |
-| Beta 1            | 18msps                        | 20msps                |
-| Beta 2/3          | 18msps                        | 20msps                |
+| UMatic SP         | -                             | 28msps                |
+| EIAJ              | 18msps                        | 28msps                |
+| Philips VCR       | 18msps                        | 28msps                |
+| Philips V2000     | 18msps                        | 28msps                |
+| 1’’ Type C        | -                             | 40msps                |
+| Beta 1            | 24msps                        | 28msps                |
+| Beta 2/3          | 18msps                        | 28msps                |
 | Super Beta        | 24msps                        | 40msps                |
-| Betacam           | 28msps                        | 40msps                |
-| Betacam SP        | 28msps                        | 40msps                |
+| Betacam           | -                             | 40msps                |
+| Betacam SP        | -                             | 40msps                |
 | ED Beta           | 28msps                        | 40msps                |
 | LaserDisc         | 40msps                        | 40msps                |
 | DigiBeta          | SDI - V210 Digital YUV        |                       |
@@ -191,6 +203,20 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 <kbd>Ctrl</kbd>+<kbd>C</kbd> Will kill the current process, use this to stop the capture manually.
 
 ![CXADC-CLI](assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif)
+
+## Preview The Live Signal
+
+
+    sudo ffplay -hide_banner -async 1 -f rawvideo -pixel_format gray8 -video_size 1832x625 -i /dev/cxadc0 -vf scale=1135x625,eq=gamma=0.5:contrast=1.5
+
+
+| No Signal                                                                                           | CVBS Signal                                                                                  | Modulated Video Signal                                                                           | Modulated HiFi Signal                                                                                   |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| <img src="assets/images/Signal-Examples/No-Signal-2023-02-04%2014-04-40.png" width="550" height=""> | <img src="assets/images/Signal-Examples/CVBS-2023-01-25-23-45-53.png" width="550" height=""> | <img src="assets/images/Signal-Examples/Video-FM-2023-02-04-14-08-13.png" width="500" height=""> | <img src="assets/images/Signal-Examples/HiFi-FM-Playing-2023-02-04-14-09-48.png" width="500" height=""> |
+
+> [!NOTE]  
+> - You need to set level to 0 and sixdb to 0 to capture for CVBS-Decode
+> - You need to be in 28mhz mode for stock preview of CVBS signals to work.
 
 ## CX Cards & Clockgen 
 
@@ -269,6 +295,7 @@ Decode the first 10 sec to see if all is working correctly, re-wind and start fu
 If an RMS amplifier is employed set your gain level manually between `0~10` for best results and `sixdb off`. 
 
 
+
 ## GUI Capture (Alpha)
 
 
@@ -276,33 +303,9 @@ If an RMS amplifier is employed set your gain level manually between `0~10` for 
 
 [Harry's Docs Fork](https://github.com/harrypm/CX-Card-GUI-Capture-App)
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="400" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="300" height="">
 
 
-
-
-
-
-## Preview The Live Signal
-
-
-    sudo ffplay -hide_banner -async 1 -f rawvideo -pixel_format gray8 -video_size 1832x625 -i /dev/cxadc0 -vf scale=1135x625,eq=gamma=0.5:contrast=1.5
-
-No Signal
-
-![CXADC-No-Signal](assets/images/Signal-Examples/No-Signal-2023-02-04%2014-04-40.png)
-
-CVBS Signal (Note you need to set level to 0 and sixdb to 0 to capture for CVBS-Decode)
-
-![CVBS-Signal](assets/images/Signal-Examples/CVBS-2023-01-25-23-45-53.png)
-
-Modulated Video Signal
-
-![Video-FM-Signal](assets/images/Signal-Examples/Video-FM-2023-02-04-14-08-13.png)
-
-Modulated HiFi Signal
-
-![HiFi-FM-Signal](assets/images/Signal-Examples/HiFi-FM-Playing-2023-02-04-14-09-48.png)
 
 
 ## Fix Ownership
@@ -346,29 +349,31 @@ The duplicator has one point of physical control this is a 4 DIP switch that con
 
 `0000` is `1-2-3-4` dips, In orientation to bottom numbers up is 1 and down is 0
 
-![DdD Gain DIP 1](assets/images/Hardware/DdD-Gain-dip_switch_config.JPG)
+
+<img src="assets/images/Hardware/DdD-Gain-dip_switch_config.JPG"  width="200" height="">
+
 
 All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4 are down it's 1000 this is the maximum gain of 8.5, the table below shows all possible positions.
 
-![](assets/user/dip_switch_config.JPG)
 
 |**Configuration**|**Switch Position**|**Gain**|
 |-----------------|-------------------|--------|
-|15               |1111               |2.02    |
-|7                |0111               |2.17    |
-|11               |1011               |2.27    |
-|13               |1101               |2.45    |
-|3                |0011               |2.54    |
-|14               |1110               |2.59    |
-|5                |0101               |2.79    |
-|6                |0110               |3.02    |
-|9                |1001               |3.04    |
-|10               |1010               |3.34    |
-|1                |0001               |3.8     |
-|12               |1100               |4       |
-|2                |0010               |4.4     |
-|4                |0100               |6       |
-|8                |1000               |8.5     |
+| 15              | 1111              | 2.02   |
+| 7               | 0111              | 2.17   |
+| 11              | 1011              | 2.27   |
+| 13              | 1101              | 2.45   |
+| 3               | 0011              | 2.54   |
+| 14              | 1110              | 2.59   |
+| 5               | 0101              | 2.79   |
+| 6               | 0110              | 3.02   |
+| 9               | 1001              | 3.04   |
+| 10              | 1010              | 3.34   |
+| 1               | 0001              | 3.8    |
+| 12              | 1100              | 4      |
+| 2               | 0010              | 4.4    |
+| 4               | 0100              | 6      |
+| 8               | 1000              | 8.5    |
+
 
 RF Capture Mode: 10-bit packed
 
