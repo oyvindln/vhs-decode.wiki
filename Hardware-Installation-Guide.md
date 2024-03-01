@@ -1,7 +1,11 @@
 # RF Tap Installation Guide
 
 
-Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
+Next Page [The RF Capture Guide](RF-Capture-Guide)
+
+Sub-Page [Troubleshooting Guide](Troubleshooting-Guide)
+
+Previous Page [The Tap List](004-The-Tap-List)
 
 
 ## [First please look at The Tap list Example VCR's](004-The-Tap-List)
@@ -94,6 +98,8 @@ Check the service manual to see what pins have the RF signal, and your ready to 
 
 [Beginner's Guide to Soldering Electronics](https://www.youtube.com/watch?v=M2Jf8cebwCs)
 
+[Electronoobs SMD Soldering Guide](https://www.youtube.com/watch?v=fYInlAmPnGo&t)
+
 [Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
 
 How to use a Digital Multi Meter (DMM):
@@ -135,7 +141,7 @@ Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon
 ## Building a Soldering Kit
 
 
-- [Sn 60/40 Pb Leaded Solder](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) (Good quality solder is key)
+- Sn 60/40 Pb Leaded Solder [Silverline](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) / [Weller]() (Good quality solder is key)
 
 - [Flux MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
 
@@ -170,7 +176,9 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 
 - [More T12 Type Tips](https://www.aliexpress.com/item/1005003952276176.html?) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
 
-**NOTE** You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin), get a cleaner ball and some proper flux/solder and they will work okay for basic usage.
+> [!TIP]
+> You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin), get a brass cleaner ball and some proper flux/solder and they will work for a starter kit.
+
 
 ## Basic Parts for making an RF Tap
 
@@ -337,7 +345,8 @@ Pinch rollers baring's can be lubricated with a drop of oil, and guides can be c
 
 Once cleaning has finished double check, if there is signal issues always good to check if there is cracked solder joints on the head drum from transport.
 
-**NOTE!** Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR always service equipment after it has been un-plugged and discharged of power.
+> [!CAUTION]
+> Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR always service equipment after it has been un-plugged and discharged of power.
 
 ---
 
@@ -396,7 +405,8 @@ There is always contrasting arrows showing the signal path on service manual dia
 
 `Heads --> Amplfication --> Test Points --> Video Processing --> Video Playback`
 
-**Note:** Sometimes both test points can be called ENV.
+> [!NOTE]
+> Sometimes both test points can be called ENV.
 
 
 ## Types of Test Points
@@ -481,9 +491,9 @@ Bulkhead Heavy Crimp (Ideal for pre-crimped cables)
 ## **SMA**
 
 
-Is a flat external-sided, threaded locking connector found on almost all common consumer RF devices such as 4G/5G, Wifi Dongles, Handset radio units a small and versatile connector for internal use 
+Is a flat external-sided, threaded locking connector found on almost all common consumer RF devices such as 4G/5G, Wi-Fi Dongles, Handset radio units a small and versatile connector for internal use 
 
-**NOTE:** SMA is not the most physically strong for external use, unlike BNC/TNC you will see on Yaggi antennas and outher such RF equipment.
+**NOTE:** SMA is not the most physically strong for external use, unlike BNC/TNC you will see on Yaggi antennas and other such RF equipment.
 
 
 **Note**
@@ -638,7 +648,7 @@ once you know you have a good weld on the signal and ground solder joints this s
 ## DuPont Cables
 
 
-If you wish to not hard modify players or a jig board then you can install a capasitor in-line or use a DC blocker this is very much so helpful with using test probes.
+If you wish to not hard modify players or a jig board then you can install a capacitor in-line or use a DC blocker this is very much so helpful with using test probes.
 
 - BNC Male to DuPont Female cable.
 
@@ -668,7 +678,7 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.14_23.57.12.JPG" width="300" height="">
 
-- Apply flux to the joint, then liquify with a touch by your iron and ensure position is correct.
+- Apply flux to the joint, then liquify with a light touch by your iron and ensure position is correct.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG" width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG" width="280" height="">
 
@@ -690,6 +700,17 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG" width="300" height="">
 
+
+# What NOT to do!
+
+
+> [!CAUTION]
+> If flux is not applied or poor quality solder is used, it will never properly flow if using stranded coax wire its best to twist it together, then solder a capacitor leg onto it, or a leg onto the test point first. 
+
+> [!TIP]
+> Cold joints are soldered joints ware the metals don't make a proper weld together, and ball up or look dull.
+
+<img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height=""><img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_03_20240225_024712.jpg" width="336" height="">
 
 ## Push Pin Style 
 
@@ -730,13 +751,6 @@ Lay your capacitor next to for bar style or wrap half around for poll style
 **NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify.
 
 Using an easy example here, as the rackmount decks have removable Audio/Video cards.
-
-# What NOT to do!
-
-
-Cold joints are soldered joints ware the metals don't make a proper weld to eachouther, and ball up or look dull.
-
-<img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height="">
 
 
 ## Poll Style
@@ -818,4 +832,8 @@ Please note RF Capture is not limited to the listed devices there is [other USB/
 # Page End
 
 
-Next Page [The RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
+Next Page [The RF Capture Guide](RF-Capture-Guide)
+
+Sub-Page [Troubleshooting Guide](Troubleshooting-Guide)
+
+Previous Page [The Tap List](004-The-Tap-List)
