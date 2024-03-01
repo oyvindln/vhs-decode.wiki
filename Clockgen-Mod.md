@@ -240,23 +240,21 @@ Part Sizes
 > [!IMPORTANT]  
 > **Ensure** that the 3 parts C22, R12, C19 below the crystal package are removed.
 
-Front: 
+Front & Back
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.52.53.jpg" width="500" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.52.53.jpg" width="372" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.35.16.jpg" width="550" height="">
 
-Back:
+Deployed (With and without 3D printed bracket)
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.35.16.jpg" width="500" height="">
-
-Deployed:
-
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
 
 
 ## Jig Board 
 
+
 > [!WARNING]  
 >Ensure all parts are populated in the correct orientation as shown in the image below.
+
 
 <img src="assets/cxadc-clockgen-mod/photo_2024-02-20_03-03-41.jpg" width="400" height="">
 

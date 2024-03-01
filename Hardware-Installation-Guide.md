@@ -3,6 +3,8 @@
 
 Next Page [The RF Capture Guide](RF-Capture-Guide)
 
+Sub-Page [RF Capture Hardware](RF-Capture-Hardware)
+
 Sub-Page [Troubleshooting Guide](Troubleshooting-Guide)
 
 Previous Page [The Tap List](004-The-Tap-List)
@@ -182,7 +184,9 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 
 ## Basic Parts for making an RF Tap
 
-Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this can be modified for a BNC if desired.
+
+> [!NOTE]
+> White CX Cards if your not using the C31 mod, or adding a BNC, use a S-Video brekout the Y or Luma pin for the RF input.
 
 * 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solder able thread mounted](https://www.aliexpress.com/item/4000639816847.html).
 
@@ -210,7 +214,7 @@ Note on **White CX Cards** you use the S-Video Luma pin for the RF input, this c
 
 - [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
 
-## Jigs (Sony Camcorders)
+## FPC Jigs (Sony Camcorders)
 
 - [20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
 
@@ -271,8 +275,7 @@ For initial board cleaning and removal of dust and other surface contaminants al
 <img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG" width="600" height="">
 
 - Capacitor
-- BNC Bulkhead
-- RG316 Cable
+- BNC Bulkhead (RG316 Cable)
 
 Here is a £1 Coin & an AA Battery for size reference.
 
@@ -364,18 +367,18 @@ Video FM RF / HiFi FM RF
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's PCB board & service manual wording wise.
 
-**Note!:**
+> [!NOTE]
+> Most decks will also have a composite test point which can be useful for adding a composite output/input on SCART-only decks.
 
-Most decks will also have a composite test point which can be useful for adding a composite output/input on SCART-only decks.
-
-**Note!:**
-
-If your VCR was serviced likely there are some pen marks on the board at test point locations.
+> [!NOTE]
+> If your VCR was serviced likely there are some pen marks on the board at test point locations.
 
 
 ## Test Point Names
 
+
 These are the relative names, you may also want to look for `chroma amp` and `audio amp` when tracing paths from a IC chip.
+
 
 **Video FM RF Signal:**
 
@@ -560,6 +563,24 @@ With FPC Flex ribbon Cables jig points are broken out to dedicated pins, on basi
 <img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg" width="400" height="">
 
 
+## DuPont Cables
+
+
+If you wish to not hard modify players or a jig board then you can install a capacitor in-line or use a DC blocker this is very much so helpful with using test probes.
+
+- BNC Male to DuPont Female cable.
+
+<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.17_04.06.24.JPG" width="400" height="">
+
+- In-Line Splice method adding an ceramic in-line to the signal wire.
+
+<img src="assets/images/Hardware-Guide/ceramic-in-line.png" width="300" height="">
+
+- BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
+
+<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg" width="300" height="">
+
+
 ## Step 02: Cabling & Planning
 
 
@@ -603,7 +624,8 @@ Measure with 5-10cm of slack your cable run from your test point to where you wo
 
 The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off, though
 
-**NOTE!** without fluxing & tinning this wire you may have insulation residue, automatic wire strippers are more suited for this task but can be slightly tricky with RG316.
+> [!CAUTION]
+> Without fluxing & tinning this wire you may have insulation residue, automatic wire strippers are more suited for this task but can be slightly tricky with RG316 on short pieces of wire.
 
 ![Soldering-Insulation-Stripping](assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
 
@@ -643,24 +665,6 @@ once you know you have a good weld on the signal and ground solder joints this s
 
 
 # Step 03: Installing a capacitor on your RF tap
-
-
-## DuPont Cables
-
-
-If you wish to not hard modify players or a jig board then you can install a capacitor in-line or use a DC blocker this is very much so helpful with using test probes.
-
-- BNC Male to DuPont Female cable.
-
-<img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.17_04.06.24.JPG" width="300" height="">
-
-- In-Line Splice Method adding an ceramic in-line to the signal wire.
-
-<img src="assets/images/Hardware-Guide/ceramic-in-line.png" width="300" height="">
-
-- BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
-
-<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg" width="300" height="">
 
 
 ## Bar Style 
@@ -708,9 +712,10 @@ This is very simple in practice.
 > If flux is not applied or poor quality solder is used, it will never properly flow if using stranded coax wire its best to twist it together, then solder a capacitor leg onto it, or a leg onto the test point first. 
 
 > [!TIP]
-> Cold joints are soldered joints ware the metals don't make a proper weld together, and ball up or look dull.
+> Cold joints are soldered joints formed when the metals don't make a proper weld together, and ball up or look dull.
 
 <img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height=""><img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_03_20240225_024712.jpg" width="336" height="">
+
 
 ## Push Pin Style 
 
@@ -730,7 +735,8 @@ Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
 
 ----------
 
-Older examples with electrolytic caps.
+> [!CAUTION]
+> Older examples with electrolytic caps, ceramic caps are recommended today.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="600" height=""><img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg" width="300" height="">
 
@@ -740,21 +746,19 @@ Older examples with electrolytic caps.
 
 You can test your test points with a 10-sec capture at this point with no displays connected via probes.
 
-Once your test points have been located depending on your available space you will most likely want to line up your 3.3-100uf range capacitor to the test point holding it down with tweezers or via tape/hot glue.
-
-Polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the positive leg goes into the test point and the negative to your cable.
+Once your test points have been located, depending on your available space, you will want to line up or lay your 3.3-10uf range capacitor next to for bar style or wrap half around for poll style test points, holding it down with tweezers or via tape/hot glue.
 
 
-Lay your capacitor next to for bar style or wrap half around for poll style
+> [!NOTE]
+> Polymer and ceramic capacitors, these are not polarised so which of the 2 legs are used does not matter, for electrolytic capacitors the positive leg goes into the test point and the negative to your cable.
 
-
-**NOTE!** The Negative leg is always the shorter of the two which makes it easy to visually identify.
-
-Using an easy example here, as the rackmount decks have removable Audio/Video cards.
+> [!CAUTION]
+> The Negative leg is always the shorter of the two which makes it easy to visually identify, for bi-directional parts its always equal 
 
 
 ## Poll Style
 
+*Using an easy example here, as the rackmount decks have removable Audio/Video cards.*
 
 Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 
@@ -769,7 +773,8 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 
 - Run the outer shield to the ground or run a separate cable for grounding. 
   
-- (Coax shields the signal wire with its grounding path wire)
+> [!NOTE]
+> Coax shields the signal wire with its grounding path wire wrapping around the insulation.
 
 - If possible mount to BNC bulkhead or hijack an redundant CVBS BNC
 
@@ -809,24 +814,31 @@ Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads.
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="" height="">
 
 
-## Hook-up your capture device & Capture!
+# Hook-up your capture device & capture some FM RF archives!
 
 
-[Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)
+> [!NOTE]
+> RF Capture is not limited to the listed devices there is [other USB/PCIe/TB3 based SDRs](RF-Capture-Hardware).
+
+> [!NOTE]
+> There is a [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)!
 
 
 For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable, or [BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
 
-
 <img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="500" height="">
 
+2x CX Card with BNC Mod, C31 Mod and used with the [clockgen mod](Clockgen-Mod) for Video RF + HiFi + Linear in sync.
 
-Use 50Ohm cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme).
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
 
+
+Use 50Ohm BNC cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme).
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
 
-Please note RF Capture is not limited to the listed devices there is [other USB/PCIe/TB3 based SDRs](RF-Capture-Hardware).
+> [!CAUTION]
+> The DdD should always have a shielded case and or be isolated from contact with the metal lids of VCRs.
 
 
 # Page End
@@ -835,5 +847,7 @@ Please note RF Capture is not limited to the listed devices there is [other USB/
 Next Page [The RF Capture Guide](RF-Capture-Guide)
 
 Sub-Page [Troubleshooting Guide](Troubleshooting-Guide)
+
+Sub-Page [RF Capture Hardware](RF-Capture-Hardware)
 
 Previous Page [The Tap List](004-The-Tap-List)

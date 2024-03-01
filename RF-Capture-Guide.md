@@ -1,18 +1,16 @@
-Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
-
-
-
-Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
-
-
 # RF Capture Guide
 
+Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
+
+Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
 This guide go's over what options you have for [FM RF](Acronyms-Guide) (Frequency Modulated Radio Frequency) capture and best practices.
 
 RF Capture in practice is very simple.
 
+
 ## This guide assumes 2 things:
+
 
 You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server chassis.
 
@@ -20,6 +18,7 @@ You have followed setup docs for your operating system and or hardware.
 
 
 # Cleaning
+
 
 > [!IMPORTANT]  
 >It cant be stated enough a clean drum/mech = cleaner more reliable captures.
@@ -109,6 +108,7 @@ If amplifiers are employed internally/externally directly after or before the RF
 
 > [!NOTE]  
 > RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however, a shielded DdD case and ideally an all metal PC case is meant to be providing shielding for the CX Cards.
+
 
 ## File Handling & Indexing
 

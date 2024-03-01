@@ -21,7 +21,7 @@ The benefits of this also include, better SNR as there is less noise outside of 
 
 FM RF captures commonly called samples or sampled data etc is just like audio data just electrical signal values digitised into binary bits of information, but this is brightness and colour information in a different waveform pattern than normal sound waves, as such we can use lossless audio codecs like FLAC to compress captured FM RF data down A LOT or lossy ones to just break the files in fun ways too! 
 
-In terms of software support 8-bit and 16-bit singed/unsigned are what's common and universally used by most tools, including the decode suit.
+In terms of software support 8-bit and 16-bit singed/unsigned are what's common and universally used by most tools, including the decode suit, these data files are equivocal to audio files but with MHz of information instead of KHz.
 
 But lets say our ADC captures 10-bit / 14-bit etc then normally you get scaled 16-bit data, then you have the DdD which uses the 10-bit packed format (which ld-lds-reader enables reading of in real-time to the decoders).
 
@@ -122,7 +122,7 @@ You have 2 working capture modes
 10-bit packed (compressed)
 
 > [!NOTE]
-> 10-bit packed inital capture is the better option due to space savings before FLAC compression to 16-bit however the data format is not flexible as software expects standard 16-bit/8-bit formatted samples.
+> 10-bit packed initial capture is the better option due to space savings before FLAC compression to 16-bit however the data format is not flexible as software expects standard 16-bit/8-bit formatted samples.
 
 
 ## Linux Scripts
@@ -199,7 +199,7 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
 # SoX Commands
 
 
-Inital applicaiton call command
+Initial application call command
 
 Linux: `sox`
 
@@ -236,7 +236,7 @@ Download [ld-tools/tbc-tools](https://github.com/oyvindln/vhs-decode/releases) r
 
 Download Windows [scripts for CXADC Captures can be found here!](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
-Manual Dwnloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
+Manual Downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
 
 You will need tools installed as `PATH` which is easy to do with chocolatey.
 

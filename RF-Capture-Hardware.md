@@ -1,13 +1,29 @@
 # RF Capture Hardware
 
 
-This is a sub-doc about ADC's & SDRs that can be used for the decode projects this list includes standardised and currently being worked on methods.
+Next Page [RF Capture Guide](RF-Capture-Guide)
+
+Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 
 # What are we looking for?
 
 
-1khz to 40mhz range SDRS so 20msps+ effective sampling units, lesser units are also handy for testing and HiFi however.
+This is a sub-doc about ADC's & SDRs that can be used for the decode projects this list includes standardised and validated methods and workflows and new options. 
+
+You can help expand this list via posting on the Discord, Sub-Reddit or Emailing Harry directly.
+
+
+## The Technical bit 
+
+
+The input frequency range required for most of the signals from HiFi to CVBS video is 1Mhz to 10Mhz at least, this can go upwards of 30Mhz for MUSE RF.
+
+2msps = 1 Mhz of Bandwidth
+
+So most archival class solutions today will be based around the 28-40msps minimum range sampling wise, of course this is wholly format dependent with HiFi RF requiring less then 10msps.
+
+Other factors such as input LPF (low pass filters) makes common SDRs a very mixed viability for straight to file and onto decoding with ease.
 
 
 # Standardised 
@@ -18,26 +34,37 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 
 [CX Cards Doc](CX-Cards)
 
-<img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12.jpg" width="400" height="">
-
-<img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="400" height="">
+<img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12.jpg" width="317" height=""><img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="400" height="">
 
 
-28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit
+28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit (upto 57msps on some cards)
 
-This has been further improved with external amplifiers.
+FM RF capture via the CX Card method has been further improved with external amplifiers.
+
+The off shelf go-to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) based boards using 3-5v:
 
 <img src="assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
 
-## Duel Synchronised ADC CX Card 
+[Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
 
+There is also other amplifiers available that are more fine tuned for FM capture with the CX Cards.
+
+The newest is the [vhs-rf-amp-ada4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) board by Rene Wolf using 12v. 
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Itewreed/hd630-eg_ada-amp_01.png" width="400" height="">
+
+
+## Duel Synchronised ADC CX Cards "Clockgen Mod"
+
+
+[Clockgen mod simplified wiki](Clockgen-Mod)
 
 - Software Defined Crystal Rate
 - Hardware Synchronised Multi-Card Capture
 - Hardware Synchronised Linear/Baseband Audio Capture
 
-The most advanced mod available today, using an external crystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
+The most advanced mod available today, using an external crystal to generate the clock source we can have drift free capture with 2-4 CX Cards and audio feeds.
 
 This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
@@ -48,21 +75,25 @@ External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainb
 
 - [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
 
-- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for genarating the shared clock source with 5 potential inputs.
+- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for generating the shared clock source with 5 potential inputs.
 
 - [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="400" height="">
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
+
 
 Audio inputs and head switch input is on a dedicated bracket you can 3D print.
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="400" height="">
+
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
 
 
-Clock Speed & Audio is controlled by a CLI application.
+Clock Speed & Audio is controlled by Alsamixer, and synchronised capture via script.
+
+<img src="assets/cxadc-clockgen-mod/cxadc-sync-capture.gif"  width="500" height="">
+
 
 <img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="600" height="">
 
@@ -109,7 +140,6 @@ Formerly called adc_usb3 / **SMIRF** - Simultaneous Multi Input RF Capture. - [D
 
 [GitHub](https://github.com/Stefan-Olt/MISRC) [GitHub Wiki](https://github.com/Stefan-Olt/MISRC/wiki)
 
-[KiCad Archive](https://github.com/oyvindln/vhs-decode/wiki/assets/prototype-hardware/adc_usb3_SMIRF-Simultaneous_Multi_Input_RF_Capture.zip)
 
 PCB: 20-30USD / Parts 100-120USD
 
@@ -138,9 +168,7 @@ Features
 ## RX888 MKII / RX-888 MKII 
 
 
-<img src="assets/images/Hardware/RX888-MKII-2.jpg" width="400" height="">
-
-<img src="assets/images/Hardware/RX888-MK-II-Internals.jpg" width="400" height="">
+<img src="assets/images/Hardware/RX888-MKII-2.jpg" width="317" height=""><img src="assets/images/Hardware/RX888-MK-II-Internals.jpg" width="400" height="">
 
 
 LTC2208 ADC - 16-Bit, 130Msps
@@ -160,21 +188,21 @@ Limited Linux Support, developing slowly, working windows support more testing a
 
 ## HackRF One 
 
-
-<img src="assets/images/Hardware/Hack_RF_One.jpg" width="400" height="">
-
-<img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg" width="400" height="">
-
-<img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg" width="400" height="">
-
-
 [Original](https://greatscottgadgets.com/hackrf/one/) / [AliExpress Clone](https://www.aliexpress.com/item/1005003422032409.html?)
+
+
+<img src="assets/images/Hardware/Hack_RF_One.jpg" width="330" height=""><img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg" width="400" height="">
+
+<img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg" width="300" height="">
+
 
 The original has been used by several members for testing but the clones that are under half the price.
 
 
 ## RSP1 / MSI-SDR / Msi2500 / Msi001
 
+
+[RSP1 RF Capture & Decoding](RSP1)
 
 8-bit 20msps ADC
 
@@ -225,14 +253,11 @@ One of the most early open-source ADCs eyed by the members of the decode project
 
 <img src="assets/images/Hardware/Thunderscope-PCIe-1.jpg" width="500" height="">
 
-
-<img src="assets/images/Hardware/Thunderscope-TB4-Front.jpg" width="500" height="">
-
-
-<img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg" width="500" height="">
+<img src="assets/images/Hardware/Thunderscope-TB4-Front.jpg" width="500" height=""><img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg" width="500" height="">
 
 
 ## Hantek Oscilloscopes
+
 
 [HanTek SDR](https://github.com/steve-m/sigrok-firmware-fx2lafw)
 
@@ -248,4 +273,12 @@ Software;
 
 sigrok-firmware-fx2lafw with librtlsdr modified for continuous write mode.
 
-This can also apply to the 6022BE a duel input BNC ossilicope.
+This can also apply to the 6022BE a duel input BNC Oscilloscope.
+
+
+# Page End 
+
+
+Next Page [RF Capture Guide](RF-Capture-Guide)
+
+Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
