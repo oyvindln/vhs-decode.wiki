@@ -78,7 +78,10 @@ On the white card without physical modification, it's recommended to use the **S
 
 The CX chips have an internal digital gain amplifier, which if used, can generate unwanted self noise. To mitigate this, you may use an external amplifier to increase the amplitude before it gets to the card, this can also compensate for longer cabling if unavoidable.
 
-An external RMS amplifier is an affordable way to negate the issue and is a soft mod to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5V or 12V connections. 
+An external RMS amplifier is an affordable way to negate the issue and is a soft mod to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5V or 12V connections.
+
+> [!CAUTION]  
+> The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regualtor to lower the voltage will be required.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
