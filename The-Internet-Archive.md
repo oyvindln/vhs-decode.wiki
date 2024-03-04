@@ -59,16 +59,38 @@ Save file inside your archive folder, if you upload this to older archives this 
 
 [Derivatives IA Doc](https://archive.org/help/derivatives.php)
 
+
 # Uploading Your Archive 
 
 
 Once you have organised your files locally and all your assets are in order you can upload your archive.
 
 - [Web Upload](https://archive.org/create/)
+- [CLI Tool Upload](https://archive.org/developers/internetarchive/cli.html#upload)
 - [Torrent Upload](https://help.archive.org/help/archive-bittorrents/#:~:text=Starting%20in%202011%2C%20the%20Internet,are%20available%20for%20the%20Torrent.)
+
+
+## Web
 
 Web Upload is drag & drop via there site, slow and quite unreliable at times.
 
-Torrent upload is ware you create a page for your item and then upload a torrent `my-archive.torrent` you have created with your files locally, this will allow slow but reliable upload and verification and allows you to also directly host and share the archive.
+
+## CLI
+
+CLI Upload is using there command line tool. (will make a expanded writeup on it later)
+
+
+## Torrent
+
+Torrent upload is ware you create a page for your item and then upload a torrent i.g `my-archive.torrent` you have created with your files locally, this will allow slow but reliable upload and verification and allows you to also directly host and share the archive via the P2P bit torrent protocol. 
 
 You can create a torrent with [qBittorrent](https://www.qbittorrent.org/download) or any full featured client software.
+
+Be sure to use the trackers below [you can also add other trackers](https://github.com/ngosang/trackerslist).
+
+``````````````
+bt1.archive.org
+bt2.archive.org
+http://bt1.archive.org:6969/announce
+http://bt2.archive.org:6969/announce
+``````````````
