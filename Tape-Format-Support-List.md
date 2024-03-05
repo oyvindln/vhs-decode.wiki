@@ -1,4 +1,23 @@
-[Oln Support List (Issue #20)](https://github.com/oyvindln/vhs-decode/issues/20)
+# WE NEED SAMPLES!
+
+
+[Support List (Issue #20)](https://github.com/oyvindln/vhs-decode/issues/20)
+
+
+Ideally 1-5min FLAC compressed, at 28-40msps or higher upload samples to [Telegram](https://t.me/decodeteam) or email (harry@opcomedia.com)
+
+BetaMax NTSC/PAL needs more samples from fresh media and old media.
+
+Betacam/Betacam SP & MI/MII
+
+W-VHS/MUSE. 
+
+Video2000
+
+2" Quadruplex (any and all format versions)
+
+1" SMPTE A/B/C
+
 
 # Index 
 
@@ -32,23 +51,27 @@
 
   - [PLX2000](#pxl-2000)
 
+
 ## Types Of TV Systems 
 
-405 Lines
-
-819 Lines
 
 525 Lines (NTSC)
 
 625 Lines (PAL)
 
-NTSC / NTSCJ
+405 Lines / 819 Lines / 655 Lines (Older/Obscure now)
 
-PAL / PAL-M 
+NTSC / NTSC-J (Black level difference is all)
 
-SECAM / MUSECAM
+PAL / PAL-M (525 line with PAL colour encoding)
+
+SECAM / MESECAM (The French being [French](https://en.wikipedia.org/wiki/SECAM))
+
+HDVS/MUSE/Hi-Vision (1125-lines 1035-lines active 1035i)
+
 
 # Composite Video
+
 
 | Signal Format | Resolution | Field System | TV System | Aspect Ratio | RF Capture Support | Decoding Support |
 |---------------|------------|--------------|-----------|--------------|--------------------|------------------|
@@ -65,6 +88,7 @@ Capture is possible via [CX Cards](CX-Cards) currently (Other SDR units may also
 
 # VHS
 
+
 <img src="https://user-images.githubusercontent.com/56382624/222057095-b9de201e-948d-43d4-b034-2bc83bb338c0.png" width="200" height="100">
 
 | Tape Format | Resolution | Tape Speed | TV System   | RF Capture Support | Decoding Support |
@@ -72,39 +96,39 @@ Capture is possible via [CX Cards](CX-Cards) currently (Other SDR units may also
 | JVC VHS     | 240 Lines  | SP         | 625 PAL     | Yes                | Yes              |
 | JVC VHS     | 240 Lines  | LP         | 625 PAL     | Yes                | Yes              |
 | JVC VHS     | 240 Lines  | EP         | 625 PAL     | Yes                | Yes              |
-| JVC VHS     | 240 Lines  | SP         | 625 PAL-M   | Yes                | Experimental     |
-| JVC VHS     | 240 Lines  | LP         | 625 PAL-M   | Yes                | Experimental     |
-| JVC VHS     | 240 Lines  | EP         | 625 PAL-M   | Yes                | Experimental     |
-| JVC VHS     | 240 Lines  | SP         | 625 MUSECAM | Yes                | Experimental     |
-| JVC VHS     | 240 Lines  | LP         | 625 MUSECAM | Yes                | Experimental     |
-| JVC VHS     | 240 Lines  | EP         | 625 MUSECAM | Yes                | Experimental     |
+| JVC VHS     | 240 Lines  | SP         | 525 PAL-M   | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | LP         | 525 PAL-M   | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | EP         | 525 PAL-M   | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | SP         | 625 MESECAM | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | LP         | 625 MESECAM | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | EP         | 625 MESECAM | Yes                | Yes              |
 | JVC VHS     | 240 Lines  | SP         | 525 NTSC    | Yes                | Yes              |
 | JVC VHS     | 240 Lines  | LP         | 525 NTSC    | Yes                | Yes              |
 | JVC VHS     | 240 Lines  | EP         | 525 NTSC    | Yes                | Yes              |
-| JVC VHS     | 240 Lines  | SP         | 525 NTSCJ   | Yes                | Yes              |
-| JVC VHS     | 240 Lines  | LP         | 525 NTSCJ   | Yes                | Yes              |
-| JVC VHS     | 240 Lines  | EP         | 525 NTSCJ   | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | SP         | 525 NTSC-J  | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | LP         | 525 NTSC-J  | Yes                | Yes              |
+| JVC VHS     | 240 Lines  | EP         | 525 NTSC-J  | Yes                | Yes              |
 
 Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvindln/vhs-decode/blob/695d7d7afff524883c71c5d3ebedd0765fab6de8/tools/ruxpin-decode/readme.pdf) / [Lost Media Link](https://www.lostmediawiki.com/The_New_World_of_Teddy_Ruxpin_(partially_lost_animatronic_voiceovers_for_VHS_and_TV_content;_1998))
 
+
 # S-VHS (Super VHS)
+
 
 <img src="https://user-images.githubusercontent.com/56382624/222057175-724197dd-4f34-4dee-9afc-fe4f3b7e7247.png" width="200" hight="90">
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
 | JVC SVHS    | 400 Lines  | SP         | 625 PAL   | Yes                | Yes              |
-| JVC SVHS    | 400 Lines  | LP         | 625 PAL   | Yes                | Yes*             |
+| JVC SVHS    | 400 Lines  | LP         | 625 PAL   | Yes                | Yes              |
 | JVC SVHS    | 400 Lines  | EP         | 625 PAL   | Yes                | Yes              |
 | JVC SVHS    | 400 Lines  | SP         | 525 NTSC  | Yes                | Yes              |
 | JVC SVHS    | 400 Lines  | LP         | 525 NTSC  | Yes                | Yes              |
 | JVC SVHS    | 400 Lines  | EP         | 525 NTSC  | Yes                | Yes              |
 
-*Filtering needs improvement, missing correct sub-deemphasis.
 
 # BetaMax (βeta)
 
-More Samples & Testing are Required!
 
 <img src="assets/images/logos/Betamax_Logo.png" width="" height="">
 
@@ -118,6 +142,7 @@ More Samples & Testing are Required!
 
 # ED Beta 
 
+
 Extended Deffinition 
 
 <img src="assets/images/logos/ED-Beta.PNG" width="200" height="">
@@ -127,6 +152,7 @@ Extended Deffinition
 |-------------|------------|------------|-----------|--------------------|------------------|
 | Betamax     | 500 Lines  | βI         | PAL       | Yes                | Not implemented  |
 | Betamax     | 500 Lines  | βI         | NTSC      | Yes                | Not implemented  |
+
 
 # Umatic
 
@@ -203,6 +229,7 @@ Video8/Hi8 Runtime & File Sizes
 
 # 1" SMPTE Type C
 
+
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
 | Type C      | 430 Lines  | 525 NTSC  | Yes                | Preliminary*     |
@@ -213,6 +240,7 @@ Video8/Hi8 Runtime & File Sizes
 
 
 # 1" SMPTE Type B
+
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
@@ -235,6 +263,7 @@ Video8/Hi8 Runtime & File Sizes
 
 # Philips N1500
 
+
 # Philips N1700
 
 
@@ -244,8 +273,6 @@ Video8/Hi8 Runtime & File Sizes
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
 | Video 2000  | 230 Lines  | 625 PAL   | Yes                | Not implemented  |
-
-Samples Required!
 
 <img src="assets/images/logos/Video2000_logo.png" width="150" height="">
 
@@ -263,7 +290,7 @@ More Samples are Required!
 | NTSC        | 320 Lines  | 525 NTSC  | Yes*               | Not implemented  |
 
 
-RF capture requires duel cards for Luma / Chroma signals this will most likely be standardised to 2x 40mhz crystal CX Cards.
+RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 channels for Video.
 
 
 # BetaCam SP
@@ -280,9 +307,9 @@ More Samples are Required!
 | PAL         | 360 Lines  | 625 PAL   | Yes*               | Not implemented  |
 | NTSC        | 360 Lines  | 525 NTSC  | Yes*               | Not implemented  |
 
-RF capture requires duel cards for Luma / Chroma signals this will most likely be standardised to 2x 40mhz crystal CX Cards.
+RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 channels for Video.
+
 
 # PXL-2000
 
-There is already a [decoder](https://github.com/sevkeifert/pxl-2000-decoder
-) and [Youtube Documentation](https://www.youtube.com/watch?v=G4hM5X7m5_k) on this.
+There is already a [decoder](https://github.com/sevkeifert/pxl-2000-decoder) and [YouTube Documentation](https://www.youtube.com/watch?v=G4hM5X7m5_k) on this.
