@@ -1,50 +1,74 @@
-# MacOS 
-
-vhs-decode / ld-decode on MacOS (ARM)
-
-<img src="assets/ld-analyse-rev7/ld-analyse_MacOS_Apple_M2.png"  width="1000" height="">
-
-## The DomesDayDuplicator build for MacOS (Arm) can be found [here](https://github.com/harrypm/DomesdayDuplicator#macos-software-installation)
-
-<img src="assets/images/Hardware/DdD_MacOS_2023-07-15_at_9.09.46_PM.png" width="" height="">
+# MacOS Builds 
 
 
-# Building The Decoders (needs verification/testing)
+Previous Page [Home](home)
 
-Requirements: 
+Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
-[Brew](https://docs.brew.sh/Installation) Is needed to pull down the correct packages.
 
-Install Dependencies (note - python 3.11 is needed as numba does not support python 3.12 yet):
+<img src="assets/ld-analyse-rev7/ld-analyse_MacOS_Apple_M2.png" width="" height="">
 
-    brew install qt@5 qwt-qt5 ffmpeg python@3.11
 
-## MacOS (ARM)
+# Download & Usage
 
-2: 
 
-Download Decode-Suit
+Self-Contained Builds: [MacOS (Intel & Arm)](https://github.com/oyvindln/vhs-decode/releases)
+
+We have support for Apple Silicone (ARM) and Apple Intel (x86) systems.
+ 
+Run `decode.app` with `vhs`, `ld`, `cvbs`, `hifi` at the start i.g `decode.app vhs` calls the decoder you desire, commands are universal.
+
+Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call tools via `tbc-tools.app ld-chroma-decoder`.
+
+
+> [!NOTE]  
+> Due to developers not physically owning a range of apple x86 and Arm systems, this is entirely tested by community members, and virtual environments.
+
+
+## DomesDay Duplicator (DdD)
+
+
+<img src="assets/images/Hardware/DdD_MacOS_2023-07-15_at_9.09.46_PM.png" width="400" height="">
+
+
+Builds for MacOS (Arm) can be found [here](https://github.com/harrypm/DomesdayDuplicator#macos-software-installation)
+
+
+# Manually Building
+
+MacOS x86 & Arm is supported.
+
+> [!WARNING]
+> Only MacOS 11 "Big Sur" and newer is supported with native building and self contained binaries. 
+
+> [!NOTE]
+> Brew is required to pull down the correct packages.
+
+Install [Brew](https://docs.brew.sh/Installation):
+
+Open a Terminal and paste:
+
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+Install Dependencies:
+
+    brew install cmake pkg-config qt qwt ffmpeg fftw python pipx
+
+Download vhs-decode repository
 
     git clone https://github.com/oyvindln/vhs-decode.git vhs-decode
     cd vhs-decode
 
 Once cloned from git, run this to install the python part:
 
-    pip3 install .
-
+    pipx ensurepath
+    pipx install .
 
 Then build ld-tools suite:
 
-    mkdir build
-    cd build
-
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=5 -DQT_DIR=/opt/homebrew/opt/qt@5/lib/cmake/Qt5 -DQt5_DIR=/opt/homebrew/opt/qt@5/lib/cmake/Qt5 -DQWT_INCLUDE_DIR=/opt/homebrew/opt/qwt-qt5/lib/qwt.framework/Headers -DQWT_LIBRARY=/opt/homebrew/opt/qwt-qt5/lib/qwt.framework
-
-    make -j8
-
-(assuming this is on ARM macOS, iirc x86 macOS has homebrew in a different place)
-
-    sudo make install 
+    cmake -B build -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=6 -DBUILD_PYTHON=false
+    cmake --build build -j8
+    cmake --install build 
 
 This should install the binaries in your bin folder, otherwise you can run them from the vhs-decode folder.
 
@@ -53,3 +77,11 @@ This should install the binaries in your bin folder, otherwise you can run them 
 
 
 [DD86 Discord](https://discord.com/channels/665557267189334046/676084498097766451/1126341637962997892)
+
+
+# Page End 
+
+
+Previous Page [Home](home)
+
+Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
