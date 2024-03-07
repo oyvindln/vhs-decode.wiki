@@ -9,6 +9,7 @@
 
 # Installation
 
+
 ## Enable WSL2 (Windows Sub-System For Linux)
 
 Tested on Ubuntu 20.04 & 22.04.1 LTS, On Windows 10.
@@ -89,8 +90,8 @@ FLAC
 `/mnt/j/` is your drive path based on the windows side drive letter. 
 
 
-**NOTE** - WSL2 has a 250GB disk limit unless manually expanded.
-
+> [!CAUTION]
+> 250GB disk limit, issues with larger captures i.g 180gb+ will require manlly expanding the default [virtual disk size](https://docs.microsoft.com/en-us/windows/wsl/vhd-size) if using data internally.
 
 # Install VHS-Decode 
 
