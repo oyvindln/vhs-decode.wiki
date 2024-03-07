@@ -1,7 +1,10 @@
 # HiFi Audio Decoding 
 
+Previous Page [Audio](003-Audio)
 
-This page is for the full HiFi decoder, for realtime or adjustment decoding you want to look at the [RTLSDR Decode](RTLSDR) page.
+Next Page [Video Export Guide](TBC-to-Video-Export-Guide)
+
+This page is for the full HiFi decoder, for real-time or adjustment decoding you want to look at the [RTLSDR Decode](RTLSDR) page.
 
 
 ## Supported Formats 
@@ -12,7 +15,10 @@ This page is for the full HiFi decoder, for realtime or adjustment decoding you 
 - BetaMax
 
 > [!NOTE]  
-> Video8/Hi8 can have PCM Digital which can only be captured with a Digital8 camcorder/deck but HiFi FM is the standard audio format and captured alongside Video/Timecode as they are on different carriers.
+> Sony 8mm Video8/Hi8 can have PCM Digital which can only be captured with a Digital8 camcorder/deck but HiFi FM is the standard audio format and captured alongside Video/Timecode as they are on different carriers.
+
+> [!NOTE]  
+> PAL Video8, and Betamax are still work in progress.
 
 
 # Capture 
@@ -33,6 +39,8 @@ FLAC Compressed & RAW Uncompressed Captures 8-bit or 16-bit are supported.
 
 ## Usage
 
+> [!NOTE]
+> samplerate, sounddevice should be installed for Linux builds to work properly (if not automatically installed).
 
 Infile **RF Data**, outfile **Audio Data** must have `.wav` or `.flac` extension at the end otherwise it will be an extension-less output and your default system audio player will not open the file automatically for example. 
 
@@ -214,3 +222,11 @@ To unpack your capture to 16-bit singed, this is very much worth noting for Vide
 ## Using FLAC Compressed Captures Via Pipe
 
     ld-ldf-reader input-hifi.flac | hifi-decode - --pal -f 40 --audio_rate 48000 Decoded_Output.flac
+
+
+# Page End 
+
+
+Previous Page [Audio](003-Audio)
+
+Next Page [Video Export Guide](TBC-to-Video-Export-Guide)
