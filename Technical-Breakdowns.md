@@ -16,11 +16,13 @@ A collection of technical breakdowns and explainers about FM RF signals.
 [Introduction to ADC and DAC](https://www.youtube.com/watch?v=HicZcgdGxZY&)
 
 
-## Sampling & Downsampling
+## Sampling & Down-Sampling
+
 
 Tony Anderson:
 
-There needs to be a strong distinction made between acquisition and storage.  This is very important.  
+> [!CAUTION]  
+> There needs to be a strong distinction made between acquisition and storage.  This is very important.  
 
 You can't only consider "the signal you want to capture", but must also consider the stray and errant signals that are always present in the real world.  
 
@@ -30,13 +32,12 @@ Unless you have an effective 8mhz or 9mhz physical (hardware) low pass filter, y
 
 How much depends on the setup and varies from setup to setup. You "might possibly" end up with a perfect VCR in a location with no errant EMI, but that is going to be the exception and not the norm.  You can "store" the VHS captures at 20msps AFTER software low pass filtering.
 
-In ADC design, you generally want a hardware filter that is strong well before nyquist of the sampling rate.  Look at the sample rate of the ddd and filter curve.  The cx card on board filter is very weak, it will not filter signals over 10mhz that much.  the sxlp13+ will not either, as that is in the passband. 
+In ADC design, you generally want a hardware filter that is strong well before Nyquist of the sampling rate.  Look at the sample rate of the ddd and filter curve.  The cx card on board filter is very weak, it will not filter signals over 10mhz that much.  the sxlp13+ will not either, as that is in the passband. 
 imagine trying to audio record only your friends voice in a crowded room.
 
+Going further, let's say you wanted to capture at a lower sample rate and were going to get a hardware low pass filter to do it (I've tried this, have the sxlp8+).  Mini-circuits has the sxlp8+, which is what you'd need for VHS, however, at 10mhz (Nyquist of 20msps), it's only at -6.61db. 
 
-going further, let's say you wanted to capture at a lower sample rate and were going to get a hardware low pass filter to do it (i've tried this, have the sxlp8+).  Mini-circuits has the sxlp8+, which is what you'd need for VHS, however, at 10mhz (nyquist of 20msps), it's only at -6.61db. 
-
-That's not enough, you want more attenuation than that at nyquist. I like >  -30db at nyquist.   In the analog domain, filters have slopes.
+That's not enough, you want more attenuation than that at Nyquist. I like >  -30db at Nyquist.   In the analog domain, filters have slopes.
 
 
 ## FM RF Signals 
@@ -72,7 +73,7 @@ That's how I came up with 8MHz for Video8 and 10MHz for Hi8 (-> eyeballing). Of 
 
 Yes, the jump causes ringing, even in my "ideal" example, because the transition happens within 1 sample and not mathematically instantaneously (that would require infinite bandwidth or an infinitely long signal). Limiting the bandwidth further doesn't really change the ringing, it primarily makes the transition less sharp. There are special filter shapes to minimize ringing (which I didn't use here).
 
-In case anybody wonders, I added a little bit of noise to the FM signal, which is visible in the demodulated signal and seems to be gone in the filtered signal. That's because the noise is broadband (present at all frequencies) and the filter removes the majority of frequencies contributing to the signal and therefore also removes the majority of the noise.. (edited)
+In case anybody wonders, I added a little bit of noise to the FM signal, which is visible in the demodulated signal and seems to be gone in the filtered signal. That's because the noise is broadband (present at all frequencies) and the filter removes the majority of frequencies contributing to the signal and therefore also removes the majority of the noise..
 
 ifb - You sometimes hear that square waves need infinite bandwidth.  This is why.  Transitions aren't instantaneous.
 
@@ -94,6 +95,15 @@ Right: if the bandwidth is limited around each signal, the transition is forced 
 
 <img src="assets/ld-analyse-rev7/ld-analyse_Annotated_video_areas.png"  width="" height="">
 
+
+## The Decode Process 
+
+
+[Discord Note](https://discord.com/channels/665557267189334046/665834485975351307/1147712663489630268)
+
+RF -> FFT -> RF Filter -> iFFT -> Demod -> FFT -> VideoFilter(Deemphasis) -> iFFT -> Sync Detection(find fields) -> TBC
+
+TBC (CVBS or Y+C) --> Chroma-Decoder -->  RGB48 or YUV44416P --> FFmpeg Merge Planes --> Standard Video Files. 
 
 ## Software Decoding
 
@@ -120,19 +130,11 @@ the refine code sometimes still fails a bit as well and doesn't always manage to
 For laserdisc there is additional code that also aligns using burst on NTSC and pilot signal on PAL but using burst is a bit trickier on tape formats (and won't work on dubbed tapes due to playback AFC messing with it) and pilot signal only exists on certain formats (and only for PAL) so not added as of now.
 
 
-## Decode Process 
-
-RF -> FFT -> RF Filter -> iFFT -> Demod -> FFT -> VideoFilter(Deemphasis) -> iFFT -> Sync Detection(find fields) -> TBC
-
-
-https://discord.com/channels/665557267189334046/665834485975351307/1147712663489630268
-
-
-
 
 ## Novagood non-linear de-emphasis 
 
-https://discord.com/channels/665557267189334046/665834485975351307/1151941027809206363
+
+[Discord Note](https://discord.com/channels/665557267189334046/665834485975351307/1151941027809206363)
 
 Instead of pseudo-code, here is a more detailed documentation of my (current) nonlinear de-emphasis function. The signals at each steps are uniquely numbered so it should be easier to keep track.
 
@@ -180,17 +182,13 @@ It just seemed that if you wanted to do it, moving the head switch is just way l
 I just had a thought: what if you change the time of the head switch, i.e. move it forward or delay it ... would this improve the few distorted lines at the bottom? could you push it to the top blanking of the next frame even?
 
 
-
-
 The 2 pass method.  Note that the color below the normal headswitch location is still not correct. The software doesn't handle that currently.
 
 The decoded individual head pictures are illustrative of what each head captures, and you can easily ascertain the overlap
 
 <img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Frontcut_1_2.png" width="800" height="">
 
-<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image.png" width="400" height="">
-
-<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image_Decoded_Colour.png" width="400" height="">
+<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image.png" width="430" height=""><img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image_Decoded_Colour.png" width="550" height="">
 
 
 
@@ -210,3 +208,49 @@ If you only do VHS, you'll be perfectly fine with an 8bit CX card, so don't worr
 Of course you want to avoid clipping, so there is some safety margin which costs some fraction of a bit; or if you can't really control the preamp or only in coarse steps, then the signal will be either clipping or very weak. 
 
 With a 12bit ADC, your signal can be as small as ~6% of the full range and you still get 8bits of resolution. So it's entirely a practical consideration and you don't need more bits if you condition your signal properly..
+
+
+# Technical Analysis of Bit-Depth with FM Tape
+
+> [!NOTE]
+> TLDR; 6-bit from 12-8 bit ADC sources is good enough with down-sampling with higher MSPS not having a visual impact when viewing colour decoded images.
+
+[Discord Note](https://discord.com/channels/665557267189334046/665834485975351307/1215152358749900861)
+
+Ok, I've answered once and for all the pressing question of how many bits of vertical resolution are enough for archiving RF captures - with science! 😄 .. 
+
+This also applies to the requirements of capturing hardware to some extent, but there more bits also provide more flexibility to handle different or drifting signal levels without clipping or sacrificing dynamic range. 
+
+Essentially, this "study" relates vertical resolution (in bits) to the RF signal's SNR, which is the single most crucial metric of the entire acquisition chain (from the tape to the ADC). 
+
+Test Setup Case:
+
+I used a Video8 LP sample recorded with a scientific grade [ADC ATS9130](https://www.alazartech.com/en/product/ats9130/18/) running at 12-bit 50MSPS, resulting in a ~40dB SNR of the RF signal, limited only by the fidelity of the signal coming out of the camcorder. 
+
+Then I did down-sampling to 16MSPS (with a steep LPF to avoid aliasing artefacts) because the signal because that's more or less where the signal transitions into noise. 
+
+As the last step, I downscaled the vertical resolution for every field by mapping the min/max limits of the raw signal into the 0 to 2^N-1 integer range (N is the number of bits to scale down to). 
+
+That means, the maximum gain is applied to the signal without clipping for every field in order to most efficiently use the full N bit range. With the dynamic range maximized in that way, the achievable FLAC compression ratio is about 75% of the uncompressed bits per sample.
+
+
+## The Final Conclusion 
+
+
+With this test dataset's findings `6-bit 16msps` is the lowest viable minimum storage format for Video8 LP and VHS, but this has not been tested on all formats and should be cross checked on SVHS/Hi8/SuperBeta/SMPTE-C formats.
+
+<img src="assets/test-data/Novgorod-bit-depth-analysis/6bit_16M.png" width="800" height="">
+
+
+Attached is the image results of these tests:
+
+<img src="assets/test-data/Novgorod-bit-depth-analysis/12bit_50M-16M.png" width="480" height="">
+<img src="assets/test-data/Novgorod-bit-depth-analysis/10bit_16M.png" width="480" height="">
+<img src="assets/test-data/Novgorod-bit-depth-analysis/8bit_16M.png" width="480" height="">
+<img src="assets/test-data/Novgorod-bit-depth-analysis/5bit_16M.png" width="480" height="">
+<img src="assets/test-data/Novgorod-bit-depth-analysis/4bit_16M.png" width="480" height="">
+<img src="assets/test-data/Novgorod-bit-depth-analysis/3bit_16M.png" width="480" height="">
+
+
+# Page End
+
