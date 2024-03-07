@@ -26,21 +26,23 @@ Do you need to have a basic understanding of a VCR does and what a TBC does?
 # What does decoding do?
 
 
-For FM Video this creates a 4fsc sampled Composite `.tbc` or S-Video `.tbc` & `_chroma.tbc` pair ready for inspection inside ld-analyse during and after decoding, then its chroma-decoded to standard video files in the Next Page [TBC-Video-Export Guide](TBC-to-Video-Export-Guide).
+[Technical Doc](Technical-Breakdowns)
 
-ld-decode produces only a Composite `.tbc` and `.pcm` for stereo/mono analog audio, `.efm` for digital data, and digital audio data is decoded to `.dts` or `.ac3` with `ld-efm-decoder`.
+For FM Video this creates a 4fsc sampled Composite `.tbc` or S-Video `.tbc` & `_chroma.tbc` pair ready for inspection inside ld-analyse during and after decoding, this is then chroma-decoded to standard video files in the Next Page [TBC-Video-Export Guide](TBC-to-Video-Export-Guide).
+
+ld-decode produces only a Composite `.tbc` and `.pcm` for stereo/mono analogue audio, `.efm` for digital data, and digital audio data is decoded to `.dts` or `.ac3` with `ld-efm-decoder`.
 
 For FM Audio (HiFi-Decode & RTLSDR)
 
 HiFi-Decode Produces a 192khz PCM sampled audio stream 2:1 compressed with FLAC so a `.flac` audio file ready for playback or muxing into your final video files.
 
-RTLSDR-Decode is a realtime GNURadio based decoder/encode script that creates a 8msps `.u8` RF file, a 48khz `.flac` audio file and decodes the signal live with a 1-3sec delay.
+RTLSDR-Decode is a real-time GNURadio based decoder/encode script that creates a 8msps `.u8` RF file, a 48khz `.flac` audio file and decodes the signal live with a 1-3sec delay.
 
 
 # Running the decoders 
 
 
-There are 4 decoders are bundled inside vhs-decode repository and windows binary version.
+There are 4 decoders are bundled inside vhs-decode repository and binary versions.
 
 The prefix to run these decoders are as such:
 
@@ -52,11 +54,13 @@ The prefix to run these decoders are as such:
 
 `cd vhs-decode` - Enter the directory
 
-Call the decoder with `vhs-decode` or `./vhs-decode` to run locally for example.
+Call the decoder with `vhs-decode` or `./vhs-decode` to run locally within the vhs-decode folder for example.
 
 Example:
 
 `./vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
+
+As the decoders and scripts are normally installed to path you can decode files from and to any ware on the system.
 
 
 ## Windows
@@ -68,11 +72,11 @@ Followed by universal arguments you can read the [Full Command List](Command-Lis
 
 Example:
 
-`decode.exe vhs --system pal --threads 8 -Turkish_Video_AG5620_2023-12-06_02-28-09.lds Turkish_Video_AG5620_2023-12-06_02-28-09`
+`decode.exe vhs --tape_format VHS --system pal --threads 8 -Turkish_Video_AG5620_2023-12-06_02-28-09.lds Turkish_Video_AG5620_2023-12-06_02-28-09`
 
 <img src="assets/images/Gifs/Windows-Terminal-VHS-Decode.gif" width="800" height="">
 
-VHS is the assumed format by default, and 40msps the DdD rate is assumed by default, but these defaults should never be taken for granted as its bad habit when dealing with outher formats, but are helpful for short hand quick use.
+VHS is the assumed format by default, and 40msps the DdD rate is assumed by default, but these defaults should never be taken for granted as its bad habit when dealing with other formats, but are helpful for short hand quick use.
 
 
 ## Mandatory Settings
@@ -87,7 +91,7 @@ VHS is the assumed format by default, and 40msps the DdD rate is assumed by defa
 - Input file & Out file Name.
 
 
-### Basic Commandline Control:
+### Basic Command line Control:
 
 
 <kbd>Ctrl</kbd>+<kbd>C</kbd> Will kill the current process, use this to stop the decode manually.
@@ -98,7 +102,7 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 ## Basic Decoding Command Examples
 
 
-There is 2 ways to write commands, long hand and short hand such as `--tape_format` & `--tf` or `-f` & `--frequency` each version is documented together in the commandlist master doc.
+There is 2 ways to write commands, long hand and short hand such as `--tape_format` & `--tf` or `-f` & `--frequency` each version is documented together in the [command list](Command-List) master doc.
 
 `--debug` for a slight speed hit gives more logging and better error reporting.
 
@@ -107,7 +111,7 @@ There is 2 ways to write commands, long hand and short hand such as `--tape_form
 ## VHS-Decode:
 
 
-Example Long:  `./vhs-decode --debug --tape_format vhs --system pal --cxadc --threads 8 --recheck_phase my-tape.u8 my-tape-decoded`
+Example Long:  `vhs-decode --debug --tape_format vhs --system pal --cxadc --threads 8 --recheck_phase my-tape.u8 my-tape-decoded`
 
 Example Short: `decode.exe vhs --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
 
@@ -127,6 +131,8 @@ Example Short: `decode.exe ld -p -t 8 DdD_8.5_Gain.ldf First_Decoded_LD`
 ## CVBS-Decode:
 
 
+[CVBS-Decode Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/hifi-decode).
+
 CVBS-Decode, decodes raw RF captured composite signals, you capture the normal composite video signal out of a device, in raw RF values then save it to file.
 
 `-A` - Automatic is mandatory for decoding ot work currently.
@@ -135,49 +141,56 @@ Example Long:  `./cvbs-decode --debug --threads 8 --system pal -A --cxadc CX_Blu
 
 Example Short: `decode.exe cvbs --debug -t 8 -p -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
 
-
-You have full control over the baseband processing, fine control over how colour is processed with virtual vector scope and scan-line ossiliscope with the chroma-decoder in ld-analyse, you have a full 625/525 lines of image information to work with.
+You have full control over the baseband processing, fine control over how colour is processed with virtual vector scope and scan-line oscilloscope with the chroma-decoder in ld-analyse, you have a full 625/525 lines of image information to work with.
 
 
 ## HiFi-Decode:
 
+[HiFi-Decode Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/hifi-decode).
 
 HiFi-Decode provides the FM audio decoding for VHS, SVHS, BetaMax, Video8, Hi8 
 
 A single command decoder for HiFi RF to make playable FLAC files
 
-Example Long:  `./HiFi-decode --system pal -t 8 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode_192khz.flac`
+Example Long:  `./HiFi-decode --system pal -t 8 --audio_rate 48000 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode.flac`
  
-Example Short: `decode.exe hifi -p -t 8  HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode_192khz.flac`
+Example Short: `decode.exe hifi -p -t 8 --audio_rate 48000 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode.flac`
 
 
 ## RTL-SDR Decode:
 
 
-Primiative version of HiFi-Decode using a GNURadio script, using plug and play USB SDR units, such as the RTLSDR.
+[RTL-SDR Decode Wiki Page](RTLSDR).
+
+Primitive version of HiFi-Decode using a GNURadio script, open GNUradio load script, set output names, plug and play an RTLSDR device, hit run.
 
 Ideal for testing HiFi tap points or tracking/physical calibration, and capture for DdD users.
 
-Entirely GUI based and self contained read its doc here [RTLSDR](RTLSDR).
+> [!WARNING]
+> This will require manual sync alinement, not recommended for full captures without a reference capture.
 
 
 ## Audio Alinement
 
 
-This can be dome manaully to a refracne capture in a editing application or autmatically.
+[auto audio align Wiki Page](https://gitlab.com/wolfre/vhs-decode-auto-audio-align)
 
+This can be dome manually to a reference capture in a editing application or automatically.
 
-`Linear.wav` / `tbc-media.json` / `hifi_decode_192khz.wav` 
+AAA takes your following files:
+
+`tbc-media.json` / `HiFi-Decode-48khz.wav` / `Linear.wav`
+
 
 
 ## Notes
 
 
-The following commands are your key commands for speading things up with vhs-decode.
+The following commands are your key commands for speeding things up with vhs-decode.
 
 `--no_resample` for example can speed up tape decodes drastically for non 40msps captures i.e 20msps as it skips internal re-sampling to 40msps.
 
-`--level_detect_divisor` Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy. - set to 6 for speed.
+`--level_detect_divisor` Currently, 1-6 value, 1 every sample, 2 every other sample and so on, changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy. - set to 6 for speed.
 
 `--use_saved_levels` Experimental Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
 
@@ -185,13 +198,41 @@ The following commands are your key commands for speading things up with vhs-dec
 ## VBI Data Decoding
 
 
-`ld-process-vbi input.tbc` / `ld-prcoess-vits input.tbc` Will decode most **V**ertical **B**lanking **I**nterval Data.
+> [!TIP]
+> Always backup your `.json` file by making a quick zip/rar archive after decoding and processing.
+
+**V**ertical **B**lanking **I**nterval Data.
+
+| VBI Data Type                         | Support Level | Workflow Support Level |
+|---------------------------------------|---------------|------------------------|
+| CC   - Closed Captions                | Supported     | Export Supported       |
+| VITC - Vertical Interval Timecode     | Supported     | Export Supported       |
+| WSS  - Wide Screen Signalling         | Not Supported | Manually Supported     |
+| VITS - Vertical Interval Test Signals | Supported     |                        |
+| Teletext                              | Supported     |                        |
+| XDS  - Extended Data Services         | Basic Support |                        |
+| VIDEO ID (IEC 61880)                  | Supported     |                        |
+| 40-bit FM Codes (LaserDisc)           | Supported     |                        |
+| Philips Codes "White Flags"           | Supported     |                        |
+
+> [!NOTE]
+> VITC timecode does not yet have full data stream embedded into video files, nor chapter marking based off resets.  
+
+There is 3 tools for processing VBI data currently:
+
+There is [VHS-Teletext](Teletext) for decoding Teletext data.
+
+The Standard VBI Processor
+
+    ld-process-vbi input.tbc
+
+The Test Signals VBI Processor
+
+    ld-prcoess-vits input.tbc
 
 This data is decoded and stored in the updated `.json` file.
 
-This covers Closed Captions, VITC Timecode & VITS Test Signals currently. 
-
-TBC-Video-Export automatically runs this and embeds the `.json` into mkv files for safety.
+TBC-Video-Export automatically runs vbi processing and embeds the `.json` into mkv files for safety.
 
 
 # Viewing TBC Files in ld-analyse
@@ -199,9 +240,9 @@ TBC-Video-Export automatically runs this and embeds the `.json` into mkv files f
 
 [Full Wiki Page For ld-analyse](ld-analyse-User-Guide)
 
-Your avalible frames will update every few 100, as the data is written to the JSON file.
+Your available frames will update as the data is written to the JSON file.
 
-You can open it as a gui application or call it with `ld-analyse` in the terminal.
+You can open it as a standard GUI application or call it with `ld-analyse` in the terminal.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Post-Processing/ld-analyse-chroma-frame-107-2023-02-23-23-01-21.png"  width="600" height="">
 
@@ -240,6 +281,7 @@ Sudden dips in the graph are ware there are dropouts, interference or weak signa
 
 ## Export Dropout Analysis 
 
+
 (Open window & screenshot it currently)
 
 <img src="assets/ld-analyse-rev7/Dropout-Loss-Analsys.png"  width="600" height="">
@@ -248,7 +290,7 @@ Sudden dips in the graph are ware there are dropouts, interference or weak signa
 ## Visually Checking
 
 
-[Visual Video Errors Doc](Visual-Video-Signal-Errors) / [VBI Data Identificaiton Doc]()
+[Visual Video Errors Doc](Visual-Video-Signal-Errors) / [VBI Data Identification Doc](Identifying-vbi-data)
 
 
 Very Bad Signal Example 
@@ -260,10 +302,11 @@ Normal Good Signal Example
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_228_40msps-DdD-raw.tbc.png" width="800" height="">
 
-*note this example contains a dropout.
+> [!NOTE]
+> This example contains a dropout.
 
 
-Clean Macrovison Example 
+Clean Macrovision Example 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/Clean-Decoded-Macrovision_2023-03-25_04-43-09.tbc.png" width="800" height="">
 
@@ -278,24 +321,24 @@ With ld-analyse can adjust JSON metadata alongside reading it, you can ignore th
 
 PAL Transform 2D for VHS & 3D for CVBS sources for example.
 
-This is to the same effect as [SoX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `python3 tbc-video-export.py --length 300 input-tbc-name` script to see the real media result.
+This is to the same effect as [SoX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `tbc-video-export --length 300 input-tbc-name` script to see the real media result.
 
 * Black Level Adjust
 
 * White Level Adjust
 
-You can adjust these sliders and `save` an updated `.json` with these values that the `tbc-video-export.py` script will read.
+You can adjust these sliders and `save` an updated `.json` with these values that the `tbc-video-export` tool will read.
 
 You can manually set the 16:9 Flag for widescreen content (`iswidescreen` inside the `.json`)
 
 <img src="assets/ld-analyse-rev7/ld-analyse_ld-analyse_white_&_black-level-adjust-dark.png"  width="400" height="">
 
 
-
 ## Vector Scope & Chroma Decoder 
 
 
-**NOTE**: Final output will be determend by fully running the chroma-decoder so run a 10sec test export.
+> [!NOTE]
+> Final output will be determined by fully running the chroma-decoder so run a 10sec test export.
 
 For media with test bar signals you can select 75% or 100% bars you can adjust your image with the chroma-decoder.
 
@@ -321,15 +364,14 @@ For media with test bar signals you can select 75% or 100% bars you can adjust y
 ## Resource Usage 
 
 
-Chroma-Decoder can use around 20GB~33GB of ram with FFmpeg it will work with less.
+Chroma-Decoder can use around 20GB~33GB of ram with FFmpeg if a high thread queue size is used.
 
-decoders however are cpu bound and will use normally less then 500MB of ram, and up to 6 threads. 
+The decoders are CPU bound and will use normally less then 500MB of ram, and up to 6 threads, the bias is for single core & cache speed.
 
 
 ## HiFi-Decode Notes
 
 
-There is the full [`hifi-decode`](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode) and the universal [`RTLSDR HiFi-Decode`](RTLSDR) which is a GNU radio script. 
 
 FM Audio decoding has been normal for decades if you ever have used a car you know it has a radio and it picks up and decodes FM audio signals from local stations.
 
@@ -337,8 +379,7 @@ HiFi decode allows you to have full control over the de-modulation and noise fil
 
 You can use an cheep RTLSDR or the DdD & CX Cards for HiFi capture, it does not require very high bandwidth.
 
-Linear Audio will have to be captured via standard ADC solutions, such as line in or ADC board with the external clock mod for CX Cards.
-
+Linear Audio will have to be captured via standard ADC solutions, such as [the clockgen mod](Clockgen-Mod).
 
 As decent quality conventional capture workflow hardware is mandatory on the linear audio front, this can range from an GV2-USB to an Blackmagic Analog to SDI setup or Zoom F3 field recorders for example, but modern 24-bit ADCs in basic recorders are very affordable and higher SNR then linear tape audio in most cases.
 
@@ -348,15 +389,17 @@ As decent quality conventional capture workflow hardware is mandatory on the lin
 
 Tape decoding can be broken into 3 types.
 
-Composite Modualted - Is always 1 TBC 
+`FM Modulated Colour-Under` / `FM Modulated CVBS` / `RAW Baseband CVBS`
 
-Colour-Under - Is 2 TBC files or a Y + C S-Video Pair
+Composite Sources are always 1 CVBS TBC.
+
+Colour-Under formats are 2 TBC files an S-Video (Y+C) TBC Pair.
 
 VHS, SVHS, Betamax, Umatic, Umatic SP, EIAJ, Video8, Hi8, Philips VCR, Video2000 - Colour Under
 
-SMPTE-A, SMPTE-B, SMPTE-C, 2" Quaduplex, LaserDisc - Composite Modualted
+SMPTE-A, SMPTE-B, SMPTE-C, 2" Quadruplex, LaserDisc - Composite Modulated
 
-Betacam, Betacam SP, W-VHS - Duel Channel Component (Support not yet implimented)
+Betacam, Betacam SP, W-VHS - Duel Channel Component (Support not yet implemented)
 
 W-VHS / HDVS, Hi-Vision are all under the MUSE system that we need more samples of.
 
@@ -366,4 +409,4 @@ W-VHS / HDVS, Hi-Vision are all under the MUSE system that we need more samples 
 
 Previous Page [RF Capture Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Guide)
 
-Next Page [TBC-Video-Export Guide](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
+Next Page [Video Export Guide](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
