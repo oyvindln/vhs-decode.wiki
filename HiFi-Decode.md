@@ -1,5 +1,6 @@
 # HiFi Audio Decoding 
 
+
 Previous Page [Audio](003-Audio)
 
 Next Page [Video Export Guide](TBC-to-Video-Export-Guide)
@@ -7,24 +8,42 @@ Next Page [Video Export Guide](TBC-to-Video-Export-Guide)
 This page is for the full HiFi decoder, for real-time or adjustment decoding you want to look at the [RTLSDR Decode](RTLSDR) page.
 
 
-## Supported Formats 
+## Capture 
+
+
+Please consult the [Hardware Installation Guide](Hardware-Installation-Guide) for installation.
+
+
+HiFi FM signals can be captured with just about any basic SDR or ADC system its incredibly low bandwidth compared to video so the [RTLSDR Decode](RTLSDR) is a go to for [DdD](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) users can plug and play capture but will want to down-sample to save space in most cases.
+
+> [!CAUTION]
+> Older VHS/Betamax/EIAJ/VCR and broadcast formats like Umatic/Betacam/2" Quad/SMPTE-C require secondary ADCs for Linear audio capture requiring a [clockgen](Clockgen-Mod) setup of some degree.
+
+> [!WARNING]
+> LaserDisc, Video8/Hi8 HiFi FM is captured with the video on the same signal path.
+> 
+> VHS, Betamax etc HiFi FM is on a separate RF path with "A.Out" on some decks being Linear baseband audio not HiFi RF.
+
+
+## Supported Fomats 
 
 
 - VHS & SVHS 
-- Video8 & Hi8 (HiFi is captured alongside Video FM)
-- BetaMax
+- Video8 & Hi8
 
-> [!NOTE]  
+> [!NOTE]
 > Sony 8mm Video8/Hi8 can have PCM Digital which can only be captured with a Digital8 camcorder/deck but HiFi FM is the standard audio format and captured alongside Video/Timecode as they are on different carriers.
 
-> [!NOTE]  
-> PAL Video8, and Betamax are still work in progress.
+> [!NOTE]
+> PAL Video8, and Betamax decoding are still work in progress, with vhs PAL/NTSC having better then hardware support for stable in-spec media.
 
 
-# Capture 
+## Supported Features
 
-
-HiFi FM signals can be captured with any basic SDR or ADC system its incredibly low bandwidth compared to video so the [RTLSDR Decode](RTLSDR) is a go to for [DdD](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) users, however the [CX Card synchronised capture setup](Clockgen-Mod) is a growing go-to standard as formats like VHS/Betamax/SMPTE-C require secondary ADCs for HiFi FM & Linear.
+- Noise Reduction (Based on IEC60774-2/1999)
+- Variable Sample Rate Input
+- Amplitude (Gain) Control
+- Multiple Tape Formats
 
 
 # HiFi Decode
@@ -56,7 +75,7 @@ Windows
 
     decode.exe hifi --threads 8 --system pal --audio_rate 48000 --frequency 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
-With GUI 
+With GUI
 
     decode.exe hifi --ui input.u8 output.flac
 
@@ -105,6 +124,8 @@ With GUI
 
 `--audio_rate` Audio rate in Hz i.g `44100`, `48000`, `96000`, `192000` (48Khz recommended)
 
+----------
+
 `--audio_mode` Audio mode:
 
 - `s`   stereo 
@@ -112,6 +133,8 @@ With GUI
 - `l`   left channel
 - `r`   right channel
 - `sum` mono sum
+
+------------
 
 `--gain` Sets Amplitude size/volume useful for avoiding clipping. (i.g `0.5` = 50%) (default is `1.0`)
 
@@ -140,6 +163,7 @@ With GUI
 
 ## HiFi Decode Output Formats
 
+Recommended Format 48khz.
 
 | Sample Rate | Bit Depth | Codec | Container |
 |-------------|-----------|-------|-----------|
@@ -207,12 +231,21 @@ The [EBU R128 Standard](https://github.com/oyvindln/vhs-decode/wiki/Documents) o
 De-poping can be done very effectively with modern tools like [iZotope RX](https://www.izotope.com/en/products/rx.html).
 
 
+# PCM Audio 
+
+
+Video8/Hi8 Could have PCM audio to extract this Digital8 and DV25 FireWire transfer is recommended. 
+
+For PCM data in video streams you can decode it with [SDVPCM Decoder](https://github.com/Fagear/SDVPCMdecoder/)
+
+
 # Older Version Notes
+
 
 ### DomesDay Duplicator Users:
 
 
-**Note:** You need to use FLAC compressed or capture in 16-bit singed `.raw` and rename it to `.s16`, if capturing in 10-bit packed `.lds`, due to lack of ld-lds-converter integration the files **not decode** and will require using:
+**Note:** You need to use FLAC compressed or capture in 16-bit singed `.raw` and rename it to `.s16`, if capturing in 10-bit packed `.lds`, due to lack of ld-lds-converter integration the files **not decode** and will require being FLAC compressed to 16-bit or 8-bit standard format data.
 
     ld-lds-converter -u input.lds --debug --unpack --input input.lds --output output_40msps_16-bit.s16
     
@@ -222,6 +255,7 @@ To unpack your capture to 16-bit singed, this is very much worth noting for Vide
 ## Using FLAC Compressed Captures Via Pipe
 
     ld-ldf-reader input-hifi.flac | hifi-decode - --pal -f 40 --audio_rate 48000 Decoded_Output.flac
+
 
 
 # Page End 
