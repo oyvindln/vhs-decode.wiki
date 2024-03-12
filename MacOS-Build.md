@@ -16,6 +16,8 @@ Self-Contained Builds: [MacOS (Intel & Arm)](https://github.com/oyvindln/vhs-dec
 
 We have support for Apple Silicone (ARM) and Apple Intel (x86) systems.
  
+Open a terminal after moving the apps to your applications directory.
+
 Run `decode.app` with `vhs`, `ld`, `cvbs`, `hifi` at the start i.g `decode.app vhs` calls the decoder you desire, commands are universal.
 
 Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call tools via `tbc-tools.app ld-chroma-decoder`.
