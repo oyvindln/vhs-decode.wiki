@@ -1,10 +1,60 @@
-# Windows Sub-System For Linux 
+Previous Page [Home](home)
+
+Main Page [Windows Native Install](Windows-Build)
+
+
+# WSL2 - Windows Sub-System For Linux 2
+
 
 > [!NOTE]
->You can find the latest decode suite ready to go self contained binarys for Windows [here](https://github.com/oyvindln/vhs-decode/releases).
+>You can find the latest decode suite ready to go self contained binaries for Windows [here](https://github.com/oyvindln/vhs-decode/releases).
 
 > [!IMPORTANT]
 >This doc is now considered legacy with the current workflow, but will be updated and maintained on request. 
+
+
+# Quick WSL2 Use
+
+
+Stock install location in Windows File Explorer:
+
+`\\wsl$\Ubuntu-20.04\home\your user name here\vhs-decode`
+
+Move data into the directory or capture it in the directory
+
+Open your WSL2 terminal example Ubuntu 20.04
+
+`cd vhs-decode` (Press Enter)
+
+For DdD Use:
+
+`vhs-decode --debug -t 8 -tf VHS -p --recheck_phase YourTapeName.lds YourTapeName`
+
+Compress the .lds to FLAC with
+
+`ld-compress YourTapeName.lds`
+
+Output will be YourTapeName.ldf
+
+For CXADC Use: (Edit based on your capture setup config)
+
+`vhs-decode --debug -t 8 --cxadc --tf VHS -p --recheck_phase YourTapeName6.u8 YourTapeName`
+
+Quickly Export TBC files to Video
+
+Linux/MacOS
+
+    tbc-video-export YourTapeName
+
+Windows
+
+    tbc-video-export.exe YourTapeName
+
+The resulting output is:
+
+`YourTapeName.mkv`
+
+In interlaced FFV1 10-bit 4:2:2 Top Field First.
 
 
 # Installation
@@ -12,13 +62,16 @@
 
 ## Enable WSL2 (Windows Sub-System For Linux)
 
+
 Tested on Ubuntu 20.04 & 22.04.1 LTS, On Windows 10.
 
 WSL2 install YouTube video: https://youtu.be/IL7Jd9rjgrM
 
 While this is mostly copy-paste, this is still a very borky thing.
 
+
 ## Enable the ability to install and run WSL2
+
 
 Open Power Shell as Administrator and run
 
@@ -26,7 +79,9 @@ Open Power Shell as Administrator and run
     dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
     wsl --set-default-version 2
 
+
 ## Install FFmpeg/SoX/FLAC inside windows
+
 
 These commands will install these in `PATH` so the tools are available system-wide.
 
@@ -48,17 +103,23 @@ Install SoX
 
     choco install sox.portable
 
+
 ## Install Ubuntu 22.04.1 LTS (Windows Store)
 
-![](assets/images/WSL2/Ubuntu-WSL2-Install-22.04.1.png)
 
-Restart your computer.
+Install via Windows Store and then restart your computer.
+
+<img src="assets/images/WSL2/Ubuntu-WSL2-Install-22.04.1.png" width="800" height="">
+
 
 # Open Ubuntu
 
+
 Total install setup size will be around 3~5GB.
 
+
 ## Create your user account
+
 
 Run update
 
@@ -68,7 +129,9 @@ Then run
 
     sudo apt install software-properties-common
 
+
 ## Install Utility Tools
+
 
 Sox
 
@@ -82,6 +145,7 @@ FLAC
 
     sudo apt install flac
 
+
 ## Compressing via WSL2
 
 
@@ -92,6 +156,7 @@ FLAC
 
 > [!CAUTION]
 > 250GB disk limit, issues with larger captures i.g 180gb+ will require manlly expanding the default [virtual disk size](https://docs.microsoft.com/en-us/windows/wsl/vhd-size) if using data internally.
+
 
 # Install VHS-Decode 
 
@@ -114,7 +179,9 @@ Then
 
     sudo strip --remove-section=.note.ABI-tag /usr/lib/x86_64-linux-gnu/libQt5Core.so.5
 
+
 ## Using the Terminal
+
 
 Right-click to paste copied commands on your current windows clipboard
 
@@ -142,7 +209,9 @@ Then when inside the vhs-decode directory you can use
 
 To run the decoders
 
+
 # How to use storage drives and locations
+
 
 WSL2 can be used as a self-contained system, this, however, is limited to a 250GB virtual disk as such you want to ideally use storage inside of windows in the NTFS file system this has two benefits, it keeps things easy to access and you can embed checksums into the files with [RapidCRC](https://www.ov2.eu/programs/rapidcrc-unicode) with ease to check for any errors in the data later.
 
@@ -166,7 +235,9 @@ Then go to your home directory
 
 `\LocalState\rootfs\home`
 
+
 ## Example of using windows mounted drives
+
 
 You want to keep spaces out of folders & file names `like-this-for-example` if you want a fluid copy-paste experience with Linux.
 
@@ -239,19 +310,25 @@ If any issues pop up run through this install command list until errors no longe
 
     sudo python3.9-dev libpython3.9-dev
 
+
 ## For GUI (not needed really as its 3 command copy paste oprations)
+
 
     sudo pip install Gooey
 ---------------------------------
     sudo pip3 install Gooey
 
+
 ## GUI Deployment On Windows
+
 
 Windows 11 has a native GUI passthrough so ld-analyse will work out of the box and with gooey installed the basic vhs-decode GUI should not be an issue
 
 For Windows 10 users, however, the issue of no GUI support is practically irrelevant as ld-analyse has a windows version and once you understand how to use it's 3 copy-paste-edit commands per tape so sticking to mixed use with the command line is normally less hassle.
 
+
 ## Installing xfce and using xrdp (Remote Desktop Protocol)
+
 
     sudo apt update && sudo apt -y upgrade
     sudo apt-get purge xrdp
@@ -286,7 +363,9 @@ Now in Windows, use Remote Desktop Connection to access the virtual desktop.
 
 Then log in using your username and password used for your WSL2 install.
 
+
 ## Helpful Links:
+
 
 Mount a storage drive: https://learn.microsoft.com/en-gb/windows/wsl/wsl2-mount-disk
 
@@ -309,3 +388,11 @@ WSL 2 Announcement: https://devblogs.microsoft.com/commandline/announcing-wsl-2/
 File Names With Spaces: https://linuxhandbook.com/filename-spaces-linux/
 
 libqt5core Issues: <https://superuser.com/questions/1347723/arch-on-wsl-libqt5core-so-5-not-found-despite-being-installed> & <https://stackoverflow.com/questions/63627955/cant-load-shared-library-libqt5core-so-5>
+
+
+# Page End 
+
+
+Previous Page [Home](home)
+
+Main Page [Windows Native Install](Windows-Build)
