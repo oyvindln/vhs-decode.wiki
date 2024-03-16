@@ -19,11 +19,17 @@ You will most likely want to start at the [Deinterlacing](https://github.com/oyv
 > [!NOTE]  
 > Highlights information that users should take into account, even when skimming.
 
+> [!TIP]
+> Optional information to help a user be more successful.
+
 > [!IMPORTANT]  
 > Crucial information necessary for users to succeed.
 
 > [!WARNING]  
 > Critical content demanding immediate user attention due to potential risks.
+
+> [!CAUTION]
+> Negative potential consequences of an action.
 
 
 # Universal Information 
@@ -48,26 +54,31 @@ Metadata Tools
 
 - [MediaInfo](https://mediaarea.net/en/MediaInfo)
 - [MediaInfo Lite](https://www.majorgeeks.com/files/details/mediainfo_lite.html) (Windows context menu quicktool)
-- [DVanalyse](https://mediaarea.net/DVAnalyzer) (Lossless Cut Supports Extracted Timecode Data)
+- [DVanalyse](https://mediaarea.net/DVAnalyzer) (Lossless Cut Supports Extracted Timecode Data from this tool)
+
+Editing Tools (NLE - Non-Linear Editors)
+
+- [Davinchi Resolve](https://www.videohelp.com/software/DaVinci-Resolve) (Full Production Editor)
+- [Lossless Cut](https://github.com/mifi/lossless-cut/releases) (Basic Quick Editor, Handy for cutting and chapters)
 
 
 # Windows 
 
 
-StaxRip, Hybrid
-
+StaxRip, Hybrid, Resolve
 
 
 # MacOS 
 
 
-Hybrid
+Hybrid, Resolve
 
 
 # Linux 
 
 
-Hybrid, Vapoursynth Direct 
+Hybrid, Vapoursynth Direct, Resolve
+
 
 Install Hybrid 
 
@@ -134,18 +145,6 @@ Vurnk11's personal denoiser project, that's fairly effective for NTSC.
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 # DVD & Blu-Ray Mastering 
 
 
@@ -184,15 +183,30 @@ To upload anything on YouTube you will need to upscale to the 2160p or "4k" brac
 
 There is 2 ways to do this `Spline16` or `Spline64` filters in StaxRip/Hybrid
 
-or FFmpeg:
+Two FFmpeg scripts for this (copy paste into text document then change extension to .bat)
 
 PAL
 
-`ffmpeg.exe -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries bt470bg -colorspace bt470bg -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
+
+``````````````
+:: Upscale PAL video to the 4k bracket for YT use.
+pushd %~dp0
+echo Upscaling to 4k bracket 
+ffmpeg.exe -hwaccel auto -i "%~1" -pix_fmt yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries bt470bg -colorspace bt470bg -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"
+echo Done. 
+PAUSE
+``````````````
 
 NTSC
 
-`ffmpeg.exe -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
+``````````````
+:: Upscale NTSC video to the 4k bracket for YT use.
+pushd %~dp0
+echo Upscaling to 4k bracket 
+ffmpeg.exe -hwaccel auto -i "%~1" -pix_fmt yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"
+echo Done. 
+PAUSE
+``````````````
 
 
 ## Odysee Upload
@@ -337,6 +351,8 @@ For digital video sources bwdif/w3fdif do a wonderful job on HD era content.
 Motion adaptive deinterlacing based on `yadif` with the use of `w3fdif` and cubic interpolation algorithms.
 
 A high speed modern deinterlacer ideal for digital content.
+
+
 
 
 
