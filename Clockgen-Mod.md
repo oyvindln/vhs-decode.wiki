@@ -53,9 +53,9 @@ You will want to map this to 2 separate audio tracks for muxing into a final vid
 
 The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 
-- [Capture Script](assets/scripts/cxadc-vhs-sync-capture.sh)
+- [Capture Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/cxadc-vhs-sync-capture.sh)
 
-- [Collect Info Script](assets/scripts/collect-info.sh)
+- [Collect Info Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/collect-info.sh)
 
 
 ## Auto Audio Aline
