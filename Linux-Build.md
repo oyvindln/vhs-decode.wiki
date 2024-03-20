@@ -1,12 +1,49 @@
 # Linux Installation 
 
 
-The [README](https://github.com/oyvindln/vhs-decode#readme) in the main github repository will always be kept uptodate for current builds and basic user guide help.
+The [README](https://github.com/oyvindln/vhs-decode#readme) in the main GitHub repository will always be kept up-to-date for current builds and basic user guide help.
 
 [Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
 
-## Install all dependencies required by LD-Decode and VHS-Decode:
+## Downloads
+
+
+Self Contained Binary's: [Linux x86](https://github.com/oyvindln/vhs-decode/releases/)
+
+> [!NOTE]
+> AppImage files need read/write and self execution permissions.
+
+To give the AppImage permissions open terminal in the directory and use:
+
+    chmod +x decode.AppImage tbc-tools.AppImage 
+
+> [!TIP]
+> If the files are not named the above just rename them before running the command, all 3 binary packages should be in the same decode folder. 
+
+## Binary Usage 
+
+
+Open a terminal and use the following commands :
+
+Run `./decode.AppImage` with `vhs`, `ld`, `cvbs`, `hifi` at the start.
+
+Example: `./decode.AppImage vhs` calls vhs-decode, commands are universal.
+
+Run `./tbc-tools.AppImage` like any normal GUI app to open ld-analyse, the `ld-xxxx` tools are used just like Linux via CLI but within the decode folder.
+
+Run `./tbc-video-export --appimage tbc-tools.AppImage` for 100% self contained use (requires FFmpeg installed system wide)
+
+
+# Manual Building 
+
+
+This is the workflow to manually build the decoders and toolchain.
+
+The vhs-decode repository also has [hifi-decode](hifi-decode), [cvbs-decode](cvbs-decode) & [ld-decode](https://github.com/happycube/ld-decode) included.
+
+
+## Install all dependencies
 
     sudo apt install clang python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-default libqwt-qt5-dev libfftw3-dev python3-tk python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-distutils make cython3 cmake pipx
 
@@ -30,10 +67,14 @@ Optional dependencies for GPU (Nvidia Cards) FLAC compression support:
 
     sudo apt install make ocl-icd-opencl-dev mono-runtime
 
+Also Requires FlaLDF [Download & Install via .deb for Linux](https://github.com/TokugawaHeavyIndustries/FlaLDF/releases/tag/v0.1b).
+
+> [!NOTE]
+> Debian/ubuntu does not have a qt6 version of qwt in repositories as of yet so you have to inform the build script to use Qt5 if both qt5 and qt6 are installed with `-DUSE_QT_VERSION=5` as it might otherwise try to compile with qt6 instead and failing to locate qwt. The option is otherwise not needed.
+
 
 ## Build VHS-Decode & LD-Tools Suite
 
-The vhs-decode respository also has [hifi-decode](hifi-decode), [cvbs-decode](cvbs-decode) & [ld-decode](https://github.com/happycube/ld-decode) included.
 
 Download VHS-Decode:
 
@@ -60,20 +101,28 @@ Go back to the main directory with
 
     cd .. 
 
-To update do `git pull` while inside of the vhs-decode directory.
-To update to the latest git version of vhs-decode/ld-decode/hi-fi decode, run `pipx install .` inside the vhs-decode directory after running `git pull`
-To update the tools to the latest version, the steps under "Compile and Install ld-tools suite: (Required)" has to be re-ran after a `git pull`. The tools are not updated very often.
 
-**Note:** debian/ubuntu does not have a qt6 version of qwt in repositories as of yet so you have to inform the build script to use Qt5 if both qt5 and qt6 are installed with -DUSE_QT_VERSION=5 as it might otherwise try to compile with qt6 instead and failing to locate qwt. The option is otherwise not needed.
+## Updating
 
 
-## Legacy Buidling
+To update the decoders and tools do `git pull` while inside of the vhs-decode directory, and repeat the above build & compile steps. 
 
-(to be added)
+Binary versions, there is no automatic updates simply check back on the releases page from time to time.
 
-Older builds may have use for testing or understanding older functiontions.
+
+## Legacy Building
+
+
+Older builds may have use for testing or understanding, deprecated or older revisions of functions.
+
+Between 2021-2024 there was 2 notable turning points in the building process.
 
 Pre-Pipx switchover
 
 Pre-Cmake switchover
 
+
+# Page End
+
+
+Previous Page [Home](Home)
