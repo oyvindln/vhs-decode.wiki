@@ -8,7 +8,7 @@ Sub-Page [Jitterbugs TBC-Video-Export Releases Page](https://github.com/JuniorIs
 # Video Exporting
 
 
-<img src="assets/images/graphics/TBC-Video-Export-Chain.png" width="600" height="">
+<img src="assets/images/graphics/Main-Export-Diagram.png" width="600" height="">
 
 
 ## Breakdown
@@ -24,7 +24,7 @@ You can add your own encoding profiles in the `tbc-video-export.json` file, whic
 
 Key Secondary Guide [Read Pre-Export LD-Analyse Guide Here](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide#adjusting-your-tbc-in-ld-analyse)
 
-Colour-Under formats `VHS, BetaMax, Video8, Hi8` etc are a `.tbc`/`_chroma.tbc` file (Y+C) set.
+Colour-Under formats `VHS, Umatic, BetaMax, Video8, Hi8` etc are a `.tbc`/`_chroma.tbc` file (Y+C) set.
 
 CVBS formats `Composite, LaserDisc, SMPTE 1" Type C` are 1 single `.tbc` file.
 
@@ -33,6 +33,9 @@ Always backup & keep your `.log` & `.json` files even if you delete your TBC fil
 
 # Basic Use
 
+
+> [!TIP]  
+> The output name and directory will the the same as the input unless manually defined by the user.
 
 Linux & MacOS
 
@@ -43,11 +46,33 @@ Windows
     tbc-video-export.exe Input-Media.tbc
 
 
-The python script will take your `filename.tbc` & `filename_chroma.tbc` and any metadata from the `.json` and create video files for the PAL or NTSC system automatically, and will set timecode based off VITC data if present.
+The export tool takes `filename.tbc` / `filename_chroma.tbc` and metadata from the `.json` and create video files automatically for PAL or NTSC it can also timecode based off VITC data if present.
 
-The output file name will the the same as the impute TBC unless manually defined 
+The default output format is:
 
-The default export will make a `Interlaced Top Field First, FFV1 10-bit 4:2:2 video file with FLAC audio.` (roughly 70-100 Mb/s), this also applies if you bind drag and drop your file on the windows exe version, ideal for footage without VBI data, but will require [de-interlacing](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) for online use.
+- `Aspect Ratio 4:3` 
+- `760x488 NTSC` or `928x576 PAL`
+- `Interlaced Top Field First`
+- `Video Codec: FFV1 10-bit 4:2:2` (70-100 Mb/s)
+- `Audio Codec: FLAC`
+  
+
+Ideal starting point for post processing footage without VBI data, but will require [de-interlacing](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) for online use.
+
+
+## File Paths
+
+
+Defining input location and output location is useful if your data is not inside the same folder as the export tool.
+
+
+For Linux/MacOS based systems this is like:
+
+`/home/harry/desktop/vhs-decode/Input.tbc`
+
+For Windows this looks like
+
+`"C:\Users\harry\Desktop\Decode\Input.tbc"`
 
 
 ## Time & Location Control
@@ -85,7 +110,7 @@ Example:
 
 To set the input file name, track name and language flags use `--audio-track-advanced`
 
-Good to read: [FFmpeg Audio Channel Mapping](https://trac.ffmpeg.org/wiki/AudioChannelManipulation)
+Good to read: [FFmpeg Audio Channel Mapping](https://trac.ffmpeg.org/wiki/AudioChannelManipulation).
 
 Language of the audio track i.g `en`, `jpn`, `cn`, `de` etc
 
@@ -114,31 +139,19 @@ Example Advanced
 `--process-efm-dts` Decodes 5.1 DTS to file.
 
 
-## File Paths
-
-
-Defining input location and output location is useful if your data is not inside the same folder as the export tool.
-
-
-For Linux based systems this is like:
-
-`/home/harry/vhs-decode/Input.tbc`
-
-For Windows this looks like
-
-`"C:\Users\harry\Desktop\Decode\Input.tbc"`
-
 
 ## FFmpeg Profiles
 
 
-**NOTE** progressive will be 2x the size of interlaced files.
+> [!CAUTION]
+> Progressive video files will be 2x the size of interlaced files.
 
 FFmpeg profile based de-interlacing can be done with `bwdif` & `w3dif` (see the tbc-video-export.json formatting for how to apply it to new profiles) for 50p/59.94p progressive files although [QTGMC](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) is recommended for the best results today.
 
 We have implemented ProRes & PCM audio modes for better support in [NLEs](https://en.wikipedia.org/wiki/Non-linear_editing) such as Davinchi Resolve.
 
-**NOTE** You can make/share you own FFmpeg profiles by editing the `tbc-video-export.json` as needed.
+> [!NOTE]
+> You can make/share you own FFmpeg profiles by editing the `tbc-video-export.json` as needed, however it may need to be edited every major update.
 
 Define your profile with for example: `--profile ffv1_8bit_pcm`
 
@@ -167,6 +180,16 @@ Web Profiles:
 | x264_web      | AVC/H.264     | Lossy                | 8-bit     | 4:2:0               | AAC Audio    | QuickTime | .mov           | 8mbps      |
 | x265_web      | HEVC/H.265    | Lossy                | 8-bit     | 4:2:0               | AAC Audio    | QuickTime | .mov           | 8mbps      |
 
+Broadcast Profiles:
+
+| Profile Name | Codec      | Compression Type | Bit-Depth | Chroma Sub-Sampling | Audio Format | Container                | File Extension | Bitrate |
+| ------------ | ---------- | ---------------- | --------- | ------------------- | ------------ |--------------------------| -------------- | ------- |
+| D10 PAL      | MPEG2      | Lossy            | 8-bit     | 4:2:2               | PCM Audio    | Material eXchange Format | .mxf           | 50mbps  |
+| D10 NTSC     | MPEG2      | Lossy            | 8-bit     | 4:2:2               | PCM Audio    | Material eXchange Format | .mxf           | 50mbps  |
+
+
+> [!NOTE]
+> The D10 or IMX50 standard is 720x512 NTSC & 720x608 PAL (SD + 32 lines for VBI area) standard for SD archive delivery and used by the BBC archive and many other broadcasters.
 
 
 ## Chroma-Decoder
@@ -219,7 +242,8 @@ NTSC: `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
 Run ld-export-metadata before export. (default: no)
 
-Note: The generated subtitles (closed captions) and ffmetadata will be used when encoding.
+> [!NOTE]  
+> The generated subtitles (closed captions) and ffmetadata will be used when encoding.
 
 This is data such as `Title`, `Year`, `Camara`, `Tape Tape` and so on can be added to the final video files metadata.
 
@@ -283,10 +307,10 @@ Makes a Monochrome or Black & White Image using the Y channel or strips the colo
 <img src="assets/images/example-media/Monochrome/Munday-Demo-Tape-Monochrome.png" width="500" height="">
 
 
-## `--letterbox` (16:9 Widescreen)
+## `--letterbox`
 
 
-16:9 Letterbox Crop `928x432 PAL` & `760x432 NTSC`
+16:9 Widescreen Letterbox Crop `928x432 PAL` & `760x432 NTSC`
 
 These commands work well for 16:9 widescreen letterbox crop tapes rendering only the centre making a ideal image for scaling/de-interlacing to 720p 50/59.94p for progressive Blu-Ray mastering.
 
@@ -296,25 +320,37 @@ These commands work well for 16:9 widescreen letterbox crop tapes rendering only
 ## `--vbi`
 
 
-Full Vertical `928x624 PAL` & `760x528 NTSC`
+Scaled `720x608 PAL` & `720x508 NTSC` (IMX/D10)
 
-This is not perfect currently due to the lack of horizontal adjustment, this produces an full-vertical image frame allowing you to visually see VBI data, however, if your image is not centred properly this may crop the data.
+<img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI.png" width="550" height="">
+
+
+## `--full-vertical`
+
+
+Unscaled `928x608 PAL` & `760x508 NTSC`
+
+> [!NOTE]  
+> This is not perfect currently due to the lack of horizontal adjustment, this produces an full-vertical image frame allowing you to visually see VBI data, and syncs however, if your image is not centred properly this may crop the data.
 
 <img src="assets/images/VITC/judgment-day-1993-tv-movie-vbi-data-vitc.png" width="550" height="">
+
 
 
 ## `--full-frame` 
 
 
-Full Frame 4fsc `910x524 NTSC` & `1135x624 PAL`
+Full 4fsc Signal Frame  `910x524 NTSC` & `1135x624 PAL`
 
-**Due to current code with the chroma-decoder this option is not available.**
+> [!NOTE]  
+> Due to current code with the chroma-decoder this option is not available on current builds. 
 
 <img src="assets/images/example-media/Full-Frame-Exports/Eden_Project_Demo_Tape_VHS_SP_denterlaced_Video_Levels_MPC_Window.png" width="600" height="">
 
 
 ## `--luma-4fsc`
 
+This option passes the TBC files to FFmpeg directly and exports only luma information.
 
 Composite (Live CVBS Source)
 
@@ -347,6 +383,8 @@ Example Filter Settings:
 
 
 The chroma-decoder can produce images that are not to correct black levels for PC use.
+
+This can be corrected very primitively with initial export (no recommended if re-mastering in Resolve)
 
 Example: `--force-video-black-level 32`
 
@@ -397,15 +435,17 @@ Example of a blank and correctly flagged progressive exports for NTSC & PAL usin
 ## YouTube Upload 
 
 
-Firstly, the correct way to word a video involving the projects is to state its an `FM RF Capture` that is decoded with `VHS-Decode`, `LD-Decode` and or `HiFi-Decode` etc for example.
+Firstly, the correct way to word a video involving the projects is to state its an `FM RF Capture`.
+
+That RF Capture is decoded with `VHS-Decode`, `LD-Decode` and or `HiFi-Decode` etc for example.
 
 Its always best to separate the hardware archival method from the current software generated video files when representing the projects.
 
 RF capture files are the archive, not the decode results as they can always be improved so never be considered a "final" so if possible its recommended to always share source FLAC compressed RF on [The Internet Archive](The-Internet-Archive).
 
-To upload anything on YouTube you will need to upscale to the 2160p or "4k" bracket `2880x2176` to avoid horrible macro blocking due to forced re-compression its best toy start with your lossless FFV1 10-bit and do this afterwards as you will need to de-interlace.
+To upload anything on YouTube you will need to upscale to the 2160p or "4k" bracket `2880x2176` to avoid horrible macro blocking due to forced re-compression its best to start with lossless FFV1 10-bit export and then do your upscaling and de-interlacing via StaxRip or Hybrid or Vapoursynth directly.
 
-Here is 2 example scripts but QTGMC is normally better and IVTC for 24p wrapped media.
+Here is 2 very basic all FFmpeg based scripts but QTGMC is normally better and IVTC for 24p wrapped media.
 
 PAL
 
@@ -423,9 +463,8 @@ You can pick either `x264_web` or `x265_web` depending on how much system/client
     tbc-video-export --profile x264_web example_decoded_media
 
 
-### Notes
-
-Odysee uses direct streaming, no transcode/re-encoding so care has to be taken with client side playback issues, i.g non phone users.
+> [!NOTE]
+> Odysee uses direct streaming, no on the fly transcode/re-encoding so care has to be taken to avoid client side playback issues, i.g non phone users.
 
 
 ## Export Tool Features 
