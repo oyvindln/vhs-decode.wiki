@@ -84,10 +84,11 @@
 
 ## Other Decoders
 
+- [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
 - [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/hifi-decode)
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
-- [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
+- [MUSE Decode](https://bitbucket.org/staffanulfberg/ldaudio/src/master/musecpp/)
 
 ## Support & Community
 
