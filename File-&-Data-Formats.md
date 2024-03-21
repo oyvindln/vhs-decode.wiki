@@ -37,11 +37,15 @@ MISRC 32-bit word file (2x 40msps 12-bit channels + 8-bit aux interleaved)
 
 `.flac`/`.wav`/`.raw` can also be used but would need file name context.
 
-The decoder accepts RF data in 10-bit packed 8-bit raw and 16-bit raw sample formats and FLAC compressed bit depth is automatic.
+`.json`     - JSON metadata containing all information about its relating tbc files. (critical file)
 
-Decoder sample rate is 40msps by default, anything different has to be manually defined via `-f 20`/`-f 16` for 20/16msps for example.
+The decoders accepts RF data in 10-bit packed 8-bit raw and 16-bit raw sample formats and FLAC compressed bit depth is automatic.
 
-Archives have been standardised to 40msps 8/10/16 bit & 20msps / 16msps 8-bit compressed in FLAC. 
+Decoders internal sample rate is 40msps by default, anything different has to be manually defined via `-f 20`/`-f 16` for 20/16msps for example.
+
+Archives have been standardised to native capture rate + FLAC compression, although some formats can be down sampled in sample rate and bit depth.
+
+VHS and Video8 NTSC can be compressed down lower then 325MB/min with with 16msps 6-bit down sampling in the FLAC codec for example.
 
 
 # TBC Data Output Formats
@@ -76,30 +80,15 @@ Decoding takes the 2 channels chrominance and luminance (C & Y) and creates sepa
 Originally developed for LD-Decode, the TBC format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values or `GREY16`, however the chrominance (colour data) and luminance (image data) are separated for tape decoding as these are separated signals on the [colour-under-tape formats] this allows more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the two TBC files in real time for FFMPEG to take and encode to a normal video file.
 
 
-## Full-Frame
+# The JSON Metadata Format
 
 
-1135x624 PAL
+Please read the [JSON Metadata Format](JSON-Metadata-format) doc for full information about the metadata pipeline.
 
-910x524 NTSC
+Tape format is determined by input format.
 
+VITC/Closed Captions are decoded with `ld-process-vbi` and test signal readout and white SNR is obtained with `ld-process-vits` (if VITS is present)
 
-#### Active Image Area (Default)
-
-
-928x576 PAL SD
-
-760x488 NTSC SD
-
-
-##### Full Vertical (VBI Area)
-
-
-928x624 PAL SD
-
-760x528 NTSC SD
-
-VITC/Closed Captions are extracted with `ld-process-vbi` and test signal readout and white SNR is obtained with `ld-process-vits` (if VITS is present)
 
 
 ## Technical Data Stream Information
@@ -136,6 +125,35 @@ The extra 4 PAL samples (two from each field) would go on 626
 These have to be removed to play the files back via ADC.
 
 
+## Frame Sizes 
+
+
+## Full-Frame
+
+1135x624 PAL
+
+910x524 NTSC
+
+#### Active Image Area (Default)
+
+
+928x576 PAL SD
+
+760x488 NTSC SD
+
+##### Full Vertical (VBI Area)
+
+928x624 PAL SD
+
+760x528 NTSC SD
+
+##### IMX D10 (+32 Lines)
+
+720x608 PAL SD
+
+720x512 NTSC SD
+
+
 # TBC-Video-Export & Chroma-Decoder
 
 
@@ -157,7 +175,8 @@ Standard Active Area output is 70-100mbps
 
 Full-Frame output is 100-130mbps
 
-**Note!** the experimental full 1135x625 PAL 910x525 NTSC frame output currently has issues with frame order and it's a few pixels off this will be improved in the future.
+> [!NOTE]  
+> The experimental full 1135x625 PAL 910x525 NTSC frame output currently has issues with frame order and it's a few pixels off, this will be improved in the future and is not currently enabled in the chroma-decoder.
 
 
 # Generating Test Data
@@ -168,3 +187,6 @@ Full-Frame output is 100-130mbps
 [ld-chroma-encoder](ld-decode-tools)
 
 [HackTV](https://github.com/fsphil/hacktv)
+
+
+# Page End 
