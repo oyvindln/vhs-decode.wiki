@@ -25,7 +25,7 @@ HiFi FM signals can be captured with just about any basic SDR or ADC system its 
 > VHS, Betamax etc HiFi FM is on a separate RF path with "A.Out" on some decks being Linear baseband audio not HiFi RF.
 
 
-## Supported Fomats 
+## Supported Formats 
 
 
 - VHS & SVHS 
@@ -255,7 +255,6 @@ To unpack your capture to 16-bit singed, this is very much worth noting for Vide
 ## Using FLAC Compressed Captures Via Pipe
 
     ld-ldf-reader input-hifi.flac | hifi-decode - --pal -f 40 --audio_rate 48000 Decoded_Output.flac
-
 
 
 # Page End 
