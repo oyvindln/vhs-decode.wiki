@@ -1,19 +1,23 @@
 # Identifying VBI Data
 
 
-This document visually goes over the types of VBI data found in analouge video signals.
+Next Page [Identifying Video Signal Errors](Visual-Video-Signal-Errors).
+
+This document visually goes over the types of VBI data found in analogue video signals.
 
 
 ## What is in a 4fsc frame?
 
+
+
 ![4fsc VBI](assets/ld-analyse-rev7/ld-analyse_Annotated_video_areas.png)
 
 
-## WSS - Wide Screen Signaling 
+## WSS - Wide Screen Signalling 
 
-WSS Anmophic
+WSS Anamorphic
 
-![WSS Anmophic](assets/images/VBI/WSS-squeeze-anmophic.png)
+![WSS Anamorphic](assets/images/VBI/WSS-squeeze-anmophic.png)
 
 WSS Letterbox
 
@@ -70,3 +74,7 @@ With MacroVison
 
 ![Video-ID-2](assets/images/VBI/VIDEO-ID-2-IEC-61880.png)
 
+
+# Page End 
+
+Next Page [Identifying Video Signal Errors](Visual-Video-Signal-Errors).
