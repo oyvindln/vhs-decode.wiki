@@ -7,7 +7,9 @@
 ## Why is there not more focus on the GUI?
 
 
-Decoding FM RF files is done via one command, and during decoding you can view the decoding process via termial, and the actual frame output via ld-analyse during the decoding process and it makes it less copy paste handy to have one run commands bogged down by the clunkyness of "gooey" currently. 
+Decoding FM RF files is done via one command, its too slow and simple to warrant the need for a GUI and it just makes user operations more clunky. 
+
+During the decoding process you can view the decoding process via terminal, and you can open the tbc files inside ld-analyse during decoding though this will be limited to what frames have been written and indexed inside the `.JSON` file normally updated every decoded frame. 
 
 
 ## Installation
@@ -29,3 +31,5 @@ Then install Gooey
 To use VHS Decode GUI Run:
 
     ./vhs-decode-gui
+
+# Page End
