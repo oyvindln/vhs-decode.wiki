@@ -84,13 +84,15 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="500" height="">
 
 
-On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a rubber, screw, clip  plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin flat ribbon connectors with a 0.5mm pitch, with readily available and generic cables and jigs being available this is the go-to method for Video8/Hi8 tape formats, RF capture also only requires 1 ADC like LaserDisc.
+On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a cover plate with a single screw, once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin FPC type connector with a 0.5mm pitch, with is readily available and generic cables & jigs being off-shelf parts.
+
+This is the go-to method for Video8/Hi8 tape formats, RF capture also only requires 1 ADC like LaserDisc.
 
 Simply visually check your pin amount and buy the correct jig with the links below.
 
 Check the service manual to see what pins have the RF signal, and your ready to go, however a capacitor may be needed in-line like any RF capture method. 
 
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/1005005548802645.html?) / [Type 2 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [FPC Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/1005005548802645.html?) / [Type 2 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
 
 # Helpful Videos for Absolute Beginners
@@ -136,6 +138,7 @@ Optional but worth it for anything related to electronic's work
 
 * [Automatic Wire Strippers](https://www.aliexpress.com/item/1005005066526041.html?)
 * [A Basic True RMS Digital Multi Meter](https://www.aliexpress.com/item/1005004990905634.html?) (DMM)
+* Digital or Analog Benchtop Oscilloscope
 
 Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1]([lovense](https://www.aliexpress.com/item/1005004686020795.html?)) / [Link 2](https://www.aliexpress.com/item/1005005300888993.html?) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
 
@@ -145,9 +148,10 @@ Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon
 
 - Sn 60/40 Pb Leaded Solder [Silverline](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) / [Weller]() (Good quality solder is key)
 
-- [Flux MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) 50ml jar recommended
+- Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) (50ml jar) or [Antech Tacky](https://amtechdirect.com/shop/amtech-nws-4200-tf-water-washable-anti-oxidation-tacky-solder-flux-orm1-30cc-syringe/)
 
-- [Metal Soldering Wireball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
+
+- [Brass Wire ball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
 
 - [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
 
@@ -179,14 +183,14 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 - [More T12 Type Tips](https://www.aliexpress.com/item/1005003952276176.html?) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
 
 > [!TIP]
-> You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin), get a brass cleaner ball and some proper flux/solder and they will work for a starter kit.
+> You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin on AC cord), get a brass cleaner ball and some proper flux/solder and they will work for a starter kit.
 
 
 ## Basic Parts for making an RF Tap
 
 
 > [!NOTE]
-> White CX Cards if your not using the C31 mod, or adding a BNC, use a S-Video brekout the Y or Luma pin for the RF input.
+> White CX Cards if your not using the C31 mod, or adding a BNC, use a S-Video breakout the Y or Luma pin for the RF input.
 
 * 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solder able thread mounted](https://www.aliexpress.com/item/4000639816847.html).
 
@@ -266,7 +270,8 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 - [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs) Loctite 399420
 
-**Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
+> [!TIP]
+> For Betamax/EIAJ players using only alcohol-wetted paper is recommended for head cleaning as floating heads will catch easily on anything else.
 
 
 ## Components that make a RF Tap
@@ -285,13 +290,14 @@ BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
 
 
 
-# Step 00: Inspect Your VCR
+# Step 00: Inspect Your Device
 
 
-Firstly before you start doing anything, check the model number on the top lid and back label use this to find the service manual.
+Firstly before you start doing anything, check the model number on the top/back/bottom label use this to find the service manual for your device via google.
 
-Then disconnect power wait a few seconds and then remove the lid/top panel be careful around the edges on metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
+Then disconnect power wait a few seconds and then remove the lid/top panel via just 2-4 screws be careful around the edges on metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
 
+For Video8/Hi8/Digital8 Camcorders the side door should be easily removed with 2 screws allowing you to get inside to clean the head drum area and tape path.
 
 ### Colour Atlas of VCR Hardware
 
@@ -349,7 +355,7 @@ Pinch rollers baring's can be lubricated with a drop of oil, and guides can be c
 Once cleaning has finished double check, if there is signal issues always good to check if there is cracked solder joints on the head drum from transport.
 
 > [!CAUTION]
-> Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR always service equipment after it has been un-plugged and discharged of power.
+> Be careful to not touch the mains AC power supply area with both hands this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR, always service equipment after it has been un-plugged and discharged of power.
 
 ---
 
@@ -389,6 +395,10 @@ Note that 'ENVELOPE' in various forms can also sometimes refer to a voltage leve
 **HiFi Audio FM Signal:**
 
 `HiFi`, `A.PB`, `A FM`, `A.PB.FM`, `Audio FM`, `A-Out`, `A ENV`, `HIFI Envelope`, `FM Mix Out`
+
+**Linear Baseband Signal**
+
+`A-Out`, `A. Out` 
 
 
 ## How to read service manuals
@@ -629,9 +639,9 @@ The inner insulator is easier to pressure the cable with the tip of your iron ag
 
 ![Soldering-Insulation-Stripping](assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
 
-1.  Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
+> [!TIP]
+> Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
 
-If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder that to the board which can be helpful as you can hold the capacitor with tweezers or a finger.
 
 ### Properly Stripped Cable
 
@@ -643,6 +653,9 @@ If a premade bulkhead is used you can solder the inner wire to a capacitor and t
 
 <img src="assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG" width="500" height="">
 
+
+> [!TIP]
+> If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder the leg to the board which can be helpful as you can hold the capacitor with tweezers or a finger.
 
 1.  Clean and flow some fresh solder onto your Iron.
 
@@ -670,7 +683,7 @@ once you know you have a good weld on the signal and ground solder joints this s
 ## Bar Style 
 
 
-Example Used `Panasonic NV-HD630`
+Example Used `Panasonic NV-HD630` HiFi RF Tap.
 
 This is very simple in practice.
 
@@ -686,7 +699,7 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG" width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG" width="280" height="">
 
-- Apply solder to your iron, a bevel tip is better then rounded for this use but either work fine.
+- Apply solder to your iron, a bevel tip is better then a conical rounded tip for this use but either work fine.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG" width="300" height="">
 
@@ -716,6 +729,11 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height=""><img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_03_20240225_024712.jpg" width="336" height="">
 
+> [!CAUTION]
+> Bobs and bad cabling should always be avoided 
+
+<img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height="">
+
 
 ## Push Pin Style 
 
@@ -736,10 +754,9 @@ Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
 ----------
 
 > [!CAUTION]
-> Older examples with electrolytic caps, ceramic caps are recommended today.
+> Older examples with electrolytic caps, ceramic caps are recommended today as they are non-polarised.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="600" height=""><img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg" width="300" height="">
-
 
 
 (If both are even then this is a non-polarised cap and does not matter)
