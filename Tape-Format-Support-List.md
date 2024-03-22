@@ -4,7 +4,7 @@
 [Support List (Issue #20)](https://github.com/oyvindln/vhs-decode/issues/20)
 
 
-Ideally 1-5min FLAC compressed, at 28-40msps or higher upload samples to [Telegram](https://t.me/decodeteam) or email (harry@opcomedia.com)
+Ideally 1-5min FLAC compressed, at 28-40msps or higher upload samples to [Telegram](https://t.me/decode_samples) or email (harry@opcomedia.com)
 
 BetaMax NTSC/PAL needs more samples from fresh media and old media.
 
@@ -198,7 +198,7 @@ Video8/Hi8 Runtime & File Sizes
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Video Decoding Support | HiFi Audio Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------------|-----------------------------|
-| Sony Video8 | 280 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes                         |
+| Sony Video8 | 280 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes*                        |
 | Sony Video8 | 280 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
 
 
@@ -210,10 +210,12 @@ Video8/Hi8 Runtime & File Sizes
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Video Decoding Support | HiFi Audio Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------------|-----------------------------|
-| Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes                         |
+| Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes*                        |
 | Sony Hi8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
 
+*Hi8 requires more work, but video8 is virtually near native hardware decoding for SP tapes. 
 
+*HiFi PAL needs fine tuning. 
 
 # EIAJ
 
@@ -251,6 +253,7 @@ Video8/Hi8 Runtime & File Sizes
 
 # Philips VCR 
 
+Philips N1500, Philips N1700
 
 <img src="assets/images/logos/Philips_Video_Cassette_Recording_VCR_Logo.png" width="150" height="">
 
@@ -259,12 +262,6 @@ Video8/Hi8 Runtime & File Sizes
 |-------------|------------|-----------|--------------------|------------------|
 | VCR SP      | 200 Lines? | 625 PAL   | Yes                | Preliminary      |
 | VCR LP      | 200 Lines? | 625 PAL   | Yes                | Preliminary      |
-
-
-# Philips N1500
-
-
-# Philips N1700
 
 
 # Philips Video 2000
@@ -282,7 +279,7 @@ Video8/Hi8 Runtime & File Sizes
 
 <img src="assets/images/logos/Betacam_logo.png" width="250" height="">
 
-More Samples are Required!
+Samples are Required!
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
@@ -299,7 +296,7 @@ RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 chann
 <img src="assets/images/logos/Betacam_sp_logo.png" width="250" height="">
 
 
-More Samples are Required!
+Samples are Required!
 
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
@@ -309,7 +306,34 @@ More Samples are Required!
 
 RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 channels for Video.
 
+4ch Baseband Capture but AFM could be RF Captured and run though HiFi-Decode, samples are required. 
+
+
+## MII
+
+
+<img src="assets/images/logos/MII_logo.png" width="130" height="">
+
+
+Samples are Required!
+
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+| ----------- | ---------- | --------- | ------------------ | ---------------- |
+| PAL         |     Lines  | 625 PAL   | Yes*               | Not implemented  |
+| NTSC        |     Lines  | 525 NTSC  | Yes*               | Not implemented  |
+
+RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 channels for Video.
+
 
 # PXL-2000
 
+
 There is already a [decoder](https://github.com/sevkeifert/pxl-2000-decoder) and [YouTube Documentation](https://www.youtube.com/watch?v=G4hM5X7m5_k) on this.
+
+# Page End 
+
+
+Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
+
+Sub-Page [Identifying VBI Data](Identifying-vbi-data)
