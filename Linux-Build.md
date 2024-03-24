@@ -21,6 +21,7 @@ To give the AppImage permissions open terminal in the directory and use:
 > [!TIP]
 > If the files are not named the above just rename them before running the command, all 3 binary packages should be in the same decode folder. 
 
+
 ## Binary Usage 
 
 
