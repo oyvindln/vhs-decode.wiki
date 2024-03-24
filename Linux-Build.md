@@ -26,6 +26,8 @@ To give the AppImage permissions open terminal in the directory and use:
 
 Open a terminal and use the following commands :
 
+Workflow assumes you have the decoder/tools/export in the same folder and at least FFmpeg installed systemwide this normally should be under `User/Home/decode`.
+
 Run `./decode.AppImage` with `vhs`, `ld`, `cvbs`, `hifi` at the start.
 
 Example: `./decode.AppImage vhs` calls vhs-decode, commands are universal.
@@ -73,6 +75,20 @@ Also Requires FlaLDF [Download & Install via .deb for Linux](https://github.com/
 > Debian/ubuntu does not have a qt6 version of qwt in repositories as of yet so you have to inform the build script to use Qt5 if both qt5 and qt6 are installed with `-DUSE_QT_VERSION=5` as it might otherwise try to compile with qt6 instead and failing to locate qwt. The option is otherwise not needed.
 
 
+> [!NOTE]
+> HiFi-Decode preview function - the python library sounddevice requires portaudio (libportaudio2 on ubuntu) this is not included in the self contained binaries and has to be installed locally if not already installed. (included with most desktop environments)
+
+When installing from source, if you want the gui you have `hifi_gui` and `hifi_gui_qt6`
+
+QT5
+
+    pipx install vhs_decode[hifi_gui]
+
+QT6
+
+    pipx install vhs_decode[hifi_gui_qt6]
+
+
 ## Build VHS-Decode & LD-Tools Suite
 
 
@@ -107,7 +123,7 @@ Go back to the main directory with
 
 To update the decoders and tools do `git pull` while inside of the vhs-decode directory, and repeat the above build & compile steps. 
 
-Binary versions, there is no automatic updates simply check back on the releases page from time to time.
+Binary versions, there is no automatic updates simply check back on the [releases](https://github.com/oyvindln/vhs-decode/releases) page from time to time.
 
 
 ## Legacy Building
