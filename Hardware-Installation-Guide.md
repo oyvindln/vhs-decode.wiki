@@ -48,7 +48,6 @@ Adjacent to the soldering method for prosumer decks, the pin push method is simp
 <img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg" width="500" height="">
 
 
-
 ### DuPont Pin Method
 
 
@@ -98,21 +97,21 @@ Check the service manual to see what pins have the RF signal, and your ready to 
 # Helpful Videos for Absolute Beginners
 
 
-[The NASA Standard of Soldering](https://www.youtube.com/watch?v=_RXugDd0xik)
+- [The NASA Standard of Soldering](https://www.youtube.com/watch?v=_RXugDd0xik)
 
-[Beginner's Guide to Soldering Electronics](https://www.youtube.com/watch?v=M2Jf8cebwCs)
+- [Beginner's Guide to Soldering Electronics](https://www.youtube.com/watch?v=M2Jf8cebwCs)
 
-[Electronoobs SMD Soldering Guide](https://www.youtube.com/watch?v=fYInlAmPnGo&t)
+- [Electronoobs SMD Soldering Guide](https://www.youtube.com/watch?v=fYInlAmPnGo&t)
 
-[Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
+- [Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
 
 How to use a Digital Multi Meter (DMM):
 
-[Voltage Measurement & Basic Usage](https://www.youtube.com/watch?v=ZBbgiBU96mM)
+- [Voltage Measurement & Basic Usage](https://www.youtube.com/watch?v=ZBbgiBU96mM)
 
-[Current Measurement](https://www.youtube.com/watch?v=EVFkKBFJsZg)
+- [Current Measurement](https://www.youtube.com/watch?v=EVFkKBFJsZg)
 
-[Resistance & Continuity](https://www.youtube.com/watch?v=InJhgwmj2So)
+- [Resistance & Continuity](https://www.youtube.com/watch?v=InJhgwmj2So)
 
 
 # Tooling & Equipment
@@ -140,28 +139,26 @@ Optional but worth it for anything related to electronic's work
 * [A Basic True RMS Digital Multi Meter](https://www.aliexpress.com/item/1005004990905634.html?) (DMM)
 * Digital or Analog Benchtop Oscilloscope
 
-Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1]([lovense](https://www.aliexpress.com/item/1005004686020795.html?)) / [Link 2](https://www.aliexpress.com/item/1005005300888993.html?) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
+Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://www.aliexpress.com/item/1005004686020795.html?) / [Link 2](https://www.aliexpress.com/item/1005005300888993.html?) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
 
 
 ## Building a Soldering Kit
 
 
-- Sn 60/40 Pb Leaded Solder [Silverline](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) / [Weller]() (Good quality solder is key)
+- Sn 60/40 Pb Leaded Solder [Silverline](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) / [Weller](https://www.amazon.com/Weller-SnPb-T0051403299-Lead-Solder/dp/B09LDJ4ZDT/) (Good quality solder is key)
 
 - Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) (50ml jar) or [Antech Tacky](https://amtechdirect.com/shop/amtech-nws-4200-tf-water-washable-anti-oxidation-tacky-solder-flux-orm1-30cc-syringe/)
-
 
 - [Brass Wire ball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
 
 - [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
 
+- Chisel and Bevel Type Tips for your iron.
+
 Here's the PINECIL with a built-up kit.
 
 <img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG" width="600" height="">
 
-Here's the Rhaegon RJ2090 iron with what comes in the box. (Solder/Flux/Tweezers/Cleaning Spouge)
-
-<img src="assets/images/Hardware-Guide/Rhaegon-RJ2090-Soldering-Kit-Sony-ILCE-6000-2022.12.26-13.35.59.jpg" width="600" height="">
 
 A fancy but immense lifespan saving item is a de-soldering vacuum station if you ever plan to remove THT/Though Hole components this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring loaded solder sucker.
 
@@ -181,9 +178,6 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 - [More T18 Type Tips](https://www.aliexpress.com/item/1005001742285800.html?) - For Hakko/Generic T18 Type Irons
 
 - [More T12 Type Tips](https://www.aliexpress.com/item/1005003952276176.html?) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
-
-> [!TIP]
-> You can get whole lower end kits like [This](https://www.aliexpress.com/item/32838555930.html?) for 15-25USD total, just get one with a grounded iron (has 3rd earthing pin on AC cord), get a brass cleaner ball and some proper flux/solder and they will work for a starter kit.
 
 
 ## Basic Parts for making an RF Tap
@@ -277,17 +271,15 @@ For initial board cleaning and removal of dust and other surface contaminants al
 ## Components that make a RF Tap
 
 
+The Example image here contains the following 
+
+- £1 (GBP) Coin (size reference)
+- 100uf / 10uf 50v / 10uf 25v Electrolytic Capacitors  [(Ceramic Recommended)](https://www.aliexpress.com/item/1005002905008477.html?)
+- BNC Bulkhead solderable and larger premade RG316 Cable Bulkhead
+- AA Battery
+
+
 <img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG" width="600" height="">
-
-- Capacitor
-- BNC Bulkhead (RG316 Cable)
-
-Here is a £1 Coin & an AA Battery for size reference.
-
-100uf 16v, 10uf 50v, 10uf 25v, - Electrolytic Capacitors (Caps) [(Ceramic Recommended)](https://www.aliexpress.com/item/1005002905008477.html?)
-
-BNC Mountable Plastic Solder-able, BNC Bulkhead Metal Pre-Made.
-
 
 
 # Step 00: Inspect Your Device
@@ -298,6 +290,7 @@ Firstly before you start doing anything, check the model number on the top/back/
 Then disconnect power wait a few seconds and then remove the lid/top panel via just 2-4 screws be careful around the edges on metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
 
 For Video8/Hi8/Digital8 Camcorders the side door should be easily removed with 2 screws allowing you to get inside to clean the head drum area and tape path.
+
 
 ### Colour Atlas of VCR Hardware
 
@@ -394,11 +387,11 @@ Note that 'ENVELOPE' in various forms can also sometimes refer to a voltage leve
 
 **HiFi Audio FM Signal:**
 
-`HiFi`, `A.PB`, `A FM`, `A.PB.FM`, `Audio FM`, `A-Out`, `A ENV`, `HIFI Envelope`, `FM Mix Out`
+`HiFi`, `A.PB`, `A FM`, `A.PB.FM`, `Audio FM`, `A ENV`, `AENV`, `HIFI Envelope`, `FM Mix Out`
 
 **Linear Baseband Signal**
 
-`A-Out`, `A. Out` 
+`A-Out`, `A. Out`
 
 
 ## How to read service manuals
@@ -492,11 +485,14 @@ Cable End Type
 
 <img src="assets/images/Cables-&-Connectors/BNC-Connector-Set.jpg" width="300" height="">
 
+> [!NOTE]
+> There is 2 types of BNC metal with outer ground and plastic with isolated ground on a leg.
+
 Bulkhead Small Solderable (Ideal for plastic decks)
 
 <img src="assets/images/Cables-&-Connectors/BNC-Bulkhead-Small-Solderable.jpg" width="192" height="">
 
-Bulkhead Heavy Crimp (Ideal for pre-crimped cables)
+Bulkhead Heavy Crimp (Standard for pre-crimped bulkhead cables)
 
 <img src="assets/images/Cables-&-Connectors/BNC-Bulkhead-Large-RG316-Cable-Crimp-Type.jpg" width="300.5" height="">
 
@@ -568,9 +564,7 @@ Semi obscure today but was widely used in 1990s stacked electronics and for test
 With FPC Flex ribbon Cables jig points are broken out to dedicated pins, on basic PCB boards.
 
 <img src="assets/images/Hardware-Guide/FPC-20P-Jig.PNG"  width="400" height="">
-
-
-<img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg" width="400" height="">
+<img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg" width="300" height="">
 
 
 ## DuPont Cables
@@ -607,9 +601,14 @@ If you wish to not hard modify players or a jig board then you can install a cap
 
 - Premade BNC bulkheads can be chopped and cut to size, allowing you to mount first and solder later once routing is planned.
 
-## Step 03: Mounting & Routing 
 
-Metal decks will normally need a drill press, but plastics decks can be easily melted.
+## Step 02: Mounting & Routing 
+
+
+Metal decks will normally need a drill press, but plastics decks can be easily melted and excesses cut away. 
+
+> [!TIP]
+> Conical tips can be used to melt all the way or just to make quick guide holes for drill bits, be sure to do this outside as the ABS plastics used is toxic and if inhaled heavy is very bad, can clean your tip quickly after doing so.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.23-03.33.36.jpg" width="500" height="">
 
@@ -622,22 +621,35 @@ After finding the best places for the BNC bulkheads and test fitting them you ca
 <img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg" width="600" height="">
 
 
+## Step 03: Striping & Soldering Cables
+
+
+Keep these 3 things handy at this stage
+
+- Cutters 
+- Automatic Wire Strippers
+- Ruler
+- Bevel Soldering Tip
+
 Measure with 5-10cm of slack your cable run from your test point to where you would like to mount your BNC on your unit normally this is at the back and or next to the normal audio and video output ports.
 
 1.  Prepare your iron at `280-320°C` keep it tinned until ready for use, then clean apply new solder.
 
 2.  Measure about 3cm of cable length and mark it with a pen or your iron.
 
-3.  Stripping your wire, use a pair of automatic wire strippers or your iron at `320°C` the outer insulation layer will melt so you can rim around the outer cable then carefully pull it off with tweezers or fingers.
+3.  Stripping your wire, use a pair of automatic wire strippers
 
-4.  Pull back the strained outer wire and twist it together.
+4.  Pull back the outside strained wires and twist it together and tin the end with a little fresh solder.
 
-The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off, though
+5.  Melt or strip the inner wire twist it together and tin the end with a little fresh solder.
 
-> [!CAUTION]
-> Without fluxing & tinning this wire you may have insulation residue, automatic wire strippers are more suited for this task but can be slightly tricky with RG316 on short pieces of wire.
+You can also strip the inner via soldering iron at `320°C` the outer insulation layer will melt so you can rim around the outer cable then carefully pull it off with tweezers or fingers.
 
-![Soldering-Insulation-Stripping](assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif)
+<img src="assets/images/Hardware-Guide/Soldering-Iron-Insualtion-Stripping-PINCEL.gif" width="400" height="">
+
+
+The inner insulator is easier to pressure the cable with the tip of your iron against a surface like ceramic in a pulling motion and you will easily strip the insulation off.
+
 
 > [!TIP]
 > Twist the inner wire strands and tap the end with a bit of solder, this stops the wire from fraying.
@@ -648,33 +660,63 @@ The inner insulator is easier to pressure the cable with the tip of your iron ag
 
 <img src="assets/images/Hardware-Guide/RG178-Stripped-Sony-ILCE-7RM3-2023.01.10-10.48.47.jpg" width="500" height="">
 
+> [!CAUTION]
+> Without fluxing & tinning this wire you may have insulation residue, automatic wire strippers are more suited for this task but can be slightly tricky with RG316 on short pieces of wire.
+
+
+### Properly Tinned Cable
+
+Ends are finger twisted, then fresh solder is flowed onto them with a bevel/chisel tip.
+
+<img src="assets/images/Hardware-Guide/RG316_Tinned_Sony_ILCE-6000_2024.03.28_14.03.32.jpg" width="500" height="">
+
 
 ### Then measure up to the BNC connector & solder it
 
-<img src="assets/images/Hardware-Guide/RG178-BNC-Fitting-Sony-ILCE-6000-2022.10.09-16.16.13.JPG" width="500" height="">
+> [!TIP]
+> If a premade bulkhead is used you can solder the inner strained wire after tinning it to a capacitor and then solder the leg to the board which can be helpful as you can hold the capacitor with tweezers or a finger.
 
+<img src="assets/images/Hardware-Guide/RG316_BNC_Fitting_Sony_ILCE-6000_2024.03.28_14.01.37.jpg" width="500" height="">
+
+
+
+
+1.  Use a bevel/flat tip (conical tips you can use but will be more fiddly) 
+
+2.  Clean and flow a very small amount of fresh solder onto your Iron.
+
+3.  Touch the signal pin for 2-3 sec then flow solder into the middle pin, add a small dab of flux into the middle pin hole.
+
+4. Double back your cable if using RG178, holding the connector the cable inside the connector, then add some more solder to your Iron and gently press into the open end of the connector this will in 1-2 sec flow solder correctly.
+
+5. Wipe excess flux off, after RF capture tests you can insulate this connector. 
+
+
+### Soldered Isolated BNC
 
 > [!TIP]
-> If a premade bulkhead is used you can solder the inner wire to a capacitor and then solder the leg to the board which can be helpful as you can hold the capacitor with tweezers or a finger.
+> Its normally easier to tin the grounding leg then apply your tinned ground wire.
 
-1.  Clean and flow some fresh solder onto your Iron.
-
-2.  To flow solder into the middle pin, add a small dab of flux into the middle pin hole.
-
-3. Double back your cable if using RG178, holding the connector the cable inside the connector, then add some more solder to your Iron and gently press into the open end of the connector this will in 1-2 sec flow solder correctly.
-
-4. Wipe excess flux off and insulate with hot glue and or heat shrink.
+<img src="assets/images/Hardware-Guide/RG316_BNC_Soldered_Sony_ILCE-6000_2024.03.28_14.07.22.jpg" width="600" height="">
 
 
-## Always Insulate your connectors
+## Insulating Your Connectors
 
 
-You can do this with electric tape, heat-shrink, hot glue, silicone sealant 
-once you know you have a good weld on the signal and ground solder joints this stops stray contact with dust and other wires.
+Once you know you have a good weld on the signal and ground solder joints this stops stray contact with dust and other wires.
 
-<img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.02.28.jpg" width="500" height="">
+You can do this with:
 
-<img src="assets/images/Hardware-Guide/RG316-Cable-Sony-ILCE-6000-2023.04.07-07.28.00.jpg" width="500" height="">
+- Electric tape
+- Heat-shrink
+- Hot glue or silicone sealant 
+
+
+<img src="assets/images/Hardware-Guide/RG316_BNC_Insulating_Sony_ILCE-6000_2024.03.28_14.13.53.jpg" width="500" height="">
+
+<img src="assets/images/Hardware-Guide/RG316_BNC_Signal_Insulated_Sony_ILCE-6000_2024.03.28_14.19.44.jpg" width="500" height="">
+
+<img src="assets/images/Hardware-Guide/RG316_BNC_Insulated_Sony_ILCE-6000_2024.03.28_14.21.19.jpg" width="500" height="">
 
 
 # Step 03: Installing a capacitor on your RF tap
@@ -699,7 +741,7 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.02.59.JPG" width="300" height=""><img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.04.20.JPG" width="280" height="">
 
-- Apply solder to your iron, a bevel tip is better then a conical rounded tip for this use but either work fine.
+- Apply solder to your iron, a bevel or chisel tip is better then a conical rounded tip for this use but either work fine.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG" width="300" height="">
 
@@ -730,9 +772,11 @@ This is very simple in practice.
 <img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height=""><img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_03_20240225_024712.jpg" width="336" height="">
 
 > [!CAUTION]
-> Bobs and bad cabling should always be avoided 
+> Incorrect cabling, blobby soldering should be avoided & cold/cracked joints should always be reflowed.
 
-<img src="assets/images/Hardware-Guide/Bad-Cold-Joint-Example_02.jpg" width="400" height="">
+
+<img src="assets/images/Hardware-Guide/Bad_Cabling_Bad_Blob_Soldering.jpg" width="281" height=""><img src="assets/images/Hardware-Guide/Cold_Cracked_Joints.png" width="500" height="">
+
 
 
 ## Push Pin Style 
@@ -740,7 +784,7 @@ This is very simple in practice.
 
 Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
 
-- If you can do pin-push method on a amplifier board  then manipulate the legs with tweezers carefully.
+- If you can do pin-push method on a amplifier board then manipulate the legs with tweezers carefully, and insert the leg cable side if you push from plastic side you might damage the connector pin.
   
 - Strip your RG Coax cable and twist the grounding together and apply flux to it
 
@@ -774,6 +818,7 @@ Once your test points have been located, depending on your available space, you 
 
 
 ## Poll Style
+
 
 *Using an easy example here, as the rackmount decks have removable Audio/Video cards.*
 
@@ -837,9 +882,17 @@ Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads.
 > [!NOTE]
 > RF Capture is not limited to the listed devices there is [other USB/PCIe/TB3 based SDRs](RF-Capture-Hardware).
 
+
 > [!NOTE]
 > There is a [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)!
 
+
+Use 50Ohm BNC cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme).
+
+<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
+
+> [!CAUTION]
+> The DdD should always have a shielded case and or be isolated from contact with the metal lids of VCRs.
 
 For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable, or [BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
 
@@ -848,14 +901,6 @@ For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/h
 2x CX Card with BNC Mod, C31 Mod and used with the [clockgen mod](Clockgen-Mod) for Video RF + HiFi + Linear in sync.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
-
-
-Use 50Ohm BNC cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme).
-
-<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
-
-> [!CAUTION]
-> The DdD should always have a shielded case and or be isolated from contact with the metal lids of VCRs.
 
 
 # Page End
