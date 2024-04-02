@@ -11,9 +11,15 @@ Next Page [RF Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Cap
 ## What is RF Compression & Down-Sampling?
 
 
-RF Captures of tape formats are normally oversampled, meaning in the case of formats like VHS there signal range tops out at 8mhz or 16msps so when using CX Cards or DomesDayDuplicators at rates of 28-40msps we are technically oversampling, its not that this is a bad thing as capturing more then the minimum allows for some redundancy from drops during capture to bit-flips in active storage devices but for archives going to solid mediums like optical discs, ware currently space is at a premium down sampling allows us to cut RF captures down on a per format basis to the minimum needed.
+RF captures of tape formats are normally oversampled, meaning in the case of formats like VHS the total actual signal range tops out at 8mhz or 16msps so when using [RF capture hardware](RF-Capture-Hardware) at rates of 28-40msps we are technically oversampling, but this is a bad thing due to filtering and aliasing of side bands.
 
-The benefits of this also include, better SNR as there is less noise outside of the signal range, faster decoding times and smaller final files.
+Capturing more then the minimum allows for some redundancy from drops during capture to bit-flips in active storage devices but for archives going to solid mediums like optical discs, ware currently space is at a premium, down sampling allows users to cut RF captures down on a per format basis to the minimum needed for that signal.
+
+The benefits of this also include, better SNR as there is less noise outside of the signal range, faster decoding times and smaller final files as there is less data to look though.
+
+<img src="assets/test-data/Novgorod-bit-depth-analysis/12bit_50M-16M.png" width="480" height=""><img src="assets/test-data/Novgorod-bit-depth-analysis/6bit_16M.png" width="480" height="">
+
+You can read the study [here](Technical-Breakdowns) in the technical breakdowns doc.
 
 
 ## Basics of RF and RF Compression 
@@ -27,7 +33,7 @@ But lets say our ADC captures 10-bit / 14-bit etc then normally you get scaled 1
 
 FLAC compression essentially drops those extra 6 values to 0 in the case of 16-bit files alongside its standard compression methods.
 
-Now in the real world 8-bit is more then enough for tape formats, its the msps or million samples per second rate that actually matters.
+Now in the real world 8-bit is more then enough for tape formats initial sampling, its the msps or million samples per second rate that actually matters and as low as 6-bit is enough to store VHS and Video8.
 
 
 ## How does it work?
@@ -38,7 +44,7 @@ Now in the real world 8-bit is more then enough for tape formats, its the msps o
 
 **D**own-**S**ampling is a method of cutting file size down with controlled loss of data more accurately removing background noise or dead space for example a 10-bit ADC only has 10-bits of information but can only be saved in a 16-bit format FLAC will remove those 6 extra bits of essentially 0 value information, alongside filtering cut off removing anything else recorded outside of the real-world usable signal range for said particular audio or video format, simmer to how a XLR microphone will have a cut off for 75hz to remove buzzing sounds from lights or power transformers.
 
-This process can be done for low bandwidth formats like HiFi FM signals without much care as only 5msps or less is needed but for video formats its more a stricter practice and the bandwidth also changes between PAL/NTSC systems on a per format basis.
+This process can be done for low bandwidth formats like HiFi FM signals with little worry but with video formats its more a stricter practice and the bandwidth also changes between PAL/NTSC and tape formats.
 
 
 ## Compression Rates
@@ -98,7 +104,7 @@ This process can be done for low bandwidth formats like HiFi FM signals without 
 
 
 > [!CAUTION]
-> 16msps does work on PAL samples but can have issues with some cases, i.e damaged tapes or dropped sample captures, 18msps is considered the bare minimum, and 20msps is considered the hard safe minimum for all VHS flavours, at least a minimum of 24msps for SVHS and Video8.
+> 16msps does work on PAL samples but can have issues with some cases, i.e damaged tapes or dropped sample captures, 18msps is considered the bare minimum, and 20msps is considered the hard safe minimum for all VHS flavours, and at least a minimum of 24msps for SVHS and Video8 initial sampling.
 
 > [!NOTE]
 > Compression rates are relative not absolute.
@@ -190,10 +196,10 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
 
     #!/bin/bash
 
-    echo "Conversion of 10-bit 40msps .lds to 8-bit 18msps PAL .flac has 
+    echo "Conversion of 10-bit 40msps .lds to 8-bit 10msps PAL .flac has 
     started"
 
-    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000 -c 1 -t flac $1_VHS_HiFi_5msps_8-bit.flac sinc -n 2500 0-3050
+    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000 -c 1 -t flac $1_VHS_HiFi_10msps_8-bit.flac sinc -n 2500 0-3050
 
 
 # SoX Commands
@@ -228,49 +234,36 @@ SoX can export a handy spectrogram chart of RF & Audio waveform data.
     sox -r 40000 -b 8 -c 1 -e signed -t raw infile.s16 -b 8 -r 10000 -c 1 -t flac outfile_10msps_8-bit.flac sinc -n 2500 0-8670
 
 
-
 ## RF Compression & Resampling Commands - Windows Users
 
 
-Download [ld-tools/tbc-tools](https://github.com/oyvindln/vhs-decode/releases) rename the folder to `ld-tools-suite-windows` and place it in the `C:/` directory or your boot drives main directory for scripts to work.
-
-Download Windows [scripts for CXADC Captures can be found here!](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
+Download Windows scripts for CXADC Captures can be found [here!](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
 Manual Downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
 
-You will need tools installed as `PATH` which is easy to do with chocolatey.
-
-PowerShell as an administrator
-
-Install Choco (chocolatey package manager)
-
-    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-
-Then you can install these tools system-wide (PATH) without any hassle.
-
-Install FFmpeg
-
-    choco install ffmpeg
-
-Install FLAC
-
-    choco install flac
-
-Install SoX
-
-    choco install sox.portable
 
 
 # Windows Resampling Scripts 
 
 
-WIP - Currently there is issues with sox/flac scripting for self contained use.
-
 
 # Naming & Formatting Your Files
 
 
-You can rename the .flac to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide).
+Ensure the following is stated
+
+- Sample Rate
+- Bit Depth
+- Media Format
+
+Optionally but very useful 
+
+- Time & Date
+- Capture Device Used
+- Gain Setting Used
+- Playback Hardware Used
+
+You can also rename the `.flac` to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide) that can be very useful for mass .xxx extension lookup for archives.
 
 
 # Page End
