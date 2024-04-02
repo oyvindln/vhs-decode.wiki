@@ -48,7 +48,7 @@ This breaks down into 3 category's
 
 Firstly before you start doing anything, check the model number on the top or back label of the unit, use this to find the service manual online or inside the Discord or Wiki Pages, then open the lid/top panel be careful around the edges on metal ones as it can cut though skin if run across the edge carelessly but should slide off upwards from the back of most standard VCR units.
 
-# Colour Atlas of VCR Hardware
+# Colour Atlas of VHS VCR Hardware
 
 
 This varies based off year and market of the VCR modern later decks use more multirole IC's, ware as prosumer to rackmount units will have core parts for each processing task on dedicated boards and be majority though hole parts
@@ -125,28 +125,25 @@ Its recommended to first clean around the drum the whole cylinder, including its
 ## Items You Will Need 
 
 
+Cleaning
+
+- Assortment of Brushes (Dusting off components)
 - Lint Free Microfiber Cloth ("Ultra-Fine") ("Nail Wipes" are the Ideal size ones to get) (PEC Pads etc)
 - Isopropanol 99.9% (IPA/Rubbing alcohol) (Never use 40/60/70% due to water content)
 - Q-tips (Cotton Buds/Sticks/Swabs)
-- Wetwipes (De-ionised Water)
+- Wet Wipes (De-ionised Water)
 - Paper Towels (Cleaning in general if lots of dust)
-- WD40 Electronics Cleaner (Sprayable WD40, clean rust and grime off PCB boards) 
-- Assortment of Brushes (Dusting off components)
-- WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings)
-- [Super-Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs, Pinch Roller) Loctite 399420
-- White Lithium Grease (Metal Track Guides Only)
 
-
-You can also get 
+You can also get:
 
 - Chamois Towels (Sheets of Chamois)
-- Chamois Swabs (Very expensive only worth it for camcorders, or make your own at home with sheets)
+- Chamois Swabs (Very expensive only worth it for getting into camcorders, or make your own at home with sheets)
 
+Lubricating
 
-Chamois Sticks/Swabs are just pieces of plastic with a glued on chamois mostly now worth the amount you pay as they are the same fine grade as your average lint free nail wipes.
+- [Super-Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs, Pinch Roller) Loctite 399420
 
-> [!NOTE]  
-> The In-line capacitor method on RF signal points is generally a coverall at the 10uf mark, but anything in the 3.3uf-100uf range can work fine but 10uf was standardised as its widely available and has worked perfectly with several VHS/SVHS/Betamax/Video8/Hi8/Digital8 decks/camcorders, though it should be noted non-polarised ceramic/polymer caps are now recommended over electrolytic as what leg is used does not matter.
+- Generic Sowing Machine Oil (useful on metal bearings such as pinch roller and all metal gears)
 
 
 ## Example Videos 
@@ -200,6 +197,7 @@ Cracked Joints Example on a head amplifier module to the head drum of a VHS VCR.
 Video:
 
 [![Basic Solder Reflow](http://img.youtube.com/vi/VLubdi6aC3g/0.jpg)](https://www.youtube.com/watch?v=VLubdi6aC3g "Basic Solder Reflow")
+
 
 > [!NOTE]  
 > The PINCEL/TS101 is recommended as it can run off USB-C PD or DC power and tips can be hot swapped on the fly, however ensure use of a grounded to earth USB-C power supply or run a external one if direct DC when working with sensitive parts.
