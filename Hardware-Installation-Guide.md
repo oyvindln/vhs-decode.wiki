@@ -260,12 +260,9 @@ For initial board cleaning and removal of dust and other surface contaminants al
 ## Maintenance Supplies
 
 
-- WD40 [Multipurpose Oil](https://www.amazon.co.uk/dp/B00QKE6ZS6/) (Metal Bearings, Pinch Roller etc)
+- [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Cogs) (Loctite 399420)
 
-- [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs) Loctite 399420
-
-> [!TIP]
-> For Betamax/EIAJ players using only alcohol-wetted paper is recommended for head cleaning as floating heads will catch easily on anything else.
+- Sewing Machine Oil (Metal Barings)
 
 
 ## Components that make a RF Tap
@@ -282,7 +279,11 @@ The Example image here contains the following
 <img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG" width="600" height="">
 
 
-# Step 00: Inspect Your Device
+# Step 00: Inspect & Clean Your Device
+
+
+> [!TIP]
+> For Betamax/EIAJ players using only alcohol-wetted paper is recommended for head cleaning as floating heads will catch easily on anything else, but chamois or lint-free microfiber works on VHS heads just fine. 
 
 
 Firstly before you start doing anything, check the model number on the top/back/bottom label use this to find the service manual for your device via google.
