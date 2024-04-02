@@ -66,13 +66,24 @@ Once cloned from git, run this to install the python part:
     pipx ensurepath
     pipx install .
 
+Install TBC-Video-Export
+
+    pipx install tbc-video-export
+
+(There is also [self contained builds](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases) if install issues arise)
+
 Then build ld-tools suite:
 
     cmake -B build -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=6 -DBUILD_PYTHON=false
     cmake --build build -j8
     cmake --install build 
 
+Install tbc-video-export
+
+    pipx install tbc-video-export
+
 This should install the binaries in your bin folder, otherwise you can run them from the vhs-decode folder.
+
 
 
 ## Notes  
