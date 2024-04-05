@@ -406,7 +406,7 @@ Note that 'ENVELOPE' in various forms can also sometimes refer to a voltage leve
 
 In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 but be TW1 on the boards label or silkscreen.
 
-For example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point, even then some test points for HiFi may be filtered like they are on AG decks requring you to tap from the head amplifyer board directly.
+For example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point, even then some test points for HiFi may be filtered like they are on AG decks requiring you to tap from the head amplifier board directly.
 
 There is always contrasting arrows showing the signal path on service manual diagrams, trace the line to find test points along the signal path.
 
@@ -564,8 +564,8 @@ Semi obscure today but was widely used in 1990s stacked electronics and for test
 
 With FPC Flex ribbon Cables jig points are broken out to dedicated pins, on basic PCB boards.
 
-<img src="assets/images/Hardware-Guide/FPC-20P-Jig.PNG"  width="400" height="">
-<img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg" width="300" height="">
+<img src="assets/images/Hardware-Guide/FPC-20P-Jig_Horisotel_Sony_ILCE-6000_2024.04.05_05.54.32.jpg"  width="400" height="">
+<img src="assets/images/Hardware-Guide/Sony-Hi8-TRV318_2023.03.17_15.37.07.jpg" width="355" height="">
 
 
 ## DuPont Cables
@@ -579,11 +579,11 @@ If you wish to not hard modify players or a jig board then you can install a cap
 
 - In-Line Splice method adding an ceramic in-line to the signal wire.
 
-<img src="assets/images/Hardware-Guide/ceramic-in-line.png" width="300" height="">
+<img src="assets/images/Hardware-Guide/Ceramic-in-line_Sony_ILCE-6000_2024.04.05_05.33.37.jpg" width="400" height="">
 
 - BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
 
-<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.jpg" width="300" height="">
+<img src="assets/images/Hardware-Guide/DC-Blocker-BNC.png" width="300" height="">
 
 
 ## Step 02: Cabling & Planning
@@ -756,6 +756,13 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.07.46.JPG" width="300" height="">
 
+- Connect your BNC with soldering a cable end to end.
+
+<img src="assets/images/Hardware-Guide/RF-Tap-Short-Unshielded-Sony_ILCE-6000_2024.03.29_22.51.23.jpg" width="700" height="">
+
+> [!NOTE]
+> Very short runs can get away with no shielding in most cases, but should always be shielded if a long run or passing by EMI sensitive parts and ground extended via secondary wire.
+
 - Tin your Tip and disconnect your iron for storage, the coat helps protect it from rusting.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG" width="300" height="">
@@ -778,6 +785,27 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Bad_Cabling_Bad_Blob_Soldering.jpg" width="281" height=""><img src="assets/images/Hardware-Guide/Cold_Cracked_Joints.png" width="500" height="">
 
+
+## Direct Head Amplifier Style 
+
+
+More common on higher end decks due to easy removal of the head amplifier pack, and due to filtering on hifi and just more potential losses in the signal path direct head amp tapping is a lot more easy and flexible for the experienced in soldering.
+
+The most ideal cabling is a re-enforced SMA or SMB male or female line this allows you to easily connect up cables to amplifiers as is small and compact enough for in-chassis use.
+
+<img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-Sony_ILCE-6000_2024.04.04_08.09.14.jpg" width="400" height="">
+
+Instead of tapping the ICs directly, we simply hijack the PCB connectors going to the rest of the VCR. 
+
+<img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-Audio-Sony_ILCE-6000_2024.04.04_09.02.40.jpg" width="400" height=""><img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-Video-Sony_ILCE-6000_2024.04.04_09.03.10-2.jpg" width="400" height="">
+
+After soldering caps to the points, we then secure cables with hot glue ensuring no stress on the tap points. 
+
+<img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Internals-Apple_iPhone_X_2024.04.05_06.28.12.jpg" width="500" height="">
+
+Hooked upto BNCs on a 3D printed backplate module.
+
+<img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Hooked-Up-Apple_iPhone_X_2024.04.05_06.28.20.jpg" width="400" height="">
 
 
 ## Push Pin Style 
