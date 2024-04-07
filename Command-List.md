@@ -4,6 +4,17 @@
 This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decode`/`ld-decode` and secondary items such as key scripts and the ld-tools suite.
 
 
+
+# Universal Things 
+
+These must be set for any decoder to work period. 
+
+
+- Frequency (Sample rate of Input RF data files)
+- Tape Format (VHS or Video8 etc)
+- TV System (Defines tape speed & colour system)
+- Input & Output (Input files & Output names either local folder or full path)
+
 # Table of Contents 
 
 
@@ -61,21 +72,22 @@ This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decod
 
 
 
-
-
-
-
 # VHS Decode Command List
+
+
+Example Command 
+
 
 
 ## Data Input & Processing Speed
 
 
-`-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc (or [CXADC desgnators](Command-List#cxadc-sample-rates-stock)) the default is 40msps 16-bit the rate the DomesDayDuplicator uses (decoder is 8-bit/16-bit agnostic & 10-bit packed is unpacked automatically) 
+`-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc (or [CXADC Designators](Command-List#cxadc-sample-rates-stock)) the default is 40msps 16-bit the rate the DomesDayDuplicator uses (decoder is 8-bit/16-bit agnostic & 10-bit packed is unpacked automatically) 
 
 `--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR` (default is VHS) [Tape Formats List](Tape-Format-Support-List) 
 
-**Note:** `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
+> [!NOTE]
+> `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows for native use of lower sample rates i.e 16-28msps and faster decoding.
 
@@ -110,7 +122,7 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 ## Debug & Statistics Data Output
 
 
-`--debug` Outputs full debug loging with timestamps, helpful for damaged tapes or keeping track of frames and decode time, costs a small but reltivly negligible amount of extra processing time.
+`--debug` Outputs full debug logging with timestamps, helpful for damaged tapes or keeping track of frames and decode time, costs a small but relatively negligible amount of extra processing time.
 
 `--skip_hsync_refine`   Skip refining line locations using hsync, less accurate line start detection but may avoid issues in some cases..
 
@@ -118,7 +130,7 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
     + plot_options
     + ".",
 
-`--dp deemphasis` Shows the deemphasis curve (note it's not very detailed atm and think it might just show 0-Nyquist rather than properly labeled)
+`--dp deemphasis` Shows the deemphasis curve (note it's not very detailed atm and think it might just show 0-Nyquist rather than properly labelled)
 
 `--dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
@@ -184,13 +196,17 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--dod_t_abs`, `--dod_threshold_abs` RF Dropout level threshold absolute value.
 
-**Note:** that RF levels vary greatly between tapes and recording setups.
+
+> [!NOTE]  
+> RF levels vary greatly between tapes & recording setups.
 
 
 ## Advanced Frequency Controls
 
 
 `--clamp` Enable blanking DC offset clamping/compensation, disabled by default can improve if white level is extremely high.
+
+`--fm_audio_notch` Applies an extra layer of filtering on the video signal for tapes with HiFi FM tracks that may cause interference on the picture signal.
 
 `--noclamp`	Disables blanking DC offset clamping/compensation.
 
@@ -235,36 +251,38 @@ Tape corrected with `--high_boost 5`
 ## CXADC Sample Rates (Stock)
 
 
-`--cxadc`    28.6 MHz/8-bit  (8fsc) 	Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
+`--cxadc`    28.6 MHz/8-bit  (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned
 
-`--cxadc3`   35.8 MHz/8-bit  (10fsc)	Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
+`--cxadc3`   35.8 MHz/8-bit  (10fsc) Stock Crystal Native 4xFsc 16bit Unsigned
 
-`--10cxadc`  14.3 MHz/16-bit (4fsc)	Stock Crystal 1.25x  8xFsc 8bit Unsigned Sampling Mode
+`--10cxadc`  14.3 MHz/16-bit (4fsc)	Stock Crystal 1.25x  8xFsc 8bit Unsigned
 
-`--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Filtered Vertical Blanking Interval Data
+`--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Unsigned
 
 
 # TBC Video Export Tool
 
-[tbc-video-export doc](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
 
-Installed via PIP on Linux:
+Full real-world usage is in  its own independent [tbc-video-export doc](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
 
-    pip install tbc-video-export
+It has its own docs and wiki, as its primary intended to automate the majority of long-hand manual command arguments metadata and audio muxing its real-world use is on its own export guide doc.
+
+Installed via pipx on Linux/MacOS:
+
+    pipx install tbc-video-export
 
 
-This script is an more advanced evolution of the `gen_chroma_vid.sh` script, `tbc-video-export.py` & `tbc-video-export.exe` with bringing corss-platform and a full suite of automation features for tape decoding and laserdisc decoding.
+You can also download [self contained binary's](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases) for all platform's and is the defacto for Windows use and bundled with the decode suite releases. 
 
-- Runs ld-process-vbi, ld-dropout-correct
+This tool is an more advanced evolution of the `gen_chroma_vid.sh`, using python and bringing with it cross-platform and a full suite of automation features.
+
+- Automaticaly can run ld-process-vbi, ld-dropout-correct, ld-efm-decoder 
 - Supports both CVBS & S-Video TBC Sets
 - Supports auto audio muxing & ld-decode output
 - Supports VITC timecode 
 - Clear readout dialog of encode process
 - Correctly flagged interlaced and progressive video files
-- FFmpeg Profiles
-
-It has its own doc as its parimary intended to automate the majorty of long-hand manual command arguments metadata and audio muxing.
-
+- FFmpeg Based Encoding Profiles
 
 # Legacy Gen Chroma Script / Chroma Decoder Combined Command-List
 
@@ -393,6 +411,7 @@ Sets output to full-frame of composite video signal `1135x625 PAL` & `910x525 NT
 
 ### Standard + VBI (Full Vertical Blanking Top Area)
 
+
 These set your output to give you a full vertical image with the VBI area `928x624 PAL` `760x528 NTSC`
 
 PAL:
@@ -462,7 +481,7 @@ NTSC `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 # Exporting VITC to file
 
 
-(Semi-Depricated due to ld-process-vbi support)
+(Semi-Deprecated due to ld-process-vbi support)
 
 Thanks to FFmpeg we have a useful filter to read this data in software, although it is technically human readable.
 
@@ -570,14 +589,14 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 
 `--cxadc` 28.6 MHz/8-bit (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
 
-`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit Filtered Vertical Blanking Interval Data
+`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit
 
 `--10cxadc` 14.3 MHz/16-bit (4fsc) Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode
 
-`--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit Filtered Vertical Blanking Interval Data
+`--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit
 
 
-## Set TV System
+## TV Colour System Setting
 
 
 `-n` NTSC
@@ -622,7 +641,9 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 ## Usage
 
 
-In-file **RF Data** has to be raw 8-bit or 16-bit i,g s16 or u8.
+In-file **RF Data** can be FLAC compressed or raw 8-bit or 16-bit 
+
+i,g s16, u8, .flac, ldf
 
 TV System, NTSC or PAL system speeds.
 
@@ -631,30 +652,40 @@ Example:
 
 Linux/MacOS
 
-    ./hifi-decode -p --cxadc HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+    hifi-decode -p --cxadc HiFI-Audio-PAL-28.6msps-8-bit.u8 hifi-decode-output.flac
 
-Windwos 
+Windows 
 
-    decode.exe hifi -p --cxadc HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+    decode.exe hifi --pal --cxadc HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+
 
 ## GUI
 
-`--ui` Enables GUI mode 
+`--ui` Enables GUI mode using QT. 
+
+
+<img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height="">
+
 
 ## TV System
 
+`--system` `pal` / `ntsc`
 
-`n` - NTSC
+`n`, `--ntsc`  - NTSC
 
-`p` - PAL
+`p`, `--pal` - PAL
 
 
 ## HiFi Decode Sample Rate Commands
 
 
-`f` Manual Input Hz, MHz, GHz.
+`-f`, `--frequency` Manual Input Hz, MHz, GHz.
 
-`-f` 40 For DomesDayDuplicator 
+`-f 40` - DomesDay Duplicator (DdD)
+
+`-f 8`  - RTLSDR
+
+`-f 10` - CX Card Clock Gen Setup
 
 `--cxadc`    28.6 MHz/8-bit  (8fsc)
 
@@ -795,7 +826,7 @@ Windwos
 
 Say for some reason you have a source file in a certain format that you are either piping or otherwise can't change the extension of to get *-decode to recognize the datatype.
 
-You can use mkfifo to create a named pipe to overcome this.  
+You can use `mkfifo` to create a named pipe to overcome this.  
 
 Example: mkfifo link.u8
 
@@ -923,3 +954,5 @@ NTSC
 PAL
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
+# Page End
