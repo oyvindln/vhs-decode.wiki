@@ -97,24 +97,22 @@ vhs-test-pal-CX_White_Modified-Gain5-8-bit-20msps-2022-12-11.flac
 EBU_Colourbars-vhs-pal-Panasonic_950B-16msps-8bit-2022-12-11.vhs
 
 
-
 ## CXADC Designators:
 
 
 Stock CX Card captures can use the CXADC Designators.
 
+These captures are in the `.u8` & `.u16` under standard use as they are in `unsinged` formatting.
 
-`--cxadc`    28.6 MHz/8-bit  (8fsc) 
+`--cxadc`    28.6msps 8-bit  (8fsc) 
 
-`--cxadc3`   35.8 MHz/8-bit  (10fsc) (Not recommended, as this just up-samples data)
+`--cxadc3`   35.8msps 8-bit  (10fsc) (Not recommended, as this just up-samples data)
 
-`--10cxadc`  14.3 MHz/16-bit (4fsc) (Technically 4fsc NTSC*)
+`--10cxadc`  14.3msps 16-bit (4fsc) (Technically 4fsc NTSC*)
 
-`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Technically 4fsc PAL*)
+`--10cxadc3` 17.9msps 16-bit (5fsc) (Technically 4fsc PAL*)
 
-`-f 20`  20Mhz8-bit  - Standard Current Driver Capture
-
-40msps 8-bit - Modified CX Card (40Mhz Crystal Mod decodes automatically)
+For modifyed cystal cards and clockgen cards this can also be 20/40/50msps or even upto 57msps in some cases bare in mind.
 
 > [!IMPORTANT]  
 > 28msps & 40msps modes are the recommended for CX Cards sub 20msps is never recommended for initial signal capture.
@@ -123,7 +121,7 @@ Stock CX Card captures can use the CXADC Designators.
 > --10cxadc & --10cxadc3 does not meet current standards for VHS or higher grade format and can not be considered an archival grade capture if used to sample formats.
 
 
-## DomesDayDuplicator Designators
+## DomesDay Duplicator (DdD) Designators
 
 
 `.LDS` 40msps Non-Compressed
