@@ -686,9 +686,9 @@ Ends are finger twisted, then fresh solder is flowed onto them with a bevel/chis
 
 2.  Clean and flow a very small amount of fresh solder onto your Iron.
 
-3.  Touch the signal pin for 2-3 sec then flow solder into the middle pin, add a small dab of flux into the middle pin hole.
+3.  Add a small amount of flux into the centre pin hole, insert cable.
 
-4. Double back your cable if using RG178, holding the connector the cable inside the connector, then add some more solder to your Iron and gently press into the open end of the connector this will in 1-2 sec flow solder correctly.
+4. Holding the cable inside the connectors, then while pressing the pin gently with your iron push and flow solder into the open end of the connector until filled, but not overflowing.
 
 5. Wipe excess flux off, after RF capture tests you can insulate this connector. 
 
@@ -824,7 +824,9 @@ Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
 
 - Route your cables to the back of the VCR to BNC Bulkheads or though vents.
 
-----------
+
+## Flat Bar Style 
+
 
 > [!CAUTION]
 > Older examples with electrolytic caps, ceramic caps are recommended today as they are non-polarised.
