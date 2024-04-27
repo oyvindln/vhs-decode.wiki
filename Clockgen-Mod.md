@@ -11,10 +11,14 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 ## What is this doc?
 
 
-This doc is a 1 page version of [Rene Wolfs clockgen mod setup wiki](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc) which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector.
+This doc is a 1 page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin off of this just using wires and a Pi Pico on its own. 
+
+- [Rene Wolfs Original GitLab](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
+- [Namazso's simplified Version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
 
 
 # User Operation
+
 
 > [!IMPORTANT]  
 >This Guide Assumes you have [CXADC](https://github.com/happycube/cxadc-linux3#readme) Installed and have tested your cards before starting modification of them and know the basics of capture with a CX Card, and have at least overview info about its mods, the clockgen + ADC mod assumes external amplifiers are employed for optimal signal to noise ratio of the raw signal's intended to be captured.
@@ -58,11 +62,48 @@ The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 - [Collect Info Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/collect-info.sh)
 
 
-## Auto Audio Aline
+# Auto Audio Align
 
-    mono VhsDecodeAutoAudioAlign.exe gen-drift-csv --csv-output my-tape.csv --json video.tbc.json
 
-Linux/MacOS users?
+- [Download The Latest Binary](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
+
+After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file  
+
+With a standard configuration you just need to alter the following:
+
+
+- `-i baseband.wave` - Input PCM Audio File
+- `--json capture.tbc.json` - Input TBC JSON from decoding
+- `baseband_aligned.flac` - Output name (also s66 will do 16-bit if s24 is replaced)
+
+
+## Windows:
+
+
+### Stereo
+
+`ffmpeg -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+### Mono
+
+`ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+## Linux & MacOS:
+
+
+You need to [install mono](https://www.mono-project.com/docs/getting-started/install/)
+
+
+### Stereo
+
+`ffmpeg -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+### Mono
+
+`ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
 
 
 ## Alsamixer
@@ -147,6 +188,8 @@ Normally PC's and Servers have internal USB 2.0 header's for basic devices.
 
 
 As the audio ADC is unbalanced, and the clock gen board is sensitive to EMI due to high frequency clock signals being generated its recommended to shield the setup.
+
+You can print a PCI bracket or you can drill out metal brackets.
 
 Copper Tape + [3D Printed Case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads)
 
