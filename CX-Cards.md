@@ -73,19 +73,34 @@ On the white card without physical modification, it's recommended to use the **S
 
 
 
-## External Amplification
+# External Amplification
 
 
 The CX chips have an internal digital gain amplifier, which if used, can generate unwanted self noise. To mitigate this, you may use an external amplifier to increase the amplitude before it gets to the card, this can also compensate for longer cabling if unavoidable.
 
 An external RMS amplifier is an affordable way to negate the issue and is a soft mod to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5V or 12V connections.
 
+
+| AD8367 AGC Amp |  Fixed Amp |
+
+
+
+
+## AD8367
+
+
 > [!CAUTION]  
-> The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regualtor to lower the voltage will be required.
+> The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
+> Jumper configuration in automatic gain mode "AGC".
+
 The off shelf go-to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) based boards / [Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+
+
+## ADA4857
+
 
 There is also other amplifiers available that are more fine tuned for FM capture with the CX Cards.
 
@@ -95,7 +110,7 @@ There is also other amplifiers available that are more fine tuned for FM capture
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Itewreed/hd630-eg_ada-amp_01.png" width="400" height="">
 
 
-## Cooling Mod 
+# Cooling Mod 
 
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="345" height="">
@@ -111,13 +126,13 @@ Silicone is recommended over hot glue due to the risk of melting, and ease of re
 
 Requirements: 
 
-- [Soldering Iron, Bevel/Conical Tip, Flux, 60/40 Solder](Hardware-Installation-Guide#helpful-videos-for-absolute-beginners)
-- [40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) 
+- [Soldering Iron with Bevel/Chisel Tip, Flux, 60/40 Solder](Hardware-Installation-Guide#helpful-videos-for-absolute-beginners)
+- [40x40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) 
 - [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?)
 - [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
 
 
-## C31 Removal 
+# C31 Removal 
 
 Features:
 
@@ -126,7 +141,8 @@ Features:
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-C31-Removed-Sony-ILCE-7RM3-2023.05.13-13.23.54.jpg"  width="400" height="">
 
 
-Note label on the white card picture above these cards have a bridging capacitor on pad C31 this bridges the 2 input pads for RCA/BNC connectors, and causes worse captures due to adding signal reflections.
+> [!NOTE]  
+> The label on the white card picture above these cards have a bridging capacitor on pad C31 this bridges the 2 input pads for RCA/BNC connectors, and causes worse captures due to adding signal reflections.
 
 Its best to always remove either with a iron tap both sides then lightly pressure from one side to knock it off the 2 pads its soldered to, or remove with a gentle twist with tweezers/plyers.
 
@@ -139,16 +155,20 @@ Its best to always remove either with a iron tap both sides then lightly pressur
 
 With de-soldering and a pair of flush cutters, you can replace the RCA connector and or add another input with BNC which is a lot more reliable and flexible than RCA.
 
+Can I just use the unpopulated pad? (get a drill bit and make a new hole bracket and you can)
+
 [AliExpress](https://www.aliexpress.com/item/32872810479.html) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [eBay](https://www.ebay.com/itm/324731878335) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU)
 
 
-## Crystal Mod - (5-25USD)
+# Crystal Mod - (5-25USD)
+
 
 Features:
 
 - Increased Sampling Speed
 
-**Note:** This can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice.
+> [!NOTE]  
+> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as its the most optimal SNR wise for the ADC. 
 
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
@@ -161,12 +181,15 @@ This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc 
 
 The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004606214571.html?) or `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sorced from most vendors)
 
-**Note:** Adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
+> [!NOTE]  
+>  Adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
 
-**Note:** Not all crystals are perfect and some can be defective and dramatically out of spec.
+> [!NOTE]  
+> Not all crystals are perfect and some can be defective and dramatically out of spec.
 
 
 # External Clock Mod (Clockgen Mod)
+
 
 [Simple Wiki Version](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 
@@ -175,7 +198,7 @@ The most advanced mod available today, using an external crystal timing source w
 Features:
 
 - Software Defined Crystal Rate
-- Hardware Syncroniced Muli-Card Capture
+- Hardware Synchronised Multi-Card Capture
 - Additional ADC for Synchronised Linear/Baseband Audio Capture
 
 This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
@@ -214,3 +237,10 @@ Clock Speed & Audio is controlled by a CLI application.
 For laserdisc you may want to use the LPF mod (low pass filter) and more information can be read in greater details here:
 
 [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
+
+
+# Page End
+
+
+- [CXADC Readme](https://github.com/happycube/cxadc-linux3/)
+- [CXADC Wiki](https://github.com/happycube/cxadc-linux3/wiki/)
