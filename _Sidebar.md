@@ -14,9 +14,9 @@
 
 ## Software Installation
 
-- [Linux](Linux-Build)
-- [Windows](Windows-Build) / [WSL2 Guide](WSL2-Setup)
-- [MacOS](MacOS-Build)
+- <img src="https://github.com/harrypm/vhs-decode/assets/56382624/a46c6dc3-938b-415b-b86d-909c8815cf44" width="15" height="">  [Linux](Linux-Build)
+- <img src="https://github.com/harrypm/vhs-decode/assets/56382624/ab2bf79c-22b6-4b82-87f4-31982be47dc8" width="15" height="">  [Windows](Windows-Build)
+- <img src="https://github.com/harrypm/vhs-decode/assets/56382624/d91c60fb-da05-4112-8b1a-ba2d4181f32e" width="15" height="">  [MacOS](MacOS-Build)
 
 ## Capture Hardware
 
