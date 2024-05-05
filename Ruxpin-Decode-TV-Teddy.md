@@ -1,6 +1,11 @@
 # Ruxpin Decode
 
+
 <img src="assets/gnu-radio/Ruxpin-Decode-TV-Teddy/ruxpin-decode-logo.png" width="200" height="">
+
+# Archive Data 
+
+The TV Teddy Tape FM RF archive is published on [The Internet Archive](https://archive.org/details/tv-teddy-yankee-doodle-cricket-vhs-rf-capture) for public download and decoding.
 
 # Background
 
@@ -24,6 +29,7 @@ as a single Berenstain Bears VHS video tape. Several other
 tapes could also be purchased.
 
 <img src="assets/gnu-radio/Ruxpin-Decode-TV-Teddy/Box-Logo.jpg" width="250" height="">
+
 
 # Theory of Operation
 
@@ -85,6 +91,7 @@ consumer equipment.
 
 
 # Software Implementation
+
 
 Software decoding of the tapes is achieved with [vhs-decode](https://github.com/oyvindln/vhs-decode#readme) & [GNU Radio](https://wiki.gnuradio.org/index.php?title=InstallingGR).
 
