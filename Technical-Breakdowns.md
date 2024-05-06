@@ -252,5 +252,5 @@ Attached is the image results of these tests:
 <img src="assets/test-data/Novgorod-bit-depth-analysis/3bit_16M.png" width="480" height="">
 
 
-# Page End
 
+# Page End

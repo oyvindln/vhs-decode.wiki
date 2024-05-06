@@ -15,18 +15,19 @@ This guide is something most projects forget, technical detail while needed to u
 
 "cap" - Capacitor
 
-Electrolitic Cap - Fluid Wrap Based Capacitor
+Electrolytic Cap - Fluid Wrap Based Capacitor (no longer recommended)
 
-Ceramic Cap - Soild State Capacitor
+Ceramic Cap - Solid State Capacitor (defacto for FM RF taps)
 
-"DC" - Direct Curretn i.e battery/internal trasformer
+"DC" - Direct Current i.e battery/internal transformer
 
 "AC" - Alternating Current i.e mains power
+
 
 ## RF Tap & Tap Point
 
 
-An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable normally RG178/RG316 is routed going to a Video or HiFi audio [Test Points](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-test-points) alongside a grounding point or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found this is refered to as a "Tap Point".
+An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable normally RG178/RG316 is routed going to a Video or HiFi audio [Test Points](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-test-points) alongside a grounding point or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found this is referred to as a "Tap Point".
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
 
@@ -38,7 +39,8 @@ Adding a bulkhead to a VCR allows reliable easy and permanent access to the sign
 
 This can also allow you to add a Composite output on for example SCART-only PAL players.
 
-**Note:** Most current setups have a 3.3uf to 10uf cap on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
+> [!NOTE]
+> Most current setups have a 3.3uf to 10uf decoupling capacitor on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
 
 
 ## Y+C, Luma + Chroma, Luminance/Chrominance
@@ -53,7 +55,6 @@ Example:
 Composite is combined Y+C so 1 signal and 1 ground. 
 
 S-Video has Y + C (Modulated C) on 2 pairs of shielded signal and ground wires 
-
 
 # [Colour-Under Tape Formats](https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Technical-Standards-Docs/Sencore-VCR-Tape-Colour-Under-Formats.pdf)
 
@@ -98,7 +99,15 @@ S-Video (Black), RCA Video (Yellow), RCA Left Audio (White), RCA Right Audio (Re
 ### Composite (CVBS)
 
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="200" height="">
+<img src="assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="300" height="">
+
+> OWNON Oscilloscope Low Resolution Raster
+
+<img src="assets/images/Signal-Examples/Adobe_Audition-CVBS-Bars-Field.png"  width="700" height="">
+
+> Adobe Audition Full Resolution Raster from FM RF capture (.flac file) with spectrograph.
+
+
 
 **C**omposite **V**ideo **B**aseband **S**ignal or **C**olour, **V**ideo, **B**lanking, & **S**ync.
 
@@ -110,11 +119,13 @@ The defacto baseband video signal standard with 1 signal (centre) and 1 ground (
 
 Also called: **S**eprated **V**ideo, **Y**+**C**, **Y**/**C** **443**
 
-**Commonly confused with SVHS which introduced the standard to consumer VCR's.**
+> [!WARNING]
+> Commonly confused with SVHS which introduced the standard to consumer VCR's.
 
 In simple terms video signals are carried over 2 pairs of shielded wires the Luminance is baseband composite video and Chrominance is Quadrature-modulated (QAM) to prevent RF interference such as dot-crawl and this signal is then de-modulated and muxed back together in hardware on the playback device.
 
-(**NOTE** The TBC format in Y+C is S-Video playback compatible)
+> [!TIP]
+> The TBC format in Y+C is S-Video playback compatible.
 
 This is called a Y+C pair when used with BNCs on prosumer equipment 
 
@@ -135,13 +146,16 @@ S-video-525 (NTSC), S-video-525-J (used in Japan), and S-video-625 (PAL).
 # Time Base Correction
 
 
+Abbreviated as "TBC" 
+
 Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal as timing with such mechanical methods of recording & reading of these signals can drift and never be 100% the same between recordings and playback devices, very much so for tape.
 
 The process of time base correction re-times the lines of analogue video as its read to be even to the previous lines without it alongside other signal correction images can be off-colour or skewed or affected by copy protection methods like macrovision.
 
-In laymans its like a shreded piece of paper being put back together one piece at a time.
+In layman's its like a shredded piece of paper being put back together one piece at a time.
 
 This can be on a line level, 4fsc frame level, or entire signal level software decoding does this on an entire signal level.
+
 
 Frame With Bad TBC
 
@@ -160,10 +174,10 @@ This `.tbc` is the processed file output of VHS-Decode (Colour-Under & Composite
 This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
 
 
-| TV System | Full-Frame 4fsc | Active Area SD | Full Vertical (VBI Area) |
-|-----------|-----------------|----------------|--------------------------|
-| PAL       | 1135x624        | 928x576        | 928x624                  |
-| NTSC      | 910x524         | 760x488        | 760x528                  |
+| TV System | Full-Frame 4fsc | Frequency   | Frame Rate | Field Rate | Data Rate CVBS      | Data Rate Y+C     |
+| --------- | --------------- | ----------- | ---------- | ---------- | ------------------- | ----------------- |
+| PAL       | 1135x624        | 17727262 Hz | 25i        | 50i        | 280mbps 2.1GB/min   | 560mbps 4.2GB/min |
+| NTSC      | 910x524         | 14318181 Hz | 29.97i     | 59.94i     | 226.5mbps 1.7GB/min | 453mbps 3.4GB/min |
 
 
 Colour-Under tape media is 2 files or in simple terms digital S-Video.
@@ -176,17 +190,11 @@ Composite/LaserDisc/1" Type C media is just 1 single Composite TBC file used dir
 
 There is also a `media-name.tbc.json` file this has all the required metadata for the tools suite to understand what is inside the TBC files without this file the tools do not know what the TBC data is alongside a `media-name.log` file for log data the decoder/tbc might output.
 
-TBC Luma or Y 
+Each channel of video data can be viewed and inspected directly inside of [ld-analyse](ld-analyse-User-Guide).
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_source_107_Munday-Walking-Around-Garden-luma-y-tbc.png"  width="300" height="">
-
-TBC Chroma or C
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_107_Munday-Walking-Around-Garden-c-chroma-tbc.png"  width="300" height="">
-
-TBC Luma & Chroma Y + C (Via Chroma Decoder)
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_ar43_114_Munday-Walking-Around-Garden-y-&-c-tbc.png"  width="300" height="">
+| Lumma TBC File Frame | Chroma TBC File Frame | TBC Luma & Chroma Y + C |
+|----------------------|-----------------------|----------------------------------------------|
+| <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_source_107_Munday-Walking-Around-Garden-luma-y-tbc.png"  width="500" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_107_Munday-Walking-Around-Garden-c-chroma-tbc.png"  width="500" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_ar43_114_Munday-Walking-Around-Garden-y-&-c-tbc.png"  width="500" height=""> |
 
 
 ## RF
@@ -210,9 +218,15 @@ This is an audio or video signal but the information is compressed via modulatio
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/VHS-FM-RF-Waveform.png"  width="300" height="">
 
-S-VHS FM RF - Via ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Generator
+> ONWON HSS2102S Limited resolution raster of live S-VHS FM RF.
+
+<img src="assets/images/Signal-Examples/Adobe_Audition_VHS-PAL-40msps.png"  width="600" height="">
+
+> Adobe Audition Full Resolution Raster from FM RF capture (.flac file) with spectrograph.
+
 
 ## ADC & DAC
+
 
 **A**nalouge to **D**igital **C**onverter / **D**igital to **A**nalouge **C**onverter (also called AD/DA)
 
@@ -596,3 +610,6 @@ Current datacentres, broadcasters, production houses and small to large business
 LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable environments but have a high media migration cost to consumers.
 
 High Density, Kinetically un affected by physical travel, and standardised fixed sizing allows this format to me a replace readers upgrade path for autoloader systems making it very affordable at the 100TB mark or higher of archival requirement.
+
+
+# Page End

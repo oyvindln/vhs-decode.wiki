@@ -1,5 +1,6 @@
 # RF Capture Guide
 
+
 Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
@@ -49,7 +50,7 @@ Hardware:
 
 *CX Cards driver may be implemented for windows in the future.
 
-*DdD has sample drop issues on Windows at times. 
+*DdD has sample drop issues on Windows at times & has not been tested or have a app build for Linux arm. 
 
 Media:
 
@@ -169,9 +170,9 @@ DigiBeta = Digital Betacam
 ## CX Cards & CXADC
 
 
-[Standard Setup Docs](https://github.com/happycube/cxadc-linux3#readme)
+[Standard Driver Setup Docs](https://github.com/happycube/cxadc-linux3#readme)
 
-[Multi-Card Setup Docs](Clockgen-Mod)
+[Synchronised Multi-Card Setup Docs](Clockgen-Mod)
 
 
 Currently there are no modified Windows drivers so this is limited to a [Linux live install](https://www.youtube.com/watch?v=pwWfJwlZLWg) on a USB drive or a full install on a local drive in your system If you want to stick to windows and WSL2 for most stuff then the live USB option is your best bet with a internal drive formatted in exFat for captures allowing you to hop back and forth between systems without issues,
@@ -204,8 +205,11 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 
 ![CXADC-CLI](assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif)
 
+
 ## Preview The Live Signal
 
+
+To validate there is a signal going to the correct input on a CX Card (VMUX) you can use ffplay to read the data stream coming off the card in real time.
 
     sudo ffplay -hide_banner -async 1 -f rawvideo -pixel_format gray8 -video_size 1832x625 -i /dev/cxadc0 -vf scale=1135x625,eq=gamma=0.5:contrast=1.5
 
@@ -218,7 +222,9 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 > - You need to set level to 0 and sixdb to 0 to capture for CVBS-Decode
 > - You need to be in 28mhz mode for stock preview of CVBS signals to work.
 
+
 ## CX Cards & Clockgen 
+
 
 Example:
 
@@ -268,7 +274,7 @@ This will look like
     /sys/class/cxadc/cxadc0/device/parameters/tenxfsc 0
     /sys/class/cxadc/cxadc0/device/parameters/vmux 1
 
-`/sys/class/cxadc/cxadc0/` will change to `/sys/class/cxadc/cxadc1/` and so on for multible installed cards.
+`/sys/class/cxadc/cxadc0/` will change to `/sys/class/cxadc/cxadc1/` and so on for multiple installed cards.
 
 
 ## Config
@@ -461,6 +467,8 @@ There has yet to be full docs for current Intel hardware.
 # Page End
 
 
-Next Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
+Next Page [RF Decoding Guide](RF-Capture-Decoding-Guide)
+
+Sub Page [RF Compression & Decompression Guide](RF-Compression-&-Decompression-Guide)
 
 Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
