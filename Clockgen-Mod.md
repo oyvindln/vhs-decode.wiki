@@ -8,6 +8,10 @@ Sub-Page [RF Capture Guide](RF-Capture-Guide)
 Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 
+
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg"  width="600" height="">
+
+
 ## What is this doc?
 
 
@@ -27,8 +31,16 @@ This doc is a 1 page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 
 
-## Capture
+# Capture
 
+- Direct capture creates 2 40msps files 
+- Resampling uses SoX on the HiFi RF to make a 10msps 8-bit file
+
+If your system is slow and or very low end direct capture is the most safe option if your noticing differences between decoded HiFi and baseband captures of HiFi for example.
+
+## Direct Capture Script
+
+## Capture Script With Resampling 
 
 Synchronised capture is all scripted into a single `.sh` file to run it simply download it and define the output path
 
@@ -57,9 +69,21 @@ You will want to map this to 2 separate audio tracks for muxing into a final vid
 
 The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 
-- [Capture Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/cxadc-vhs-sync-capture.sh)
+- [Capture Script (With HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture.sh)
+
+- [Capture Script (Without HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-direct.sh)
 
 - [Collect Info Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/collect-info.sh)
+
+- [SoX Benchmark Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/sox-bench.sh)
+
+
+## Web Server 
+
+
+- [Namzos CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
+
+This web server capture workflow can be done locally on a single computer or allow for captures to networked storage pools.
 
 
 # Auto Audio Align
@@ -278,7 +302,16 @@ Part Sizes
 - 0805 SMD - Resistor & Capacitor
 
 
+# Deployed Clockgen
+
+
+(With 3D printed bracket & metal drilled bracket)
+
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
+
+
 ## Jig Modified CX Card
+
 
 > [!IMPORTANT]  
 > **Ensure** that the 3 parts C22, R12, C19 below the crystal package are removed.
@@ -287,9 +320,20 @@ Front & Back
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.52.53.jpg" width="372" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.35.16.jpg" width="550" height="">
 
-Deployed (With and without 3D printed bracket)
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
+### Heatsinks
+
+
+> [!IMPORTANT]  
+> **Ensure** orientation of opening fins are suited for the airflow of your case/fan setup.
+
+L 40mm X W 40mm X H 11mm heatsinks are readily available. 
+
+<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+
+Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://www.amazon.co.uk/Tuloka-Heatsink-heat-conducting-40-pack/dp/B07JD2NQFC/)
+
+AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver](https://www.aliexpress.com/item/4000516293020.html?) 
 
 
 ## Jig Board 
@@ -312,6 +356,9 @@ Deployed (With and without 3D printed bracket)
 - 26AGW wire in 4 colours, works well and is very available. 
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.53.53.jpg" width="500" height="">
+
+> [!CAUTION]  
+> This PCB when connected to a CX Card will be under tension, ensure strong adhesive tape is used or use glue/epoxy and ensure both surfaces are cleaned with 99.9% IPA and dry before adhering.
 
 
 ## Mainboard 
@@ -361,6 +408,13 @@ Interface:
 
 - USB 2.0 Internal to Type-A or to Micro-B (or USB-C) cable
 
+Secondary:
+
+- BNC Bulkhead to SMA
+- Copper Tape
+- Duct-Tape
+- Metal PCI Bracket & Step Drill Bits (or 3D printer and filament)
+
 
 > [!NOTE]  
 > The Si5351A kit headers are not recommended for socketed connectors, its recommended to solder headers then the board to said 2.54mm headers directly to ensure a secure connection.
@@ -368,8 +422,12 @@ Interface:
 
 ## PCM1802 Board
 
+
+> [!CAUTION]  
+> Ensure all parts are populated on the PCB as shown in the top-down photo below if parts are missing you will have issues!
+
 > [!NOTE]  
-> The PCM1802 Board requires a boge wire bypass mod in most cases if 3.3v lines are not connected, its always good to test with a multi-meater if possible.
+> The PCM1802 Board requires a bodge wire bypass mod in most cases if 3.3v lines are not connected, its always good to test with a multi-meter if possible.
 
 
 Parts
@@ -382,26 +440,28 @@ MODE0 with 3.3v Bridge Mod
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.35.jpg" width="300" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.26.jpg" width="294" height="">
 
-Grounding
+
+### Grounding The PCM to shield
+
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.22.45.jpg" width="300" height="">
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.22.22.jpg" width="300" height="">
 
-Finished Board (RCA as example)
 
-<img src="assets/cxadc-clockgen-mod/photo_2024-02-20_03-02-55.jpg" width="400" height="">
-
-
-## Heatsinks
+### Insulating & Shielding the RCA connections
 
 
-L 40mm X W 40mm X H 11mm heatsinks are readily available. 
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.40.36.jpg" width="500" height="">
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.45.52.jpg" width="500" height="">
 
-Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://www.amazon.co.uk/Tuloka-Heatsink-heat-conducting-40-pack/dp/B07JD2NQFC/)
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.47.05.jpg" width="500" height="">
 
-AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver](https://www.aliexpress.com/item/4000516293020.html?) 
+
+# Finished
+
+
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="1000" height="">
 
 
 # Page End 
