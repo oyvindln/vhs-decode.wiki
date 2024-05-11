@@ -27,13 +27,13 @@ Ceramic Cap - Solid State Capacitor (defacto for FM RF taps)
 ## RF Tap & Tap Point
 
 
+<img src="assets/images/graphics/RF-Tap-TV-Pack-Scart-Deck.png"  width="700" height="">
+
 An RF Tap is a [BNC or SMA (bulkhead type)](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-rf-connectors) connector that's mounted to the back normally (if there is space) of an analogue playback device, then a cable normally RG178/RG316 is routed going to a Video or HiFi audio [Test Points](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#types-of-test-points) alongside a grounding point or soldered to a point in the mainboard or amplification boards ware a full unprocessed modulated signal can be found this is referred to as a "Tap Point".
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-CVBS-Out-Sony-ILCE-7RM3-2022.10.01-18.16.26.JPG"  width="200" height="">
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="400" height="">
-
-(CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b))
+> CVBS & HiFi FM/Video FM to mounted BNC's - [NV-HS630B](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-nv-hd630b)
 
 Adding a bulkhead to a VCR allows reliable easy and permanent access to the signals for external capture, without disrupting the shielding by keeping the lid off and such or ripping your test point away if a cable is snagged.
 
@@ -83,7 +83,7 @@ Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Vide
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
 
-*EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Generator*
+> EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Generator*
 
 This is an RF signal that has no modulation such as Linear audio that goes from a head to a pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
 
@@ -101,7 +101,7 @@ S-Video (Black), RCA Video (Yellow), RCA Left Audio (White), RCA Right Audio (Re
 
 <img src="assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="300" height="">
 
-> OWNON Oscilloscope Low Resolution Raster
+> ONWON HSS2102S Oscilloscope Low Resolution Raster
 
 <img src="assets/images/Signal-Examples/Adobe_Audition-CVBS-Bars-Field.png"  width="700" height="">
 
@@ -148,22 +148,19 @@ S-video-525 (NTSC), S-video-525-J (used in Japan), and S-video-625 (PAL).
 
 Abbreviated as "TBC" 
 
-Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal as timing with such mechanical methods of recording & reading of these signals can drift and never be 100% the same between recordings and playback devices, very much so for tape.
+Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal. 
 
-The process of time base correction re-times the lines of analogue video as its read to be even to the previous lines without it alongside other signal correction images can be off-colour or skewed or affected by copy protection methods like macrovision.
+Due to the mechanical nature of reading these mediums the signals can drift within a fairly large range of tolerances and is never 100% the same between recordings and playback devices, very much so for tape this is why signal auto tracking, physical guide adjustment posts and time base correctors exist to compensate.
+
+The core process of time base correction is simply re-timing the lines of a analogue video picture to be even to the previous lines without it alongside, this is alongside other signal correction as images can be off-colour (phase) or skewed or affected by copy protection methods like macrovision affecting black or white levels.
 
 In layman's its like a shredded piece of paper being put back together one piece at a time.
 
-This can be on a line level, 4fsc frame level, or entire signal level software decoding does this on an entire signal level.
+This can be on a line level, 4fsc frame level, or entire signal level, the software TBC used by the decode projects does this on an entire signal level.
 
-
-Frame With Bad TBC
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg"  width="400" height="">
-
-Frame With Good TBC
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg"  width="400" height="">
+| Frame With Bad TBC | Frame With Good TBC |
+| ------------------ | ------------------- |
+| <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg"  width="400" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg"  width="400" height=""> |
 
 
 ## TBC - Time Base Corrected (File Format)
@@ -282,13 +279,17 @@ CVBS-Decode
 
 Four times the frequency of sub-carrier, or actual signal within a range in simple terms. 
 
+Visually its this!
+
+<img src="assets/images/example-media/Full-Frame-Exports/DdD-EBU-Colour-Bar-PAL-VHS-SP-Full-Frame-Colour.png" width="600" height=""> 
+
 This is normally based on the composite signal standard for PAL/NTSC.
 
 The 4fsc frequency sample rate is typically:
 
-14.3 MHz (28.6 MSPS) in NTSC.
+14.3 MHz (28.6 MSPS) in NTSC. (910x525 samples)
 
-17.7 MHz (35.4 MSPS) in PAL.
+17.7 MHz (35.4 MSPS) in PAL. (1135x625 samples)
 
 In simple terms the same system used for D2/D3 tape.
 
@@ -315,6 +316,8 @@ The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built
 [Wiki Page](CX-Cards)
 
 This refers to a desktop card using the Conexant CX2388x series of PCI chips (where x = 0-3) these come in PCI, or PCIE 1x via a Asmedia or ITE bridge chip, which we use with the CXADC Driver.
+
+These are the most common and affordable (16-25USD) RF capture cards on the market thanks to the CXADC driver.
 
 Warning: There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
 
