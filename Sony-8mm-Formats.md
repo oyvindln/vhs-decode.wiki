@@ -9,7 +9,9 @@ For Digital8 and DV25 capture read [Digital Tape Guide](Digital-Tape-Guide).
 ## Sony 8mm Capture 
 
 > [!WARNING]  
-> Not alll 3.5mm TRSS to A/V or L/R/CVBS/GND cables are correct pinout for Sony Camcorders, always check that video is not being sent on the audio connection cable this will cause issues with both standard capture and FM RF capture.
+> Not all 3.5mm TRSS to A/V or L/R/CVBS/GND cables are correct pinout for Sony camcorders, or use standard pinout headphone output ports.
+> 
+> Always check that video is not being sent on the audio connection cable this will cause issues with both standard capture and FM RF capture.
 
 Overview
 
@@ -54,7 +56,17 @@ Check the service manual to see what pins have the RF signal. A cap may be requi
 [Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cable 0.5mm Pitch](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
 
 
+# LANC Control 
+
+
+Build your own control interface! 
+
+Thanks to [Novgorod's Arduino LANC to USB](https://github.com/Novgorod/LANC-USB-GUI)
+
+<img src="https://user-images.githubusercontent.com/13183195/238098564-2eec6d55-677c-4667-8e20-94b751ad3fd1.png" width="500" height="">
+
 # Digital8
+
 
 > [!WARNING]  
 > Ensure never to "hot plug" FireWire if doing duel capture this can damage equipment, if detection issues then turn camcorder off, then on again, but only plug/unplug live firewire with the playback device off. 
@@ -68,6 +80,8 @@ Note it is a very `Lossy Compressed` codec the minimum for no artefacts is consi
 |------------|--------------|---------------|------------|---------------|---------------|-----------|-----------|-----------|---------------------|-------------------|
 | DV25 NTSC  | 4:1:1 8-bit  | 720x480       | i29.97     | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 525-Line NTSC 3.58  | PAL               |
 | DV25 PAL   | 4:2:0 8-bit  | 720x576       | i25        | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 625-Line PAL        | NTSC 4.43 / PAL60 |
+
+
 
 
 
