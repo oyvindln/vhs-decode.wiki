@@ -48,7 +48,7 @@ What comes out of the VCR's normal video and audio connections Yellow RCA / S-Vi
 
 **Instead of dealing with that mess, we skip past it all entirely so.**
 
-<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png"  width="" height="">
+<img src="assets/images/graphics/VHS-Decode-Workflow-16-by-9-Overview-Current.png" width="800" height="">
 
 With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analogue and digital domains and every year of updates and provide better gains later down the line.
 
@@ -161,12 +161,14 @@ The Time Base Corrected format (TBC) supports stacking, dropout correction, and 
 ## What is 25i & 29.97i?
 
 
-The framerate in SD video is commonly miss-represented such as 30i and 60i so we use accurate `frames interlaced` common broadcast wording.
+<img src="assets/images/graphics/TV_Systems_of_The_World.png" width="500" height="">
 
-| TV System | Frame Rate | Field Rate |
-|-----------|------------|------------|
-| PAL       | 25i        | 50         |
-| NTSC      | 29.97i     | 59.94      |
+The framerate in SD video is commonly miss-represented such as 30i and 60i so we use accurate `frames interlaced` common broadcast wording and the formats and framerates are different between regions.
+
+| TV System    | Frame Rate | Field Rate |
+|--------------|------------|------------|
+| PAL / SECAM  | 25i        | 50         |
+| NTSC         | 29.97i     | 59.94      |
 
 Frames are interlaced into 2 fields for each frame this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate, although for Anime/Telecine Films which is mastered at 24fps these frames are recovered via pull-down de-interlacing.
 
@@ -180,7 +182,7 @@ Digital tape can have progressive but interlacing is almost always Bottom Field 
 ## Q: Why does the colour sometimes look weird in ld-analyse?
 
 
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for checking.
+As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for inspecting and adjusting for export.
 
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`.
 
@@ -202,7 +204,7 @@ A: It costs 60-300USD* depending on the level of setup you wish to invest in and
 
 The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc but a duel card setup with external clock should be no more then 100USD total from AliExpress in 2023.
 
-The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost upto 300USD* each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away, but if your a laptop user then the DdD + a [RTLSDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR) is your best option if you don't want to get a 40-60USD Desktop to do captures on.
+The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost upto 350USD* each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away, but if your a laptop user then the DdD + a [RTLSDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR) is your best option if you don't want to get a 40-60USD Desktop to do captures on.
 
 But its always looking at [RF Hardware Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware) for new and exciting hardware options!
 
@@ -210,7 +212,7 @@ But its always looking at [RF Hardware Guide](https://github.com/oyvindln/vhs-de
 ## Q: Do I need a normal capture card or a conventional setup?
 
 
-Yes, some basic capture setup such as a GV2-USB / DMR-ES10 + BlackMagic SDI etc is recommend, alongside a modern TV or CRT for live monitoring.
+Yes, some basic capture setup such as a GV-USB2 / DMR-ES10 + BlackMagic SDI etc is recommend, alongside a modern TV or CRT for live monitoring if you already have a basic or easycrap setup its good enough just to get you reference runtime & audio sync from the deck.
 
 SDI or AIO IC based capture devices are recommended as they keep audio/video in sync.
 
@@ -228,7 +230,7 @@ There is 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM Digital`
 
 The RCA or Balanced XLR outputs on decks are always `Baseband` ready for speaker use or digitation.
 
-PCM digital is mainly found on Hi8 and rare SVHS tapes.
+PCM digital is mainly found on Hi8 and rare SVHS tapes, and there is a few flavours of studio PCM that used video frames for data.
 
 Video8/Hi8 HiFi is always captured on its 1 RF point alongside video/timecode on different carriers, with PCM being lossless via FireWire DV25 reference capture alongside ideally a S-Video reference capture as DV25 is too compressed for SD video.
 
@@ -240,7 +242,7 @@ Video8/Hi8 HiFi is always captured on its 1 RF point alongside video/timecode on
 
 SMPTE-C, SMPTE-B, EIAJ alongside Beta/VHS first gen decks are Linear Audio only. (Low end 80s for VHS etc)
 
-For Linear Capture we now recommend [External Clock CX Card Mod](CX-Cards) which has 2 audio channel inputs using a standard 96khz ADC, allowing truly hardware synchronised Linear/HiFi/Video signals off the same clock source.
+For Linear Capture we now recommend [Clockgen Mod](CX-Cards) which has 2 audio channel inputs using a standard 96khz ADC, allowing truly hardware synchronised Linear/HiFi/Video signals off the same clock source.
 
 If your not using that then a modern reference capture workflow from an SDI or GV-USB2 chain is acceptable, linear does not have a higher dynmic range then any 16/24-bit audio ADC chip can do today.
 
@@ -266,9 +268,9 @@ However, some decks are better than others, though this is a limit of current so
 
 You will need 2 ADC channels so, yes 2 devices [currently....](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware)
 
-You have 4 setup combination options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card` & `2x CX Card + Clockgen Mod`
+You have 4 setup combination options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card`, `2x CX Card + Clockgen Mod`
 
-We now recommend the last one, but an RTLSDR is a key tool for adjusting HiFi tracking.
+We now recommend the [2x CX Card + Clockgen Mod](CX-Cards) as it makes post syncing much easier, but an RTLSDR is a key tool for adjusting HiFi tracking so its worth getting for testing. 
 
 
 ## Q: Does VHS-Decode output a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
@@ -279,6 +281,7 @@ A: It does everything broadcast and consumer TBCs like the FA-310P and TBC-3000 
 | NV-HS950B Internal TBC - Conventional | NV-HS950B Decoded RF from ENV Point - VHS-Decode |
 |------------------------|-------------------------------------|
 | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg" width="800" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg" width="840" height=""> |
+> 2021 Example
 
 S-Video to Blackmagic Analogue to SDI (*ADV7842 Based Unit*) V210 10-bit (720x576)
 
