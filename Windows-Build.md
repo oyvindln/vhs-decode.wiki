@@ -18,7 +18,7 @@ Basic rundown of how to use the workflow:
 
 The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use release.
 
-[Download Binaries Here](https://github.com/oyvindln/vhs-decode/releases/)
+[Download Binary Bundle Here](https://github.com/oyvindln/vhs-decode/releases/)
 
 [Read The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
 
@@ -206,3 +206,6 @@ Once finished, navigate into the build directory with ```cd build``` and run:
 ```msbuild /nologo -m .\ld-decode-tools.sln /property:Configuration=Release``` to compile the tools themselves.
 
 MSVC will put some, but not all the needed .dll files together with the tools into the sub-directories where the .exe files end up, so you will have to manually copy some dll files and .dll plugins over from the ```<vhs-decode-source>/build/vcpkg_installed/x64-windows/bin>``` directory to get them to run. (Qt Plugins will be under the ```<vhs-decode-source>/build/vcpkg_installed/x64-windows/Qt6>```directory). There may be some ways to automate this in the future.
+
+
+# Page End
