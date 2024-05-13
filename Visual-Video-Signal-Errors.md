@@ -1,4 +1,4 @@
-## Encyclopedia of Video Signal Errors 
+## Encyclopaedia of Video Signal Errors 
 
 
 This is doc much required for archival, understanding what is a result of errors of recording onto media, physical damage on the media to errors of capture and software decoding visually knowing what your looking at is key to getting the best possible results out of any media preservation or analysis.
@@ -20,13 +20,13 @@ This is achieved there are little to no errors in the top VBI area or the active
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/Clean-Decoded-Macrovision_2023-03-25_04-43-09.tbc.png" width="400" height="">
 
-(Inspector Gadget 1999 - With Macrovison & Closed Captions)
+(Inspector Gadget 1999 - With MacroVison & Closed Captions)
 
 
 ## TBC Failure
 
 
-This is where the image is skewed, fields are miss-alined, and there is lots of grainy noise in the image.
+This is where the image is skewed, fields are miss-aligned, and there is lots of grainy noise in the image.
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_176_family-cut-16msps-8bit.tbc.png" width="400" height="">
 
@@ -101,10 +101,11 @@ https://github.com/oyvindln/vhs-decode/assets/3205312/20f50c02-f510-47ad-babc-99
 https://github.com/oyvindln/vhs-decode/assets/3205312/2580d6d2-dc29-4541-a6df-c2a618802843
 
 
-# Credit & Refrances
+# Credit & References
 
+[AV Artefacts Atlas](https://www.avartifactatlas.com/)
 
-Compendium Of Image Errors In Analouge Video / Kompendium Der Bildstorungen Beim Analogen Video 2012 - ISBN 978-3-85861-381-7
+Compendium Of Image Errors In Analogue Video / Kompendium Der Bildstorungen Beim Analogen Video 2012 - ISBN 978-3-85861-381-7
 
 Harry Munday - Personal Archives 
 
