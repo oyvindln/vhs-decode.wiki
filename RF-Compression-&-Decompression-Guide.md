@@ -11,15 +11,18 @@ Next Page [RF Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Cap
 ## What is RF Compression & Down-Sampling?
 
 
-RF captures of tape formats are normally oversampled, meaning in the case of formats like VHS the total actual signal range tops out at 8mhz or 16msps so when using [RF capture hardware](RF-Capture-Hardware) at rates of 28-40msps we are technically oversampling, but this is a bad thing due to filtering and aliasing of side bands.
+RF captures of tape formats are normally oversampled, meaning in the case of formats like VHS the total actual signal range tops out at 8mhz or 16msps so when using [RF capture hardware](RF-Capture-Hardware) at rates of 28-40msps we are technically oversampling, but this is not a bad thing due to filtering and aliasing of side bands on initial sampling.
 
-Capturing more then the minimum allows for some redundancy from drops during capture to bit-flips in active storage devices but for archives going to solid mediums like optical discs, ware currently space is at a premium, down sampling allows users to cut RF captures down on a per format basis to the minimum needed for that signal.
+Capturing more then the minimum allows for some redundancy from minor drops during capture to bit-flips in active storage devices but for archives going to solid mediums like optical discs, ware currently space is at a premium, down sampling allows users to cut RF captures down on a per format basis to the minimum needed for that signal.
 
 The benefits of this also include, better SNR as there is less noise outside of the signal range, faster decoding times and smaller final files as there is less data to look though.
 
 <img src="assets/test-data/Novgorod-bit-depth-analysis/12bit_50M-16M.png" width="480" height=""><img src="assets/test-data/Novgorod-bit-depth-analysis/6bit_16M.png" width="480" height="">
 
 You can read the study [here](Technical-Breakdowns) in the technical breakdowns doc.
+
+> [!CAUTION]
+> 16msps does work on PAL samples but can have issues with some cases, i.e damaged tapes or dropped sample captures, 18msps is considered the bare minimum, and 20msps is considered the hard safe minimum for all VHS flavours, and at least a minimum of 24msps for SVHS and Video8 initial sampling.
 
 
 ## Basics of RF and RF Compression 
@@ -47,10 +50,13 @@ Now in the real world 8-bit is more then enough for tape formats initial samplin
 This process can be done for low bandwidth formats like HiFi FM signals with little worry but with video formats its more a stricter practice and the bandwidth also changes between PAL/NTSC and tape formats.
 
 
-## Compression Rates
+## Compression Rate Tables
 
 
-40msps 10-bit Packed (DdD) (16-bit) (2.81GB/min) **VHS PAL SP**
+<details closed>
+<summary>40msps 10-bit Packed (DdD) (16-bit) (2.81GB/min) **VHS PAL SP**
+</summary>
+<br>
 
 | Runtime | File Size |       Storage Medium Note       |
 |---------|-----------|---------------------------------|
@@ -65,7 +71,13 @@ This process can be done for low bandwidth formats like HiFi FM signals with lit
 | 5-hour  | 843GB     |                                 |
 | 6-hour  | 1011.6GB  |                                 |
 
-40msps 10-bit FLAC compressed (DdD) (16-bit) (1.48GB/min) **VHS PAL SP**
+</details>
+
+<details closed>
+<summary>40msps 10-bit FLAC compressed (DdD) (16-bit) (1.48GB/min) **VHS PAL SP**
+</summary>
+<br>
+
 
 | Runtime | File Size |       Storage Medium Note       |
 |---------|-----------|---------------------------------|
@@ -84,7 +96,13 @@ This process can be done for low bandwidth formats like HiFi FM signals with lit
 > - Rates based off 60sec live capture.
 > - Rates are relative not absolute
 
-16msps 8-bit with FLAC compression for **VHS NTSC**
+</details>
+
+<details closed>
+<summary>16msps 8-bit with FLAC compression for **VHS NTSC**
+</summary>
+<br>
+
 
 [Imgsli Slider Comparison 54msps vs 16msps](https://imgsli.com/MTQ5ODI1)
 
@@ -102,12 +120,10 @@ This process can be done for low bandwidth formats like HiFi FM signals with lit
 | 5-hour  |  97.2GB   | 100GB M-Disk Max                            |
 | 6-hour  |  116.64GB | 128GB Sony Quad Layer BDXL Max / VHS LP Max |
 
-
-> [!CAUTION]
-> 16msps does work on PAL samples but can have issues with some cases, i.e damaged tapes or dropped sample captures, 18msps is considered the bare minimum, and 20msps is considered the hard safe minimum for all VHS flavours, and at least a minimum of 24msps for SVHS and Video8 initial sampling.
+</details>
 
 > [!NOTE]
-> Compression rates are relative not absolute.
+> Compression rates are amplitude relative not absolute.
 
 > [!NOTE]
 > Video8/Hi8 is a single modulated signal, video & hifi are just on different carriers so you use 1 file for both video/hifi decoding like LaserDiscs, down sampling is not recommended for the formats at this time.
@@ -128,7 +144,9 @@ You have 2 working capture modes
 10-bit packed (compressed)
 
 > [!NOTE]
-> 10-bit packed initial capture is the better option due to space savings before FLAC compression to 16-bit however the data format is not flexible as software expects standard 16-bit/8-bit formatted samples.
+> - 10-bit packed initial capture is ideal due to space savings.
+> - FLAC compression (16-bit) lowers size and makes the data highly compatible with audio tools.
+
 
 
 ## Linux Scripts
@@ -242,9 +260,30 @@ Download Windows scripts for CXADC Captures can be found [here!](https://github.
 Manual Downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
 
 
+# Windows Scripts 
 
-# Windows Resampling Scripts 
 
+Included with windows build bundle is the following scripts:
+
+- lds-compress.bat
+- lds-compress-nvidia-gpu.bat
+- lds-unpack.bat
+- s16-to-flac.bat
+
+
+# Bit Crushing 
+
+
+The minimum you can down sample data to is 7-6 bit before visual degradation in a video signal this is a extreme compression method 
+
+Applies to VHS/Beta/Video8/EIAJ level formats and has not been tested on Hi8/SVHS etc.
+
+
+1. Run `ffmpeg -i input.flac -af astats -f null -` and take note of `RMS level dB`
+
+2. if you're using a CX card and the number is less than -9.12, or you're using a DdD and the number is less than -21.2 then stop, you have less data than this'd keep, so it would only increase size.
+
+3. Run `ffmpeg -i input.flac -af "volume=precision=fixed:volume=<your level without the minus here>dB*0.7071*0.5,aformat=sample_fmts=u8" -compression_level 12 small.flac` (you can skip `-compression_level 12` for much faster compression and very slightly bigger filesize)
 
 
 # Naming & Formatting Your Files
@@ -263,8 +302,7 @@ Optionally but very useful
 - Gain Setting Used
 - Playback Hardware Used
 
-You can also rename the `.flac` to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide) that can be very useful for mass .xxx extension lookup for archives.
-
+You can also rename the `.flac` to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide) that can be very useful for mass .xxx extension lookup for archives, if you want to keep things simple ignore this and ensure format is in file name.
 
 # Page End
 
