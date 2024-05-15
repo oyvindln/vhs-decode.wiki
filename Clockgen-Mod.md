@@ -81,7 +81,7 @@ The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 ## Web Server 
 
 
-- [Namzos CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
+- [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
 
 This web server capture workflow can be done locally on a single computer or allow for captures to networked storage pools.
 
