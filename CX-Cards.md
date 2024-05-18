@@ -20,7 +20,7 @@ This page has overview information, for more in-depth information on the driver 
 - [Wiki](https://github.com/happycube/cxadc-linux3/wiki/) - Detailed Hardware Information
 
 
-# Ware do I buy a CX Card?
+# Where do I buy a CX Card?
 
 
 Recommended card type: [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) 
@@ -86,8 +86,19 @@ An external RMS amplifier is an affordable way to negate the issue and is a soft
 
 
 
-## AD8367
 
+## ADA4857-based custom board
+
+The dual channel ADA4857 based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers 
+
+[ADA4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) based board by Rene Wolf 
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Itewreed/hd630-eg_ada-amp_01.png" width="400" height="">
+
+## AD8367 (Not currently recommended)
+
+** Note **
+This board is no longer recommended as the input termination is internal to the IC making it hard to modify to suit the vcr and the default is often not optimal, use the ADA4857 instead.
 
 > [!CAUTION]  
 > The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required.
@@ -97,17 +108,6 @@ An external RMS amplifier is an affordable way to negate the issue and is a soft
 > Jumper configuration in automatic gain mode "AGC".
 
 The off shelf go-to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) based boards / [Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
-
-
-## ADA4857
-
-
-There is also other amplifiers available that are more fine tuned for FM capture with the CX Cards.
-
-[ADA4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) based board by Rene Wolf 
-
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Itewreed/hd630-eg_ada-amp_01.png" width="400" height="">
 
 
 # Cooling Mod 
