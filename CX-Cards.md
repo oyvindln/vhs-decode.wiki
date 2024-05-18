@@ -81,12 +81,6 @@ The CX chips have an internal digital gain amplifier, which if used, can generat
 An external RMS amplifier is an affordable way to negate the issue and is a soft mod to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5V or 12V connections.
 
 
-| AD8367 AGC Amp |  Fixed Amp |
-
-
-
-
-
 ## ADA4857-based custom board
 
 The dual channel ADA4857 based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers 
