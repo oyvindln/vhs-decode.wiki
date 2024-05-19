@@ -1,15 +1,12 @@
 # Frequently Asked Questions & Answers
 
-
-## [Acronyms Guide](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide)
-
-
 If any words or terms are confusing and or completely unknown to you read the above document first it covers all the little things and more.
 
 In order to correctly understand this project you will need practical information for setup/usage and a little theory helps for correct handling, its generally no more than 1-2 hours of reading, 
 
 If you know what you are looking for on the right-hand side, the dropdown tab of indexed pages will help you.
 
+- [Acronyms Guide](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide) Covers virtually all basic information you should have a basic grasp on before getting into digitisation of analogue formats.
 
 - [The Readme](https://github.com/oyvindln/vhs-decode#readme) The term RTFM does apply here as the readme has practical operation installation information.
 
@@ -186,21 +183,15 @@ As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guid
 
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`.
 
-To see actual quality output make a short 500 frame video export with the following:
+To see actual quality output make a short 500 frame video export with the following command:
 
-Linux/MacOS 
-
-    python3 tbc-video-export.py -l 500 input.tbc
-
-Windows 
-
-    tbc-video-export.exe -l 500 input.tbc
+    tbc-video-export -l 500 input.tbc
 
 
 ## Q: What are the costs?
 
 
-A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware you already have available.
+A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware & tools you already have available.
 
 The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc but a duel card setup with external clock should be no more then 100USD total from AliExpress in 2023.
 
@@ -234,7 +225,7 @@ PCM digital is mainly found on Hi8 and rare SVHS tapes, and there is a few flavo
 
 Video8/Hi8 HiFi is always captured on its 1 RF point alongside video/timecode on different carriers, with PCM being lossless via FireWire DV25 reference capture alongside ideally a S-Video reference capture as DV25 is too compressed for SD video.
 
-(S)VHS/Beta has 2 separate signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift.
+(S)VHS/Beta has 2 separate signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio regardless, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift, is becoming non-critical when synchronised setups are used such as [Clockgen Mod](CX-Cards) or the [MISRC](MISRC).
 
 
 ## Linear Audio
@@ -266,11 +257,11 @@ However, some decks are better than others, though this is a limit of current so
 ## Q: Do I need a separate device for HiFi? 
 
 
-You will need 2 ADC channels so, yes 2 devices [currently....](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware)
+You will need 2 ADC channels for VHS/Beta 2 devices [Hardware Device Options List](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware).
 
-You have 4 setup combination options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card`, `2x CX Card + Clockgen Mod`
+You have 6 setup options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card`, `2x CX Card + Clockgen Mod`, `MIRSC + Audio ADC` & `MISRC with intergrated Audio`
 
-We now recommend the [2x CX Card + Clockgen Mod](CX-Cards) as it makes post syncing much easier, but an RTLSDR is a key tool for adjusting HiFi tracking so its worth getting for testing. 
+We now recommend for people starting or just want to tinker at a low cost [2x CX Card + Clockgen Mod](CX-Cards) as it makes post syncing much easier, but an RTLSDR is a very useful tool for testing & adjusting HiFi tracking so its worth getting if possible.
 
 
 ## Q: Does VHS-Decode output a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
@@ -345,7 +336,7 @@ However, this does not stop you from running multiple decodes at separate points
 ## Q: Will VHS-Decode ever be real-time?
 
 
-The software is nowhere near-complete nor extremely optimised for multi-threading past 1-4 threads, but at the current development pace and state the decoder with 5-10 years newer hardware will be able to do ''brute force'' faster then real-time, if GPU support is implemented than faster then real-time would be easy.
+The software is nowhere near-complete nor extremely optimised for multi-threading past 6 threads, but at the current development pace and state the decoder with 3-6 years newer hardware will be able to do ''brute force'' faster then real-time, if GPU support is implemented than faster then real-time would be easy today.
 
 Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to YUV video streams or encoding them to files is already realtime on most modern CPUs.
 
@@ -363,11 +354,9 @@ They may be fancy for standard playback but in reality, not the best option betw
 
 Yes we have full decoding & media export support for Linux/Windows/MacOS.
 
-[Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build)
+[Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) / [MacOS Builds](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build) 
 
-[MacOS Builds](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
-
-Capture on windows is limited to the DomesDayDuplicator and other SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install.
+Capture on windows is limited to the DomesDayDuplicator and other USB/TB based SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install.
 
 MacOS is limited to DomesDayDuplicator or other SDR units.
 
@@ -393,7 +382,7 @@ VHS-Decode: FM RF Taps --> Open-Source Amplifier Boards --> Open-Source RF Captu
 
 Thanks to the [External Clock CX Card Mod](CX-Cards) we now can say we surpass there "RF Direct Trasfer" offerings.
 
-The suite of decoders we use is meant to run on standard computer hardware and is entirely open-source and can be ported to anything, ware, as Quadriga uses entirely closed-source code on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing its end result to users, is a limited video file a slightly better but still a baked-in fixed file with limited adjustment potential, and consumers cant even obtain or maintain it.
+The suite of decoders is built and tested to run on standard computer hardware and is entirely open-source, so it can be ported to anything, ware as Quadriga uses an entirely closed-source code base physically running on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing, any real world debate or comparison to the decode projects is academic as consumers cant even obtain the hardware in the first place.
 
 
 ## Q: What's the catch?
