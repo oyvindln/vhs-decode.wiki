@@ -16,9 +16,10 @@ On broadcast camcorders with Composite/S-Video output you will see this signalli
 
 Not currently but there is flags for 16:9 called `isWidesceen` in the .JSON format for this but its not a critical issue as this can be adjusted and flagged on render to file.
 
+
 # Examples of Wide Screen Signalling
 
-[Shared Drive Link](https://drive.google.com/open?id=1PVKRyKeu74RXmwJSAc4Zm2CXZomfhMc9) (Example CVBS RF/TBC/Video files)
+(Example refrance CVBS RF/TBC/Video files) [Google Drive Mirror](https://drive.google.com/open?id=1PVKRyKeu74RXmwJSAc4Zm2CXZomfhMc9) / [Internet Archive Mirror](https://archive.org/details/wss-wide-screen-signaling)
 
 LetterBox
 

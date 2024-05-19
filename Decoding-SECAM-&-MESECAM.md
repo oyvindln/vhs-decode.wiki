@@ -1,9 +1,7 @@
-# MESECAM Decode
+# Decoding [MESECAM](https://en.wikipedia.org/wiki/SECAM#MESECAM_(home_recording))
 
 
-[Wikipedia Info](https://en.wikipedia.org/wiki/SECAM#MESECAM_(home_recording))
-
-GNU radio based graph to convert SECAM based TBC files of the vhs-decode project to a YUV file. 
+This doc covers the motions of decoding MESECAM colour from tapes decoded via a GNURadio based graph to generate colour video files.
 
 Combination with original mkv file possible to benefit from dropout correction.
 
@@ -16,6 +14,7 @@ Download the Graph & Script here:
 
 ## Quick usage guide
 
+- Decode tapes with MESECAM tv-system flag.
 
 - Load both tbc files into the graph, set output file.
   
