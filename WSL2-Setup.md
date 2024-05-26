@@ -3,6 +3,8 @@ Previous Page [Home](home)
 Main Page [Windows Native Install](Windows-Build)
 
 
+
+
 # WSL2 - Windows Sub-System For Linux 2
 
 
@@ -11,7 +13,7 @@ Main Page [Windows Native Install](Windows-Build)
 
 > [!IMPORTANT]
 >This doc is now considered legacy with the current workflow, but will be updated and maintained on request. 
-
+>This guide may be broken and may not work/may need updates
 
 # Quick WSL2 Use
 
