@@ -52,7 +52,7 @@ The vhs-decode repository also has [hifi-decode](hifi-decode), [cvbs-decode](cvb
 
 For Ubuntu 22.04 that is:
 
-    sudo apt install clang python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-qmake qtbase5-dev libqwt-qt5-dev libfftw3-dev python3-tk python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-setuptools pkg-config make cython3 cmake pipx
+    sudo apt install git qtbase5-dev libqwt-qt5-dev libfftw3-dev libavformat-dev libavcodec-dev libavutil-dev ffmpeg pv pkg-config make cmake pipx
 
 Set up pipx
 
@@ -87,7 +87,7 @@ QT5
 
 QT6
 
-    pipx install vhs_decode[hifi_gui_qt6]
+    pipx install .[hifi_gui_qt6]
 
 
 ## Build VHS-Decode & LD-Tools Suite
@@ -103,7 +103,7 @@ Install VHS-Decode:
 
 Build and install vhs-decode via pipx
 
-    pipx install .[hifi_gui]
+    pipx install .[hifi_gui_qt6]
 
 Compile and Install ld-tools suite: (Required)
 
