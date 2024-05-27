@@ -3,6 +3,8 @@ Previous Page [Home](home)
 Main Page [Windows Native Install](Windows-Build)
 
 
+
+
 # WSL2 - Windows Sub-System For Linux 2
 
 
@@ -11,7 +13,7 @@ Main Page [Windows Native Install](Windows-Build)
 
 > [!IMPORTANT]
 >This doc is now considered legacy with the current workflow, but will be updated and maintained on request. 
-
+>This guide may be broken and may not work/may need updates
 
 # Quick WSL2 Use
 
@@ -247,7 +249,7 @@ In order to keep data outside of the WSL2 virtual directory you need to always d
 
 In this example we have an internally mounted 8TB drive with RF captures made with the DomesDayDuplicator with a full capture date stamp.
 
-`./vhs-decode --debug --ct --threads 4 --pal --recheck_phase /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23.lds /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23`
+`./vhs-decode --threads 4 --pal /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23.lds /mnt/j/vhs-decode/test-capture-DdD-Gain-Max_2022-12-11_03-06-23`
 
 **IF THIS STOPS WORKING**
 
@@ -288,7 +290,7 @@ If any issues pop up run through this install command list until errors no longe
 ---------------------------------
 
     sudo apt install build-essential git ffmpeg flac libavcodec-dev libavformat-dev libqwt-qt5-dev qt5-qmake qtbase5-dev python3 python3-pip python3-
-    distutils libfftw3-dev openssl
+    setutools libfftw3-dev openssl
 
 ---------------------------------
 
@@ -300,15 +302,15 @@ If any issues pop up run through this install command list until errors no longe
 
 ---------------------------------
 
-    sudo libgstreamer-plugins-base1.0-dev libgtk-3-dev libjpeg-dev libnotify-dev
+    sudo apt install libgstreamer-plugins-base1.0-dev libgtk-3-dev libjpeg-dev libnotify-dev
 
 ---------------------------------
 
-    sudo libpng-dev libsdl2-dev libsm-dev libtiff-dev libwebkit2gtk-4.0-dev libxtst-dev
+    sudo apt install libpng-dev libsdl2-dev libsm-dev libtiff-dev libwebkit2gtk-4.0-dev libxtst-dev
 
 ---------------------------------
 
-    sudo python3.9-dev libpython3.9-dev
+    sudo apt install python3.9-dev libpython3.9-dev
 
 
 ## For GUI (not needed really as its 3 command copy paste oprations)
