@@ -43,6 +43,29 @@ This can also allow you to add a Composite output on for example SCART-only PAL 
 > Most current setups have a 3.3uf to 10uf decoupling capacitor on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
 
 
+# TV Systems 
+
+
+Analog TV Systems
+
+<img src="assets/images/graphics/TV_Systems_of_The_World.png" width="500" height="">
+
+The 50i and 60i (59.97i) rates are based off the 50hz and 60hz power grid systems to this day this holds true for region with rates of 25/50/100 and 30/60/120 fps rates being standard in progressive frame output and interlaced 1080i25 being the general global broadcaster standard alongside 720p59.97 for USA.
+
+Each region in the world initially adopted a fixed field/frame rate wise then a colour standard, a key point here France had 819-line & made SECAM to be special so in USSR/French & controlled regions of Africa adopted SECAM before it all switched over to PAL in the later 90s to 2000s and then digital NTSC/PAL and HDTV.
+
+(Japan is a funny one with a 50hz & 60hz grid system but NTSC-J colour)
+
+- `525-line NTSC at 29.97i rate`
+- `625-line PAL  at 25i rate`
+
+These are the most common standards but sub-variants like NTSC-J, PAL-N, PAL-M etc can be very confusing SECAM is its own colour-encoding scheme adjacent to PAL at the same frame/field rate.
+
+PAL decks for example can also playback NTSC tapes but the video output will be NTSC 29.97i frame rate with PAL 4.43Mhz colour signal out the back video ports, this is what native PAL-N is for example.
+
+Australia of note had a 576p50 standard for broadcasting.
+
+
 ## Y+C, Luma + Chroma, Luminance/Chrominance
 
 
@@ -189,8 +212,8 @@ There is also a `media-name.tbc.json` file this has all the required metadata fo
 
 Each channel of video data can be viewed and inspected directly inside of [ld-analyse](ld-analyse-User-Guide).
 
-| Lumma TBC File Frame | Chroma TBC File Frame | TBC Luma & Chroma Y + C |
-|----------------------|-----------------------|----------------------------------------------|
+| Luma Y TBC File Frame | Chroma C TBC File Frame | TBC Luma & Chroma Y + C |
+|-----------------------|-------------------------|-------------------------|
 | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_source_107_Munday-Walking-Around-Garden-luma-y-tbc.png"  width="500" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_107_Munday-Walking-Around-Garden-c-chroma-tbc.png"  width="500" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/TBC/frame_pal_chroma_ar43_114_Munday-Walking-Around-Garden-y-&-c-tbc.png"  width="500" height=""> |
 
 
@@ -340,15 +363,15 @@ This allows via a testing mode called `RAW16` to output all signal information t
 
 Lord Poynton, Saint Poynton, The God of standards Poynton.
 
-Its Charles A. Poynton the guy who wrote the bible that everyone in engineering or practical deployment and or development of analogue to HD era video systems has read his 2004/2012 books they are the gold reference for how's what's and whys of analogue and current era HDTV digital systems.
+Its Charles A. Poynton the guy who wrote the bible that everyone in video engineering or practical deployment and or development of analogue to HD era video systems has read his 2004/2012 books they are the gold reference for how's what's and whys of analogue and current era HDTV digital systems.
 
 The books you need to get your hands on to understand why are the following (PDFs available for free online from many institutions)
 
-A Technical Introduction to Digital Video - 1996 
+- `A Technical Introduction to Digital Video` - 1996 
 
-Digital Video and HDTV: Algorithms and Interfaces - 2003
+- `Digital Video and HDTV: Algorithms and Interfaces` - 2003
 
-Digital Video and HDTV: Algorithms and Interfaces 2nd Edition - 2012
+- `Digital Video and HDTV: Algorithms and Interfaces 2nd Edition` - 2012
 
 
 ## ADV / Analog Devices
