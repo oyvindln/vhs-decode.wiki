@@ -34,7 +34,7 @@ ld-decode produces only a Composite `.tbc` and `.pcm` for stereo/mono analogue a
 
 For FM Audio (HiFi-Decode & RTLSDR)
 
-HiFi-Decode Produces a 192khz PCM sampled audio stream 2:1 compressed with FLAC so a `.flac` audio file ready for playback or muxing into your final video files.
+HiFi-Decode Produces a PCM sampled audio stream 2:1 compressed with FLAC so a `.flac` audio file ready for playback or muxing into your final video files (44.1/48/92/192khz selectable output modes)
 
 RTLSDR-Decode is a real-time GNURadio based decoder/encode script that creates a 8msps `.u8` RF file, a 48khz `.flac` audio file and decodes the signal live with a 1-3sec delay.
 
@@ -58,7 +58,7 @@ Call the decoder with `vhs-decode` or `./vhs-decode` to run locally within the v
 
 Example:
 
-`./vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
+`vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
 
 As the decoders and scripts are normally installed to path you can decode files from and to any ware on the system.
 
@@ -123,7 +123,7 @@ Note: NTSC AC3 Audio discs need `--AC3` enabled to decode that data to a `.efm`.
 
 `ld-process-efm` also needs a dedicated flag but for `DTS audio`, AC3 is automatic.
 
-Example Long:  `./ld-decode --system pal --threads 8 DdD_8.5_Gain.ldf First_Decoded_LD`
+Example Long:  `ld-decode --system pal --threads 8 DdD_8.5_Gain.ldf First_Decoded_LD`
 
 Example Short: `decode.exe ld -p -t 8 DdD_8.5_Gain.ldf First_Decoded_LD`
 
@@ -137,7 +137,7 @@ CVBS-Decode, decodes raw RF captured composite signals, you capture the normal c
 
 `-A` - Automatic is mandatory for decoding ot work currently.
 
-Example Long:  `./cvbs-decode --debug --threads 8 --system pal -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
+Example Long:  `cvbs-decode --debug --threads 8 --system pal -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
 
 Example Short: `decode.exe cvbs --debug -t 8 -p -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
 
@@ -152,7 +152,7 @@ HiFi-Decode provides the FM audio decoding for VHS, SVHS, BetaMax, Video8, Hi8
 
 A single command decoder for HiFi RF to make playable FLAC files
 
-Example Long:  `./HiFi-decode --system pal -t 8 --audio_rate 48000 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode.flac`
+Example Long:  `HiFi-decode --system pal -t 8 --audio_rate 48000 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode.flac`
  
 Example Short: `decode.exe hifi -p -t 8 --audio_rate 48000 HiFi_Capture_40msps.s16 Tape-name_HiFi_Decode.flac`
 
@@ -173,9 +173,7 @@ Ideal for testing HiFi tap points or tracking/physical calibration, and capture 
 ## Audio Alinement
 
 
-[auto audio align Wiki Page](https://gitlab.com/wolfre/vhs-decode-auto-audio-align)
-
-This can be dome manually to a reference capture in a editing application or automatically.
+[Auto Audio Align](https://gitlab.com/wolfre/vhs-decode-auto-audio-align) can be used to sync audio based on your json metadata, if the audio is captured in sync.
 
 AAA takes your following files:
 
