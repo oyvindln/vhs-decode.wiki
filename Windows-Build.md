@@ -131,7 +131,9 @@ Install Python then run inside a windows terminal:
 
     py -m pip install vhs-decode[hifi-gui]
 
-![assets/images/software-building/Windows_Terminal_pypy_Install.mp4]
+
+https://github.com/oyvindln/vhs-decode/assets/56382624/f9a90f5b-7a32-48bb-b79c-0deceb8e49e4
+
 
 <img src="assets/images/software-building/explorer_native_build_windows_10.png" width="500" height="">
 
