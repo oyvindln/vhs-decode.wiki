@@ -125,6 +125,17 @@ CVBS & S-Video RAW capture can be provided via the [MISRC](MISRC-Multi-Input-Sim
 # Manually Building on Windows (WIP)
 
 
+Install Python then run inside a windows terminal:
+
+## Install via pypy package
+
+    py -m pip install vhs-decode[hifi-gui]
+
+![assets/images/software-building/Windows_Terminal_pypy_Install.mp4]
+
+<img src="assets/images/software-building/explorer_native_build_windows_10.png" width="500" height="">
+
+
 ###  Python parts (vhs-decode/ld-decode/cvbs-decode/hifi-decode)
 
 
