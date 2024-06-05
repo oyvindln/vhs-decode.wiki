@@ -21,7 +21,7 @@
 ## Capture Hardware
 
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
-- [Synchronised CX Cards](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
+- [CX Cards - Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 - [DdD - Domesday Duplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) 
 - [RTL-SDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
