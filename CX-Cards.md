@@ -20,7 +20,7 @@ This page has overview information, for more in-depth information on the driver 
 - [Wiki](https://github.com/happycube/cxadc-linux3/wiki/) - Detailed Hardware Information
 
 
-# Ware do I buy a CX Card?
+# Where do I buy a CX Card?
 
 
 Recommended card type: [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) 
@@ -47,7 +47,7 @@ Buy 2 or more if you wish to do
 
 Owning an [RTLSDR](RTLSDR) is ideal for calibrating HiFi while servicing or adjusting an VCR, or If you already have a DomesDay Duplicator it's a defacto addition for HiFi FM capture.
 
-The CXADC driver now supports upto 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
+The CXADC driver now supports up to 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
 
 
 # Cables & Adapters
@@ -81,6 +81,7 @@ The CX chips have an internal digital gain amplifier, which if used, can generat
 
 An amplifier is an affordable way to negate the issue and is a soft mod (via SMA cables soldered internally or soldered directly to bulkheads mounted on your VCR) to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5V or 12V connections.
 
+The ADA4857 board also provides a way to better match the impedance of the test point and put less load on it. The cx card by default is designed around capturing composite video signals with stronger signal levels which is not optimal and the extra load on the vcr amplifier caused by this can also potentially lead to some distortion on the output or other issues. (Analog video transmission is designed around 75 ohm impedance load).
 
 | (Current) [ADA4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) Dual Channel Amplifier   | (Old) [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) AGC Amplifier               |
 | -------------------------------------------------------------------------------------------| ---------------------------------------------------------------------------------------------------------------------------|
@@ -88,7 +89,7 @@ An amplifier is an affordable way to negate the issue and is a soft mod (via SMA
 
 
 > [!NOTE]
-> The AD8367 is no longer recommended as the input termination is internal to the IC, making it hard to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, if issues please use the ADA4857 instead.
+> The AD8367 is no longer recommended as the input termination is internal to the IC, making it hard to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, if having issues please use the ADA4857 instead.
 
 
 > [!CAUTION]  
@@ -115,7 +116,7 @@ The dual channel ADA4857 IC based amplifier board is has been designed to work w
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="345" height="">
 
 
-Adding a 40x40mm heatsync is recommended, you may mount a fan or place a external fan to provide airflow, please check spacing in your PC case.
+Adding a 40x40mm heatsink is recommended, you may mount a fan or place a external fan to provide airflow, please check spacing in your PC case.
 
 Faster sampling data output = more heat = shorter hardware life and possible loss of capture data due to overheating.
 
@@ -178,7 +179,7 @@ This simple "cheep and dirty" modification is just replacing the stock crystal w
 
 This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc capture on a budget.
 
-The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004606214571.html?) or `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sorced from most vendors)
+The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004606214571.html?) or `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sourced from most vendors)
 
 > [!NOTE]  
 >  Adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
@@ -206,7 +207,7 @@ Features:
 
 This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
-External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for headswiching timing signals.
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
 
 
 - [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
@@ -221,7 +222,7 @@ External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainb
 <img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
 
 
-Audio Inputs and Headswitch Input is on a dedicated bracket you can 3D print or drill out a metal blank one.
+Audio Inputs and Head switch Input is on a dedicated bracket you can 3D print or drill out a metal blank one.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.43.54.jpg" width="400" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="345" height="">
 
