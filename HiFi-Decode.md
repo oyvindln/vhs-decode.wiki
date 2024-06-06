@@ -17,12 +17,12 @@ Please consult the [Hardware Installation Guide](Hardware-Installation-Guide) fo
 HiFi FM signals can be captured with just about any basic SDR or ADC system its incredibly low bandwidth compared to video so the [RTLSDR Decode](RTLSDR) is a go to for [DdD](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) users can plug and play capture but will want to down-sample to save space in most cases.
 
 > [!CAUTION]
-> Older VHS/Betamax/EIAJ/VCR and broadcast formats like Umatic/Betacam/2" Quad/SMPTE-C require secondary ADCs for Linear audio capture requiring a [clockgen](Clockgen-Mod) setup of some degree.
+> Older VHS/Betamax/EIAJ/VCR and broadcast formats like Umatic/Betacam/2" Quad/SMPTE-C require ADCs for Linear baseband audio capture a [clockgen](Clockgen-Mod) setup or reference capture is advised.
 
 > [!WARNING]
-> LaserDisc, Video8/Hi8 HiFi FM is captured with the video on the same signal path.
+> - LaserDisc, Betamax (NTSC), Video8/Hi8 HiFi FM is captured with the video on the same signal path.
 > 
-> VHS, Betamax etc HiFi FM is on a separate RF path with "A.Out" on some decks being Linear baseband audio not HiFi RF.
+> - VHS (NTSC/PAL), Betamax (PAL) HiFi FM is on a separate RF path with "A.Out" on some decks being Linear baseband audio not HiFi RF.
 
 
 ## Supported Formats 
@@ -59,7 +59,7 @@ FLAC Compressed & RAW Uncompressed Captures 8-bit or 16-bit are supported.
 ## Usage
 
 > [!NOTE]
-> samplerate, sounddevice should be installed for Linux builds to work properly (if not automatically installed).
+> `samplerate` & `sounddevice` should be installed for Linux builds to work properly (if not automatically installed).
 
 Infile **RF Data**, outfile **Audio Data** must have `.wav` or `.flac` extension at the end otherwise it will be an extension-less output and your default system audio player will not open the file automatically for example. 
 
@@ -77,7 +77,7 @@ Windows
 
 With GUI
 
-    decode.exe hifi --ui input.u8 output.flac
+    decode.exe hifi --gui input.u8 output.flac
 
 <img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height=""><img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-main-menu-dropdown.png"  width="389" height="">
 
@@ -122,7 +122,7 @@ With GUI
 ## HiFi Decode Control Options
 
 
-`--audio_rate` Audio rate in Hz i.g `44100`, `48000`, `96000`, `192000` (48Khz recommended)
+`--audio_rate` Audio rate in Hz i.g `44100`, `48000`, `96000`, `192000` (48Khz Default)
 
 ----------
 
@@ -138,7 +138,7 @@ With GUI
 
 `--gain` Sets Amplitude size/volume useful for avoiding clipping. (i.g `0.5` = 50%) (default is `1.0`)
 
-`--ui` Opens GUI (requires input/output files to be set)
+`--gui` Opens Graphical User Interface (can require input file and output file name  to be set)
 
 `--bg` Forces guessing of the carrier bias.
 
@@ -154,7 +154,7 @@ With GUI
 
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 
-`--h8` Sony 8mm formats, Video8 & Hi8 HiFi FM.
+`--8mm` Sony 8mm formats, Video8 & Hi8 HiFi FM.
 
 `--gnuradio` Opens ZMQ REP pipe to GNURadio at port 5555, the sample rate for GNURadio is 8388608 Hz
 
@@ -163,7 +163,7 @@ With GUI
 
 ## HiFi Decode Output Formats
 
-Recommended Format 48khz.
+Recommended Standard Format 48khz.
 
 | Sample Rate | Bit Depth | Codec | Container |
 |-------------|-----------|-------|-----------|
