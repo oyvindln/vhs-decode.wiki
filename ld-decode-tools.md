@@ -1,7 +1,7 @@
 # ld-decode-tools
 
 
-ld-decode-tools is a suite of applications for processing the `.tbc`, `_chroma.tbc` & `.JSON` output files from the decoders.
+ld-decode-tools is a suite of applications for processing the `.tbc`, `_chroma.tbc` & `.JSON` output files from the suite of decoders.
 
 The tools enable various processing of time base corrected analogue video signals including VBI such as but not limited to
 
@@ -252,13 +252,16 @@ Arguments:
 ## ld-analyse
 
 
-For more information about ld-analyse please see the dedicated [ld-analyse User Guide](https://github.com/happycube/ld-decode/wiki/ld-analyse-User-Guide) wiki page.
+For more information about ld-analyse please see the dedicated [ld-analyse User Guide](ld-analyse-User-Guide) wiki page.
 
 This GUI application provides a range of features for examining TBC output including drop-out detection, video extent, line scope and VBI data.  The application works with NTSC and PAL TBC output files.
 
+<img src="assets/ld-analyse-rev7/Rev-7-SVHS-Scopes.png"  width="600" height="">
+
+> 2022 Version (Rev 7)
+
 > [!NOTE]  
 > The input file name is optional (you can either specify it from the command line or using the GUI once the application is running).
-
 
 Syntax:
 
@@ -536,3 +539,8 @@ sudo make install
 ```
 
 # Page End
+
+
+Next Page: [Command List](Command-List)
+
+- [Home](home)
