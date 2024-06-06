@@ -139,19 +139,26 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 | Betamax     | 250 Lines  | βI         | NTSC      | Yes                | Yes              |
 | Betamax     | 250 Lines  | βII        | NTSC      | Yes                | Untested         |
 
+> [!NOTE]
+> Betamax HiFi is very different between PAL and NTSC.  
+>
+>- NTSC Betamax works like LaserDisc Video8/Hi8 - with the FM HiFi audio fitted in between the colour-under chroma and the FM modulated luminance, with >the video heads capturing everything via a single RF path. 
+>
+>- PAL Betamax however works like VHS HiFi with depth multiplex and separate heads with different azimuth to the video heads, requiring two physical RF taps and two capture paths - one for video, one for HiFi audio. (There's no space in the video RF to squeeze the HiFi audio in PAL Betamax) 
+
 
 # ED Beta 
 
 
-Extended Deffinition 
+Extended Definition Betamax
 
 <img src="assets/images/logos/ED-Beta.PNG" width="200" height="">
 
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
-| Betamax     | 500 Lines  | βI         | PAL       | Yes                | Not implemented  |
-| Betamax     | 500 Lines  | βI         | NTSC      | Yes                | Not implemented  |
+| ED Beta     | 500 Lines  | βI         | PAL       | Yes                | Not implemented  |
+| ED Beta     | 500 Lines  | βI         | NTSC      | Yes                | Not implemented  |
 
 
 # Umatic
@@ -238,7 +245,7 @@ Video8/Hi8 Runtime & File Sizes
 | Type C      | 430 Lines  | 625 PAL   | Yes                | Preliminary*     |
 | Type C      | 430 Lines  | 625 SECAM | Yes                | Not implemented  |
 
-*Requires --fallback_vsync currently
+*Requires `--fallback_vsync` currently
 
 
 # 1" SMPTE Type B
