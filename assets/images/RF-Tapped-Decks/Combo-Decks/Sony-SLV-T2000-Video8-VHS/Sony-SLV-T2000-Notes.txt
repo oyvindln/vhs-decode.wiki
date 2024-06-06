@@ -1,0 +1,22 @@
+I did some pictures of my tapping on my Sony SLV-T2000 on both the VHS and Video8 part. 
+
+Feel free to add these to the wiki if they are any good. Sadly, for VHS Audio two pins need to be soldered to the rear of the RV-50 board. 
+
+Luckily, this board can be removed very easy. In my case, I added a 100 uF electrolytic capacitor in line with the SMA-cable and did not solder it directly to the VCR
+
+https://discord.com/channels/665557267189334046/782578245408653313/1224451762887458877
+
+
+Some additional information, if helpful. I used the DdD to capture the Video RF
+DdD gain on the VHS part was set to maximum (8), which resulted in ~0.5 maximum amplitude (measured in Audacity)
+DdD gain on the Video8 part was set to 4, which resultet in ~0.8 - 0.9 maximum amplitude (measured in Audacity)
+Black SNR on old (1986 - 2000) Video8-tapes was up to 50 dB in some cases, lowest was ~44dB
+
+https://discord.com/channels/665557267189334046/782578245408653313/1225494874195890329
+
+
+Orikson
+orikson88
+
+
+
