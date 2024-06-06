@@ -1,17 +1,20 @@
 ## Sony 8mm Formats
 
 
-This is Video8, Hi8 and its transition/phase out format Digital8.
+This doc goes over Video8, Hi8 and its transition/phase out format Digital8.
 
 For Digital8 and DV25 capture read [Digital Tape Guide](Digital-Tape-Guide).
 
 
-## Sony 8mm Capture 
+## Sony 8mm Capture Diagrams 
+
 
 > [!WARNING]  
-> Not all 3.5mm TRSS to A/V or L/R/CVBS/GND cables are correct pinout for Sony camcorders, or use standard pinout headphone output ports.
+> - Not all 3.5mm TRSS to A/V or L/R/CVBS/GND cables are correct pinout for Sony camcorders, or use standard pinout headphone output ports.
 > 
-> Always check that video is not being sent on the audio connection cable this will cause issues with both standard capture and FM RF capture.
+> - Always check that video is not being sent on the audio connection cable this will cause issues with both standard capture and FM RF capture.
+
+`Right Click --> Open Image in New Tab` 
 
 Overview
 
@@ -19,41 +22,47 @@ Overview
 
 Conventional Capture Workflow 
 
-<img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-2.png"  width="800" height="">
+<img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-2.png"  width="400" height="">
 
 FM RF Capture Workflow
 
-<img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-1.png"  width="800" height="">
+<img src="assets/images/graphics/Sony-8mm-Capture-Chain-Overview-Type-1.png"  width="500" height="">
 
+Combined 
+
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Sony-8mm-Expanded-Master.png"  width="500" height="">
+
+
+# Sony 8mm RF Capture 
+
+
+8mm formats multiplex there signals into one path meaning Video/HiFi are on the same test point modulated together making your archives a nice simple 1 file per tape using a single capture device such as a CX Card or DomesDayDuplicator.
+
+
+## RF Capture via Jig
+
+
+Jig Setup (Camcorder/Portable Players)
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="400" height="">
+
+Simply visually check your pin amount and buy the correct jig with the links below.
+
+[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cable 0.5mm Pitch](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+
+Check the service manual to see what pins have the RF signal. Like any RF tap a 10uf capacitor (ceramic) may be required in-line to get a workable signal depending on setup and device. Some users on the [DD86 Discord](https://discord.gg/pVVrrxd) have had some trouble with getting good output from the newer Sony camcorders, so what input impendence values are optimal are not quite ironed out yet for the long list of non-tested devices.
 
 
 ### What is a Jig?
 
 
-It is 2 things a ribbon cable, and a basic PCB that breaks out the connection points to large test probe points or standard header pins which are not practical to install into such small camcorder devices.
+It is 2 things a flex ribbon cable, and a basic PCB that breaks out the connection points to large test probe points or standard header pins which are not practical to install internally on such small camcorder devices.
 
+The Pitch is the space of the flex ribbon cables contacts, Sony use a 0.5mm pitch on there test point ports.
 
-### What is a Flex or Ribbon Cable? 
+(With a calliper can measure pitch and length and easily replace most flex cables in devices such as VCRs)
 
-
-Copper traces wrapped in plastic with exposed connection ends normally coated in silver or tin.
-
-The Pitch is the thickness of the flex ribbon cable Sony use 0.5mm pitch cables.
-
-
-## RF Capture Jig Setup (Camcorder/Portable Players)
-
-
-<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="400" height="">
-
-
-On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, a readily available and generic interface this is the go-to method for Video8/High8 tape formats.
-
-Simply visually check your pin amount and buy the correct jig with the links below.
-
-Check the service manual to see what pins have the RF signal. A cap may be required in-line to get a workable signal depending on setup and device. Some users on the dd86 have had some trouble with getting good output from the newer Sony camcorders so what capacitor values and setups are optimal are not quite ironed out yet.
-
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cable 0.5mm Pitch](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, readily available and generic breakout boards exist so this is the go-to method for capturing Video8/High8 tape formats, decks however have 2.54mm header pins.
 
 
 # LANC Control 
@@ -61,32 +70,68 @@ Check the service manual to see what pins have the RF signal. A cap may be requi
 
 Build your own control interface! 
 
-Thanks to [Novgorod's Arduino LANC to USB](https://github.com/Novgorod/LANC-USB-GUI)
+Thanks to [Novgorod's Arduino LANC to USB](https://github.com/Novgorod/LANC-USB-GUI) we have a software replacement for LANC decks.
 
 <img src="https://user-images.githubusercontent.com/13183195/238098564-2eec6d55-677c-4667-8e20-94b751ad3fd1.png" width="500" height="">
 
+
+## Video8
+
+
+<img src="assets/images/logos/Video_8_Logo.png" width="140" height="">
+
+
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Video Decoding Support | HiFi Audio Decoding Support |
+| ----------- | ---------- | ---------- | --------- | ------------------ | ---------------------- | --------------------------- |
+| Sony Video8 | 280 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes*                        |
+| Sony Video8 | 280 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
+
+
+## HI8
+
+
+<img src="assets/images/logos/Hi8_logo.png" width="180" height="">
+
+
+| Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Video Decoding Support | HiFi Audio Decoding Support |
+| ----------- | ---------- | ---------- | --------- | ------------------ | ---------------------- | --------------------------- |
+| Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes*                        |
+| Sony Hi8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
+
+> *HiFi Audio decoding needs refinement.
+> *Video8 decoding is near native, Hi8 decoding is still being refined.
+
+
 # Digital8
 
+
+<img src="assets/images/logos/Digital_8_logo.png" width="130" height="">
+
+
+| Format    | Sub Sampling | Resolution | Frame Rate | Bitrate   | Audio         | Date Code | Timecode | Interface | Analogue Outputs   | Cross Support     |
+| --------- | ------------ | ---------- | ---------- | --------- | ------------- | --------- | -------- | --------- | ------------------ | ----------------- |
+| DV25 NTSC | 4:1:1 8-bit  | 720x480    | i29.97     | 25-30mbps | PCM 12/16-Bit | Yes       | Sub-Code | FireWire  | 525-Line NTSC 3.58 | PAL               |
+| DV25 PAL  | 4:2:0 8-bit  | 720x576    | i25        | 25-30mbps | PCM 12/16-Bit | Yes       | Sub-Code | FireWire  | 625-Line PAL       | NTSC 4.43 / PAL60 |
+
+Most but not all Digital8 camcorders had backwards playback support for Video8 & Hi8 and could digitise them to a DV25 stream internally that it outputs via FireWire which it natively uses for recording or more ideally as those formats are analogue you capture via via S-Video & AV breakout cables.
+
+> [!NOTE]  
+> Hi8 Tapes with RCTC data will be automatically converted into standard ancillary DV timecode with DV25 conversion/capture within a Digital8 device.
 
 > [!WARNING]  
 > Ensure never to "hot plug" FireWire if doing duel capture this can damage equipment, if detection issues then turn camcorder off, then on again, but only plug/unplug live firewire with the playback device off. 
 
 
-Digital8 Camcorders had backwards Support for Video8 and Hi8 and could digitise them to a DV25 stream via firewire which it natively uses for recording.
-
-Note it is a very `Lossy Compressed` codec the minimum for no artefacts is considered DVCPro50 which is SD at 50-60mbps with 4:2:2 colour sampling and FFV1 10-bit 4:2:2 at 70-90mbps `Lossless Compressed`.
-
-| Format     | Sub Sampling | Resolution    | Frame Rate | Bitrate       | Audio         | Date Code | Timecode  | Interface | Analogue Outputs    | Cross Support     |
-|------------|--------------|---------------|------------|---------------|---------------|-----------|-----------|-----------|---------------------|-------------------|
-| DV25 NTSC  | 4:1:1 8-bit  | 720x480       | i29.97     | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 525-Line NTSC 3.58  | PAL               |
-| DV25 PAL   | 4:2:0 8-bit  | 720x576       | i25        | 25-30mbps     | PCM 12/16-Bit | Yes       | Sub-Code  | FireWire  | 625-Line PAL        | NTSC 4.43 / PAL60 |
-
-
-
+> [!CAUTION]  
+> Digital8 uses DV25 a `Lossy Compressed` codec at NTSC 720x480i29.97 4:1:1 or PAL 720x576i25 4:2:0 witch is not ideal for analogue video.
+> 
+> The minimum archive standard for conventional analogue tape capture with no codec side artefacts is FFV1 8-bit 4:2:2 at 40-60mbps `Lossless Compressed` but ideally 10-bit 4:2:2 is used for initial capture.
 
 
 # Field Player/Recorders 
 
+
+List of models
 
 | Model	     | Type      | TV System    | User Manual  | Service Manual | Video8 / Hi8 Support | Service Jig Point | Tapped & Tested      |
 |------------|-----------|--------------|--------------|----------------|----------------------|-------------------|----------------------|
@@ -141,7 +186,6 @@ Note it is a very `Lossy Compressed` codec the minimum for no artefacts is consi
 | DCR-TRV280 | Not Indexed  | Not Indexed    | No                   | Unknown           | None Documented      |
 
 
-
 ## PAL (25i)
 
 
@@ -179,7 +223,6 @@ Not confirmed.
 | DCR-TVR250E | Not Indexed  | Not Indexed    | No                   | Yes                | Known             | No              | 
 | DCR-TRV255E | Not Indexed  | Not Indexed    | No                   | Yes                | Unknown           | No              |
 | DCR-TRV265E | Not Indexed  | Not Indexed    | No                   | Yes                |                   | No              |
-
 
 
 # Dedicated Recorders/Players
@@ -226,7 +269,6 @@ Model / Format / Sound / PCM / DCF / Year / € / Drive Comments
 ## Explanations:
 
 
-
 `o  ` = HiFi Mono via FM head signal   
 
 `oo ` = Stereo via PCM; Mono over FM head signal  
@@ -263,3 +305,9 @@ Thanks to [Bob Hennessey](https://transfervideotapes.com/digital8-camcorders-wit
 
 https://forum.videohelp.com/threads/355121-List-of-Sony-Handycam-Digital8-camcorders-with-analog-digital-passthru
 
+
+# Page End 
+
+- [Home](Home)
+- [Digital Tape Guide](Digital-Tape-Guide)
+  
