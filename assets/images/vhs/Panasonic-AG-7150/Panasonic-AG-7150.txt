@@ -1,0 +1,24 @@
+
+
+
+https://discord.com/channels/665557267189334046/676084498097766451/1181851353115525130
+
+It depends on how strong the head amp / amp driving the tap point is. If you increase the load on amps they will go up in distortion and produce (more) harmonics. 
+
+so hooking up the low impedance input from the AD8367 increases harmonics, but by how much depends on the exact vcr and tap point. 
+
+e.g. looking at the SM diagram from the 7150, it has an 1.5k load built in. 
+
+i eventually settled on 18k ohms as termination on my board as this was a low enough draw to not affect the output levels.
+
+hooking up the AD amp with its about 200ohms input, would certainly cause a lot of strain on the AG head amp and pull down the signal levels significantly ... 
+
+other vcrs may be different, but for the AG 7150 I wouldn't do it ... 
+
+
+
+Amp used 
+
+https://gitlab.com/wolfre/vhs-rf-amp-sgm8302
+
+Direct Amp ICs tap used
