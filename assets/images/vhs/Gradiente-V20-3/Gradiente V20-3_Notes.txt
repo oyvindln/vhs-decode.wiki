@@ -1,0 +1,4 @@
+Gradiente V20/3
+It's a brazilian JVC rebranding. An easy RF Tap, just find the PT01 connection, then use the 1st pin as ground and the 4th pin is the RF Tap. The arrow indicates the first pin.
+
+There are some holes on the chassis that help getting the cables out and making a better structure for the RF Tap.
