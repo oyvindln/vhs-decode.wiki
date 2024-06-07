@@ -1,0 +1,3 @@
+checked my rewinding VCR (panasonic PV-840F) for taps just because and its basically like any other consumer panasonic, TP3002 for video FM RF. just used a cheap oscilloscope probe to find and do a test decode, got 36-40db bSNR with an old and repeatedly played lady and the tramp VHS tape, no amp nor capacitor
+
+not a fancy deck by any means, 4 head with no hi-fi but it's something
