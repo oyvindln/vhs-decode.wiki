@@ -1,0 +1,10 @@
+Tapped by RawTucc
+
+also yeah you should add Sony SLV-678HF as a viable VCR capture unit to the vhs-decode wiki
+here is a photo of the complete config. HiFi audio is to the left of RF Video. 
+HiFi audio is point 2 for ground, point 3 for RF. 
+RF Video is point 3 for RF, point 4 for ground.
+Here's the manual too 
+
+
+https://discord.com/channels/665557267189334046/665834485975351307/1183856066585432245
