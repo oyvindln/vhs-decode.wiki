@@ -1,0 +1,5 @@
+I rolled the dice again on the Ebay VCR game, and won this time! My previous 3 Ebay decks are all dead now - two JVCs with loading mechanism issues, and a Sony which had a plastic glear explode. This is a Panasonic PV-4522, MFG 4-10-2002, in mint condition bought for $40 CAD.  Look at the pinch roller, it seems like it's never been used.. 
+
+It also taps very cleanly - easy enough to desolder the RF tuner which leaves a perfect slot for a bulkhead mount. There's 4 pads in the board that were soldered to the RF tuner shielding so I just took one of those as ground... safe to assume the shielding is grounded through these pads?
+
+https://discord.com/channels/665557267189334046/782578245408653313/1226814019818491925
