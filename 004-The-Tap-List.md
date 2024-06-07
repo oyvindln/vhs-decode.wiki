@@ -815,11 +815,111 @@ Video RF - TP3002 (tested working well without cap needed)
 <img src="assets/images/vhs/Panasonic-PV-840F/Panasonic-PV-840F-IMG_8758.jpg" width="600" height="">
 
 
+## Samsung VR375
 
 
+Floating Bar style 
+
+TP3  - ENV (Video RF)
+W216 - GND
+TP1  - V-Out (CVBS)
+
+<img src="assets/images/vhs/Samsung-VR375/IMG_8356.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Samsung-VR375/IMG_8348.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Samsung-VR375/IMG_8349.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Samsung-VR375/IMG_8357.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Samsung-VR375/IMG_8349.jpg" width="600" height="">
 
 
+## Mitsubishi HS-HD2000U
 
+
+Top Left Test Points
+
+TP3N - HiFi RF
+
+TP5C1 - Video RF
+
+<img src="assets/images/vhs/Mitsubishi-HS-HD2000U/Mitsubishi-HS-HD2000U-SM-HiFi-RF.png" width="600" height="">
+
+<img src="assets/images/vhs/Mitsubishi-HS-HD2000U/dabhdude/Bottom_left.jpeg" width="600" height="">
+
+<img src="assets/images/vhs/Mitsubishi-HS-HD2000U/dabhdude/Top_left.jpeg" width="600" height="">
+
+
+## Gradiente V20-3
+
+
+2.54mm DuPont headder test point 
+
+It's a Brazilian JVC rebranding. An easy RF Tap, just find the PT01 connection, then use the 1st pin as ground and the 4th pin is the RF Tap. The arrow indicates the first pin.
+
+There are some holes on the chassis that help getting the cables out and making a better structure for the RF Tap.
+
+<img src="assets/images/vhs/Gradiente-V20-3/Gradiente-V20-3-front-1701270623775.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Gradiente-V20-3/Gradiente-V20-3_IMG_2023.11.29_10.53.11.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Gradiente-V20-3/Gradiente-V20-3_IMG_2023.11.29_10.53.35.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Gradiente-V20-3/Gradiente-V20-3_IMG_20231128_202835.jpg" width="600" height="">
+
+
+## TOSHIBA VCX689
+
+
+W359 / W360 Video RF
+
+HiFi RF below 
+
+TOSHIBA-VCX689-VC-X690-VC-X794
+
+<img src="assets/images/vhs/TOSHIBA-VCX689-VC-X690-VC-X794/TOSHIBA-VCX689-VC-X690-VC-X794-RF-Tap.png" width="600" height="">
+
+
+## Panasonic AG-2570
+
+
+This is the same as most consumer decks but you have an IEC13 with a proper grounding lug, ideal for running your BNCs ground to.
+
+Photo 3, center of image,
+
+TW2 ENVE Out - Video RF 
+
+TW1 FM Mix -  HiFi RF
+
+<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG-2570_IMG_9873.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG-2570_IMG_9874.jpg" width="600" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG-2570_IMG_9876.jpg" width="600" height="">
+
+
+## Panasonic PV-840F
+
+
+TP3002 for video FM RF.
+
+<img src="assets/images/vhs/Panasonic-PV-840F/Panasonic-PV-840F-IMG_8755.jpg" width="600" height="">
+<img src="assets/images/vhs/Panasonic-PV-840F/Panasonic-PV-840F-IMG_8747.jpg" width="600" height="">
+<img src="assets/images/vhs/Panasonic-PV-840F/Panasonic-PV-840F-IMG_8756.jpg" width="600" height="">
+
+Tested with 36-40db bSNR with an old and repeatedly played lady and the tramp VHS tape, no amp nor capacitor
+
+
+## Panasonic PV-4522
+
+
+TP3002 for video FM RF left hand side, easy to remove TV pack via de-soldering. 
+
+
+<img src="assets/images/vhs/Panasonic-PV-4522/Panasonic-PV-4522-1.jpg" width="600" height="">
+<img src="assets/images/vhs/Panasonic-PV-4522/Panasonic-PV-4522-2.jpg" width="600" height="">
+<img src="assets/images/vhs/Panasonic-PV-4522/Panasonic-PV-4522-3.jpg" width="600" height="">
 
 
 
@@ -954,6 +1054,7 @@ MiniDV & VHS / Video8/H8 & VHS / DVD/BluRay & VHS
 
 
 ## Sony SLV-T2000
+
 
 DdD Tested 
 
@@ -1225,6 +1326,9 @@ Pin 8 - Ground
 <img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615_Jig_Point_16pin.png" width="306" height=""><img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Jig-Point.jpg" width="400" height="">
 
 <img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Top.jpg" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Jig.jpg" width="400" height="">
+
 
 
 # Philips VCR
