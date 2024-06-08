@@ -1083,13 +1083,21 @@ For VHS Audio two pins need to be soldered to the rear of the RV-50 board.
 <img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_Video8_Hi8_pin_header_CN102_for_RF_Video_Audio.png" width="400" height=""><img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN2_for_RF_Video.png" width="400" height="">
 
 
+## JVC SR MV45
 
 
+Also MV40 etc 
+
+Test points top left of mech 
+
+PB FM - TP106 - Video RF 
+
+A.PB FM - TP2253 - HiFi RF
 
 
+<img src="assets/images/vhs/JVC-SR-MV45/JVC-SR-MV45-Overview.jpg" width="400" height="">
 
-
-
+<img src="assets/images/vhs/JVC-SR-MV45/JVC-SR-MV45-Test-Points.jpg" width="400" height="">
 
 
 # Sony 8mm
