@@ -3,7 +3,8 @@
 
 ## Studys & Writeup's
 
-[Rene Wolf - VHS-decode vs Signal degradation](https://gitlab.com/wolfre/vhs-decode-vs-signal-degradation/-/blob/main/README.md?ref_type=heads) - Nov 2023
+
+- [Rene Wolf - VHS-decode vs Signal degradation](https://gitlab.com/wolfre/vhs-decode-vs-signal-degradation/-/blob/main/README.md?ref_type=heads) - Nov 2023
 
 
 ## Reading RF Waveforms
@@ -38,8 +39,16 @@ Sample Rate ->
 <img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/Munday_Demo_Tape_3-equals-1-frame-waveform-cutting.png" width="1000" height="">
 
 
+## Ocenaudio
+
+
+[Download](https://www.ocenaudio.com/download)
+
+Cross Platform & Free replacement for similar viewing to adobe audition.
+
 
 ## Adobe Audition 
+
 
 
 View -> Show Spectral Frequency Display (Shift+D)
@@ -54,8 +63,10 @@ Then you can use normal visual inspection to determine if it's signal is too low
 
 It's recommended to use 8/16bit FLAC compressed or uncompressed 8/16bit captures for this task and set your cache directory to a location with enough space or you will possibly zero-fill a drive.
 
+
 ## Audacity
 
+[Download](https://www.audacityteam.org/download/)
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Audacity_Main_Window.png" width="800" height="">
 
