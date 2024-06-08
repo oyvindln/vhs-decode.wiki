@@ -89,7 +89,7 @@ Capture is possible via [CX Cards](CX-Cards) currently (Other SDR units may also
 # VHS
 
 
-<img src="https://user-images.githubusercontent.com/56382624/222057095-b9de201e-948d-43d4-b034-2bc83bb338c0.png" width="200" height="100">
+<img src="assets/images/logos/VHS_logo.png" width="180" height="">
 
 | Tape Format | Resolution | Tape Speed | TV System   | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-------------|--------------------|------------------|
@@ -115,7 +115,7 @@ Ruxpin Tapes **GNU Radio Scripts available** [PDF Info](https://github.com/oyvin
 # S-VHS (Super VHS)
 
 
-<img src="https://user-images.githubusercontent.com/56382624/222057175-724197dd-4f34-4dee-9afc-fe4f3b7e7247.png" width="200" hight="90">
+<img src="assets/images/logos/S-VHS_logo.png" width="230" hight="">
 
 | Tape Format | Resolution | Tape Speed | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|------------|-----------|--------------------|------------------|
@@ -165,7 +165,7 @@ Extended Definition Betamax
 
 More Samples & Testing Required!
 
-<img src="assets/images/logos/U-matic_logo.png" width="" height="">
+<img src="assets/images/logos/U-matic_logo.png" width="280" height="">
 
 
 | Tape Format | Resolution | Tape Mode | TV System | RF Capture Support | Decoding Support |
@@ -174,7 +174,7 @@ More Samples & Testing Required!
 | Sony Umatic | 250 lines  | LoBand    | 625 PAL   | Yes                | Yes              |
 | Sony Umatic | 250 lines  | HiBand    | 625 PAL   | Yes                | Yes              |
 
-<img src="assets/images/logos/Umatic_SP_Scaled.png" width="250" height="">
+<img src="assets/images/logos/Umatic_SP_Scaled.png" width="425" height="">
 
 | Tape Format | Resolution | Tape Mode | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|-----------|--------------------|------------------|
