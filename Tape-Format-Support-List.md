@@ -193,9 +193,10 @@ Video8/Hi8 Runtime & File Sizes
 |---------|--------------|------------|-------------------------------|-----------------------------|
 | PAL-SP  | 120 minutes  | 2 Hours    | 400GB +-                      | 150GB +-                    |
 | PAL-LP  | 240 minutes  | 4 Hours    | 700GB +-                      | 250GB +-                    |
-| NTSC-SP | 150 minutes  | 2.5 Hours  |                               |                             |
-| NTSC-LP | 300 minutes  | 5 Hours    |                               |                             |
+| NTSC-SP | 150 minutes  | 2.5 Hours  | 500GB +-                      | 300GB +-                    |
+| NTSC-LP | 300 minutes  | 5 Hours    | 800GB +-                      | 600GB +-                    |
 
+*Rough numbers based off 1min captures
 
 ## Video8
 
@@ -223,6 +224,7 @@ Video8/Hi8 Runtime & File Sizes
 *Hi8 requires more work, but video8 is virtually near native hardware decoding for SP tapes. 
 
 *HiFi PAL needs fine tuning. 
+
 
 # EIAJ
 
