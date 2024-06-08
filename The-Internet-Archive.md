@@ -1,7 +1,10 @@
+
+<img src="assets/images/Internet-Archive/Internet_Archive_logo_and_wordmark.png" width="200" hight="">
+
 ## The Internet Archive 
 
 
-The Internet archive is a massive archival library hosted across the world, mostly backing up webpages and assets.
+The Internet archive is a massive archival library hosted across the world, mostly backing up webpages and assets held within, forms and video/audio/text data.
 
 Example: [Dialog 2001 Archive](https://archive.org/details/dialog-2001-vhs-capture)
 
@@ -26,7 +29,8 @@ An FM RF archive, needs to have a few basic things to be easily indexed and disc
 ### Basics
 
 
-- A `cover.png` will set the cover art for the archive.
+- A `cover.png` will set the cover art for the archive in the main directory.
+- Create a folder for your RF, Decoded Audio & Video, Video Proxys, and TBC files if included.
 - Use the x264_web export to make a basic preview file from tbc-video-export.
 - FLAC compressed audio is playable so that can be un-touched.
 
@@ -42,6 +46,9 @@ An FM RF archive, needs to have a few basic things to be easily indexed and disc
 
 ## Stopping Derivatives
 
+
+> [!CAUTION]  
+> Ensure you set your `collection` field to community video or audio, and not data for FM RF archives.
 
 The site will automatically try to waste space and create `derivatives` low quality mp3/mp4 files of what it thinks is audio and video we do not want this, as it wastes there space and users time who want to download the archive.
 
@@ -72,15 +79,25 @@ Once you have organised your files locally and all your assets are in order you 
 
 ## Web
 
-Web Upload is drag & drop via there site, slow and quite unreliable at times.
 
+Web Upload is drag & drop via there site, ensure you have a account so you can go back and edit or fix uploads later on.
+
+> [!TIP]  
+> This can be slow and quite unreliable at times, so doing larger archives in batches of 20-100GB if possible is recommended.
+
+<img src="assets/images/Internet-Archive/IA-Web-Upload-2024.png" width="600" hight="">
+
+> [!WARNING]  
+> Ensure you have your Title/URL in order before committing you can't change the URL easily afterwards.
 
 ## CLI
+
 
 CLI Upload is using there command line tool. (will make a expanded writeup on it later)
 
 
 ## Torrent
+
 
 Torrent upload is ware you create a page for your item and then upload a torrent i.g `my-archive.torrent` you have created with your files locally, this will allow slow but reliable upload and verification and allows you to also directly host and share the archive via the P2P bit torrent protocol. 
 
