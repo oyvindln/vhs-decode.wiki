@@ -1,0 +1,18 @@
+https://discord.com/channels/665557267189334046/782578245408653313/1250081142518976533
+
+Brad (MSGohan)
+brad.msgohan
+
+
+Japanese domestic market VCR for the Tap List:
+
+Toshiba A-SB9 "Arena" S-VHS with 3DNR button on front (no TBC on this model)
+
+5-pin header connector P506
+
+Pin 4 = GND
+Pin 5 = ENV / PB RF 
+
+
+Got 44dB black SNR on 80s release The Dark Crystal by HBO Video. Haven't captured that one on another machine before
+The dirt spreader ("auto head cleaner") was some dark orange material that looked like it could turn to dust any second. The whole arm came off with a light pull
