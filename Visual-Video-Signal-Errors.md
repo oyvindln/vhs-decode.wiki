@@ -25,6 +25,7 @@ This is achieved there are little to no errors in the top VBI area or the active
 <img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_ar43_37350_Video8_Tape_2_2024_02_12_19_08_54_tbc.png" width="400" height="">
 
 > Video8 PAL 1995
+>
 
 ## TBC Failure
 
