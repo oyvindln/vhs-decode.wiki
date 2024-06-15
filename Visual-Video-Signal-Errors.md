@@ -20,8 +20,11 @@ This is achieved there are little to no errors in the top VBI area or the active
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/Clean-Decoded-Macrovision_2023-03-25_04-43-09.tbc.png" width="400" height="">
 
-(Inspector Gadget 1999 - With MacroVison & Closed Captions)
+> Inspector Gadget 1999 - With MacroVison & Closed Captions
 
+<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_ar43_37350_Video8_Tape_2_2024_02_12_19_08_54_tbc.png" width="400" height="">
+
+> Video8 PAL 1995
 
 ## TBC Failure
 
@@ -67,12 +70,27 @@ LaserDisc
 Dropouts are normally due to disc rot and are normally hard black.
 
 
+## Dirty Head 
+
+
+<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_ar43_14998_RIMD_1971_VHS_tbc_single_dirty_head.png" width="600" height="">
+
+This is ware one field has a drasticlly diffrent SNR when being slowly clogged. 
+
+
+## Head Clog
+
+
+<img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_y_ar43_16630_RIMD-1971-VHS.tbc.png" width="600" height="">
+
+
+
 ## Cross Hatch (Diamond)
 
 
 More common on NTSC Media
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/Cross-Hatching-frame_ntsc_source_409.png" width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Cross-Hatching-frame_ntsc_source_409.png" width="600" height="">
 
 
 ## Waving RF Interference
@@ -82,11 +100,11 @@ This is a very fine pattern to notice in motion very apparent on digital display
 
 Chroma-Decoded Colour
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Colour.png" width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Colour.png" width="600" height="">
 
 Luma TBC Image
 
-<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Luma.png" width="400" height="">
+<img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Luma.png" width="600" height="">
 
 Note: This capture has the head switch position moved into the H-Sync area.
 
@@ -96,12 +114,14 @@ Note: This capture has the head switch position moved into the H-Sync area.
 
 https://github.com/oyvindln/vhs-decode/assets/3205312/20f50c02-f510-47ad-babc-99ed2ac41c85
 
+
 ## Horizontal Frame Jitter
 
 https://github.com/oyvindln/vhs-decode/assets/3205312/2580d6d2-dc29-4541-a6df-c2a618802843
 
 
 # Credit & References
+
 
 [AV Artefacts Atlas](https://www.avartifactatlas.com/)
 
@@ -110,3 +130,6 @@ Compendium Of Image Errors In Analogue Video / Kompendium Der Bildstorungen Beim
 Harry Munday - Personal Archives 
 
 DomesDay86 - Community & Members
+
+
+# Page End
