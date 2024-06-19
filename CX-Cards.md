@@ -191,11 +191,9 @@ The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004
 # Clockgen Mod
 
 
-- [Simple Wiki Version](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
-- [Original Wiki Version](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
+- [Dedicated Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.52.28.jpg" width="500" height="">
-
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
 The most advanced mod available today, using an external crystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
 
@@ -209,23 +207,20 @@ This allows duel channel video formats such as Betacam to be captured, or Video 
 
 External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
 
-
 - [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
 
 - [Adafruit Si5351A](https://www.adafruit.com/product/2045) for generating the shared clock source with 5 potential inputs.
 
-- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
+- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input baseband Linear or HiFi audio capture.
 
 <img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="362" height="">
 <img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
 
 <img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
 
-
 Audio Inputs and Head switch Input is on a dedicated bracket you can 3D print or drill out a metal blank one.
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.43.54.jpg" width="400" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="345" height="">
-
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.47.05.jpg" width="400" height="">
 
 
 Clock Speed rate (20/28/40/50 modes) is controlled by a CLI application per card. 
