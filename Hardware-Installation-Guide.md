@@ -91,7 +91,7 @@ Simply visually check your pin amount and buy the correct jig with the links bel
 
 Check the service manual to see what pins have the RF signal, and your ready to go, however a capacitor may be needed in-line like any RF capture method. 
 
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [FPC Flex Cables](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/1005005548802645.html?) / [Type 2 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+[Jigs (Unpopulated)](https://s.click.aliexpress.com/e/_DkwU5Sf) / [Jigs (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DdqUniX) / [FPC Flex Cables](https://s.click.aliexpress.com/e/_DeGp7l5) / [DuPont to BNC](https://s.click.aliexpress.com/e/_DEUCG3H) / [Type 1 USB Power Adapter](https://s.click.aliexpress.com/e/_Dk3I8nl) / [Type 2 USB Power Adapter](https://s.click.aliexpress.com/e/_DEbUWn5)
 
 
 # Helpful Videos for Absolute Beginners
@@ -129,14 +129,14 @@ You will need the following items
 
 * A Soldering Iron like the modern [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) / [TS101](https://www.aliexpress.com/item/1005004825634421.html?) (With digital temp control)
 
-* USB Type-C PD 65~100w [Power Bricks](https://www.amazon.co.uk/dp/B0B3HYBKCQ/) (with 3 pin earthing for ground) or PD [65w](https://www.aliexpress.com/item/1005002233844317.html?) / [100w](https://www.aliexpress.com/item/1005005227142167.html?) Power Banks / [12~24v Car Adapters](https://www.aliexpress.com/item/1005004676001684.html?)
+* USB Type-C PD 65~100w [Power Bricks](https://www.amazon.co.uk/dp/B0B3HYBKCQ/) (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
 
-* [Heat Shrink](https://www.aliexpress.com/item/1005004302202986.html?) / [Electrical Tape](https://www.aliexpress.com/item/1005002795219371.html?) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
+* [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
 
 Optional but worth it for anything related to electronic's work
 
 * [Automatic Wire Strippers](https://www.aliexpress.com/item/1005005066526041.html?)
-* [A Basic True RMS Digital Multi Meter](https://www.aliexpress.com/item/1005004990905634.html?) (DMM)
+* [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_DmNwgGB) (DMM)
 * Digital or Analog Benchtop Oscilloscope
 
 Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://www.aliexpress.com/item/1005004686020795.html?) / [Link 2](https://www.aliexpress.com/item/1005005300888993.html?) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
@@ -186,39 +186,39 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 > [!NOTE]
 > White CX Cards if your not using the C31 mod, or adding a BNC, use a S-Video breakout the Y or Luma pin for the RF input.
 
-* 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://www.aliexpress.com/item/4000981154513.html), or [solder able thread mounted](https://www.aliexpress.com/item/4000639816847.html).
+* 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://s.click.aliexpress.com/e/_DEg06yf), or [solder able thread mounted](https://s.click.aliexpress.com/e/_DDyaS27).
 
-* 50-100cm of [RG316](https://www.aliexpress.com/item/32726071013.html) or [RG178](https://www.aliexpress.com/item/32879341402.html) 50Ohm coaxial cable.
+* 50-100cm of [RG316](https://s.click.aliexpress.com/e/_DFyyFmn) or [RG178](https://s.click.aliexpress.com/e/_DBV8R4x) 50Ohm coaxial cable.
 
-* 10uf Capacitors [standard assortment](https://www.aliexpress.com/item/1005003276169319.html?) or audio grade like Nichicon if you like.
+* 10uf Capacitors [standard assortment](https://s.click.aliexpress.com/e/_DFMx03z) or audio grade like Nichicon if you like.
 
 
 ### Connection Cables
 
 
-- [Direct BNC to BNC](https://www.aliexpress.com/item/32530974771.html?)
+- [Direct BNC to BNC](https://s.click.aliexpress.com/e/_DElVRiR)
 
-- [50Ohm BNC to BNC Cable](https://www.aliexpress.com/item/1005004558208116.html?)
+- [50Ohm BNC to BNC Cable](https://s.click.aliexpress.com/e/_DlPgX4L)
 
-- [S-Video to BNC](https://www.aliexpress.com/item/1005003333398231.html)
+- [S-Video to BNC](https://s.click.aliexpress.com/e/_DmR3gZv)
 
 
 ## DuPont Cables
 
 
-- [DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?)
+- [DuPont Female to BNC](https://s.click.aliexpress.com/e/_Dldvh6B)
 
-- [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?)
+- [DuPont Male to BNC](https://s.click.aliexpress.com/e/_Dm1Bz6X)
 
-- [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?)
+- [SMA to DuPont Female](https://s.click.aliexpress.com/e/_DcZc8Dh)
 
 ## FPC Jigs (Sony Camcorders)
 
-- [20pin Flex Cable](https://www.aliexpress.com/item/32916422564.html?)
+- [20pin Flex Cable](https://s.click.aliexpress.com/e/_DlANCwL)
 
-- [20pin Jig (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?)
+- [20pin Jig (Unpopulated)](https://s.click.aliexpress.com/e/_DDO1CgX)
 
-- [20pin Jig (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?)
+- [20pin Jig (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DdmbTMT)
 
 
 ## Notes
@@ -226,7 +226,9 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 
 **Note** Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
 
-**Note** The RHAEGON iron generally comes in a kit with basic flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder, ware as the PINCEL can run off USB-C PD or DC power and tips can be hot swapped on the fly.
+**Note** The PINCEL/TS101 etc can run off USB-C PD or DC (5v-24v) power and tips can be hot swapped on the fly.
+
+**Note** Basic solderin iron kits generally comes in a kit with basic tacky flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder.
 
 **Note** A clean & tinned soldering tip is a happy long lasting tip.
 
@@ -782,14 +784,13 @@ This is very simple in practice.
 > [!CAUTION]
 > Incorrect cabling, blobby soldering should be avoided & cold/cracked joints should always be reflowed.
 
-
 <img src="assets/images/Hardware-Guide/Bad_Cabling_Bad_Blob_Soldering.jpg" width="281" height=""><img src="assets/images/Hardware-Guide/Cold_Cracked_Joints.png" width="500" height="">
 
 
 ## Direct Head Amplifier Style 
 
 
-More common on higher end decks due to easy removal of the head amplifier pack, and due to filtering on hifi and just more potential losses in the signal path direct head amp tapping is a lot more easy and flexible for the experienced in soldering.
+More common on higher end & 90s prosumer decks, thanks to easy removal of the head amplifier pack, and due to filtering on hifi and just more potential losses in the signal path direct head amp tapping is a lot more practical and flexible for the experienced in soldering.
 
 The most ideal cabling is a re-enforced SMA or SMB male or female line this allows you to easily connect up cables to amplifiers as is small and compact enough for in-chassis use.
 
@@ -799,13 +800,19 @@ Instead of tapping the ICs directly, we simply hijack the PCB connectors going t
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-Audio-Sony_ILCE-6000_2024.04.04_09.02.40.jpg" width="400" height=""><img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-Video-Sony_ILCE-6000_2024.04.04_09.03.10-2.jpg" width="400" height="">
 
+Tapping into the pins of the IC's directly is more ideal in some cases, if you feel comfortable with that but must ensure mechanical strain relief to never damage or rip legs off the PCB pads or ICs themselfs. 
+
+<img src="assets/images/vhs/Panasonic-AG-7150/Rene_Wolf/Cropped_IMG_20240414_110141.jpg" width="500" height="">
+
 After soldering caps to the points, we then secure cables with hot glue ensuring no stress on the tap points. 
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Internals-Apple_iPhone_X_2024.04.05_06.28.12.jpg" width="500" height="">
 
-Hooked upto BNCs on a 3D printed backplate module.
+The SMA connectons can then go directly to BNCs on a 3D printed backplate module or have a 
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Hooked-Up-Apple_iPhone_X_2024.04.05_06.28.20.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150_Backplate_Sony_ILCE-7RM3_2024.05.15_22.01.45.jpg" width="800" height="">
 
 
 ## Push Pin Style 
@@ -869,9 +876,10 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 > [!NOTE]
 > Coax shields the signal wire with its grounding path wire wrapping around the insulation.
 
-- If possible mount to BNC bulkhead or hijack an redundant CVBS BNC
+- If possible mount to BNC bulkhead on a plate, route though vents or simply you can also hijack an redundant CVBS BNC if avalible.
 
-<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="500" height="">
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150_Backplate_Sony_ILCE-7RM3_2024.05.15_22.01.45.jpg" width="600" height="">
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 
 -----
@@ -901,10 +909,22 @@ Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame.
 
 Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads. 
 
-
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
+
+Panasonic-HD630 with ADA4857 amplifyer
+
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="" height="">
+
+
+
+# Installing Amplifyers 
+
+
+There is two parts to this process, finding your imput termination and finding your gain level
+
 
 
 # Hook-up your capture device & capture some FM RF archives!
@@ -925,13 +945,13 @@ Use 50Ohm BNC cables or a [direct coupler](https://www.aliexpress.com/item/32530
 > [!CAUTION]
 > The DdD should always have a shielded case and or be isolated from contact with the metal lids of VCRs.
 
-For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable, or [BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
+For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable for stock cards, Vmux1 via[BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
 
 <img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="500" height="">
 
-2x CX Card with BNC Mod, C31 Mod and used with the [clockgen mod](Clockgen-Mod) for Video RF + HiFi + Linear in sync.
+[Clockgen mod](Clockgen-Mod) has 2x CX Card with BNC Mod, C31 Mod, one for Video RF + HiFi + Linear in sync.
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
 
 # Page End
