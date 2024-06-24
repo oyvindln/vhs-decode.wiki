@@ -455,6 +455,9 @@ HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this
 
 SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechanical drive.
 
+> [!CAUTION]
+> HDD and SSD offshelf prices are lower then ever so SSHD drives are no longer recommended to ever practically buy unless used in a RAID.
+
 
 ## SSD - Solid State Drive
 
@@ -589,6 +592,7 @@ The real-world value however is little, unless you have endless money these are 
 
 ## Sony Optical Archive & PetaSite
 
+
 [Sony Official Webpage](https://pro.sony/en_GB/products/optical-disc)
 
 Sony has there own in-house version of M-Disk starting from 2006 to today with there translucent high-density duel sided write once disks.
@@ -611,7 +615,7 @@ Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-d
 
 IBM's 20-year tried and true digital tape archival.
 
-[If your interested in the format and want more info read the LTO Wiki here.](LTO-Liner-Open-Tape-Guide)
+[If your interested in the format and want more info read the LTO Wiki here.](LTO-Linear-Open-Tape-Guide)
 
 18TB RAW / 17TB LTFS per cartridge at 150~220USD - LTO9
 
