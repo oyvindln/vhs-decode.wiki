@@ -29,6 +29,9 @@ Other factors such as input LPF (low pass filters) makes common SDRs a very mixe
 # Standardised 
 
 
+This is the list of devces that ware fully tested and are in active use.
+
+
 ## CX Card
 
 
@@ -41,19 +44,34 @@ Other factors such as input LPF (low pass filters) makes common SDRs a very mixe
 
 FM RF capture via the CX Card method has been further improved with external amplifiers.
 
-The off shelf go-to today is the Analog Devices [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) based boards using 3-5v:
 
-<img src="assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
+## Amplifyers
 
 
-[Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [With Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+| (Current) [ADA4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) Dual Channel Amplifier   | (Old) [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) AGC Amplifier               |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| <img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height=""> | <img src="assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height=""> |
 
-There is also other amplifiers available that are more fine tuned for FM capture with the CX Cards.
 
-The newest is the [vhs-rf-amp-ada4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) board by Rene Wolf using 12v. 
+## ADA4857
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Itewreed/hd630-eg_ada-amp_01.png" width="400" height="">
 
+The dual channel ADA4857 IC based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based Clockgen Mod setups with stock 75ohm termination providing fixed gain amplification with 2 channels for Video RF and HiFi RF.
+
+[ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
+
+
+## AD8367
+
+> [!NOTE]
+> The AD8367 is no longer recommended as the input termination is internal to the IC, making it hard to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, if having issues please use the ADA4857 instead.
+
+
+> [!CAUTION]  
+> The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required.
+> Jumper configuration in automatic gain mode "AGC" is both pairs with jumpers as shown in image.
+
+[AD8367 Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [AD8367 with Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
 
 ## Duel Synchronised ADC CX Cards "Clockgen Mod"
 
@@ -87,17 +105,20 @@ External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainb
 Audio inputs and head switch input is on a dedicated bracket you can 3D print.
 
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
 
-Clock Speed & Audio is controlled by Alsamixer, and synchronised capture via script.
-
-<img src="assets/cxadc-clockgen-mod/cxadc-sync-capture.gif"  width="500" height="">
+Clock Speed & Audio is controlled by Alsamixer.
 
 
 <img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="600" height="">
 
 <img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
+
+
+Synchronised capture from all devices is done via scripting.
+
+<img src="assets/cxadc-clockgen-mod/cxadc-sync-capture.gif"  width="500" height="">
 
 
 ## DomesDay Duplicator (DdD)
@@ -122,23 +143,24 @@ DE0-Nano FPGA / FX3 USB 3.0 Board
 
 ## RTLSDR
 
+
 Used for [HiFi-Decode](003-Audio) & [RTL-SDR Decode](RTLSDR).
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="500" height="">
+<img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="500" height="">
 
 Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/)
 
 [RTLSDR Page](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
 
-
 # Currently Being Standardised
+
 
 ## MISRC - Multi Input Simultaneous Raw RF Capture
 
 Formerly called adc_usb3 / **SMIRF** - Simultaneous Multi Input RF Capture. - [DD86 Discord](https://discord.com/channels/665557267189334046/676084498097766451/1176979162536366111)
 
-[GitHub](https://github.com/Stefan-Olt/MISRC) [GitHub Wiki](https://github.com/Stefan-Olt/MISRC/wiki)
+[GitHub](https://github.com/Stefan-Olt/MISRC) / [GitHub Wiki](https://github.com/Stefan-Olt/MISRC/wiki)
 
 
 PCB: 20-30USD / Parts 100-120USD
@@ -154,11 +176,12 @@ Features
 - 6 Extra Aux inputs for audio ADC modules etc
 - Duel ADC / Duel Input
 - Physically adjustable input filters
-- 12-Bit, 20/40/65msps sampling
+- 2 Channel 12-Bit, 40msps sampling (upto 65msps with IC replacement)
 - AD8138 Driver, Op-Amp / SN74ls541 Buffer / AD9235 ADC
 
 <img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height="">
 
+> Rev 1.0 (Currently on Rev 2.1)
 
 
 # Non-Standardised 
@@ -206,9 +229,9 @@ The original has been used by several members for testing but the clones that ar
 
 8-bit 20msps ADC
 
-<img src="assets/images/Hardware/RSP1-MSI-SDR-10kHz-To-2GHz.PNG" width="400" height="">
+<img src="assets/images/Hardware/RSP1_Web_Sony_ILCE-7RM3_2024.01.27_13.26.25.png" width="600" height="">
 
-<img src="assets/images/Hardware/RSP1-SDR.jpg" width="400" height="">
+<img src="assets/images/Hardware/RSP1-SDR.jpg" width="200" height="">
 
 There is two main physical versions, the physical multi input and the compact DIP switch configurable ones.
 
@@ -251,9 +274,9 @@ One of the most early open-source ADCs eyed by the members of the decode project
 
 [GitHub](https://github.com/EEVengers/ThunderScope) / [CrowdSupply](https://www.crowdsupply.com/eevengers/thunderscope) / [Discord Server](https://discord.gg/pds7k3WrpK)
 
-<img src="assets/images/Hardware/Thunderscope-PCIe-1.jpg" width="500" height="">
+<img src="assets/images/Hardware/Thunderscope-PCIe-1.jpg" width="400" height="">
 
-<img src="assets/images/Hardware/Thunderscope-TB4-Front.jpg" width="500" height=""><img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg" width="500" height="">
+<img src="assets/images/Hardware/Thunderscope-TB4-Front.jpg" width="375" height=""><img src="assets/images/Hardware/Thunderscope-TB4-Back.jpg" width="400" height="">
 
 
 ## Hantek Oscilloscopes
