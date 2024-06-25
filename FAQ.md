@@ -221,11 +221,13 @@ There is 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM Digital`
 
 The RCA or Balanced XLR outputs on decks are always `Baseband` ready for speaker use or digitation.
 
-PCM digital is mainly found on Hi8 and rare SVHS tapes, and there is a few flavours of studio PCM that used video frames for data.
+PCM digital is mainly found on Hi8 and rare SVHS tapes, and there is a few flavours of studio PCM that used video frames for data, basically a stream of QR code data blocks and yes there is decoders for that like SDVPCM Decoder
 
 Video8/Hi8 HiFi is always captured on its 1 RF point alongside video/timecode on different carriers, with PCM being lossless via FireWire DV25 reference capture alongside ideally a S-Video reference capture as DV25 is too compressed for SD video.
 
-(S)VHS/Beta has 2 separate signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio regardless, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift, is becoming non-critical when synchronised setups are used such as [Clockgen Mod](CX-Cards) or the [MISRC](MISRC).
+(S)VHS & Betamax PAL have 2 separate signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio regardless, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift.
+
+This issue of drift and post sync is becoming non-critical when synchronised setups are used such as [Clockgen Mod](CX-Cards) or the [MISRC](MISRC).
 
 
 ## Linear Audio
@@ -251,13 +253,15 @@ You can also use line inputs or desktop interfaces, this capture method tops out
 
 HiFi FM audio capture is just as easy as video it's just another tap point, thanks to the low cost RTL-SDR units HiFi tracking adjustment and real-time decoding, alongside capture is very easy to get into, where as full HiFi-Decode offers a greater level of processing as along as the HiFi signal was tracked properly.
 
-However, some decks are better than others, though this is a limit of current software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel of which is yet to be compensated for in software, meaning baseband capture is the only viable option on these decks, as such 90s prosumer decks from Sony/Panasonic are more so ideal for VHS.
+However, some decks are better than others, though this is a limit of current software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel so requires a direct head amplifyer tap. 
+
+1990s prosumer decks from Sony/Panasonic are the most ideal for HiFi tapping.
 
 
 ## Q: Do I need a separate device for HiFi? 
 
 
-You will need 2 ADC channels for VHS/Beta 2 devices [Hardware Device Options List](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware).
+You will need 2 ADC channels for VHS/Betamax PAL 2 decks [Hardware Device Options List](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware).
 
 You have 6 setup options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card`, `2x CX Card + Clockgen Mod`, `MIRSC + Audio ADC` & `MISRC with intergrated Audio`
 
