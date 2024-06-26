@@ -6,7 +6,10 @@
 
 ## YouTube Video
 
-Basic rundown of how to use the workflow:
+
+Basic rundown of how to use the workflow in 6 minutes:
+
+[YouTube](https://www.youtube.com/watch?v=Xb128g617sg) / [Odysee](https://odysee.com/@vhs-decode:7/vhs-decode-basic-overview-2024:b)
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
  <img src="assets/images/video-thumbnails/decode-basic-video-thumbnail-1-2024.png" alt="Watch the video" width="500" height="" border="" />
@@ -16,11 +19,12 @@ Basic rundown of how to use the workflow:
 ## Downloads
 
 
-The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use release.
+The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use portable binary release.
 
 [Download Binary Bundle Here](https://github.com/oyvindln/vhs-decode/releases/)
 
-[Read The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
+> [!CAUTION]
+> Excluding ld-analyse all tools are CLI - Command Line Interface, not a installer.
 
 
 ## Dependencies
@@ -31,27 +35,51 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use rele
 - [GNU Radio Companion](https://wiki.gnuradio.org/index.php/InstallingGR)
 
 
-## Usage
+# Setup 
 
 
-[Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) is the quickest way, to have it always open as CMD go into `settings --> default profile --> command prompt.` then right click and `open in terminal` inside the decode directory.
+Download the `decode_suite_full` `.zip` package for your OS, extract all files to a folder called `decode`, you can place this on your desktop or a drive that your working with your FM RF files on as all the tools and scripts inside are self contained so they can be placed in and run from any location as long as they are all together in one folder.
+
+[Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) is the quickest way, to have it always open as CMD go into `settings --> default profile --> command prompt.` then you can now right click and `open in terminal` inside the decode directory or any outher directory you wish to use the commandline in. 
 
 You can also use `CMD` Command Prompt / `Powershell` directly and just `cd` to the directory.
 
-Once your inside `decode` folder and run `decode.exe` followed by a space with the `vhs` / `ld` / `cvbs` / `hifi` for the respective decoders.
+Once your inside `decode` folder and run `decode.exe` followed by a space with `vhs` / `ld` / `cvbs` / `hifi` to call the respective decoder you wish to use, you can run this in multible seprate windows at the same time also.
+
+
+# Usage
+
+
+[Read The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
+
+To decode media you need to call a decoder, state the frequency of the RF data, the [TV System](TV-Systems) and the input and output file names. 
+
+[The Full Commandlist](Command-List) breaks down every decoders full options & [RF Capture Decoding Guide](RF-Capture-Decoding-Guide) breaks down basic full use of all the decoders. 
+
+You can real-world run this example with [The Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) from the Internet Archive! 
 
 Example:
 
-    decode.exe vhs --frequency 16 --system pal family-cut-16msps-8bit.flac Windows-Test-Decode-2023
+    decode.exe vhs --threads 6 --frequency 40 --system pal Munday_Demo_Tape_Video_RF_DdD_40msps_16-bit.ldf filename
 
-> [!NOTE]  
-> Decoder commands long and short from are all universal, all normal docs apply for usage and handling.
+You will have the following files from the decoder:
+
+`filename.tbc`        - Luminance (Y) Image Data (Combined Y/C for CVBS)
+
+`filename_chroma.tbc` - Chrominance (C) Image Data (QAM Modulated)
+
+`filename.tbc.json`   - Frame Descriptor Table (Resolution/Dropouts/SNR/Frames/VBI Timecode)
+
+`filename.log`        - Timecode Indexed Action/Output Log
+
 
 To make a basic export simply run the export tool inside the folder via CMD or drag and drop.
 
-    tbc-video-export.exe Input.tbc
+    tbc-video-export.exe filename.tbc Munday_Demo_Tape_Video_FFV1
 
-This will make a FFV1 10-bit 4:2:2 .mkv file for any CVBS or S-Video type TBC file set please read the [Standard Export Guide](TBC-to-Video-Export-Guide) for usage on profiles for more codec options and audio muxing.
+This will make a FFV1 10-bit 4:2:2 `Munday_Demo_Tape_Video_FFV1.mkv` file for any CVBS or S-Video type TBC file set.
+
+Please read the [Standard Export Guide](TBC-to-Video-Export-Guide) for full usage on export profiles for adjusting framing options, codecs & audio muxing.
 
 
 ## Install FFmpeg/SoX/FLAC inside windows
@@ -81,7 +109,7 @@ Install [SoX 14.4.2](https://sourceforge.net/projects/sox/files/sox/14.4.2/) man
 # Quality of Life Improvements 
 
 
-Setting `.tbc` files to always open with ld-analyse via `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode or ld-tools folder `always use this app to open .tbc files` and your done!
+On a TBC file simply `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode folder `always use this app to open .tbc files` and your done!
 
 Dark mode for ld-analyse can be run with `ld-analyse -style fusion` via CMD, or you can modify a shortcut for it.
 
@@ -93,10 +121,11 @@ There is `ld-compress.bat`, `ld-compress-nvidia-gpu.bat`, `s16-to-flac.bat`
 
 The first 2 scripts take DomesDay Duplicator 40msps 10-bit packed captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB basically `.lds` to `.ldf` in simple terms.
 
-**NOTE:** These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
+> [!NOTE]  
+> These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
 
 > [!NOTE]  
->There is also [Compression Scripts for CX Card captures](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
+> There is also [Compression Scripts for CX Card captures](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
 
 
 ## Issues & Level of Support
@@ -113,10 +142,10 @@ Analogue playback (CVBS/S-Video) for TBC files is also somewhat supported via [F
 CVBS & S-Video RAW capture can be provided via the [MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture).
 
 > [!WARNING]  
->The DomesDay Duplicator can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however.
+> The DomesDay Duplicator can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however.
 
 > [!NOTE]  
->The DomesDayDuplicator (Rev 3) does not work for CVBS capture.
+> The DomesDayDuplicator (Rev 3) does not work for CVBS capture.
 
 > [!NOTE]  
 > The use of Linux via Live USB or dedicated secondary install on a SSD is recommended for capture however decoding/compressing/export can be done all windows side without issue today.
@@ -210,15 +239,21 @@ If you installed vcpkg via visual studio the first one is likely correct if you 
 The second path has to be a short one used as a temporary folder, it is due to a bug that may or may not still be present and may or may not still be needed, see
 https://github.com/microsoft/vcpkg/issues/30446
 
-```
-cmake -B build -S . -DBUILD_PYTHON=OFF -DCMAKE_TOOLCHAIN_FILE="c:/Program Files/Microsoft Visual Studio/2022/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_INSTALL_OPTIONS="--x-buildtrees-root=D:\vcpkg_vs"```
+
+`cmake -B build -S . -DBUILD_PYTHON=OFF -DCMAKE_TOOLCHAIN_FILE="c:/Program Files/Microsoft Visual Studio/2022/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_INSTALL_OPTIONS="--x-buildtrees-root=D:\vcpkg_vs"`
 
 Now run the command, if the paths were set up correctly, this will set up cmake and start downloading and building dependencies via vcpkg - this will take a very long time (many hours or even more on a slow system) as it involves buiding parts of Qt.
 
 Once finished, navigate into the build directory with ```cd build``` and run:
 ```msbuild /nologo -m .\ld-decode-tools.sln /property:Configuration=Release``` to compile the tools themselves.
 
-MSVC will put some, but not all the needed .dll files together with the tools into the sub-directories where the .exe files end up, so you will have to manually copy some dll files and .dll plugins over from the ```<vhs-decode-source>/build/vcpkg_installed/x64-windows/bin>``` directory to get them to run. (Qt Plugins will be under the ```<vhs-decode-source>/build/vcpkg_installed/x64-windows/Qt6>```directory). There may be some ways to automate this in the future.
+MSVC will put some, but not all the needed .dll files together with the tools into the sub-directories where the .exe files end up, so you will have to manually copy some dll files and .dll plugins over from the 
+
+`<vhs-decode-source>/build/vcpkg_installed/x64-windows/bin>` directory to get them to run. 
+
+Qt Plugins will be under the `<vhs-decode-source>/build/vcpkg_installed/x64-windows/Qt6>` directory.
+
+There may be some ways to automate this in the future.
 
 
 # Page End
