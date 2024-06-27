@@ -68,16 +68,16 @@
 
 ## Guides
 
+- [TV Systems](TV-Systems)
 - [Archiving Data & Tapes Properly](Media-Archival-Guide)
 - [Digital Tape Transfer Guide](Digital-Tape-Guide)
 - [Cleaning & Servicing Guide](Cleaning-&-Servicing-Guide)
 - [Materials Handling Guide](Material-Handling-Guide)
-- [Harry's ProRes Encoding Guide](https://github.com/oyvindln/vhs-decode/wiki/ProRes-The-Definitive-FFmpeg-Guide)
+- [Harry's ProRes Encoding Guide](ProRes-The-Definitive-FFmpeg-Guide)
 - [Deinterlacing Basics](Deinterlacing)
 
 ## Technical
 
-- [Technical Standards Data]()
 - [TBC Format & JSON Metadata](JSON-metadata-format)
 - [File & Data Formats](File-&-Data-Formats)
 - [ld-decode Framing](ld-decode-Framing-(technical-notes))
