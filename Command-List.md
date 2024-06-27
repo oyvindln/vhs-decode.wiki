@@ -78,7 +78,6 @@ These must be set for any decoder to work period.
 Example Command 
 
 
-
 ## Data Input & Processing Speed
 
 
@@ -91,32 +90,16 @@ Example Command
 
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows for native use of lower sample rates i.e 16-28msps and faster decoding.
 
-`-t`, `--threads` Threads Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 16fps on Apple M2 Silicon (**Note:** Decoding is primarily single-core & cache speed biased)
+`-t`, `--threads` Threads Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 16fps on Apple M2 Silicon.
+
+> [!NOTE]
+> Decoding is primarily single-core & cache speed biased due to the TBC code. 
 
 `--use_saved_levels` **Experimental** Skips doing most of the level detect code on each frame and only does it at the start or if there are issues detecting syncs. Provides a speedup in decoding and seems to work okay on captures that only have one single recording of media.
 
 `--level_detect_divisor` (Default 2) **Experimental** (May lower processing time)
 
 Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vsync serration code only use every nth sample when determining sync/blank levels higher value lower accuracy.
-
-`--params_file <filename>` Changes the decoder settings to use an external `.json` file with the correct formatting.
-
-Example:
-
-Create a new text file, use this template and then save it as a `custom-params.json` file.
-
-Note these values vary by tape format & TV System please read [Advanced Parameter Adjustment](https://github.com/oyvindln/vhs-decode/wiki/Advanced-Parameter-Adjustment/) for examples.
-
-````````
-{
-   "sys_params":{
-      "burst_abs_ref":5000
-   },
-   "rf_params":{
-      "video_lpf_freq":3000000
-   }
-}
-````````
 
 
 ## Debug & Statistics Data Output
@@ -230,6 +213,29 @@ Tape corrected with `--high_boost 5`
 `--notch` define the centre frequency for the optional built-in notch "bandpass" filter.
 
 `--notch_q` define Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
+
+
+## External Configuration
+
+
+`--params_file <filename>` Changes the decoder settings to use an external `.json` file with the correct formatting, allowing for easy editing and testing with external files rather then editing code directly useful for binary's and manually compiled versions of the decode suite.
+
+Example:
+
+Create a new text file, use this template and then save it as a `custom-params.json` file.
+
+Note these values vary by tape format & TV System please read [Advanced Parameter Adjustment](https://github.com/oyvindln/vhs-decode/wiki/Advanced-Parameter-Adjustment/) for examples.
+
+````````
+{
+   "sys_params":{
+      "burst_abs_ref":5000
+   },
+   "rf_params":{
+      "video_lpf_freq":3000000
+   }
+}
+````````
 
 
 ## TV Colour System Setting
@@ -565,7 +571,7 @@ Currently, this decoder will work just fine with <u>stable signals and live medi
 
 Example Usage Command:
 
-    ./cvbs-decode --debug --pal -A --cxadc composite-test.u8 composite-test
+    cvbs-decode --debug --pal -A --cxadc composite-test.u8 composite-test
 
 To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
@@ -638,16 +644,18 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 # HiFi Decode
 
 
+HiFi Audio Decoding - FM RF input and 44.1 to 192Khz 24-bit digital audio out.
+
+
 ## Usage
 
 
-In-file **RF Data** can be FLAC compressed or raw 8-bit or 16-bit 
+Input  **RF Data** can be FLAC compressed or raw 8-bit or 16-bit 
 
-i,g s16, u8, .flac, ldf
+i,g `.s16`, `.u8`, `.flac`, `.ldf` files.
 
-TV System, NTSC or PAL system speeds.
+Out-file **Audio Data** must have an `.wav` or `.flac` extension added manually at the end.
 
-out-file **Audio Data** must have an `.wav` or `.flac` extension manually at the end.
 Example:
 
 Linux/MacOS
@@ -660,8 +668,6 @@ Windows
 
 
 ## GUI
-
-`--ui` Enables GUI mode using QT. 
 
 
 <img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height="">
@@ -699,28 +705,19 @@ Windows
 ## HiFi Decode Control Options
 
 
-`--bg` Forces guessing of the carrier bias.
-
-`-t` To set the threads for parallel decoding.
-
-`--original` To force use of vhs-decodes FM demodulation.
-
-`--preview` Enables a faster decoder for real-time preview. (faster and noisier)
-
-`--noise_reduction NOISE_REDUCTION` Set noise reduction on/off (default is on)
-
-`--auto_fine_tune AUTO_FINE_TUNE` Set auto tuning of the analogue front end on/off (useful for mixed standards tapes)
-
-`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
-
-`--h8` Sony 8mm Video8 & Hi8 tape formats HiFi FM (Not PCM)
-
-`--gnuradio` Opens ZMQ REP pipe to gnu-radio at port 5555, the sample rate for gnu-radio is 8388608 Hz.
-
-
-
-
-
+| Command Argument                     | Function
+| -------------------------------------|---------------------------------------------------------| 
+|  `--gui`                             | Enables GUI mode using QT. 
+|  `--bg`                              | Forces guessing of the carrier bias.
+|  `-t`                                | To set the threads for parallel decoding. **WARNING this can utilize 100% of given threads**
+|  `--original`                        | To force use of vhs-decodes FM demodulation.
+|  `--preview`                         | Enables a faster decoder for real-time preview. (faster and noisier)
+|  `--noise_reduction NOISE_REDUCTION` | Set noise reduction on/off (default is on)
+|  `--auto_fine_tune AUTO_FINE_TUNE`   | Set auto tuning of the analogue front end on/off (useful for mixed standards tapes)
+|  `--NR_sidechain_gain`               | Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
+| `--8mm`                              | Decode Sony 8mm Video8 & Hi8 tape formats HiFi FM (Not PCM)
+|  `--gnuradio`                        | Opens ZMQ REP pipe to gnu-radio at port `5555`, the sample rate for gnu-radio is 8388608 Hz.
+|  `--audio_mode MODE`                 | Audio Mode (`s`: stereo, `mpx`: stereo with mpx, `l`: left channel, `r`: right channel, `sum`: mono sum) |
 
 
 # LD-Decode
@@ -800,7 +797,7 @@ Windows
 ## TBC Control
 
 
-`--RF_TBC`              Create a .tbc.ldf file without decoding, only time base corrects the signal.
+`--RF_TBC`              Create a `.tbc.ldf` file without decoding, only time base corrects the signal.
 
 `--verboseVITS`         Enable additional JSON fields
 
