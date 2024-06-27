@@ -9,7 +9,7 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg"  width="600" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
 
 ## What is this doc?
@@ -307,7 +307,7 @@ Part Sizes
 
 (With 3D printed bracket & metal drilled bracket)
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height="">
 
 
 ## Jig Modified CX Card
@@ -451,6 +451,9 @@ MODE0 with 3.3v Bridge Mod
 ### Insulating & Shielding the RCA connections
 
 
+> [!TIP]  
+> When soldering the ground the the RCA lugs you can have it slightly shorter to sang proof the cable so no tugging or tension is on the signal wires. 
+
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.40.36.jpg" width="500" height="">
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.45.52.jpg" width="500" height="">
@@ -459,6 +462,7 @@ MODE0 with 3.3v Bridge Mod
 
 
 # Finished
+
 
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="1000" height="">
