@@ -83,24 +83,77 @@ For Windows this looks like
 - `--length`, `-l` Defines length to export so `-l 1500` is 1 minute of PAL video at 25fps.
 
 
-## Audio 
+# Audio 
 
 
-Capture --> Decode --> [Auto Audio Align](https://gitlab.com/wolfre/vhs-decode-auto-audio-align) --> Mux with Video File
+On tape Audio can be `Mono`, `Stereo`, `Linear Timecode`
 
-On tape Audio can be Mono, Stereo, Linear Timecode 
+You have 4 possible channels, `2 Linear` & `2 HiFi FM` This is format and tape to tape dependent as Sony 8mm can have PCM digital for example. 
 
-Head Switching can also be stored in audio from [cxadc-clock-generator-audio-adc](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/).
+LaserDisc has 2 Analog channels which one can be populated with `AC-3` or `DTS` digital this can be 4.0 or 5.1 surround.
 
-You have 4 possible channels, 2 Linear & 2 HiFi FM - in SVHS and VHS HiFI camcorders and decks this audio is normally mirrored.
+Your options are quite simple:
 
-LaserDisc has 2 Analog channels which one can be populated with AC-3 or DTS digital this can be 4.0 or 5.1 surround.
+- Direct Mux
+- Align with AAA
+- Manually Align in an NLE (with refrance capture)
 
-Video8/Hi8 can have FM HiFi Audio and in some cases PCM audio.
 
-Video8/Hi8/LaserDisc are always single clocked source capture so sync issues are a lot less of an issue.
+# Auto Audio Align
 
---------
+
+> [!WARNING]
+> This works only for clock syncronoised data this means Video8/Hi8/Betamax NTSC/LaserDisc captures can work with AAA directly, but VHS/Betamax PAL etc will require a clockgen setup.
+ 
+
+
+- [Download The Latest Binary](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
+
+After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file  
+
+With a standard configuration you just need to alter the following:
+
+
+- `-i baseband.wave` - Input PCM Audio File
+- `--json capture.tbc.json` - Input TBC JSON from decoding
+- `baseband_aligned.flac` - Output name at the end (also s16 will do 16-bit if s24 is replaced)
+
+
+## Windows:
+
+
+### Stereo
+
+
+`"ffmpeg.exe" -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+### Mono
+
+
+`"ffmpeg.exe" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+## Linux & MacOS:
+
+
+You need to [install mono](https://www.mono-project.com/docs/getting-started/install/)
+
+
+### Stereo
+
+
+`ffmpeg -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+### Mono
+
+
+`ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+## Muxing Audio
+
 
 To embed an audio file use `--audio-track`
 
@@ -319,33 +372,37 @@ These commands work well for 16:9 widescreen letterbox crop tapes rendering only
 
 ## `--vbi`
 
+> [!NOTE]  
+> This produces an full-vertical image frame allowing you to visually see VBI data, and syncs however, if your image is not centred properly this may crop the data so ensure you adjust the active area in-ld-analyse before exporting.
 
 Scaled `720x608 PAL` & `720x508 NTSC` (IMX/D10)
 
-<img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI.png" width="550" height="">
+| Uncentered                                                                                                | Properly Centered                                                                                       |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| <img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI-Uncentered.png" width="400" height=""> | <img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI-Centered.png" width="400" height=""> |
 
 
 ## `--full-vertical`
 
 
-Unscaled `928x608 PAL` & `760x508 NTSC`
-
-> [!NOTE]  
-> This is not perfect currently due to the lack of horizontal adjustment, this produces an full-vertical image frame allowing you to visually see VBI data, and syncs however, if your image is not centred properly this may crop the data.
-
-<img src="assets/images/VITC/judgment-day-1993-tv-movie-vbi-data-vitc.png" width="550" height="">
-
+Unscaled `928x608 PAL` & `760x508 NTSC` includes top and bottom sync, useful for cropping and conforming in post rather then in inital export. 
 
 
 ## `--full-frame` 
 
 
-Full 4fsc Signal Frame  `910x524 NTSC` & `1135x624 PAL`
+Full 4fsc Signal Frame
 
 > [!NOTE]  
-> Due to current code with the chroma-decoder this option is not available on current builds. 
+> This has to be manually done via editing the JSON video area values. 
 
-<img src="assets/images/example-media/Full-Frame-Exports/Eden_Project_Demo_Tape_VHS_SP_denterlaced_Video_Levels_MPC_Window.png" width="600" height="">
+- 625-line `"activeVideoStart":20,"activeVideoEnd":1120}`
+
+- 525-line `"activeVideoStart":0,"activeVideoEnd":910}`
+
+| `1135x624 PAL` | `910x528 NTSC`  |
+| -------------- | --------------- |
+| <img src="assets/images/example-media/Full-Frame-Exports/Eden_Project_Demo_Tape_VHS_SP_denterlaced_Video_Levels_MPC_Window.png" width="422" height=""> | <img src="assets/images/example-media/Full-Frame-Exports/VHS-AC3-Full-Frame-4fsc-NTSC.png" width="400" height=""> |
 
 
 ## `--luma-4fsc`
