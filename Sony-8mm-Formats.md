@@ -48,7 +48,7 @@ Jig Setup (Camcorder/Portable Players)
 
 Simply visually check your pin amount and buy the correct jig with the links below.
 
-[Jigs (Unpopulated)](https://www.aliexpress.com/item/4001156449357.html?) / [Jigs (With 2.54mm pins)](https://www.aliexpress.com/item/1005003713202720.html?) / [Flex Cable 0.5mm Pitch](https://www.aliexpress.com/item/32916422564.html?) / [DuPont to BNC](https://www.aliexpress.com/item/1005004394809131.html?) [Type 2 USB Power Adapter](https://www.aliexpress.com/item/33033058175.html?) / [Type 1 USB Power Adapter](https://www.aliexpress.com/item/32963987768.html?)
+[Jigs (Unpopulated)](https://s.click.aliexpress.com/e/_DDzalwj) / [Jigs (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DkZFTVv) / [Flex Cable 0.5mm Pitch](https://s.click.aliexpress.com/e/_DD5gRMR) / [DuPont to BNC](https://s.click.aliexpress.com/e/_DBDAGXp) [Type 2 AC-L200 USB Power Adapter](https://s.click.aliexpress.com/e/_DkeCeDl) / [Type 1 AC-L100 USB Power Adapter](https://s.click.aliexpress.com/e/_Dkyoi6R)
 
 Check the service manual to see what pins have the RF signal. Like any RF tap a 10uf capacitor (ceramic) may be required in-line to get a workable signal depending on setup and device. Some users on the [DD86 Discord](https://discord.gg/pVVrrxd) have had some trouble with getting good output from the newer Sony camcorders, so what input impendence values are optimal are not quite ironed out yet for the long list of non-tested devices.
 
