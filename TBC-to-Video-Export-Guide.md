@@ -377,7 +377,7 @@ These commands work well for 16:9 widescreen letterbox crop tapes rendering only
 
 Scaled `720x608 PAL` & `720x508 NTSC` (IMX/D10)
 
-| Uncentered                                                                                                | Properly Centered                                                                                       |
+| Incorrrectly Centered | Properly Centered                                                                                       |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | <img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI-Uncentered.png" width="400" height=""> | <img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI-Centered.png" width="400" height=""> |
 
