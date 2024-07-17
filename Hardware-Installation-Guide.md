@@ -56,11 +56,11 @@ Sony decks normally have 2.54mm pin-header test points
 (These cables can be made at home with RG316 & 26AGW copper wire via soldering iron, crimper & heat shrink)
 
 
-[DuPont Female to BNC](https://www.aliexpress.com/item/1005004394809131.html?) / [DuPont Male to BNC](https://www.aliexpress.com/item/1005004385167455.html?) / [SMA to DuPont Female](https://www.aliexpress.com/item/1005004381724856.html?) adapters.
+[DuPont Female to BNC](https://s.click.aliexpress.com/e/_DBXtcM3) / [DuPont Male to BNC](https://s.click.aliexpress.com/e/_DldgSHV) / [SMA to DuPont Female](https://s.click.aliexpress.com/e/_DdLP7v1) adapters.
 
 [Example](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#sony-slv-677hf) (This applies to VHS/Beta/Video8/High8)
 
-If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [AliExpress](https://www.aliexpress.com/item/4001006213158.html) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
+If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to allow for live playback alongside RF capture) [AliExpress](https://s.click.aliexpress.com/e/_DCag1dt) / [Amazon US](https://www.amazon.com/DC-Block-Connector-Include-SMA-MF-50KHz-8GHz/dp/B07JR5ZNW7)
 
 <img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg" width="500" height="">
 
@@ -70,9 +70,10 @@ If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to 
 
 BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap. Alternatively, standard Oscilloscope probes set to 1x mode can also be used this manner as they also use standard BNC Connectors. Oscilloscope probes will give some guarantee that the wires and probes are high quality though the probes themselves can also be a bit long and impractical.
 
-[BNC Alligator](https://www.aliexpress.com/item/4000026701711.html?) / [BNC Hook](https://www.aliexpress.com/item/33061527421.html?) / [BNC Standard](https://www.aliexpress.com/item/1005003950007418.html?)
-
-[BNC Banana](https://www.aliexpress.com/item/4000068675886.html?) + [Banana Pin Probes](https://www.aliexpress.com/item/1005001626256474.html?)
+- [BNC Alligator](https://s.click.aliexpress.com/e/_DFOdQpd)
+- [BNC Hook](https://s.click.aliexpress.com/e/_DDhV15p)
+- [BNC Probe](https://s.click.aliexpress.com/e/_DCKVOqf)
+- [BNC Banana](https://s.click.aliexpress.com/e/_DmMXh1D) + [Banana Pin Probes](https://s.click.aliexpress.com/e/_DmwjU0L)
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="500" height="">
 
@@ -91,7 +92,7 @@ Simply visually check your pin amount and buy the correct jig with the links bel
 
 Check the service manual to see what pins have the RF signal, and your ready to go, however a capacitor may be needed in-line like any RF capture method. 
 
-[Jigs (Unpopulated)](https://s.click.aliexpress.com/e/_DkwU5Sf) / [Jigs (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DdqUniX) / [FPC Flex Cables](https://s.click.aliexpress.com/e/_DeGp7l5) / [DuPont to BNC](https://s.click.aliexpress.com/e/_DEUCG3H) / [Type 1 USB Power Adapter](https://s.click.aliexpress.com/e/_Dk3I8nl) / [Type 2 USB Power Adapter](https://s.click.aliexpress.com/e/_DEbUWn5)
+[Jigs (Unpopulated)](https://s.click.aliexpress.com/e/_DDzalwj) / [Jigs (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DkZFTVv) / [Flex Cable 0.5mm Pitch](https://s.click.aliexpress.com/e/_DD5gRMR) / [DuPont to BNC](https://s.click.aliexpress.com/e/_DBDAGXp) [Type 2 AC-L200 USB Power Adapter](https://s.click.aliexpress.com/e/_DkeCeDl) / [Type 1 AC-L100 USB Power Adapter](https://s.click.aliexpress.com/e/_Dkyoi6R)
 
 
 # Helpful Videos for Absolute Beginners
@@ -127,7 +128,7 @@ You will need the following items
 
 * Side Cutters / Sharp Scissors
 
-* A Soldering Iron like the modern [PIENCL](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) / [TS101](https://www.aliexpress.com/item/1005004825634421.html?) (With digital temp control)
+* A Soldering Iron like the modern [PIENCL](https://s.click.aliexpress.com/e/_DErI1KT) / [TS101](https://s.click.aliexpress.com/e/_DlY2NEb) (With digital temp control)
 
 * USB Type-C PD 65~100w [Power Bricks](https://www.amazon.co.uk/dp/B0B3HYBKCQ/) (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
 
@@ -135,11 +136,11 @@ You will need the following items
 
 Optional but worth it for anything related to electronic's work
 
-* [Automatic Wire Strippers](https://www.aliexpress.com/item/1005005066526041.html?)
+* [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
 * [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_DmNwgGB) (DMM)
 * Digital or Analog Benchtop Oscilloscope
 
-Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://www.aliexpress.com/item/1005004686020795.html?) / [Link 2](https://www.aliexpress.com/item/1005005300888993.html?) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
+Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
 
 
 ## Building a Soldering Kit
@@ -149,9 +150,9 @@ Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon
 
 - Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) (50ml jar) or [Antech Tacky](https://amtechdirect.com/shop/amtech-nws-4200-tf-water-washable-anti-oxidation-tacky-solder-flux-orm1-30cc-syringe/)
 
-- [Brass Wire ball Cleaner](https://www.aliexpress.com/item/1005001728288287.html)
+- [Brass Wire ball Cleaner](https://s.click.aliexpress.com/e/_DDkeQXt)
 
-- [Solder Wicking](https://www.aliexpress.com/item/4000223420439.html) - Generic or SuperWick/GootWick
+- [Solder Wicking](https://s.click.aliexpress.com/e/_DFOmsTD) - Generic or SuperWick/GootWick
 
 - Chisel and Bevel Type Tips for your iron.
 
@@ -171,13 +172,13 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 ## Extra Soldering Iron Tips
 
 
-- [More TS100 Type Tips](https://www.aliexpress.com/item/1005004444193347.html) - For PINCEL/TS100/TS101 (Hotswap self heating tips)
+- [More TS100 Type Tips](https://s.click.aliexpress.com/e/_DBeLZPV) - For PINCEL/TS100/TS101 (Hotswap self heating tips)
 
-- [More 900M Type Tips](https://www.aliexpress.com/item/1005003707336091.html) - For Hakko/Generic 900M Type Irons
+- [More 900M Type Tips](https://s.click.aliexpress.com/e/_DevJegT) - For Hakko/Generic 900M Type Irons
 
-- [More T18 Type Tips](https://www.aliexpress.com/item/1005001742285800.html?) - For Hakko/Generic T18 Type Irons
+- [More T18 Type Tips](https://s.click.aliexpress.com/e/_DlJ9Crt) - For Hakko/Generic T18 Type Irons
 
-- [More T12 Type Tips](https://www.aliexpress.com/item/1005003952276176.html?) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
+- [More T12 Type Tips](https://s.click.aliexpress.com/e/_DBYpW59) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
 
 
 ## Basic Parts for making an RF Tap
@@ -938,7 +939,7 @@ There is two parts to this process, finding your imput termination and finding y
 > There is a [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)!
 
 
-Use 50Ohm BNC cables or a [direct coupler](https://www.aliexpress.com/item/32530974771.html?) for the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme).
+Use 50Ohm BNC cables or a [direct coupler](https://s.click.aliexpress.com/e/_DBSsTZv) for the [DomesDayDuplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator).
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
 
