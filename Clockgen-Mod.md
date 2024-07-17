@@ -339,8 +339,12 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 ## Jig Board 
 
 
+> [!TIP]  
+> You can order pre-assmbled jigs or bare PCBs [here!](https://ko-fi.com/s/a96ce9c656)
+
+
 > [!WARNING]  
->Ensure all parts are populated in the correct orientation as shown in the image below.
+> Ensure all parts are populated in the correct orientation as shown in the image below.
 
 
 <img src="assets/cxadc-clockgen-mod/photo_2024-02-20_03-03-41.jpg" width="400" height="">
@@ -353,7 +357,7 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 - R2: 1K Ohm (5% tolerance or better)
 - R3: 10K Ohm (5% tolerance or better)
 - 2mm thick 25mm wide double sided foam tape. 
-- 26AGW wire in 4 colours, works well and is very available. 
+- 26AGW wire in 4 colours [Link](https://s.click.aliexpress.com/e/_DC356AP)
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.53.53.jpg" width="500" height="">
 
@@ -380,7 +384,7 @@ AliExpress is most likely the cheapest place to source these but are very availa
 
 - [Adafruit Si5351A](https://www.adafruit.com/product/2045) for generating the shared clock source with 5 potential inputs.
 
-- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
+- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input baseband Linear or HiFi audio capture.
 
 Parts:
 
