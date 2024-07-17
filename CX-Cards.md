@@ -25,7 +25,7 @@ This page has overview information, for more in-depth information on the driver 
 
 Recommended card type: [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) 
 
-AliExpress is currently the best supplier of the [CX White Card](https://www.aliexpress.com/item/1005005186457820.html) at 16~30 USD.
+AliExpress is currently the best supplier of the [CX White Card](https://s.click.aliexpress.com/e/_DdabXCP) at 16~30 USD.
 
 **Why PCIe 1x Cards and not any old PCI card?**
 
@@ -35,13 +35,13 @@ Hardware standardization makes it easier to support the software/hardware intero
 ## Should I buy more than one card?
 
 
-For Video8/Hi8/LaserDisc FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
+For Video8/Hi8/LaserDisc/Betamax NTSC FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
 
 For SMPTE-C/SMPTE-B you will only need one card for Video RF but will require a synchronised solution for Audio/Timecode.
 
 Buy 2 or more if you wish to do 
 
-- VHS/SVHS/Betamax/SuperBeta - Video & HiFi (now with synchronised timing!)
+- VHS/SVHS/Betamax PAL - Video & HiFi (now with synchronised timing!)
 - Betacam/Betacam SP/MI/MII/W-VHS dual video channel capture.
 - Have a flexible setup or do multiple decks at the same time.
 
@@ -88,6 +88,16 @@ The ADA4857 board also provides a way to better match the impedance of the test 
 | <img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height=""> | <img src="assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height=""> |
 
 
+## ADA4857
+
+
+The dual channel ADA4857 IC based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based setups with stock 75ohm termination providing fixed gain amplification.
+
+[ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
+
+
+## AD8367
+
 > [!NOTE]
 > The AD8367 is no longer recommended as the input termination is internal to the IC, making it hard to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, if having issues please use the ADA4857 instead.
 
@@ -96,18 +106,7 @@ The ADA4857 board also provides a way to better match the impedance of the test 
 > The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required.
 > Jumper configuration in automatic gain mode "AGC" is both pairs with jumpers as shown in image.
 
-
-[ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
-
 [AD8367 Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [AD8367 with Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
-
-
-## ADA4857
-
-The dual channel ADA4857 IC based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based setups with stock 75ohm termination providing fixed gain amplification.
-
-
- based board by Rene Wolf 
 
 
 # Cooling Mod 
@@ -157,11 +156,15 @@ With de-soldering and a pair of flush cutters, you can replace the RCA connector
 
 Can I just use the unpopulated pad? (get a drill bit and make a new hole bracket and you can)
 
-[OEM DOSIN-801-0073](https://www.lcsc.com/product-detail/RF-Connectors-Coaxial-Connectors_dosinconn-DOSIN-801-0073_C5155164.html) / [AliExpress 1](https://www.aliexpress.com/item/32872810479.html) [AliExpress 2](https://www.aliexpress.com/item/1005004719996407.html?) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU)
+[AliExpress 1](https://s.click.aliexpress.com/e/_DESK6C7) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU) / [OEM DOSIN-801-0073](https://www.lcsc.com/product-detail/RF-Connectors-Coaxial-Connectors_dosinconn-DOSIN-801-0073_C5155164.html)
 
 
 # Crystal Mod - (5-25USD)
 
+
+[Generic 40mhz Fundamental](https://s.click.aliexpress.com/e/_DCCvw4L)
+
+`ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sourced from most vendors)
 
 Features:
 
@@ -169,6 +172,7 @@ Features:
 
 > [!NOTE]  
 > CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as its the most optimal SNR wise for the ADC. 
+
 
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
@@ -179,13 +183,12 @@ This simple "cheep and dirty" modification is just replacing the stock crystal w
 
 This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc capture on a budget.
 
-The Crystal: [Generic 40mhz Fundamental](https://www.aliexpress.com/item/1005004606214571.html?) or `ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sourced from most vendors)
 
-> [!NOTE]  
+> [!CAUTION]  
 >  Adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
 
 > [!NOTE]  
-> Not all crystals are perfect and some can be defective and dramatically out of spec.
+> Not all crystals are perfect and some can be defective and dramatically out of spec, so its recommended to order a few. 
 
 
 # Clockgen Mod
