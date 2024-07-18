@@ -93,7 +93,7 @@ The ADA4857 board also provides a way to better match the impedance of the test 
 
 The dual channel ADA4857 IC based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based setups with stock 75ohm termination providing fixed gain amplification.
 
-[ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
+Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 
 
 ## AD8367
@@ -106,7 +106,7 @@ The dual channel ADA4857 IC based amplifier board is has been designed to work w
 > The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required.
 > Jumper configuration in automatic gain mode "AGC" is both pairs with jumpers as shown in image.
 
-[AD8367 Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [AD8367 with Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+[AD8367 with Pot AliExpress Link](https://s.click.aliexpress.com/e/_DkNkmkT) / [4.5v AA Battery Holder](https://s.click.aliexpress.com/e/_DdvAVK3)
 
 
 # Cooling Mod 
@@ -126,12 +126,13 @@ Silicone is recommended over hot glue due to the risk of melting, and ease of re
 Requirements: 
 
 - [Soldering Iron with Bevel/Chisel Tip, Flux, 60/40 Solder](Hardware-Installation-Guide#helpful-videos-for-absolute-beginners)
-- [40x40mm heat sync & fan](https://www.aliexpress.com/item/32370780805.html?) 
-- [Thermal Pad](https://www.aliexpress.com/item/33040781767.html?) / [Thermal Paste](https://www.aliexpress.com/item/1005004187630054.html?)
-- [Silicone Glue](https://www.aliexpress.com/item/4000959632758.html?)
+- [40x40mm heat sync & fan](https://s.click.aliexpress.com/e/_Dl2d1Aj) 
+- [Thermal Pad](https://s.click.aliexpress.com/e/_DkM0oAn) / [Thermal Paste](https://s.click.aliexpress.com/e/_DFBt7GX)
+- [Silicone Glue](https://s.click.aliexpress.com/e/_DeHcwj1)
 
 
 # C31 Removal 
+
 
 Features:
 
@@ -210,11 +211,10 @@ This allows duel channel video formats such as Betacam to be captured, or Video 
 
 External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
 
-- [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
+- [Raspberry Pi Pico](https://s.click.aliexpress.com/e/_DDZsAcj) as the interface and control board.
+- [Adafruit Si5351A](https://s.click.aliexpress.com/e/_DFP2LoB) for generating the shared clock source with 5 potential inputs.
+- [PCM1802 PCB](https://s.click.aliexpress.com/e/_DnDNSCj) ADC for L/R input baseband Linear or HiFi audio capture.
 
-- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for generating the shared clock source with 5 potential inputs.
-
-- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input baseband Linear or HiFi audio capture.
 
 <img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="362" height="">
 <img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
@@ -233,12 +233,12 @@ Clock Speed rate (20/28/40/50 modes) is controlled by a CLI application per card
 <img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
 
 
-# LaserDisc Capture
+# LaserDisc Users
 
 
-For laserdisc you may want to use the LPF mod (low pass filter) and more information can be read in greater details here:
+For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and ampifyer modding to optmise souly for LaserDisc.
 
-[Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
+- [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
 
 
 # Page End
