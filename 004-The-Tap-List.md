@@ -418,8 +418,6 @@ Linear Only Output
 <img src="assets/images/vhs/Panasonic-NV-HD610/nv_hd610 video rf.jpg"  width="600" height="">
 
 
-
-
 ## Panasonic NV-HD630
 
 
@@ -431,13 +429,8 @@ Marked in order
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-06.59.16.jpg"  width="600" height="">
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B-Sony-ILCE-6000-2023.04.07-07.57.44-2.jpg"  width="600" height="">
-
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="600" height="">
 
 1. TW3001 RF C - Video FM 
-
-2. TW502 - ENVE (HiFi FM)
 
 2. TW501 FM Mix Out - HiFi FM RF (On some decks?)
 
@@ -445,10 +438,17 @@ Marked in order
 
 4. TW3 CVBS Input - Composite Video Input
 
+5. TW502 - ENVE (HiFi FM)
+
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg"  width="600" height="">
+
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG"  width="600" height="">
+
+
 Ground is easily assessable via the TV pack or via pads under the HiFi tap (TW502) area.
 
-Potless [AD8367](Amplificaiton-R&D#analogue-devices-ad8367) & [vhs-rf-amp-ada4857](Amplificaiton-R&D#vhs-rf-amp-ada4857) Amplifiers have been tested with CX Cards & DdD.
-
+Potless [AD8367](Amplificaiton-R&D#analogue-devices-ad8367) & the current standard [ADA4857](Amplificaiton-R&D#vhs-rf-amp-ada4857) amplifier has been tested with CX Cards & DdD and work quite well yilding 40-44 dB Black SNR.
 
 
 > [!NOTE]  
@@ -464,9 +464,6 @@ Potless [AD8367](Amplificaiton-R&D#analogue-devices-ad8367) & [vhs-rf-amp-ada485
 
 > [!NOTE]  
 > No HiFi on this deck.
->
-> 
-
 
 
 ## Panasonic Panasonic AG-1730
@@ -511,11 +508,10 @@ There is enough space for 2 BNC bulkheads next to the right side of the TV Modul
 
 **Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1pZup6UA-aphUDAUQtvUblo1P73u8qpID&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
 
-<img src="assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230101_184514.jpg"  width="400" height="">
+<img src="assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230101_184514.jpg"  width="400" height=""><img src="assets/images/vhs/JVC-BR-S622U/BR-S622U-20230113_173747.jpg" width="400" height="">
 
-<img src="assets/images/vhs/JVC-BR-S622U/R-S622U-20230113_173747.jpg  width="400" height="">B
-
-<img src="assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230108_185306.jpg"  width="400" height=""><img src="assets/images/vhs/JVC-BR-S622U/BR-S622U_RF_tap.jpg"  width="400" height="">
+<img src="assets/images/vhs/JVC-BR-S622U/JVC-BR-S622U-20230108_185306.jpg"  width="400" height="">
+<img src="assets/images/vhs/JVC-BR-S622U/BR-S622U_RF_tap.jpg" width="400" height="">
 
 
 
@@ -1362,6 +1358,11 @@ Pin 8 - Ground
 <img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Top.jpg" width="400" height="">
 
 <img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Jig.jpg" width="400" height="">
+
+
+## Sony Video8 CCDTRV310
+
+
 
 
 
