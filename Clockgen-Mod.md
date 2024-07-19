@@ -33,14 +33,21 @@ C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 
 # Capture
 
+
 - Direct capture creates 2 40msps files 
 - Resampling uses SoX on the HiFi RF to make a 10msps 8-bit file
 
 If your system is slow and or very low end direct capture is the most safe option if your noticing differences between decoded HiFi and baseband captures of HiFi for example.
 
-## Direct Capture Script
+
+- [Direct Capture Script (Without HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-direct.sh)
+- [Capture Script (With HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-resampled.sh)
+- [Collect Info Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/collect-info.sh)
+- [SoX Benchmark Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/sox-benchmark.sh)
+
 
 ## Capture Script With Resampling 
+
 
 Synchronised capture is all scripted into a single `.sh` file to run it simply download it and define the output path
 
@@ -68,14 +75,6 @@ Audio is 24-bit 3 channel 46875sps (46khz) file the mapping is:
 You will want to map this to 2 separate audio tracks for muxing into a final video file.
 
 The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
-
-- [Capture Script (With HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-resampled.sh)
-
-- [Capture Script (Without HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-direct.sh)
-
-- [Collect Info Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/collect-info.sh)
-
-- [SoX Benchmark Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/sox-benchmark.sh)
 
 
 ## Web Server 
@@ -137,11 +136,9 @@ Sample rate modes are the following:
 
 `28.63msps`, `20msps`, `40msps`, `50msps`
 
-
 To open the terminal control window use:
 
     alsamixer 
-
 
 Press `F6`
 
@@ -163,7 +160,6 @@ That is about it, you only play with these settings when doing manual overrides 
 
 
 # Setup 
-
 
 
 ## Software Setup
@@ -205,7 +201,6 @@ After a successful flashing this will show up as a microphone 3ch 48khz device t
 Internal USB headers can be used for the data connection to the Pi Pico
 
 Normally PC's and Servers have internal USB 2.0 header's for basic devices.
-
 
 
 ## Shielded Case & Bracket
@@ -380,11 +375,11 @@ There is 3 off shelf boards used for this:
 
 AliExpress is most likely the cheapest place to source these but are very available on Amazon and other venders globally.
 
-- [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board via USB (you can use the stock one or USB-C ones)
+- [Raspberry Pi Pico](https://s.click.aliexpress.com/e/_DDZsAcj) as the interface and control board via USB (Clockgen PCB is based around the 1st party green PCB but you can use Micro-USB or USB-C port versions)
 
-- [Adafruit Si5351A](https://www.adafruit.com/product/2045) for generating the shared clock source with 5 potential inputs.
+- [Adafruit Si5351A](https://s.click.aliexpress.com/e/_DFP2LoB) for generating the shared clock source with 5 potential inputs.
 
-- [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input baseband Linear or HiFi audio capture.
+- [PCM1802 PCB](https://s.click.aliexpress.com/e/_DnDNSCj) ADC for L/R input baseband Linear or HiFi audio capture.
 
 Parts:
 
