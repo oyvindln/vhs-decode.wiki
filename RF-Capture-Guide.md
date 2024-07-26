@@ -15,7 +15,7 @@ RF Capture in practice is very simple.
 
 You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server chassis.
 
-You have followed setup docs for your operating system and or hardware.
+You have decided on a hardware option for your capture workflow. 
 
 
 # Cleaning
@@ -40,46 +40,39 @@ VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm 
 
 Hardware:
 
-| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support | 
-|-------------------|-------------|-----------------|----------------|---------------|
+| Device                                                                    | Image                                                                                                                       | Interface |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------- |
+| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png"  width="300" height="">                                         | USB 3.0   |
+| [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png"  width="300" height=""> | PCIe 1x   |
+| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg"  width="400" height="">           | USB 2.0   |
+
+
+| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
+| ----------------- | ----------- | --------------- | -------------- | ------------- |
 | Microsoft Windows | Yes*        | No              | Yes            | Yes           |
 | Apple MacOS       | Yes         | No              | Yes            | Yes           |
 | Apple MacOS ARM   | Yes         | No              | Yes            | Yes           |
-| Linux             | Yes         | Yes             | Yes            | Yes           | 
+| Linux             | Yes         | Yes             | Yes            | Yes           |
 | Linux Arm         | ?*          | Yes*            | Yes            | Yes           |
 
 *DdD has sample drop issues on Windows at times & has not been tested or have a app build for Linux arm. 
 
+*CX Cards driver may be implemented for windows in the future.
+
 Media:
 
-| Media RF Type    | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
-|------------------|-------------|-----------------|----------------|---------------|
-| Video FM RF      | Yes         | Yes             | No             | Yes           |
-| HiFi FM RF       | Yes         | Yes             | Yes            | Yes           |
-| CVBS RF          | No          | Yes*            | No             | Yes           |
+| Media RF Type | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
+| ------------- | ----------- | --------------- | -------------- | ------------- |
+| Video FM RF   | Yes         | Yes             | No             | Yes           |
+| HiFi FM RF    | Yes         | Yes             | Yes            | Yes           |
+| CVBS RF       | No          | Yes*            | No             | Yes           |
 
 
 *CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with a external amplifier also.
 
-The RTLSDR does not have enough bandwidth for FM video.
+The RTLSDR does not have enough bandwidth for FM video, and is only for HiFi RF.
 
 The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
-
-
-# Hardware
-
-
-<img src="assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png"  width="600" height="">
-
-[DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) USB 3.0 Card
-
-[CX Card White](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) PCIe 1x Card
-
-[Analogue Devices AD8367](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification)  RMS Amplifier with SMA Connectors.
-
-<img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg"  width="600" height="">
-
-[RTLSDR](RTLSDR) is an affordable SDR radio that can capture HiFi signals for real-time decoding and saving to file. 
 
 
 # Example Setup & Workflow
@@ -90,7 +83,7 @@ The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
 > [!CAUTION]  
 > VHS, SVHS, BetaMax is 2 RF Test Points - HiFi RF & Video RF
 
-<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="400" height="">
+<img src="assets/images/graphics/VHS-Decode-Workflow-16-by-9-Overview-Current.png" width="400" height="">
 
 > [!NOTE]
 > Video8, Hi8 & LaserDisc are signal test point RF capture formats, Video/HiFi are on separate carriers on 1 capture file.
@@ -360,23 +353,23 @@ The duplicator has one point of physical control this is a 4 DIP switch that con
 All selected in this up position is 1111 or 2.02 Minimum Gain When dip’s 2-3-4 are down it's 1000 this is the maximum gain of 8.5, the table below shows all possible positions.
 
 
-|**Configuration**|**Switch Position**|**Gain**|
-|-----------------|-------------------|--------|
-| 15              | 1111              | 2.02   |
-| 7               | 0111              | 2.17   |
-| 11              | 1011              | 2.27   |
-| 13              | 1101              | 2.45   |
-| 3               | 0011              | 2.54   |
-| 14              | 1110              | 2.59   |
-| 5               | 0101              | 2.79   |
-| 6               | 0110              | 3.02   |
-| 9               | 1001              | 3.04   |
-| 10              | 1010              | 3.34   |
-| 1               | 0001              | 3.8    |
-| 12              | 1100              | 4      |
-| 2               | 0010              | 4.4    |
-| 4               | 0100              | 6      |
-| 8               | 1000              | 8.5    |
+| **Configuration** | **Switch Position** | **Gain** |
+| ----------------- | ------------------- | -------- |
+| 15                | 1111                | 2.02     |
+| 7                 | 0111                | 2.17     |
+| 11                | 1011                | 2.27     |
+| 13                | 1101                | 2.45     |
+| 3                 | 0011                | 2.54     |
+| 14                | 1110                | 2.59     |
+| 5                 | 0101                | 2.79     |
+| 6                 | 0110                | 3.02     |
+| 9                 | 1001                | 3.04     |
+| 10                | 1010                | 3.34     |
+| 1                 | 0001                | 3.8      |
+| 12                | 1100                | 4        |
+| 2                 | 0010                | 4.4      |
+| 4                 | 0100                | 6        |
+| 8                 | 1000                | 8.5      |
 
 
 RF Capture Mode: 10-bit packed
