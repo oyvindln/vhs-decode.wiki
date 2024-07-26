@@ -42,13 +42,11 @@ Hardware:
 
 | Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support | 
 |-------------------|-------------|-----------------|----------------|---------------|
-| Microsoft Windows | Yes*        | No*             | Yes            | Yes           |
+| Microsoft Windows | Yes*        | No              | Yes            | Yes           |
 | Apple MacOS       | Yes         | No              | Yes            | Yes           |
 | Apple MacOS ARM   | Yes         | No              | Yes            | Yes           |
 | Linux             | Yes         | Yes             | Yes            | Yes           | 
-| Linux Arm         | No          | Yes*            | Yes            | Yes           |
-
-*CX Cards driver may be implemented for windows in the future.
+| Linux Arm         | ?*          | Yes*            | Yes            | Yes           |
 
 *DdD has sample drop issues on Windows at times & has not been tested or have a app build for Linux arm. 
 
