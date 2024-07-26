@@ -582,7 +582,7 @@ If you wish to not hard modify players or a jig board then you can install a cap
 
 - In-Line Splice method adding an ceramic in-line to the signal wire.
 
-<img src="assets/images/Hardware-Guide/Ceramic-in-line_Sony_ILCE-6000_2024.04.05_05.33.37.jpg" width="400" height="">
+<img src="assets/images/Hardware-Guide/Ceramic_Capasitor_In-Line_Sony_ILCE-6000_2024.04.05_05.33.37.jpg" width="400" height="">
 
 - BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
 
