@@ -83,7 +83,7 @@ When installing from source, if you want the gui you have `hifi_gui` and `hifi_g
 
 QT5
 
-    pipx install vhs_decode[hifi_gui]
+    pipx install .[hifi_gui]
 
 QT6
 
