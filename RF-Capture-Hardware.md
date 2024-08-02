@@ -163,11 +163,11 @@ Formerly called adc_usb3 / **SMIRF** - Simultaneous Multi Input RF Capture. - [D
 [GitHub](https://github.com/Stefan-Olt/MISRC) / [GitHub Wiki](https://github.com/Stefan-Olt/MISRC/wiki)
 
 
-PCB: 20-30USD / Parts 100-120USD
+Price estimates PCB: 20-30USD / Parts 100-120USD
 
 Mainboard + FX3 USB 3.0 board
 
-[PCBway Order Link](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0.html)
+PCBway Order Link will be available once logistics are worked out
 
 Features 
 
