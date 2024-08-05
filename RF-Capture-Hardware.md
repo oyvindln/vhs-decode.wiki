@@ -167,7 +167,7 @@ Price estimates PCB: 20-30USD / Parts 100-120USD
 
 Mainboard + FX3 USB 3.0 board
 
-PCBway Order Link will be available once logistics are worked out
+[V1.5 PCBway Order](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0_998c1a4f.html) (PCB + Assembly)
 
 Features 
 
@@ -182,6 +182,8 @@ Features
 <img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height="">
 
 > Rev 1.0 (Currently on Rev 2.1)
+
+If you would like to help the fund development please head over to [Donations](Donations)
 
 
 # Non-Standardised 
