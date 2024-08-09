@@ -1,3 +1,24 @@
+# FM RF Archival 
+
+
+<img src="assets/images/Signal-Examples/Signals-Path-Of-Decode-2.png"  width="1000" height="">
+
+
+# Analog To Digital
+
+
+<img src="assets/images/Signal-Examples/Analog-to-Digital-Converters-Sample-Rate.png"  width="800" height="">
+
+Digital sampling is a simple concept, your taking wave of voltage information and giving it a high/low vlaue so a 1 or 0 to map the signal into a waveform, higher the sampling more accurate the wave is to a point of 1:1 digital replcia. 
+
+Detail level per each simple is defined by bit depth so 8-bit means 256 values of information per each sample thinkable in terms of steps of detail and 10-bit means 1024 values. 
+
+Bandwith or sampling speed the amount of information an ADC can accept and convert to useful information is defined by sample rate in sps or msps normally samples per second and million samples per second.
+
+
+<img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/Munday_Demo_Tape_Adobe_Audition_Frame_Level.png"  width="800" height="">
+
+
 # Nyquist Sampling
 
 
@@ -23,7 +44,11 @@ The digital sampling rate of a composite video signal with respect to the sub-ca
 
 The 4fsc frequency sample rate is defined based off full spec composite
 
+
 ### NTSC (SMPTE 244M)
+
+
+<img src="assets/images/example-media/Full-Frame-Exports/VHS-AC3-Full-Frame-4fsc-NTSC.png"  width="500" height="">
 
 FPS: 29.97
 
@@ -31,9 +56,12 @@ FPS: 29.97
 
 Full Signal Frame: 910x525
 
-Active Picture Area: 720x480
+Active Picture Area: 720x486 & 720x480
+
 
 ### PAL (EBU 3280)
+
+<img src="assets/images/example-media/Full-Frame-Exports/SVHS-Colourbars-Full-Frame-4fsc-PAL.png"  width="500" height="">
 
 FPS: 25
 
@@ -58,13 +86,18 @@ Some good real world examples is the HiFi carrier positions on common video tape
 
 ### VHS HiFi
 
+
 Left 1.3Mhz / Right 1.7mhz
+
 
 ### Video8 & High8 HiFi
 
+
 Left 1.5Mhz / Right 1.7Mhz
 
+
 ### Beta HiFi
+
 
 Left is 1.38Mhz A head & 1.53Mhz B head
 
@@ -82,6 +115,7 @@ The following pages give a clear explanation of what 4fsc, S-Video, and Chroma S
 
 
 ## 4fsc
+
 
 Four times the frequency of subcarrier, this is normally based off the composite signal standard for PAL/NTSC.
 
