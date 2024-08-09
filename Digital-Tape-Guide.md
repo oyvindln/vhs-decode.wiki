@@ -140,7 +140,7 @@ PAL SD: 720x576  (625i25) (25fps in 50 fields or 50i)
 
 NTSC SD: 720x480 (525i29.97) (29.97fps in 59.94 fields or 59.94i)
 
-PAL IMX: 720x612
+PAL IMX: 720x608
 
 NTSC IMX: 720x512
 
@@ -252,7 +252,6 @@ Interface can do & 400mbps for 4pin and 800mbps for 9pin.
 ------------------
 
 
-
 ### Mac: 
 
 
@@ -320,6 +319,29 @@ SDI also has playout cards to playout to video monitors and dubbing back to tape
 
 
 ## SDI Hardware
+
+
+If you have D1/D2/D3 tapes read this if not, you may ignore it!
+
+Ambridged from a conversation with [Stephen Neal](https://discord.com/channels/665557267189334046/665559943461601280/1263398625120096266) - 18/07/2024
+
+
+As others have said - the `.tbc` file format used for composite storage in vhs/ld-decode is based on the 4fsc format (It is true 4fsc for NTSC sources, but not quite 4fsc for PAL because it has a whole number of samples for every line - 1135 - whereas EBU PAL 4fsc has 1135+(4/625) samples each line (The EBU 4fsc format has one line with 2 additional samples in each field to keep things frame repetitive - because the PAL subcarrier whilst derived from fH like NTSC, doesn't have a whole number of subcarrier samples per line, unlike NTSC) 
+
+(This has implications for playback on a CRT, but digital capture cards can mostly ignore this diffrance, but does not matter for a file based workflow with the ld-chroma-decoder)
+
+All 4 SD-SDI modes are 10-bit capable (4fsc NTSC, 4fsc PAL, 4:2:2 13.5MHz and the little-used 4:2:2 18MHz aimed at 16:9 production, but close-to-all if not all 16:9 production was at 13.5MHz in Europe) - and all SDI modes are uncompressed. (SDTI is the allied standard for carrying compressed media over SDI connections - which is used for codec-native copying between VTRs or Servers without decoding and recoding) 
+
+Technically the 4fsc SDI (A and B variants of SMPTE 259M) support 10-bit depth (just as the 4:2:2 C-variant does) - but neither the D2 nor the D3 VTRs did.  
+
+As they were the only real 4fsc digital sources and destinations (often used as digital islands in otherwise analogue set-ups - as 4fsc digital camera outputs and vision mixer/switchers were quite unusual, and almost unheard of in PAL-land), and as older 2" and 1" analogue VTRs were often limited to 8 bit quality or lower by their integrated TBCs - there was no real driving force for >8 bit sampling for composite.  
+
+A lot of 4:2:2 SD-SDI stuff is also limited to 8-bit (even though the standard supports 10-bit) - so anything that went through a 4:2:2 SDI chain (where vision mixers and DVEs may have been limited to 8-bit) may well also be capped at 8-bit (even if recorded to 10-bit capable Digital Betacam)
+
+
+So the reality is that if you're capturing content that was edited on 2", 1", D2 or D3 - there's no real point in capturing at a significantly higher bit-depth. D2 and D3 were deemed the gold standard of recorders for composite analogue (and many broadcasters copied their 2" and 1" archive to those formats to preserve it). (Component analogue VTRs like Betacam SP and MII were used in composite production too - and they too had 8-bit depth TBCs and CTDM chroma processing on and off tape)
+
+The reality is that there are very few composite sources (other than a live camera output) that would benefit from >8 bit sampling?  The broadcast industry certainly didn't deem it worth using for a potential quantisation noise reduction (the sources are noisy enough that your benefits of reducing quantisation noise are likely to give you minimal returns)
 
 
 ## PCIe Desktop (Windows, Linux & Hackintosh):
