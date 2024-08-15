@@ -4,15 +4,14 @@
 # VHS-Decode Wiki 
 
 
-This is the VHS-Decode Wiki written and maintained by [Harry Munday](https://github.com/harrypm) (harry@opcomedia.com),
-Inside this wiki and its pages, you will find everything! from easy-to-understand technical guidance and notations for getting a signal out of VCRs, capturing original [FM RF](Signal-Sampling) signals off of tapes, storing them and finally processing them into lossless digital media archives.
+This is the VHS-Decode Wiki written and maintained by [Harry Munday](https://github.com/harrypm) (harry@opcomedia.com).s
+Inside this wiki and its pages, you will find everything! From easy-to-understand technical guidance and notations for getting a signal out of VCRs, capturing original [FM RF](Signal-Sampling) signals off of tapes, storing them and finally processing them into lossless digital media archives.
 
-Want to support the work? visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
+Want to support the work? Visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
 
 VHS-Decode is part of a family of software sharing the same tools & developers!
 
 [CVBS (Composite) Decode](CVBS-Composite-Decode) / [HiFi Decode](HiFi-Decode) / [RTLSDR HiFi Decode](RTLSDR) / [LaserDisc Decode](https://github.com/happycube/ld-decode) / [MUSE-Decode](https://bitbucket.org/staffanulfberg/ldaudio/src/master/musecpp/) / [CD-Decode](https://github.com/happycube/cd-decode) / [FL2K TBC Player](TBC-To-Analogue)
-
 
 
 ## Start Here!
@@ -44,20 +43,21 @@ We have a overview YouTube video!
  <img src="assets/images/video-thumbnails/decode-basic-video-thumbnail-1-2024.png" alt="Watch the video" width="400" height="" border="" />
 </a>
 
+And more content: 
 
-Odysee [Official VHS-Decode](https://odysee.com/@vhs-decode:7) - TheRealHarrypm
+Odysee [Official VHS-Decode](https://odysee.com/@vhs-decode:7) - `therealharrypm`
 
-Odysee [The Rewinding](https://odysee.com/@therewinding:4) - MrCarter
+Odysee [The Rewinding](https://odysee.com/@therewinding:4) - `MrCarter`
 
-YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - Jitterbug
+YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - `Jitterbug`
 
 
 ## Summary
 
 
-Thanks to low-cost analogue to digital converters [CX Cards](CX-Cards) & [RTLSDR](RTLSDR) alongside the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) direct digitisation and archival of many magnetic analouge media formats can be done not only properly but affordably with original FM RF (Frequency Modualted Radio Frequency) signals being captured and preserved in the digital file realm this is dubbed as the "FM RF Archival" method. 
+Thanks to low-cost analogue to digital converters [CX Cards](CX-Cards) & [RTLSDR](RTLSDR) alongside the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) direct digitisation and archival of many magnetic analouge media formats can be done not only properly, but affordably with original FM RF (Frequency Modualted Radio Frequency) signals being captured and preserved in the digital file realm. This is dubbed as the "FM RF Archival" method. 
 
-Unlike limited baked-in standard S-Video/Composite, baseband video & audio capture, FM RF capture allows the original tape signals to be stored making a true digital master copy of your analogue media removing the need for expensive time base correctors and even working physical players in the future.
+Unlike limited baked-in standard S-Video/Composite, baseband video & audio capture, FM RF capture allows the original tape signals to be stored making a true digital master copy of your analogue media, thus removing the need for expensive time base correctors and even working physical players in the future.
 
 The decode family of tools brings you a state of the art archival toolchain to make use of these FM RF archives today!
 
@@ -67,7 +67,7 @@ The decode family of tools brings you a state of the art archival toolchain to m
 
 FM RF capture and subsequent software decoding provides anyone with a standard desktop or laptop a complete software-defined videotape player with a full suite of "after the fact" broadcast level processing & manipulation tools with a full-frame software-based time base corrector, drop out detection, and compensation practically speaking near endless remastering potential. 
 
-Simpler digitisation, with conversion to baseband and then video files being a fluid copy-paste drag and drop experience for [many tape formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) not limited to just VHS or SVHS, the burden of effort is no longer tied to high cost real-time equipment allowing for near endless remastering possibility's only limited to the potential of the media format and not the hardware used to capture it.
+Simpler digitisation, with conversion to baseband and then video files being a fluid copy-paste drag 'n drop experience for [many tape formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) not limited to just VHS or SVHS, the burden of effort is no longer tied to high cost real-time equipment allowing for near endless remastering possibility's only limited to the potential of the media format and not the hardware used to capture it.
 
 
 ## Breakdown of FM RF Archival
@@ -75,11 +75,11 @@ Simpler digitisation, with conversion to baseband and then video files being a f
 
 *Bypass all non-essential hardware, and process it all in software directly.* 
 
-*Capture today decode tomorrow!*
+*Capture today, decode tomorrow!*
 
 <img src="assets/images/graphics/VHS-Decode-Workflow-16-by-9-Overview-Current.png" width="800" height="">
 
-To see more expanded examples see the [The Visual Diagrams Page](Diagram-Visuals).
+To see more expanded examples, see [The Visual Diagrams Page](Diagram-Visuals).
 
 > [!NOTE]
 > Sony's 8mm formats Video8 & Hi8 is only 1 RF signal point that contains Video/HiFI FM/RCTC-Timecode, but VHS & Betamax are two separate FM RF test points. 
@@ -90,7 +90,7 @@ To see more expanded examples see the [The Visual Diagrams Page](Diagram-Visuals
 
 For various tape media formats we create what we call an "RF Tap" and its as simple as the following: 
 
-- VCR/VTR Player --> Find FM RF Test Points --> Add a Decoupling 10uf Ceramic Capacitor --> 50Ohm RG316/RG178 Cabling --> BNC or SMA Bulkhead Connector.
+- VCR/VTR Player --> Find FM RF Test Points --> Add a Decoupling 10 µF Ceramic Capacitor --> 50 Ohm RG316/RG178 Cabling --> BNC or SMA Bulkhead Connector.
 
 - RF Tap (Bulkhead) --> [Amplifier](Amplificaiton-R&D) or Direct --> RF Capture Hardware (CX Card, DdD, MIRSC, RLTSDR or outher ADC) -> 8-bit or 16-bit stream of RF Samples --> RF Data File --> Software Chain.
 
@@ -100,22 +100,22 @@ For various tape media formats we create what we call an "RF Tap" and its as sim
 
 2. [RF File of Tape](File-&-Data-Formats) --> [FLAC Compression](RF-Compression-&-Decompression-Guide) --> [Optical Archive](Media-Archival-Guide) or [LTO Tape Archive](Media-Archival-Guide#lto-linear-tape-open).
 
-3.  HiFi FM File (RAW or FLAC) -> [HiFi Decode](HiFi-Decode) -> Demodulation & Noise Reduction -> FLAC 24-bit 48khz audio file.
+3.  HiFi FM File (RAW or FLAC) --> [HiFi Decode](HiFi-Decode) --> Demodulation & Noise Reduction --> FLAC 48kHz 24-bit audio file.
 
-4.  Video FM File (RAW or FLAC) -> [VHS-Decode](RF-Capture-Decoding-Guide) ->  Demodulation & Time Base Correction -> Composite or S-Video [.TBC Files](File-&-Data-Formats) `video.tbc` & `video_chroma.tbc` -> [VBI Data Extraction](Identifying-vbi-data) `ld-process-vbi` -> `ld-analyse` Inspection & adjustment -> [TBC Video Export](TBC-to-Video-Export-Guide) FFmpeg & Chroma-Decoder -> RGB/YUV Uncompressed Colour Stream ->  FFmpeg Encode -> Final Interlaced Video File.
+4.  Video FM File (RAW or FLAC) --> [VHS-Decode](RF-Capture-Decoding-Guide) ->  Demodulation & Time Base Correction -> Composite or S-Video [.TBC Files](File-&-Data-Formats) `video.tbc` & `video_chroma.tbc` --> [VBI Data Extraction](Identifying-vbi-data) `ld-process-vbi` --> `ld-analyse` Inspection & adjustment --> [TBC Video Export](TBC-to-Video-Export-Guide) FFmpeg & Chroma-Decoder --> RGB/YUV Uncompressed Colour Stream ->  FFmpeg Encode -> Final Interlaced Video File.
 
-5.  Interlaced Video Files -> [Deinterlacing](Deinterlacing) -> Use on modern devices.
+5.  Interlaced Video Files --> [Deinterlacing](Deinterlacing) --> Use on modern devices.
 
 
 # Full 4fsc Composite & S-Video in a digital format! 
 
 
-Unlike conventional methods software decoding provides [4fsc sampling](Signal-Sampling) in non-square pixels so not only the visual picture area but the entire signal frame including the vertical blanking area (VBI) so information such as [Closed Captions](Closed-Captioning), [VITC Timecode](VITC-SMPTE-Timecode) and [Teletext](Teletext) can be visually inspected and some can be digitally decoded automatically via `ld-process-vbi` to a standard `.JSON` [metadata file](JSON-Metadata-format) or via 3rd party tools like [VHS-Teletext](https://github.com/ali1234/vhs-teletext/wiki).
+Unlike conventional methods, software decoding provides [4fsc sampling](Signal-Sampling) in non-square pixels so not only the visual picture area but the entire signal frame including the vertical blanking area (VBI) so information such as [Closed Captions](Closed-Captioning), [VITC Timecode](VITC-SMPTE-Timecode) and [Teletext](Teletext) can be visually inspected and some can be digitally decoded automatically via `ld-process-vbi` to a standard `.JSON` [metadata file](JSON-Metadata-format) or via 3rd party tools like [VHS-Teletext](https://github.com/ali1234/vhs-teletext/wiki).
 
 <img src="assets/images/example-media/Full-Frame-Exports/DdD-EBU-Colour-Bar-PAL-VHS-SP-Full-Frame-Colour.png" width="600" height=""> 
 
 
-Thanks to the [Time Base Corrected Format](File-&-Data-Formats)
+Thanks to the [Time Base Corrected Format:](File-&-Data-Formats)
 
 
 | TV System | Full-Frame 4fsc | Frequency      | Frame Rate | Field Rate | Data Rate CVBS      | Data Rate Y+C      | 
@@ -134,7 +134,7 @@ This baseband signal file or file set can also be opened in GNUradio it also all
 # Post Inspection & Levels Adjustment
 
 
-Thanks to the ld-tools and [LD-Analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) (TBC Inspection Tool) complete software control over black & white levels and fully software defined 1/2/3D chroma decoders for NTSC & PAL Composite/S-Video provide a massive amount of adjustment in the baseband signal domain. 
+Thanks to the ld-tools and [LD-Analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) (TBC Inspection Tool), complete software control over black & white levels and fully software defined 1/2/3D chroma decoders for NTSC & PAL Composite/S-Video provide a massive amount of adjustment in the baseband signal domain. 
 
 <img src="assets/ld-analyse-rev7/Rev-7-SVHS-Scopes.png" width="900" height="">
 
@@ -142,7 +142,7 @@ Thanks to the ld-tools and [LD-Analyse](https://github.com/oyvindln/vhs-decode/w
 # Video File Output
 
 
-After decoding and inspection/adjustment the `.tbc` files can then run through the `chroma-decoder` (comb-filter in NTSC speak) which recovers the original colour and can output it as a `RGB` or `YUV` stream this is virtually hands off with `tbc-video-export` with a wide range of FFmpeg profiles for producing [interlaced](Deinterlacing) files ready for playback and further post processing.
+After decoding and inspection/adjustment, the `.tbc` files can then run through the `chroma-decoder` (comb-filter in NTSC speak) which recovers the original colour and can output it as a `RGB` or `YUV` stream this is virtually hands off with `tbc-video-export` with a wide range of FFmpeg profiles for producing [interlaced](Deinterlacing) files ready for playback and further post processing.
 
 For viewing media we recommend players such as [Media Player Classic](https://www.codecguide.com/download_kl.htm) or [VLC](https://www.videolan.org/).
 
@@ -151,7 +151,7 @@ For viewing media we recommend players such as [Media Player Classic](https://ww
 |-----------------------------------------|----------------------------------------------|
 | <img src="assets/images/Post-Processing/TV-PC-Levels.png" width="400" height=""> | <img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height=""> |
 
-
+s
 
 The default output is lossless compressed archival ready `FFV1` & `FLAC` video and audio streams in the reliable `.mkv` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are available.
 
@@ -159,11 +159,13 @@ The default output is lossless compressed archival ready `FFV1` & `FLAC` video a
 ## Software Post Processing
 
 
-- [Lossless Cut](https://github.com/mifi/lossless-cut) & [DaVinci Resolve](https://www.blackmagicdesign.com/nz/products/davinciresolve/) are recommended For editing.
+- [Lossless Cut](https://github.com/mifi/lossless-cut) & [DaVinci Resolve](https://www.blackmagicdesign.com/nz/products/davinciresolve/) are recommended for editing.
 
 - [Interlacing & Deinterlacing Guide](Deinterlacing)
 
-After the interlaced video files are created they can then be de-interlaced quickly with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif) but today more powerful deinterlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC) can be easily used inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) or [Hybrid](https://www.selur.de/downloads) with a few clicks providing a very high-quality motion accurate progressive video files.
+After inital interlaced video files are created, it can then be be de-interlaced quickly with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif). However, today more powerful deinterlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC) can be easily used inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) or [Hybrid](https://www.selur.de/downloads) with a few clicks, providing a very high-quality motion accurate progressive video files.
+
+After the interlaced video files are created, they can then be deinterlaced quickly with bwdif. However, today there are more powerful deinterlacers, such as QTGMC, that can be easily used inside of StaxRip or Hybrid with a few clicks, providing very high-quality motion accurate progressive video files.
 
 
 # Current State & Development
@@ -183,7 +185,7 @@ After the interlaced video files are created they can then be de-interlaced quic
 
 FM RF capture and post software decoding just cuts out the signal handling, not the physical handling.
 
-Your VCR needs to be mechanically stable and able to track the tape this means decks that are dramatically out of spec will have to be serviced/adjusted that's about it, standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies.
+Your VCR needs to be mechanically stable and able to track the tape. This means decks that are dramatically out of spec will have to be serviced/adjusted that's about it. Standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies.
 
 
 ## Future Ideas & Plans
