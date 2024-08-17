@@ -177,8 +177,6 @@ After the interlaced video files are created, they can then be deinterlaced quic
 
 - VHS-Decode has support added for Video8, Hi8 - 2022
 
-- VHS-Decode beats out Panasonics & JVC's prosumer and professional internal TBC cards such as the ones found inside the NV-HS950B, AG-1980P, AG-7650, and well-known external TBCs like the Data Video TBC-1000/TBC-3000 and the FORA FA-310P - 2021
-
 
 ## Limitations
 
