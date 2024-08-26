@@ -269,7 +269,7 @@ Defaults:
 
 PAL:
                         
-- `transform2d` (default for PAL/PAL-M S-Video)
+- `PAL2D` (default for PAL/PAL-M S-Video)
 - `transform3d` (default for PAL/PAL-M CVBS)
 
 NTSC:
@@ -492,15 +492,15 @@ Example of a blank and correctly flagged progressive exports for NTSC & PAL usin
 ## YouTube Upload 
 
 
-Firstly, the correct way to word a video involving the projects is to state its an `FM RF Capture`.
+Firstly, the correct way to word a video involving the projects is to state its an `FM RF Capture` decoded with xxx version of decode not "domesday method" etc this causes conflation about the method and workflow. 
 
 That RF Capture is decoded with `VHS-Decode`, `LD-Decode` and or `HiFi-Decode` etc for example.
 
-Its always best to separate the hardware archival method from the current software generated video files when representing the projects.
+Its always best to separate current software generated video files when representing the projects from the hardware.
 
-RF capture files are the archive, not the decode results as they can always be improved so never be considered a "final" so if possible its recommended to always share source FLAC compressed RF on [The Internet Archive](The-Internet-Archive).
+RF captures is just the archive, not the decoded results as they can always be improved so never be considered a "final" so if possible its recommended to always share source FLAC compressed RF on [The Internet Archive](The-Internet-Archive).
 
-To upload anything on YouTube you will need to upscale to the 2160p or "4k" bracket `2880x2176` to avoid horrible macro blocking due to forced re-compression its best to start with lossless FFV1 10-bit export and then do your upscaling and de-interlacing via StaxRip or Hybrid or Vapoursynth directly.
+To upload anything on YouTube you will **need** to upscale to the 2160p or "4k" bracket `2880x2176` to avoid horrible macro blocking due to forced re-compression its best to start with lossless FFV1 10-bit export and then do your upscaling and de-interlacing via StaxRip or Hybrid or Vapoursynth directly.
 
 Here is 2 very basic all FFmpeg based scripts but QTGMC is normally better and IVTC for 24p wrapped media.
 
@@ -513,7 +513,7 @@ NTSC
 `ffmpeg.exe -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
 
 
-For use on Odysee
+For use on Odysee or anything that supports direct streaming: 
 
 You can pick either `x264_web` or `x265_web` depending on how much system/client support of streaming you want.
 
