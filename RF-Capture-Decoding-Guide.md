@@ -12,7 +12,7 @@ Do you need to know about programming?
 
 ***No.***
 
-Do you need to know how to use basic systems on a computer.
+Do you need to know how to use basic command systems on a computer.
 
 **Yes.**
 
@@ -23,14 +23,39 @@ Do you need to have a basic understanding of a VCR does and what a TBC does?
 **It makes life easier** and decoding a thoughtless copy-paste clean, new tape, clean, hit enter and decode workflow after hardware hook-up.
 
 
+## Format Notes
+
+
+Decoding can be broken into 3 types.
+
+`FM Modulated Colour-Under` / `FM Modulated CVBS` / `RAW Baseband Composite / CVBS`
+
+Composite/CVBS Sources are always 1 CVBS `.tbc` file. 
+
+Colour-Under formats are 2 `.tbc` files an S-Video (Y+C) TBC Pair.
+
+VHS, SVHS, Betamax, Umatic, Umatic SP, EIAJ, Video8, Hi8, Philips VCR, Video2000 - `Colour Under`
+
+SMPTE-A, SMPTE-B, SMPTE-C, 2" Quadruplex, LaserDisc - `Composite Modulated`
+
+Betacam, Betacam SP, W-VHS - Duel Channel Component (Support not yet implemented)
+
+LaserDisc HDVS, Hi-Vision are MUSE system that we need more samples of baseband and direct RF really.
+
+
 # What does decoding do?
 
 
 [Technical Doc](Technical-Breakdowns)
 
-For FM Video this creates a 4fsc sampled Composite `.tbc` or S-Video `.tbc` & `_chroma.tbc` pair ready for inspection inside ld-analyse during and after decoding, this is then chroma-decoded to standard video files in the Next Page [TBC-Video-Export Guide](TBC-to-Video-Export-Guide).
+`vhs-decode` (tape decoding) creates a 4fsc sampled Composite `.tbc` or S-Video `.tbc` & `_chroma.tbc` file pair ready for inspection inside [ld-analyse](ld-analyse-User-Guide) during and tweaking after decoding, this is then chroma-decoded or comb filtered to standard colour video files in the Next Page [TBC-Video-Export Guide](TBC-to-Video-Export-Guide).
 
-ld-decode produces only a Composite `.tbc` and `.pcm` for stereo/mono analogue audio, `.efm` for digital data, and digital audio data is decoded to `.dts` or `.ac3` with `ld-efm-decoder`.
+`ld-decode` (laserdisc decoding) produces only a Composite `.tbc` and `.pcm` for stereo/mono analogue audio, `.efm` for digital data, and digital audio data is decoded to `.dts` or `.ac3` with `ld-efm-decoder`.
+
+`cvbs-decode` (RAW Composite decoding) produces only a Composite `.tbc`.
+
+> [!NOTE]
+> All 3 decoders produce a critical `.log` & `.json` metadata file that containes format, SNR, Timecode, TV System and more.
 
 For FM Audio (HiFi-Decode & RTLSDR)
 
@@ -42,53 +67,19 @@ RTLSDR-Decode is a real-time GNURadio based decoder/encode script that creates a
 # Running the decoders 
 
 
-There are 4 decoders are bundled inside vhs-decode repository and binary versions.
-
-The prefix to run these decoders are as such:
-
-
-## Linux/MacOS
-
-
-`vhs-decode` / `ld-decode` / `cvbs-decode` / `hifi-decode`
-
-`cd vhs-decode` - Enter the directory
-
-Call the decoder with `vhs-decode` or `./vhs-decode` to run locally within the vhs-decode folder for example.
-
-Example:
-
-`vhs-decode --debug -p -t 8 --tf vhs --cxadc --recheck_phase my-tape.u8 my-tape-decoded`
-
-As the decoders and scripts are normally installed to path you can decode files from and to any ware on the system.
-
-
-## Windows
-
-
-`decode.exe vhs` / `decode.exe ld` / `decode.exe cvbs` / `decode.exe hifi`
-
-Followed by universal arguments you can read the [Full Command List](Command-List) for there use and effects.
-
-Example:
-
-`decode.exe vhs --tape_format VHS --system pal --threads 8 -Turkish_Video_AG5620_2023-12-06_02-28-09.lds Turkish_Video_AG5620_2023-12-06_02-28-09`
-
-<img src="assets/images/Gifs/Windows-Terminal-VHS-Decode.gif" width="800" height="">
-
-VHS is the assumed format by default, and 40msps the DdD rate is assumed by default, but these defaults should never be taken for granted as its bad habit when dealing with other formats, but are helpful for short hand quick use.
+There are 4 decoders are bundled inside vhs-decode repository and binary versions, please familierise yourself with the call command for your installation type.
 
 
 ## Mandatory Settings
 
 
-- TV System i.g `--system pal`, `--system ntsc`, `--system palm`, `--system ntscj` (PAL-M - Brazil / NTSC-J - Japan)
+- TV System i.g `--system pal` or `ntsc`, `palm`, `ntscj` (PAL-M - Brazil / NTSC-J - Japan), `MESECAM` (Consumer recorded SECAM)
 
-- Tape format i.g  `--tape_format VHS` or `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR`.
-
-- Input Sample Rate `-f` or `--frequency` this is the msps value of your RF capture file. (40msps is the assumed/internal rate)
+- Input Sample Rate `-f` or `--frequency` this is the sampling rate of your RF capture file. (40msps is the assumed/internal rate)
 
 - Input file & Out file Name.
+
+- Tape Format i.g  `--tape_format VHS` or `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR`.
 
 
 ### Basic Command line Control:
@@ -102,10 +93,13 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy then <kbd>Ctrl</kbd>+<kbd>P</kbd> to 
 ## Basic Decoding Command Examples
 
 
-There is 2 ways to write commands, long hand and short hand such as `--tape_format` & `--tf` or `-f` & `--frequency` each version is documented together in the [command list](Command-List) master doc.
+There is 2 ways to write commands, long hand and short hand such as 
+
+- `--tape_format` & `--tf` or `-f` & `--frequency` 
+
+Each version is documented together in the [command list](Command-List) master doc.
 
 `--debug` for a slight speed hit gives more logging and better error reporting.
-
 
 
 ## VHS-Decode:
@@ -119,13 +113,16 @@ Example Short: `decode.exe vhs --debug -p -t 8 --tf vhs --cxadc --recheck_phase 
 ## LD-Decode:
 
 
-Note: NTSC AC3 Audio discs need `--AC3` enabled to decode that data to a `.efm`.
+> [!IMPORTANT]
+> NTSC AC3 Audio discs need `--AC3` enabled to decode that data to a `.efm`.
 
-`ld-process-efm` also needs a dedicated flag but for `DTS audio`, AC3 is automatic.
+`ld-process-efm` also needs a dedicated flag but for `DTS audio`, but AC3 is automatic as its flagged on the initial decode.
 
 Example Long:  `ld-decode --system pal --threads 8 DdD_8.5_Gain.ldf First_Decoded_LD`
 
 Example Short: `decode.exe ld -p -t 8 DdD_8.5_Gain.ldf First_Decoded_LD`
+
+EFM Decoder `ld-process-efm First_Decoded_LD.efm
 
 
 ## CVBS-Decode:
@@ -135,7 +132,8 @@ Example Short: `decode.exe ld -p -t 8 DdD_8.5_Gain.ldf First_Decoded_LD`
 
 CVBS-Decode, decodes raw RF captured composite signals, you capture the normal composite video signal out of a device, in raw RF values then save it to file.
 
-`-A` - Automatic is mandatory for decoding ot work currently.
+> [!WARNING]
+> `-A` - Automatic is mandatory for decoding ot work currently.
 
 Example Long:  `cvbs-decode --debug --threads 8 --system pal -A --cxadc CX_Blue_Level_0db_6db_off_CXADC.u8 CX_Blue_Level_0db_6db_off_CXADC`
 
@@ -145,6 +143,7 @@ You have full control over the baseband processing, fine control over how colour
 
 
 ## HiFi-Decode:
+
 
 [HiFi-Decode Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/hifi-decode).
 
@@ -173,12 +172,14 @@ Ideal for testing HiFi tap points or tracking/physical calibration, and capture 
 ## Audio Alinement
 
 
+
 [Auto Audio Align](https://gitlab.com/wolfre/vhs-decode-auto-audio-align) can be used to sync audio based on your json metadata, if the audio is captured in sync.
 
 AAA takes your following files:
 
 `tbc-media.json` / `HiFi-Decode-48khz.wav` / `Linear.wav`
 
+Then trims the files based off missing fields/frames in the video.
 
 
 ## Notes
@@ -309,10 +310,10 @@ Clean Macrovision Example
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Signal-&-Capture-Errors/Clean-Decoded-Macrovision_2023-03-25_04-43-09.tbc.png" width="800" height="">
 
 
-## Adjusting your TBC in ld-analyse
+## Adjusting For Export
 
 
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in real-time with the ld-chroma-decoder this allows you to play with different chroma decoders and filtering settings on a basic level.
+As [ld-analyse](ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` (& JSON) files and combines them together in real-time with the ld-chroma-decoder this allows you to play with different chroma decoders and filtering settings on a basic level.
 
 With ld-analyse can adjust JSON metadata alongside reading it, you can ignore this step however it is useful to learn to make better finer adjusted exports.
 
@@ -321,9 +322,9 @@ PAL Transform 2D for VHS & 3D for CVBS sources for example.
 
 This is to the same effect as [SoX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) on some media consider it good enough for checking but make a short video export with `tbc-video-export --length 300 input-tbc-name` script to see the real media result.
 
-* Black Level Adjust
+- Black Level Adjust
 
-* White Level Adjust
+- White Level Adjust
 
 You can adjust these sliders and `save` an updated `.json` with these values that the `tbc-video-export` tool will read.
 
@@ -380,26 +381,6 @@ You can use an cheep RTLSDR or the DdD & CX Cards for HiFi capture, it does not 
 Linear Audio will have to be captured via standard ADC solutions, such as [the clockgen mod](Clockgen-Mod).
 
 As decent quality conventional capture workflow hardware is mandatory on the linear audio front, this can range from an GV2-USB to an Blackmagic Analog to SDI setup or Zoom F3 field recorders for example, but modern 24-bit ADCs in basic recorders are very affordable and higher SNR then linear tape audio in most cases.
-
-
-## Format Notes
-
-
-Tape decoding can be broken into 3 types.
-
-`FM Modulated Colour-Under` / `FM Modulated CVBS` / `RAW Baseband CVBS`
-
-Composite Sources are always 1 CVBS TBC.
-
-Colour-Under formats are 2 TBC files an S-Video (Y+C) TBC Pair.
-
-VHS, SVHS, Betamax, Umatic, Umatic SP, EIAJ, Video8, Hi8, Philips VCR, Video2000 - Colour Under
-
-SMPTE-A, SMPTE-B, SMPTE-C, 2" Quadruplex, LaserDisc - Composite Modulated
-
-Betacam, Betacam SP, W-VHS - Duel Channel Component (Support not yet implemented)
-
-W-VHS / HDVS, Hi-Vision are all under the MUSE system that we need more samples of.
 
 
 # Page End 
