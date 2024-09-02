@@ -19,15 +19,15 @@ The most commonly deployed off-shelf RMS amplifier considered the go-to for HiFi
 
 [AliExpress](https://www.aliexpress.com/item/32860308324.html)
 
-## vhs-rf-amp-ada4857 
+## ADA4857
 
+Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 
-[ADA4857 GitLab Repo](https://gitlab.com/wolfre/vhs-rf-amp-ada4857)
+<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height="">
 
-Developed by Rene Wolf as a second generation, "adjust per unit" amplifier board based around the ADA4857 with 0805 pads for gain/input termination so requires an assortment resistor book and a entry to mid range benchtop type digital store oscilloscope.
+Developed by Rene Wolf as a second generation, "adjust per unit" impedence matched amplifier board based around using two ADA4857 aplifyer ICs with 0805 pads for gain/input termination so requires an assortment resistor book and a entry to mid range benchtop type digital store oscilloscope.
 
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs/Panasonic-HD630/Itewreed/hd630-eg_ada-amp_01.png"  width="400" height="">
+Full name `vhs-rf-amp-ada4857` [ADA4857 GitLab Repo](https://gitlab.com/wolfre/vhs-rf-amp-ada4857).
 
 
 ## vhs-rf-amp-sgm8302
