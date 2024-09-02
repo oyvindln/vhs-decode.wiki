@@ -158,18 +158,19 @@ Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA 
 
 ## MISRC - Multi Input Simultaneous Raw RF Capture
 
+
 Formerly called adc_usb3 / **SMIRF** - Simultaneous Multi Input RF Capture. - [DD86 Discord](https://discord.com/channels/665557267189334046/676084498097766451/1176979162536366111)
 
 [GitHub](https://github.com/Stefan-Olt/MISRC) / [GitHub Wiki](https://github.com/Stefan-Olt/MISRC/wiki)
 
 
-Price estimates PCB: 20-30USD / Parts 100-120USD
+Price estimates PCB: 20-30USD / Parts 100-150USD
 
 Mainboard + FX3 USB 3.0 board
 
 [V1.5 PCBway Order](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0_998c1a4f.html) (PCB + Assembly)
 
-Features 
+Features:
 
 - Off shelf FX3 USB 3.0 board (same as DdD)
 - External Clock Source Output
@@ -179,11 +180,16 @@ Features
 - 2 Channel 12-Bit, 40msps sampling (upto 65msps with IC replacement)
 - AD8138 Driver, Op-Amp / SN74ls541 Buffer / AD9235 ADC
 
-<img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height="">
+| Revision | Image | Notes | 
+|----------|-------|-------|
+| 1.0      | <img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height=""> | Base development version. | 
+| 1.5      | <img src="assets/images/Hardware/MISRC_v1.5_Tansparnt_Sony_ILCE-7RM3_2024.06.07_14.30.14.png" width="500" height=""> | Updated BOM and BNC/SMA pads for RF inputs. | 
+| 2.0      | <img src="assets/images/Hardware/MISRC_v2.0_Frontside_27.04.2024.jpeg" width="500" height=""> | Added 1x PCM1802 and 2x RCA for L/R audio inputs DIPs modifyed. | 
+| 2.1      | <img src="assets/images/Hardware/MISRC_v2.1_Topside_2024_07_09_at_22.23.07.png" width="500" height=""> | Added 2x PCM1802 and 4x RCA for duel L/R audio inputs, DIPS restored to orignal to confrom PCB size. | 
 
-> Rev 1.0 (Currently on Rev 2.1)
+> Image Credit, 1.0 Stefan O, 1.5 Harry Munday, 2.0 Peppi001, 2.1 dhw
 
-If you would like to help the fund development please head over to [Donations](Donations)
+This is a in-development device, if you would like to help the fund development and test batches please head over to [Donations](Donations).
 
 
 # Non-Standardised 
@@ -232,6 +238,8 @@ The original has been used by several members for testing but the clones that ar
 8-bit 20msps ADC
 
 <img src="assets/images/Hardware/RSP1_Web_Sony_ILCE-7RM3_2024.01.27_13.26.25.png" width="600" height="">
+
+> Image Credit: Harry Munday 
 
 <img src="assets/images/Hardware/RSP1-SDR.jpg" width="200" height="">
 
