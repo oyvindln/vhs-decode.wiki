@@ -7,8 +7,6 @@
 This is the VHS-Decode Wiki written and maintained by [Harry Munday](https://github.com/harrypm) (harry@opcomedia.com).s
 Inside this wiki and its pages, you will find everything! From easy-to-understand technical guidance and notations for getting a signal out of VCRs, capturing original [FM RF](Signal-Sampling) signals off of tapes, storing them and finally processing them into lossless digital media archives.
 
-Want to support the work? Visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
-
 VHS-Decode is part of a family of software sharing the same tools & developers!
 
 [CVBS (Composite) Decode](CVBS-Composite-Decode) / [HiFi Decode](HiFi-Decode) / [RTLSDR HiFi Decode](RTLSDR) / [LaserDisc Decode](https://github.com/happycube/ld-decode) / [MUSE-Decode](https://bitbucket.org/staffanulfberg/ldaudio/src/master/musecpp/) / [CD-Decode](https://github.com/happycube/cd-decode) / [FL2K TBC Player](TBC-To-Analogue)
@@ -19,6 +17,8 @@ VHS-Decode is part of a family of software sharing the same tools & developers!
 
 - [The Frequently Asked Questions](FAQ)
 - [Discord Community](https://discord.gg/pVVrrxd)
+
+Want to support the work? Visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
 
 
 ## Features of Decode
@@ -151,7 +151,6 @@ For viewing media we recommend players such as [Media Player Classic](https://ww
 |-----------------------------------------|----------------------------------------------|
 | <img src="assets/images/Post-Processing/TV-PC-Levels.png" width="400" height=""> | <img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height=""> |
 
-s
 
 The default output is lossless compressed archival ready `FFV1` & `FLAC` video and audio streams in the reliable `.mkv` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are available.
 
@@ -176,6 +175,8 @@ After the interlaced video files are created, they can then be deinterlaced quic
 - VHS-Decode supports decoding both stable and especially unstable media incredibly well with added support for SMPTE-C/Umatic SP/EIAJ/Philips VCR - 2023
 
 - VHS-Decode has support added for Video8, Hi8 - 2022
+
+- VHS-Decode surpasses in-deck time base corrector hardware & rivals dedicated commercial units - 2021
 
 
 ## Limitations
