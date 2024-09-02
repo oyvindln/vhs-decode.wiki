@@ -40,6 +40,7 @@ HiFi FM signals can be captured with just about any basic SDR or ADC system its 
 
 ## Supported Features
 
+
 - Noise Reduction (Based on IEC60774-2/1999)
 - Variable Sample Rate Input
 - Amplitude (Gain) Control
@@ -80,7 +81,6 @@ With GUI
     decode.exe hifi --gui input.u8 output.flac
 
 <img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height=""><img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-main-menu-dropdown.png"  width="389" height="">
-
 
 
 ## TV System
@@ -163,6 +163,7 @@ With GUI
 
 ## HiFi Decode Output Formats
 
+
 Recommended Standard Format 48khz.
 
 | Sample Rate | Bit Depth | Codec | Container |
@@ -223,7 +224,7 @@ You can fix this by adjusting tracking as you would normally for video and fine-
 [VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HiFi decoding tool. (Ouputs 16-bit 192khz PCM)
 
 
-# Processing Recommendations?
+# Post Processing Recommendations?
 
 
 The [EBU R128 Standard](https://github.com/oyvindln/vhs-decode/wiki/Documents) or -11 LUFS normalisation is recommended as its widely used in broadcast/online production this can be done with [StaxRip](https://github.com/staxrip/staxrip) or with [FFmpeg](https://github.com/slhck/ffmpeg-normalize#ebu-r128-normalization) tools.
