@@ -35,14 +35,14 @@ Hardware standardization makes it easier to support the software/hardware intero
 ## Should I buy more than one card?
 
 
-For Video8/Hi8/LaserDisc/Betamax NTSC FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
+For Video8/Hi8/LaserDisc PAL & NTSC (Betamax NTSC is also combined signal) FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
 
 For SMPTE-C/SMPTE-B you will only need one card for Video RF but will require a synchronised solution for Audio/Timecode.
 
 Buy 2 or more if you wish to do 
 
-- VHS/SVHS/Betamax PAL - Video & HiFi (now with synchronised timing!)
-- Betacam/Betacam SP/MI/MII/W-VHS dual video channel capture.
+- VHS/SVHS & (Betamax PAL) - Video & HiFi (With the Clockgen or Clockgen Lite)
+- Betacam/Betacam SP/MI/MII/W-VHS dual video channel track capture.
 - Have a flexible setup or do multiple decks at the same time.
 
 Owning an [RTLSDR](RTLSDR) is ideal for calibrating HiFi while servicing or adjusting an VCR, or If you already have a DomesDay Duplicator it's a defacto addition for HiFi FM capture.
@@ -55,10 +55,10 @@ The CXADC driver now supports up to 256 cards so setups can be scaled as much as
 
 On the white card without physical modification, it's recommended to use the **S-Video port (Luma or Y signal pin and ground) for FM RF signal capture** if you wish to not solder your own cables or modify the card in any way, but C31 removal mod is encouraged.
 
-- [S-Video to BNC Y/C Male](https://www.aliexpress.com/item/1005003333398231.html)
-- [S-Video to BNC Y/C Female](https://www.aliexpress.com/item/4000285983771.html)
-- [S-Video to BNC Male](https://www.aliexpress.com/item/32827376550.html)
-- [RCA to BNC](https://www.aliexpress.com/item/4000552892790.html)
+- [S-Video to BNC Y/C Male](https://s.click.aliexpress.com/e/_DkPPsFH)
+- [S-Video to BNC Y/C Female](https://s.click.aliexpress.com/e/_Dei2zIP)
+- [S-Video to BNC Male](https://s.click.aliexpress.com/e/_DBnzBM7)
+- [RCA to BNC](https://s.click.aliexpress.com/e/_DneXjbZ)
 
 
 # How to Improve CX Cards
@@ -142,7 +142,7 @@ Features:
 
 
 > [!NOTE]  
-> The label on the white card picture above these cards have a bridging capacitor on pad C31 this bridges the 2 input pads for RCA/BNC connectors, and causes worse captures due to adding signal reflections.
+> The label on the white card picture above these cards have a bridging capacitor on pad C31 this bridges the two input pads for RCA/BNC connectors, and causes worse captures due to adding signal reflections.
 
 Its best to always remove either with a iron tap both sides then lightly pressure from one side to knock it off the 2 pads its soldered to, or remove with a gentle twist with tweezers/plyers.
 
@@ -170,9 +170,10 @@ Can I just use the unpopulated pad? (get a drill bit and make a new hole bracket
 Features:
 
 - Increased Sampling Speed
+- Increased Signal to Noise
 
 > [!NOTE]  
-> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as its the most optimal SNR wise for the ADC. 
+> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as its the most optimal SNR (Signal to Noise) wise for the ADC. 
 
 
 
@@ -209,7 +210,7 @@ Features:
 
 This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
-External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
 
 - [Raspberry Pi Pico](https://s.click.aliexpress.com/e/_DDZsAcj) as the interface and control board.
 - [Adafruit Si5351A](https://s.click.aliexpress.com/e/_DFP2LoB) for generating the shared clock source with 5 potential inputs.
