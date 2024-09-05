@@ -93,7 +93,7 @@ This web server capture workflow can be done locally on a single computer or all
 
 For the next step to be easy and fluid captures over 1 hour long typically end up being split into multible `.wav` files by the encoder for the baseband audio capture.
 
-You can consolidate these together in an Audio Editor such as OSNIT Audio, Audacioty or Adobe Audition with relative ease or you can use FFmpeg and or SoX.
+You can consolidate these together in an audio editor or DAW such as `Ocen Audio`, `Audacity`, `Adobe Audition`, `iZotope RX` with relative ease or you can use FFmpeg and or SoX.
 
 SoX:
 
