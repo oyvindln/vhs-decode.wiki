@@ -31,7 +31,7 @@ This doc is a 1 page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 
 
-# Capture
+# Capture Workflow Method 1: Simple Bash Scripts
 
 
 - Direct capture creates 2 40msps files 
@@ -77,16 +77,21 @@ You will want to map this to 2 separate audio tracks for muxing into a final vid
 The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 
 
-## Web Server 
+# Workflow Method 2: Namazso's Web Server 
 
 
 - [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
 
-This web server capture workflow can be done locally on a single computer or allow for captures to networked storage pools.
+This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering then the direct script for lower end systems.
+
+    ./local-capture.sh --add-date --video=0 --hifi=1 --resample-hifi Your-Tape-Name
 
 
-./local-capture.sh --add-date --video=0 --hifi=1 --resample-hifi Your-Tape-Name
+> [!IMPORTANT]  
+> Ensure both the script & the capture server itself has read and write permissions for the video group. 
 
+> [!CAUTION]  
+> Only stop/exit with pressing `q` if you do `CTRL + C` as you would for a normal script, it will break USB audio device access and will require restarting.
 
 
 # Combining Audio 
@@ -129,10 +134,12 @@ With a standard configuration you just need to alter the following:
 
 ### Stereo
 
+
 `ffmpeg -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
 
 
 ### Mono
+
 
 `ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
 
@@ -143,15 +150,17 @@ With a standard configuration you just need to alter the following:
 
 You need to [install mono](https://www.mono-project.com/docs/getting-started/install/)
 
+
 ### Stereo
 
-`"ffmpeg.exe" -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
+
+`"ffmpeg" -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
 
 
 ### Mono
 
-`"ffmpeg.exe" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
 
+`"ffmpeg" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
 
 
 ## Alsamixer
