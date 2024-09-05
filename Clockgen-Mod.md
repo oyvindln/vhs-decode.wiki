@@ -85,6 +85,10 @@ The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 This web server capture workflow can be done locally on a single computer or allow for captures to networked storage pools.
 
 
+./local-capture.sh --add-date --video=0 --hifi=1 --resample-hifi Your-Tape-Name
+
+
+
 # Combining Audio 
 
 
@@ -205,15 +209,21 @@ Fix Capture Script Permissions
 
 [Test Firmware](assets/firmware/Raspberry-Pi-Pico/blink_test.uf2) / [Clock Gen Firmware](assets/firmware/Raspberry-Pi-Pico/cxadc_clockgen-1.1.0.uf2) / [Reset Firmware](assets/firmware/Raspberry-Pi-Pico/flash_nuke.uf2)
 
-Ensure Pi Pico is not plugged into the mainboard of the clockgen.
+1. Ensure Pi Pico is not plugged into the mainboard of the clockgen.
 
-Equip a USB-C or Micro-B cable depending on your Pi Pico Type.
+2. Equip a USB-C or Micro-B cable depending on your Pi Pico Type.
 
-The Pi Pico displays as a USB storage device, simply drag and drop the test firmware onto the filesystem and it will automatically flash, if the unit blinks then its all good to reset and proceed.
+3. The Pi Pico displays as a USB storage device if working.
 
-To reset an Pi Pico Hold the button on it while unplugged then plug into usb, and use the  flash_nuke.uf2 file to reset it to clean.
+4. Simply drag and drop the test firmware onto the filesystem and it will automatically flash
 
-After a successful flashing this will show up as a microphone 3ch 48khz device to any systems sound manager application.
+> [!NOTE]  
+> If the unit blinks then its all good to reset and proceed.
+
+> [!NOTE]  
+> To reset an Pi Pico Hold the button on it while unplugged then plug into usb, and use the  flash_nuke.uf2 file to reset it to clean.
+
+After a successful flashing, the Pi Pico will show up as a microphone 3ch 48khz device to any systems sound manager application.
 
 
 ## USB Connection
