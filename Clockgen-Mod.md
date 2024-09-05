@@ -85,6 +85,26 @@ The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 This web server capture workflow can be done locally on a single computer or allow for captures to networked storage pools.
 
 
+# Combining Audio 
+
+
+> [!IMPORTANT]  
+> Read this segment if you are confused by multible standard audio files! 
+
+For the next step to be easy and fluid captures over 1 hour long typically end up being split into multible `.wav` files by the encoder for the baseband audio capture.
+
+You can consolidate these together in an Audio Editor such as OSNIT Audio, Audacioty or Adobe Audition with relative ease or you can use FFmpeg and or SoX.
+
+SoX:
+
+    sox input-1.wav input-2.wav combined.wav
+
+
+FFmpeg:
+
+    ffmpeg -i input1.wav -i input2.wav -i input3.wav -i input4.wav -filter_complex '[0:0][1:0][2:0][3:0] concat=n=4:v=0:a=1[out]' -map '[out]' output.wav
+
+
 # Auto Audio Align
 
 
@@ -127,6 +147,7 @@ You need to [install mono](https://www.mono-project.com/docs/getting-started/ins
 ### Mono
 
 `"ffmpeg.exe" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
+
 
 
 ## Alsamixer
