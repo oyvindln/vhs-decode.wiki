@@ -21,6 +21,9 @@ The most commonly deployed off-shelf RMS amplifier considered the go-to for HiFi
 
 ## ADA4857
 
+> [!TIP]
+> Do not use PCBway for less then 5 unit orders, you will pay 3 times more then KoFi for a single built amplifyer. 
+
 Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 
 <img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height="">

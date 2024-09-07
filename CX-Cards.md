@@ -8,7 +8,7 @@ With [CXADC](https://github.com/happycube/cxadc-linux3/) it becomes an powerful 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png" width="500" height="">
 
 
-CX White (CX23883-39) S-Video/RCA input.
+> CX White (CX23883-39) S-Video/RCA input.
 
 
 # CXADC Driver & CX Card Wiki
@@ -23,9 +23,11 @@ This page has overview information, for more in-depth information on the driver 
 # Where do I buy a CX Card?
 
 
-Recommended card type: [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) 
+> [!NOTE]
+> It appears, venders that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get such
 
-AliExpress is currently the best supplier of the [CX White Card](https://s.click.aliexpress.com/e/_DdabXCP) at 16~30 USD.
+Current CX White CX25800 [Card Order Link](https://s.click.aliexpress.com/e/_DFDQaJh) (16~30 USD)
+
 
 **Why PCIe 1x Cards and not any old PCI card?**
 
@@ -93,10 +95,17 @@ The ADA4857 board also provides a way to better match the impedance of the test 
 
 The dual channel ADA4857 IC based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based setups with stock 75ohm termination providing fixed gain amplification.
 
-Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
+
+> [!TIP]
+> Do not use PCBway for less then 5 unit orders, you will pay 3 times more then KoFi for a single built amplifyer. 
+
+Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) & [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
+
+
 
 
 ## AD8367
+
 
 > [!NOTE]
 > The AD8367 is no longer recommended as the input termination is internal to the IC, making it hard to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, if having issues please use the ADA4857 instead.
