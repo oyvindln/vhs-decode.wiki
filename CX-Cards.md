@@ -24,7 +24,7 @@ This page has overview information, for more in-depth information on the driver 
 
 
 > [!NOTE]
-> It appears, venders that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get such
+> It appears, venders that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get such!
 
 Current CX White CX25800 [Card Order Link](https://s.click.aliexpress.com/e/_DFDQaJh) (16~30 USD)
 
