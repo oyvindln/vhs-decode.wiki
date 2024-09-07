@@ -135,7 +135,9 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 ## Decode TBC - Time Base Correction Control
 
 
-`--sl`, `--sharpness`  Sharpness Level 0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
+`--sl`, `--sharpness` Sharpness Level 0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
+
+`--ire0_adjust` Automtically adjust the black level on a per-field basis, using the back porch level. Unlike `--clamp` this is done after time base correction. Therefore it can fix the per-field variations caused by the slight carrier shift of VHS-HQ and S-VHS. ([more info](https://github.com/oyvindln/vhs-decode/pull/163))
 
 `-L`,`--level_adjust` Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
@@ -187,7 +189,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 ## Advanced Frequency Controls
 
 
-`--clamp` Enable blanking DC offset clamping/compensation, disabled by default can improve if white level is extremely high.
+`--clamp` Enable blanking DC offset clamping/compensation, disabled by default can improve if video white level is extremely high.
 
 `--fm_audio_notch` Applies an extra layer of filtering on the video signal for tapes with HiFi FM tracks that may cause interference on the picture signal.
 
