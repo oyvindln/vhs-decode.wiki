@@ -5,6 +5,12 @@
 >`Right-click --> open in new tab` to view full image files.
 
 
+# Visual Signal Overview
+
+
+<img src="assets/images/graphics/Signals-Path-Of-Decode.png" width="800" height="">
+
+
 # Basic Workflow Breakdown
 
 
@@ -39,3 +45,9 @@
 
 
 <img src="assets/images/graphics/VHS-Decode-Teletext-Decode-Workflow.png" width="" height="">
+
+
+# Post Procesing
+
+
+<img src="assets/images/graphics/Harrys-Post-Processing-Workflow.png" width="" height="">
