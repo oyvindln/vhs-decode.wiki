@@ -12,8 +12,12 @@ Basic rundown of how to use the workflow in 6 minutes:
 [YouTube](https://www.youtube.com/watch?v=Xb128g617sg) / [Odysee](https://odysee.com/@vhs-decode:7/vhs-decode-basic-overview-2024:b)
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
- <img src="assets/images/video-thumbnails/decode-basic-video-thumbnail-1-2024.png" alt="Watch the video" width="500" height="" border="" />
+ <img src="assets/images/video-thumbnails/decode-basic-video-thumbnail-1-2024.png" alt="Watch the video" width="300" height="" border="" />
 </a>
+
+
+> [!TIP]
+> You can real-world run this eaxct example in the video with [The Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) from the Internet Archive! 
 
 
 ## Downloads
@@ -38,29 +42,38 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use port
 # Setup 
 
 
-Download the `decode_suite_full` `.zip` package for your OS, extract all files to a folder called `decode`, you can place this on your desktop or a drive that your working with your FM RF files on as all the tools and scripts inside are self contained so they can be placed in and run from any location as long as they are all together in one folder.
+1. Download the `decode_suite_full` `.zip` package for your OS, extract all files to a folder called `decode`. 
 
-[Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) is the quickest way, to have it always open as CMD go into `settings --> default profile --> command prompt.` then you can now right click and `open in terminal` inside the decode directory or any outher directory you wish to use the commandline in. 
+2. Place this on your desktop or a drive that your working with your FM RF files on as all the tools and scripts inside are self contained so they can be placed in and run from any location as long as they are all together in one folder.
 
-You can also use `CMD` Command Prompt / `Powershell` directly and just `cd` to the directory.
+3. You can use `CMD` (Commandline) or `PowerShell` but if your a Windows 10 or 11 users then you can use [Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) which is much nicer.
 
-Once your inside `decode` folder and run `decode.exe` followed by a space with `vhs` / `ld` / `cvbs` / `hifi` to call the respective decoder you wish to use, you can run this in multible seprate windows at the same time also.
+4. With your Terminal open inside the `decode` folder enter `decode.exe` followed by a space with `vhs` / `ld` / `cvbs` / `hifi` to call the respective decoder you wish to use, you can run decode independently and with as many instances as you wish in seprate tabs or windows.
+
+> [!TIP]  
+> To have Terminal always open as CMD go into `settings --> default profile --> command prompt` then you can now right click and `open in terminal` inside a folder directory or any outher directory you wish to use the commandline in. 
 
 
 # Usage
 
 
-[Read The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
+- [The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
+- [The Full Commandlist](Command-List) breaks down every decoders full command options.
+- [RF Capture Decoding Guide](RF-Capture-Decoding-Guide) breaks down basic full use of all the decoders. 
 
-To decode media you need to call a decoder, state the frequency of the RF data, the [TV System](TV-Systems) and the input and output file names. 
+To decode media you need to do 3 things 
 
-[The Full Commandlist](Command-List) breaks down every decoders full options & [RF Capture Decoding Guide](RF-Capture-Decoding-Guide) breaks down basic full use of all the decoders. 
+- Call a decoder `vhs` / `ld` / `cvbs` / `hifi`
+- State input file & output file names 
+- State the frequency of the RF data
+- State the [TV System](TV-Systems) 
 
-You can real-world run this example with [The Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) from the Internet Archive! 
-
-Example:
+Example Command:
 
     decode.exe vhs --threads 6 --frequency 40 --system pal Munday_Demo_Tape_Video_RF_DdD_40msps_16-bit.ldf filename
+
+> [!TIP]
+> You change filename to whaever your tape name is. 
 
 You will have the following files from the decoder:
 
@@ -73,19 +86,24 @@ You will have the following files from the decoder:
 `filename.log`        - Timecode Indexed Action/Output Log
 
 
-To make a basic export simply run the export tool inside the folder via CMD or drag and drop.
+To make a basic video file export simply run the export tool inside the folder via CMD or drag and drop.
 
     tbc-video-export.exe filename.tbc Munday_Demo_Tape_Video_FFV1
 
-This will make a FFV1 10-bit 4:2:2 `Munday_Demo_Tape_Video_FFV1.mkv` file for any CVBS or S-Video type TBC file set.
+This will make a FFV1 10-bit 4:2:2 `filename.mkv` file for any CVBS or S-Video type TBC file set.
 
-Please read the [Standard Export Guide](TBC-to-Video-Export-Guide) for full usage on export profiles for adjusting framing options, codecs & audio muxing.
-
-
-## Install FFmpeg/SoX/FLAC inside windows
+Please read the [Video Export Guide](TBC-to-Video-Export-Guide) for full usage on export profiles for adjusting framing options, codecs & audio muxing.
 
 
-These commands will install these in `PATH` so the tools are available system-wide.
+# Quality of Life Improvements 
+
+
+<details closed>
+
+<summary>How to Install FFmpeg/SoX/FLAC Globally for Windows</summary>
+<br>
+
+If you don't already have these installed globally the commands will install these in `PATH` so the tools are available system-wide.
 
 Open a PowerShell Terminal as administrator.
 
@@ -105,21 +123,36 @@ Install FLAC
 
 Install [SoX 14.4.2](https://sourceforge.net/projects/sox/files/sox/14.4.2/) manually. 
 
+</details>
 
-# Quality of Life Improvements 
+<details closed>
 
+<summary>LD-Analyse Always Open TBC</summary>
+<br>
 
-On a TBC file simply `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode folder `always use this app to open .tbc files` and your done!
+On a `.tbc` file simply `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode folder `always use this app to open .tbc files` and your done!
+
+</details>
+
+<details closed>
+
+<summary>LD-Analyse Darkmode</summary>
+<br>
 
 Dark mode for ld-analyse can be run with `ld-analyse -style fusion` via CMD, or you can modify a shortcut for it.
 
+</details>
 
 ## Compressing FM RF Captures
 
 
-There is `ld-compress.bat`, `ld-compress-nvidia-gpu.bat`, `s16-to-flac.bat`
+There is a few scripts included in the windwos bundle to make life easyer. 
 
-The first 2 scripts take DomesDay Duplicator 40msps 10-bit packed captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB basically `.lds` to `.ldf` in simple terms.
+- `ld-compress.bat`
+- `ld-compress-nvidia-gpu.bat`
+- `s16-to-flac.bat`
+
+The first 2 scripts do `.lds` to `.ldf` so are intended for DomesDay Duplicator 40msps 10-bit packed captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB.
 
 > [!NOTE]  
 > These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
@@ -133,9 +166,9 @@ The first 2 scripts take DomesDay Duplicator 40msps 10-bit packed captures to 16
 
 Windows builds are fully working for ld-decode, vhs-decode, cvbs-decode, hifi-decode. Alongside ld-tools and tbc-video-export.
 
-The workflows are mirroring the native Linux experience with standard RAW or FLAC compressed RF data files, tbc file reading viewing and metadata exporting, and encoding and export to video files is a fluid "copy-paste" experience today for basic use.
+The workflow is the same as the native Linux experience with standard RAW or FLAC compressed RF data files, tbc file reading viewing and metadata exporting, and encoding and export to video files is a fluid "copy-paste" experience today for basic use.
 
-Analogue playback (CVBS/S-Video) for TBC files is also somewhat supported via [FL2K USB 3.0 adapters](TBC-to-Analogue).
+Analogue playback (CVBS/S-Video) for TBC files is also somewhat supported via [FL2K USB 3.0 adapters](TBC-to-Analogue) as the software also is built for Windows.
 
 [RTLSDR Decode](RTLSDR) is also fully supported as GNU-Radio has universal platform support.
 
@@ -153,6 +186,11 @@ CVBS & S-Video RAW capture can be provided via the [MISRC](MISRC-Multi-Input-Sim
 
 # Manually Building on Windows (WIP)
 
+
+<details closed>
+
+<summary>Manual Install Docs</summary>
+<br>
 
 Install Python then run inside a windows terminal:
 
@@ -254,6 +292,8 @@ MSVC will put some, but not all the needed .dll files together with the tools in
 Qt Plugins will be under the `<vhs-decode-source>/build/vcpkg_installed/x64-windows/Qt6>` directory.
 
 There may be some ways to automate this in the future.
+
+</details>
 
 
 # Page End
