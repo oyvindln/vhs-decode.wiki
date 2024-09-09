@@ -19,8 +19,8 @@ The 3 Global SD Signal Standards (Camera to Device Output/Input)
 | Common Name | Line System | Standard Name   | Full-Frame 4fsc | Active Area Resolution | IMX Resolution | Frame Rate | Field Rate |
 | ----------- | ----------- | --------------- | --------------- | ---------------------- | -------------- | ---------- | ---------- |
 | NTSC        | 525-line    | 525i29.97       | 910x525         | 720x480 & 720x488      | 720x512        | 29.97fps   | 59.94i     |
-| PAL         | 625-line    | 625i25          | 1135x625        | 720x576                | 720x605        | 25fps      | 50i        |
-| SECAM       | 625-line    | 625i25          | 1135x625        | 720x576                | 720x605        | 25fps      | 50i        |
+| PAL         | 625-line    | 625i25          | 1135x625        | 720x576                | 720x608        | 25fps      | 50i        |
+| SECAM       | 625-line    | 625i25          | 1135x625        | 720x576                | 720x608        | 25fps      | 50i        |
 
 
 - `IMX` full-height sampling preserves the top VBI area.
