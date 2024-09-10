@@ -9,17 +9,8 @@ This doc is mostly related to the improvement of the CX Cards SNR or signal-to-n
 # Standardised Boards 
 
 
-
-## Analogue Devices AD8367 
-
-
-The most commonly deployed off-shelf RMS amplifier considered the go-to for HiFi/Video FM from tape and laserdisc formats, using 0603 parts it can be user modified if required.
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
-
-[AliExpress](https://www.aliexpress.com/item/32860308324.html)
-
 ## ADA4857
+
 
 > [!TIP]
 > Do not use PCBway for less then 5 unit orders, you will pay 3 times more then KoFi for a single built amplifyer. 
@@ -32,6 +23,15 @@ Developed by Rene Wolf as a second generation, "adjust per unit" impedence match
 
 Full name `vhs-rf-amp-ada4857` [ADA4857 GitLab Repo](https://gitlab.com/wolfre/vhs-rf-amp-ada4857).
 
+
+## Analogue Devices AD8367 
+
+
+The most commonly deployed off-shelf RMS amplifier considered the go-to for HiFi/Video FM from tape and laserdisc formats, using 0603 parts it can be user modified if required.
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
+
+[AliExpress](https://www.aliexpress.com/item/32860308324.html)
 
 ## vhs-rf-amp-sgm8302
 
