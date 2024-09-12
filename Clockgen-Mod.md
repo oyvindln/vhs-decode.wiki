@@ -49,7 +49,7 @@ If your system is slow and or very low end direct capture is the most safe optio
 ## Capture Script With Resampling 
 
 
-Synchronised capture is all scripted into a single `.sh` file to run it simply download it and define the output path
+Synchronized capture is all scripted into a single `.sh` file to run it simply download it and define the output path
 
 Example:
 
@@ -84,7 +84,7 @@ The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 
 This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering then the direct script for lower end systems.
 
-    ./local-capture.sh --add-date --video=0 --hifi=1 --resample-hifi Your-Tape-Name
+    ./local-capture.sh --add-date --video=0 --hifi=1 --convert-linear Your-Tape-Name
 
 
 > [!IMPORTANT]  
@@ -98,7 +98,7 @@ This web server capture workflow can be done locally on a single computer. This 
 
 
 > [!IMPORTANT]  
-> Read this segment if you are confused by multible standard audio files! 
+> Read this segment if you are confused by multiple standard audio files! 
 
 For the next step to be easy and fluid captures over 1 hour long typically end up being split into multible `.wav` files by the encoder for the baseband audio capture.
 
