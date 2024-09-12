@@ -19,13 +19,16 @@ This guide is for testing processing speed on hardware configurations with new o
 
 ## Logging Commands & Info 
 
+
 The `time` command can give you read-out statistics like this
 
     real    154m30.056s
     user    0m0.736s
     sys     0m1.886s
 
+
 ## You need to provide
+
 
 The above results corresponding to the test samples below (or any from the [shared drive](https://drive.google.com/drive/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6?usp=share_link) so it's easily replicable)
 
@@ -43,11 +46,13 @@ Storage (HDD, SATA SSD, NVME SSD etc make model)
 
 If the captures are decoded/encoded to or from SSD/HDD etc ideally always on the fastest drive available.
 
+
 ## Commands of Intrest 
+
 
 `--threads` 
 
-While the decoder can only fully use around 4~8 threads this is also a factor dependent on cache and raw single-core speed.
+While the decoder can only fully use around 4~6 threads this is also a factor dependent on cache and raw single-core speed.
 
 `--no_resample`
 
@@ -67,19 +72,25 @@ This skips doing most of the level detect code on each frame and only does it at
 
 Checks chroma phase on each field this can slow performance for colour correctness between multiple tape segments. 
 
-`--ct` 
+`--chroma_trap` 
 
 Enables Chroma Trap Intended to reduce chroma interference on the main luma signal, Recommended to use if seeing banding or checkerboarding on the main luma .tbc in ld-analyse.
 
+
 ## Testing Length 
+
 
 `-l 500` 500 Frames
 
+
 ## Files To Test 
+
 
 You can pull these files with `gdown` if you like via the links (Note these may pull entire folders with decoded data too)
 
+
 ### NTSC 
+
 
 [40msps SMPTE Bars](https://drive.google.com/drive/folders/1sJ0BexVDHAnXSbuJF3-cws1x0tAmxoiE?usp=share_link) (30sec) (.ldf) (FLAC)
 
@@ -87,17 +98,17 @@ You can pull these files with `gdown` if you like via the links (Note these may 
 
 [16msps 09_wnbc_friends_1997](https://drive.google.com/file/d/1IQglz-azRjkgmYmbCzTl7zux4wfZjJbO/view?usp=sharing)
 
-[17.6msps](https://drive.google.com/file/d/1JXc6MCFC4cGsXwuUxnHqNDSMlJHnadoy/view?usp=share_link)
 
 ## PAL 
 
-[40msps Eden Project](https://drive.google.com/file/d/1N8ySlx526wXihG-TrYjiCS6XDPL7aXxO/view?usp=share_link)
 
-[40msps Munday Walking Around](https://drive.google.com/open?id=1jCByYDcpWy-SqNZgBWxSmhWyVw30T90o&authuser=harry%40opcomedia.com&usp=drive_fs) (30sec) (.lds & .ldf) (FLAC)
+[40msps Munday Walking Around](https://archive.org/details/vhs-decode-munday-demo-tape-2022) (30sec) (.lds & .ldf) (FLAC)
 
-[16msps Itewreed Tape 158](https://drive.google.com/file/d/1yid6udtcT5HbR0KyabzHqQU0UVxS-KJH/view?usp=sharing)
+[16msps Itewreed Tape 158](https://archive.org/download/Itewreed-tape-rf-archive-tapes-150-200/tape158_01_pro7_1990_16mhz.flac)
+
 
 ## Example Commands 
+
 
 Add `-f` followed by sample rate and `-n` for NTSC and `-p` for PAL
 
@@ -111,12 +122,16 @@ As accurate as possible
 
 `vhs-decode -l 500 --ct --level_detect_divisor 1 --no_resample --recheck_phase --threads 8`
 
+
 ## Pulling Test Data Down Via CLI
+
 
 https://stackoverflow.com/questions/25010369/wget-curl-large-file-from-google-drive
 
 
+
 ## Submitting Test Data
+
 
 * Via Email: harry@opcomedia.com 
 * Via Document: In the [Testing Data folder](https://drive.google.com/drive/folders/18f6s5TvRjkrT_ai_oSQHpYAK_T7FghYa) (In Word/Excel or Docs/Sheets even Plain TXT/PDF) 
