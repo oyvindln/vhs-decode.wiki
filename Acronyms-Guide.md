@@ -50,7 +50,7 @@ Analog TV Systems
 
 <img src="assets/images/graphics/TV_Systems_of_The_World.png" width="500" height="">
 
-The 50i and 60i (59.97i) rates are based off the 50hz and 60hz power grid systems to this day this holds true for region with rates of 25/50/100 and 30/60/120 fps rates being standard in progressive frame output and interlaced 1080i25 being the general global broadcaster standard alongside 720p59.97 for USA.
+The 50i and 60i (59.97i) rates are based off the 50hz and 60hz power grid systems to this day this holds true for region with rates of 25/50/100 and 30/60/120 fps being standard in progressive frame output and interlaced 1080i25 being the general global broadcaster standard (for editing internally and most live air) alongside 720p59.97 for USA.
 
 Each region in the world initially adopted a fixed field/frame rate wise then a colour standard, a key point here France had 819-line & made SECAM to be special so in USSR/French & controlled regions of Africa adopted SECAM before it all switched over to PAL in the later 90s to 2000s and then digital NTSC/PAL and HDTV.
 
@@ -61,7 +61,7 @@ Each region in the world initially adopted a fixed field/frame rate wise then a 
 
 These are the most common standards but sub-variants like NTSC-J, PAL-N, PAL-M etc can be very confusing SECAM is its own colour-encoding scheme adjacent to PAL at the same frame/field rate.
 
-PAL decks for example can also playback NTSC tapes but the video output will be NTSC 29.97i frame rate with PAL 4.43Mhz colour signal out the back video ports, this is what native PAL-N is for example.
+PAL decks for example can also playback NTSC tapes but the video output will be NTSC 29.97i frame rate with PAL 4.43MHz colour signal out the back video ports, this is what native PAL-N is for example.
 
 Australia of note had a 576p50 standard for broadcasting.
 
@@ -101,16 +101,6 @@ Ranges slightly differ based on TV system & format.
 Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Video" as we now call it.
 
 
-## Baseband RF
-
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="200" height="">
-
-> EBU 75% Bars - ONWON HSS2102S 100Mhz Digital DMM/Oscilloscope/Signal Generator*
-
-This is an RF signal that has no modulation such as Linear audio that goes from a head to a pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
-
-
 ## Composite & S-Video
 
 
@@ -122,15 +112,13 @@ S-Video (Black), RCA Video (Yellow), RCA Left Audio (White), RCA Right Audio (Re
 ### Composite (CVBS)
 
 
-<img src="assets/images/Signal-Examples/CVBS-RF-Waveform.png"  width="300" height="">
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/CVBS-EBU_75_Ossiliscope-Sony-ILCE-6000-2023.03.12-11.11.50.jpg"  width="300" height="">
 
-> ONWON HSS2102S Oscilloscope Low Resolution Raster
+> EBU 75% Bars from Camcorder CVBS output - Viewed on ONWON HSS2102S 100MHz Digital DMM/Oscilloscope/Signal Generator*
 
 <img src="assets/images/Signal-Examples/Adobe_Audition-CVBS-Bars-Field.png"  width="700" height="">
 
 > Adobe Audition Full Resolution Raster from FM RF capture (.flac file) with spectrograph.
-
-
 
 **C**omposite **V**ideo **B**aseband **S**ignal or **C**olour, **V**ideo, **B**lanking, & **S**ync.
 
@@ -163,21 +151,21 @@ exactly a composite video signal.
 
 There are three versions of S-video:
 
-S-video-525 (NTSC), S-video-525-J (used in Japan), and S-video-625 (PAL).
+`S-Video-525 (NTSC)`, `S-Video-525-J` (used in Japan) and `S-Video-625` (PAL).
 
 
 # Time Base Correction
 
 
-Abbreviated as "TBC" 
+Time Base Correctors, Abbreviated as "TBC" is a analog signal correction method and also has dedicated hardware devices. 
 
 Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal. 
 
 Due to the mechanical nature of reading these mediums the signals can drift within a fairly large range of tolerances and is never 100% the same between recordings and playback devices, very much so for tape this is why signal auto tracking, physical guide adjustment posts and time base correctors exist to compensate.
 
-The core process of time base correction is simply re-timing the lines of a analogue video picture to be even to the previous lines without it alongside, this is alongside other signal correction as images can be off-colour (phase) or skewed or affected by copy protection methods like macrovision affecting black or white levels.
+The core process of time base correction, is simply re-timing the lines of a video picture signal to be even to the previous lines. This is alongside other signal correction as images can be off-colour (phase) or skewed or affected by copy protection methods like macrovision affecting black or white levels.
 
-In layman's its like a shredded piece of paper being put back together one piece at a time.
+In layman's its like a shredded piece of paper being put back together one piece at a time, line by line.
 
 This can be on a line level, 4fsc frame level, or entire signal level, the software TBC used by the decode projects does this on an entire signal level.
 
@@ -189,9 +177,15 @@ This can be on a line level, 4fsc frame level, or entire signal level, the softw
 ## TBC - Time Base Corrected (File Format)
 
 
-This `.tbc` is the processed file output of VHS-Decode (Colour-Under & Composite Modulated Tapes), LD-Decode (Composite Modulated LaserDiscs) & CVBS-Decode (RAW Composite Signal Decoding).
+This `.tbc` is the processed file output of the following decoders: 
 
-This is the lossless Luminance & Chrominance image data that's been de-modulated and then time base corrected to the 4fsc digital composite/s-video standard.
+- VHS-Decode (Colour-Under & Composite Modulated Tapes).
+
+- LD-Decode (Composite Modulated LaserDiscs).
+
+- CVBS-Decode (RAW Composite Signal Decoding).
+
+This is the lossless Luminance & Chrominance image data that's been de-modulated and or time base corrected to the 4fsc digital composite/s-video standard.
 
 
 | TV System | Full-Frame 4fsc | Frequency   | Frame Rate | Field Rate | Data Rate CVBS      | Data Rate Y+C     |
@@ -229,12 +223,20 @@ In the context of this project, FM RF information is stored on the tape and tran
 Example of waterfall visualisation of the local FM radio waves and a tuned-in radio station on an RTL-SDR using the free [SDR++](https://www.sdrpp.org/) application.
 
 
+## Baseband RF
+
+
+This is an RF signal that has no modulation, such as Linear audio that goes from a head to a pre-amp to speakers directly, or composite video that's meant to go directly to an analogue CRT television, or comes directly off an analogue camera.
+
+
 ## FM RF
 
 
 **F**requency **M**odulated **R**adio **F**requency
 
-This is an audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc, formats like Video8/Hi8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/betamax have separate audio and video FM signal points.
+This is an audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc.
+
+Notably formats like Video8/Hi8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/(betamax PAL) have separate audio and video FM signal paths that require capturing.
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Signal-Examples/VHS-FM-RF-Waveform.png"  width="300" height="">
 
@@ -252,13 +254,20 @@ This is an audio or video signal but the information is compressed via modulatio
 
 Depth Range: `8-bit`/`10-bit`/`16-bit`
 
-Sampling Rate: `Hz`, `Khz`, `Mhz`
+Sampling Rate: `Hz`, `kHz`, `MHz`
 
 This is a device that converts electrical values such as sound or video signals into digital data this is binary 0 & 1 values with bit depth such as 8 & 10 defining the range or "depth" of information on each sample 10-bit is industry standard as its within margin of error for accuracy but higher depths can be used, data however is formatted only in 8-bit or 16-bit on hardware level, software can then convert this to formats like 10-bit packed used by the DomesDayDuplicator.
 
-The rate at which these devices can convert signals is normally in SPS - Samples Per Second and MSPS - Million Samples Per Second, you may also hear the term Mhz of bandwidth used semi-interchangeably.
+The rate at which these devices can convert signals is normally in 
 
-Example the human hearing range is around 20hz to 20khz to sample this range of sounds we record an analogue microphones signal at 48khz today which covers over the standard range and compensates ideally for person to person differences but minimum sampling for example is 44.1khz used for CD audio, but ware vast points of sound are needed to be captured for expanded example an orchestra you would use something like 192khz more information more range of signals to be captured.
+- SPS - Samples Per Second and MSPS 
+- Million Samples Per Second
+  
+You may also hear the term MHz of bandwidth used semi-interchangeably with sampling bandiwth.
+
+Example; 
+
+The baseline (not the max) human hearing range is around 20hz to 20kHz to sample this range of sounds we record an analogue microphones signal at 48kHz today which covers over the standard range and compensates ideally for person to person differences but minimum sampling for example is 44.1kHz used for CD audio, but ware vast points of sound are needed to be captured for expanded example an orchestra you would use something like 192kHz more information more range of signals to be captured.
 
 
 ## MSPS
@@ -266,7 +275,7 @@ Example the human hearing range is around 20hz to 20khz to sample this range of 
 
 **M**illion **S**amples **P**er **S**econd 
 
-2msps = 1mhz of effective information sampling of an analogue signal this is a basic concept of digitisation of analogue information called Nyquist sampling.
+2msps = 1MHz of effective information sampling of an analogue signal this is a basic concept of digitisation of analogue information called Nyquist sampling.
 
 
 ## SNR
@@ -296,35 +305,40 @@ CVBS-Decode
 
 `38-60 dB` - Good Signal
 
+> [!NOTE]
+> The SNR Readout is based off the top VBI space, not the whole signal frame so visual human inspection, is best way to verify if the image looks good but the numbers look bad and vise versa.
+
 
 ## 4fsc
 
 
-Four times the frequency of sub-carrier, or actual signal within a range in simple terms. 
+Four times the frequency of sub-carrier, when this is mentioned is normally in context to how analog video is sampled.
 
 Visually its this!
 
-<img src="assets/images/example-media/Full-Frame-Exports/DdD-EBU-Colour-Bar-PAL-VHS-SP-Full-Frame-Colour.png" width="600" height=""> 
+| NTSC (SMPTE 244M) (910x525 samples) | PAL (EBU 3280) (1135x625 samples)|
+|-------------------|----------------|
+| <img src="assets/images/example-media/Full-Frame-Exports/VHS-AC3-Full-Frame-4fsc-NTSC.png"  width="500" height=""> | <img src="assets/images/example-media/Full-Frame-Exports/SVHS-Colourbars-Full-Frame-4fsc-PAL.png"  width="517" height=""> |
+
 
 This is normally based on the composite signal standard for PAL/NTSC.
 
 The 4fsc frequency sample rate is typically:
 
-14.3 MHz (28.6 MSPS) in NTSC. (910x525 samples)
+`14.31818182 MHz` (4x 3.579545455 MHz) (28.6 MSPS) in NTSC.
 
-17.7 MHz (35.4 MSPS) in PAL. (1135x625 samples)
+`17.734475 MHz` (4x 4.43361875 MHz) (35.4 MSPS) in PAL.
 
-In simple terms the same system used for D2/D3 tape.
+In hardware equivalent terms its identical to D2/D3 tape for NTSC. (and close for PAL)
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-171.png"  width="400" height="500"><img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png"  width="400" height="500">
-
 
 ## DdD - DomesdayDuplicator
 
 
 <img src="https://user-images.githubusercontent.com/56382624/183899501-a1914f3f-0710-4095-8f0e-b84e6d266d1c.png"  width="300" height="">
 
-The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built originally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/Hi8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
+The 40msps (20MHz of bandwidth) USB 3.0 based RF capture device is purpose-built originally for the DomesDay86 BBC laserdisc project and LD-Decode but its filtering range covers the Colour Under Tape format ranges VHS/Beta/Video8/Hi8 and so on making it a very easy plug-and-play user experience on both Windows/Linux capture software.
 
 [How to Order a Domesday Duplicator (DdD) for Dummies](https://docs.google.com/document/d/1k2bPPwHPoG7xXpS1NCYEe3w_jD_ts0yRCp-2aQ6QoKY)
 
@@ -334,6 +348,7 @@ The 40msps (20mhz of bandwidth) USB 3.0 based RF capture device is purpose-built
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-Frount-High-Res-Scaled-2022.12.21.png"  width="300" height="">
 
+
 <img src="https://raw.githubusercontent.com/wiki/happycube/cxadc-linux3/assets/images/Diagrams/CXADC-Driver-Basic.png"  width="300" height="">
 
 [Wiki Page](CX-Cards)
@@ -342,7 +357,8 @@ This refers to a desktop card using the Conexant CX2388x series of PCI chips (wh
 
 These are the most common and affordable (16-25USD) RF capture cards on the market thanks to the CXADC driver.
 
-Warning: There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
+> [!WARNING]
+> There is a later series (CX23884 - CX23889) that will not work as they use a whole new architecture.
 
 
 ## CXADC
@@ -385,7 +401,7 @@ Analog Devices, Inc. chips of note, i.e. [ADV7842](https://www.analog.com/media/
 
 These are just lint-free same as generic high-quality wet wipes just dry and clean look-up nail wipes same stuff, you can get smaller "nail wipes" same exact thing.
 
-There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a ripoff for camera sensor and VCR cleaning but are useful.
+There is also Suede (Pronounced ''Swayed'') cleaning sticks these are mostly a ripoff for camera sensor and VHS VCR cleaning but are handy for camcorder drum/heads cleaning.
 
 
 # Codecs & Containers 
@@ -404,12 +420,15 @@ When people talk about a `mp4` file they generally are encoding a video codec li
 
 ## Containers 
 
+Also called `Wrappers` interchangably. 
 
 These fall into 3 main types
 
 `Headerless` & `Header-Dependent` (and audio/video)
 
-Containers like Matroska or `.mkv` are a lot better then MPEG-4 `.mp4` or QuickTime `.mov` for good reason, its headerless which means if a chunk of data gets damaged the entire file is not lost only the affected frames which makes it a far more practical container for archives ware as the former have a header/atom which if damaged makes the video stream non-usable without recovery so muxing or rehousing the files data to such containers is standard practice for archive and cold storage.
+Containers like Matroska or `.mkv` are a lot better then MPEG-4 `.mp4` or QuickTime `.mov` for good reason, its headerless which means if a chunk of data gets damaged the entire file is not lost only the affected frames. 
+
+Making `MKV` a far more practical container for archives ware as the former have a header/atom which if damaged makes the video stream non-usable without painful recovery, so muxing or rehousing the files data to safe containers is standard practice for archive and cold storage.
 
 There is key terms here in standard video world, 
 
@@ -427,9 +446,9 @@ Hardware codecs are also a thing but its outside of the scope, but hardware supp
 # Magnetic Storage Mediums HDD, SSHD, SSD, NVME.
 
 
-Interfaces: SAS, SATA, SCSI, PCIe, FC - Fibre Channel 
+Interfaces: `SAS`, `SATA`, `SCSI`, `PCIe`, `FC (Fibre Channel)`
 
-NVME uses PCIe in direct, M.2, U.2 interfaces 
+NVME uses `PCIe` in either `PCIe Card`, `M.2` or `U.2` interfaces.
 
 HDDs in consumer world use SATA. (SAS is more common for commercial)
 
@@ -535,7 +554,7 @@ Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
 
-M-Discs have a black/grey look when burned, shiny golden look when non-burned, sliver looking discs are not M-Discs.
+M-Discs have a black/grey look when burned, shiny golden look when non-burned, sliver looking discs are not M-Discs and most likey DataLifePlus discs which are still of archival grade. 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
 
