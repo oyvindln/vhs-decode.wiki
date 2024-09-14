@@ -25,6 +25,7 @@ It can be scary to some and to get started, we understand some people might not 
 
 Either way you go however this **does not mean** you can neglect the basics of cleaning your VCR heads, guides and checking it over, as it's a mechanical machine just like a car or any other tool it requires some level of care, like re-lubrication and regular cleaning below is a document on that.
 
+--------------------
 
 ### Soldered Method
 
@@ -34,21 +35,15 @@ This involves simple non-complex surface soldering of an signal and ground wire 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="400" height="">
+<img src="assets/images/Hardware-Guide/RF-Tap-Short-Unshielded-Sony_ILCE-6000_2024.03.29_22.51.23.jpg" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="600" height="">
+<img src="assets/images/graphics/RF-Tap-TV-Pack-Scart-Deck.png" width="700" height="">
 
+> Yes you can remove the TV Pack with desoldering and use it's pins for power and its holes for bulkheads!
 
-### Pushpin Method 
+-------------------
 
-
-Adjacent to the soldering method for prosumer decks, the pin push method is simply just wedging an capacitor leg into the FPC or flex connector pins, a middle-man approach allows you to just solder to the grounding shield exterior and not touch any components of value with the iron. 
-
-
-<img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg" width="500" height="">
-
-
-### DuPont Pin Method
+## DuPont Pin Method
 
 
 Sony decks normally have 2.54mm pin-header test points
@@ -64,19 +59,7 @@ If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to 
 
 <img src="assets/images/vhs/Sony-SLV-677HF/Sony-SLV-677HF-Dupont-Tap-Croped-Papapishu3230.jpg" width="500" height="">
 
-
-### BNC Probe Method
-
-
-BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap. Alternatively, standard Oscilloscope probes set to 1x mode can also be used this manner as they also use standard BNC Connectors. Oscilloscope probes will give some guarantee that the wires and probes are high quality though the probes themselves can also be a bit long and impractical.
-
-- [BNC Alligator](https://s.click.aliexpress.com/e/_DFOdQpd)
-- [BNC Hook](https://s.click.aliexpress.com/e/_DDhV15p)
-- [BNC Probe](https://s.click.aliexpress.com/e/_DCKVOqf)
-- [BNC Banana](https://s.click.aliexpress.com/e/_DmMXh1D) + [Banana Pin Probes](https://s.click.aliexpress.com/e/_DmwjU0L)
-
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="500" height="">
-
+--------
 
 ## Jig Method Video8 & Hi8
 
@@ -93,6 +76,33 @@ Simply visually check your pin amount and buy the correct jig with the links bel
 Check the service manual to see what pins have the RF signal, and your ready to go, however a capacitor may be needed in-line like any RF capture method. 
 
 [Jigs (Unpopulated)](https://s.click.aliexpress.com/e/_DDzalwj) / [Jigs (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DkZFTVv) / [Flex Cable 0.5mm Pitch](https://s.click.aliexpress.com/e/_DD5gRMR) / [DuPont to BNC](https://s.click.aliexpress.com/e/_DBDAGXp) [Type 2 AC-L200 USB Power Adapter](https://s.click.aliexpress.com/e/_DkeCeDl) / [Type 1 AC-L100 USB Power Adapter](https://s.click.aliexpress.com/e/_Dkyoi6R)
+
+---------------------
+
+## BNC Probe Method
+
+
+BNC probes can be used for a solderless hook-up, but may not have as reliable signal and can easily be knocked free, unlike a soldered and mounted RF Tap. Alternatively, standard Oscilloscope probes set to 1x mode can also be used this manner as they also use standard BNC Connectors. Oscilloscope probes will give some guarantee that the wires and probes are high quality though the probes themselves can also be a bit long and impractical.
+
+- [BNC Alligator](https://s.click.aliexpress.com/e/_DFOdQpd)
+- [BNC Hook](https://s.click.aliexpress.com/e/_DDhV15p)
+- [BNC Probe](https://s.click.aliexpress.com/e/_DCKVOqf)
+- [BNC Banana](https://s.click.aliexpress.com/e/_DmMXh1D) + [Banana Pin Probes](https://s.click.aliexpress.com/e/_DmwjU0L)
+
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="500" height="">
+
+-------------------
+
+### Pushpin Method 
+
+
+The pin push method is simply just wedging an capacitor leg into the FPC or flex connector pins, a middle-man approach allows you to just solder to the grounding shield exterior and not touch any components of value with the iron for decks with external head amplifyer modules.
+
+> [!WARNING]
+> This can easily damage FPC pins if not aligned properly and is recommeneded to just solder (or use test points) as its easyer to shield the taps within a head amplifyer module. 
+
+<img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg" width="500" height="">
+
 
 
 # Helpful Videos for Absolute Beginners
@@ -124,23 +134,32 @@ You will need the following items
 ## Essentials
 
 
-* Philips & Flathead Standard Screwdrivers
+- [Philips & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard Screwdrivers
 
-* Side Cutters / Sharp Scissors
+- [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_DejFcZd) (Camcorders/Anything Japanese)
 
-* A Soldering Iron like the modern [PIENCL](https://s.click.aliexpress.com/e/_DErI1KT) / [TS101](https://s.click.aliexpress.com/e/_DlY2NEb) (With digital temp control)
+- [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
 
-* USB Type-C PD 65~100w [Power Bricks](https://www.amazon.co.uk/dp/B0B3HYBKCQ/) (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
+- A Soldering Iron like the modern [PIENCL](https://s.click.aliexpress.com/e/_DErI1KT) / [TS101](https://s.click.aliexpress.com/e/_DlY2NEb) (With digital temp control)
 
-* [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
+- USB Type-C PD 65~100w [Power Bricks](https://www.amazon.co.uk/dp/B0B3HYBKCQ/) (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
 
-Optional but worth it for anything related to electronic's work
+- [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
 
-* [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
-* [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_DmNwgGB) (DMM)
-* Digital or Analog Benchtop Oscilloscope
+- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_DmNwgGB) (DMM)
 
-Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Mustimeter, Oscilloscope & a Waveform/Tone Generator in one unit.
+
+## Optional
+
+
+But worth it for anything related to electronic's work, and can make life a lot easyer for servicing and fine tuning.
+
+
+- Analog Benchtop Oscilloscope
+- Digital Store Oscilloscope
+
+
+Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) are a True RMS Digital Multimeter, Oscilloscope & a Waveform/Tone Generator in one unit and are a good recommendation as they have almost eveything feature wise needed at a reasonable price point. 
 
 
 ## Building a Soldering Kit
@@ -150,7 +169,11 @@ Modern Combo DMMs like the [OWON HDS2202S](https://www.owon.com.hk/products_owon
 
 - Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) (50ml jar) or [Antech Tacky](https://amtechdirect.com/shop/amtech-nws-4200-tf-water-washable-anti-oxidation-tacky-solder-flux-orm1-30cc-syringe/)
 
-- [Brass Wire ball Cleaner](https://s.click.aliexpress.com/e/_DDkeQXt)
+- [Brass Wire ball cleaner](https://s.click.aliexpress.com/e/_DDkeQXt)
+
+> [!TIP]
+> - A clean & tinned soldering tip, is a happy long lasting tip.
+> - Sponge cleaners will thermally damage tips, stick to using brass wire ball style cleaners as much as possible.
 
 - [Solder Wicking](https://s.click.aliexpress.com/e/_DFOmsTD) - Generic or SuperWick/GootWick
 
@@ -161,9 +184,17 @@ Here's the PINECIL with a built-up kit.
 <img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG" width="600" height="">
 
 
+### Extra tools 
+
+
+- [3rd Arm Holder](https://s.click.aliexpress.com/e/_De9pRzp)
+- [Extractor](https://s.click.aliexpress.com/e/_Depbvlv) / [Extra Filters](https://s.click.aliexpress.com/e/_De2KoDN)
+- [Hot Air Station](https://s.click.aliexpress.com/e/_DEwgSIR)
+
 A fancy but immense lifespan saving item is a de-soldering vacuum station if you ever plan to remove THT/Though Hole components this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring loaded solder sucker.
 
-[Video on the KATSU-Desoldering Station](https://www.youtube.com/watch?app=desktop&v=tfuXHNDy3zU)
+
+- [KATSU / ProsKit Desoldering Station](https://s.click.aliexpress.com/e/_De48dcf) / [Video Demo](https://www.youtube.com/watch?app=desktop&v=tfuXHNDy3zU)
 
 
 <img src="assets/images/Hardware-Guide/KATSU-Desoldering-Rework-Station-140W.jpg" width="600" height="">
@@ -184,17 +215,29 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 ## Basic Parts for making an RF Tap
 
 
+The Example image here contains the following 
+
+- 100uf / 10uf 50v / 10uf 25v Electrolytic Capacitors  
+- BNC Bulkhead solderable and larger premade RG316 Cable Bulkhead
+- RG316 or RG178 Cable
+
+- 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://s.click.aliexpress.com/e/_DEg06yf), or [solder able thread mounted](https://s.click.aliexpress.com/e/_DDyaS27).
+
+- 50-100cm of [RG316](https://s.click.aliexpress.com/e/_DFyyFmn) or [RG178](https://s.click.aliexpress.com/e/_DBV8R4x) 50Ohm coaxial cable.
+
+- 10uf Capacitors [(Ceramic Recommended)](https://s.click.aliexpress.com/e/_DmDtwNV) or audio grade like Nichicon if you like.
+
+
+<img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG" width="600" height="">
+
+> £1 (GBP) Coin & AA Battery (size reference) 
+
 > [!NOTE]
 > White CX Cards if your not using the C31 mod, or adding a BNC, use a S-Video breakout the Y or Luma pin for the RF input.
 
-* 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://s.click.aliexpress.com/e/_DEg06yf), or [solder able thread mounted](https://s.click.aliexpress.com/e/_DDyaS27).
-
-* 50-100cm of [RG316](https://s.click.aliexpress.com/e/_DFyyFmn) or [RG178](https://s.click.aliexpress.com/e/_DBV8R4x) 50Ohm coaxial cable.
-
-* 10uf Capacitors [standard assortment](https://s.click.aliexpress.com/e/_DFMx03z) or audio grade like Nichicon if you like.
 
 
-### Connection Cables
+## Connection Cables
 
 
 - [Direct BNC to BNC](https://s.click.aliexpress.com/e/_DElVRiR)
@@ -213,13 +256,22 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 
 - [SMA to DuPont Female](https://s.click.aliexpress.com/e/_DcZc8Dh)
 
+
 ## FPC Jigs (Sony Camcorders)
+
 
 - [20pin Flex Cable](https://s.click.aliexpress.com/e/_DlANCwL)
 
 - [20pin Jig (Unpopulated)](https://s.click.aliexpress.com/e/_DDO1CgX)
 
 - [20pin Jig (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DdmbTMT)
+
+
+## Decode Projects Hardware 
+
+
+- [ADA4857 Amplifyer](https://ko-fi.com/s/757bc4adbd)
+- [CX Card Jigs for Clockgen Mod](https://ko-fi.com/s/a96ce9c656)
 
 
 ## Notes
@@ -230,10 +282,6 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 **Note** The PINCEL/TS101 etc can run off USB-C PD or DC (5v-24v) power and tips can be hot swapped on the fly.
 
 **Note** Basic solderin iron kits generally comes in a kit with basic tacky flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder.
-
-**Note** A clean & tinned soldering tip is a happy long lasting tip.
-
-**Note** Sponge cleaners will thermally damage tips, stick to using brass wire ball style cleaners as much as possible.
 
 **Note** The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with many VHS/SVHS/Betamax/Video8/Hi8/Digital8 units.
 
@@ -257,7 +305,7 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 - WD40 Electronics Cleaner (Aerosol Liquid Version of WD40 basically)
 
-- Assortment of Brushes
+- [Assortment of Brushes](https://s.click.aliexpress.com/e/_DBe0bzD)
 
 
 ## Maintenance Supplies
@@ -268,20 +316,6 @@ For initial board cleaning and removal of dust and other surface contaminants al
 - Sewing Machine Oil (Metal Barings)
 
 
-## Components that make a RF Tap
-
-
-The Example image here contains the following 
-
-- £1 (GBP) Coin (size reference)
-- 100uf / 10uf 50v / 10uf 25v Electrolytic Capacitors  [(Ceramic Recommended)](https://www.aliexpress.com/item/1005002905008477.html?)
-- BNC Bulkhead solderable and larger premade RG316 Cable Bulkhead
-- AA Battery
-
-
-<img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG" width="600" height="">
-
-
 # Step 00: Inspect & Clean Your Device
 
 
@@ -289,21 +323,73 @@ The Example image here contains the following
 > For Betamax/EIAJ players using only alcohol-wetted paper is recommended for head cleaning as floating heads will catch easily on anything else, but chamois or lint-free microfiber works on VHS heads just fine. 
 
 
-Firstly before you start doing anything, check the model number on the top/back/bottom label use this to find the service manual for your device via google.
+- Always Inspect & clean a VCR before running a tape though, this is the best first action, not only so you don't contaminant or break your tapes but your its self deck, if its in good working order and already been serviced just clean the heads.
 
-Then disconnect power wait a few seconds and then remove the lid/top panel via just 2-4 screws be careful around the edges on metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
+- Always remove the little head cleaner off the the side of the drum if there is one, as they are just dirt spreaders and can cause contamination.
 
-For Video8/Hi8/Digital8 Camcorders the side door should be easily removed with 2 screws allowing you to get inside to clean the head drum area and tape path.
+- Check that tape guide tracks are well lubricated if it looks shiny/bare then there's probably not enough. 
+
+- Pinch rollers baring's can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
+
+- Once cleaning has finished double check, if there is signal issues always good to check if there is cracked solder joints on the head drum from transport.
 
 
-### Colour Atlas of VCR Hardware
+---
+
+### Plastic back units
+
+These can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector this is the easiest mod and looks very clean if you mark it properly.
+
+### Metal Units 
+
+These may require a 1/2-inch drill bit ideal for bigger Bulkhead pre-made cables this is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
 
 
-This varies based off year and market of the VCR modern later decks use more multirole IC's, ware as prosumer to rackmount units will have core parts for each processing task on dedicated boards and be majority though hole parts
+
+## Camcorders
+
+
+Video8/Hi8/Digital8 Camcorders
+
+- Find Test jig port at the back by the battery. (Should be a single JIS screw.)
+
+- The tape loading door should be easily removed with 2 screws allowing you to get inside to clean the head drum with chamois sticks nad the overall area and tape path with brushes.
+  
+
+## Full Size Decks
+
+
+- Firstly before you start doing anything, check the model number on the top/back/bottom label use this to find the service manual for your device via google.
+
+- Disconnect power then press power button and wait a few seconds to discharge your deck.
+
+- Undo the 4 side securing screws
+  
+- Lifting upwards at an angle remove the lid/top panel and be careful around the edges.
+
+> [!CAUTION]
+> On metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
+
+
+----------
+
+# Step 01: Find FM RF Test Points
+
+<details closed>
+
+<summary>Visual colour Atlas of VHS VCR Hardware</summary>
+<br>
+
+
+This varies based off year and market of the VCR modern later decks use more multirole IC's, ware as prosumer to rackmount units will have core parts for each processing task on dedicated boards and be majority though hole parts.
 
 Panasonic NV-HD630 For Example
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630-Test-Points-Marked-Atlas-V2-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg" width="600" height="">
+
+> [!CAUTION]
+> - Be careful to not touch the mains AC power supply area with both hands this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR.
+> - Always service equipment after it has been un-plugged and discharged of power.
 
 Numbered Boxes <span style="color:RED">In RED</span> test point locations for signals.
 
@@ -341,34 +427,17 @@ Right Hand Side
 - <span style="color:Green">Green</span> - DC Power Supply Stage  
 
 
-Always Inspect & clean a VCR before running a tape though, it is the best first action, not only so you don't contaminant or break your tapes but your its self deck, if its in good working order and already been serviced just clean the heads.
+</details>
 
-Always remove the little head cleaner off the the side of the drum if there is one, as they are just dirt spreaders and can cause contamination.
+1. Note the model number
+2. Find the service manual
+3. Locate your test points in manual
+4. Locate your test points visually
 
-Check that tape guide tracks are well lubricated if it looks shiny/bare then there's probably not enough. 
-
-Pinch rollers baring's can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
-
-Once cleaning has finished double check, if there is signal issues always good to check if there is cracked solder joints on the head drum from transport.
-
-> [!CAUTION]
-> Be careful to not touch the mains AC power supply area with both hands this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR, always service equipment after it has been un-plugged and discharged of power.
-
----
-
-**Plastic back units** can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector this is the easiest mod and looks very clean if you mark it properly.
-
-**Metal Units** may require a 1/2-inch drill bit ideal for bigger Bulkhead pre-made cables this is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
-
----
-
-
-# Step 01: Find FM RF Test Points
-
-
-Video FM RF / HiFi FM RF
+Video FM RF / HiFi FM RF / Headswitch / Linear Audio
 
 This list is a work in progress based on service manuals and direct user experiences and may not include every possible name but covers the majority of VCR's PCB board & service manual wording wise.
+
 
 > [!NOTE]
 > Most decks will also have a composite test point which can be useful for adding a composite output/input on SCART-only decks.
@@ -401,10 +470,13 @@ Note that 'ENVELOPE' in various forms can also sometimes refer to a voltage leve
 ## How to read service manuals
 
 
+> [!TIP]
+> Right Click --> Open Image in New Tab
+
 **Follow the yellow brick road (The Contrasting Line Indicators)**
 
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic_NV_HD_630_Service_Manual_RF_Tap_Path_Page_66.png" width="800" height="">
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic_NV_HD_630_Service_Manual_RF_Tap_Path_Page_66.png" width="500" height="">
 
 
 In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 but be TW1 on the boards label or silkscreen.
@@ -466,9 +538,7 @@ Some Video8 & Hi8 devices have service jig points via universal flex cables.
 ### Header Pin (2.54mm) "DuPont"
 
 
-<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png" width="300" height="">
-
-<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_1.png" width="300" height="">
+<img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png" width="300" height=""><img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_1.png" width="281" height="">
 
 
 ### Jig 0.5mm Flex Point
@@ -477,7 +547,7 @@ Some Video8 & Hi8 devices have service jig points via universal flex cables.
 <img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg" width="300" height="">
 
 
-## Types of RF Connectors
+# Types of RF Connectors
 
 
 ## **BNC**  
@@ -506,13 +576,12 @@ Bulkhead Heavy Crimp (Standard for pre-crimped bulkhead cables)
 
 Is a flat external-sided, threaded locking connector found on almost all common consumer RF devices such as 4G/5G, Wi-Fi Dongles, Handset radio units a small and versatile connector for internal use 
 
-**NOTE:** SMA is not the most physically strong for external use, unlike BNC/TNC you will see on Yaggi antennas and other such RF equipment.
+> [!NOTE]
+> SMA is not the most physically strong for external use, unlike BNC/TNC you will see on Yaggi antennas and other such RF equipment.
 
 
-**Note**
-
-
-RP stands for reversed polarity so the signal is on the ground and the ground is internal these pins are respectively also re-versed for these connectors.
+> [!TIP]
+> RP stands for reversed polarity so the signal is on the ground and the ground is internal these pins are respectively also re-versed for these connectors.
 
 <img src="assets/images/Cables-&-Connectors/SMA-Connectors-Set.jpg" width="400" height="">
 
@@ -555,6 +624,7 @@ Credit to Matthew Millman for the image and wonderful guide on the history and c
 
 ## JMC Connector
 
+
 Semi obscure today but was widely used in 1990s stacked electronics and for test points with "push in" jig modules, these are mostly found on Video8 camcorders.
 
 - [You can see an index of part versions here](https://www.jst.com/products/automotive-connectors/jmc-connector/)
@@ -584,7 +654,7 @@ If you wish to not hard modify players or a jig board then you can install a cap
 
 <img src="assets/images/Hardware-Guide/Ceramic_Capasitor_In-Line_Sony_ILCE-6000_2024.04.05_05.33.37.jpg" width="400" height="">
 
-- BNC DC Blocker Adapter [AliExpress](https://www.aliexpress.com/item/4001006213158.html?)
+- BNC DC Blocker Adapter [AliExpress](https://s.click.aliexpress.com/e/_DFUMNyP)
 
 <img src="assets/images/Hardware-Guide/DC-Blocker-BNC.png" width="300" height="">
 
@@ -677,12 +747,11 @@ Ends are finger twisted, then fresh solder is flowed onto them with a bevel/chis
 
 ### Then measure up to the BNC connector & solder it
 
+
 > [!TIP]
 > If a premade bulkhead is used you can solder the inner strained wire after tinning it to a capacitor and then solder the leg to the board which can be helpful as you can hold the capacitor with tweezers or a finger.
 
 <img src="assets/images/Hardware-Guide/RG316_BNC_Fitting_Sony_ILCE-6000_2024.03.28_14.01.37.jpg" width="500" height="">
-
-
 
 
 1.  Use a bevel/flat tip (conical tips you can use but will be more fiddly) 
@@ -697,6 +766,7 @@ Ends are finger twisted, then fresh solder is flowed onto them with a bevel/chis
 
 
 ### Soldered Isolated BNC
+
 
 > [!TIP]
 > Its normally easier to tin the grounding leg then apply your tinned ground wire.
@@ -775,7 +845,7 @@ This is very simple in practice.
 
 
 > [!CAUTION]
-> If flux is not applied or poor quality solder is used, it will never properly flow if using stranded coax wire its best to twist it together, then solder a capacitor leg onto it, or a leg onto the test point first. 
+> If flux is not applied, poor quality solder used or not enough heat, it will never properly flow if using stranded coax wire its best to twist it together, then tin it with a litte solder before adding a capacitor leg onto it, or a leg onto the test point first. 
 
 > [!TIP]
 > Cold joints are soldered joints formed when the metals don't make a proper weld together, and ball up or look dull.
@@ -809,7 +879,7 @@ After soldering caps to the points, we then secure cables with hot glue ensuring
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Internals-Apple_iPhone_X_2024.04.05_06.28.12.jpg" width="500" height="">
 
-The SMA connectons can then go directly to BNCs on a 3D printed backplate module or have a 
+The SMA connectons can then go directly to BNCs on a 3D printed backplate module or have a amplifyer in-line. 
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Hooked-Up-Apple_iPhone_X_2024.04.05_06.28.20.jpg" width="400" height="">
 
@@ -842,7 +912,7 @@ Example Used `Panasonic NV-HS1000` & `Panasonic NV-HS950B`
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-04.19.05.jpg" width="600" height=""><img src="assets/images/Hardware-Guide/Mitsubishi-HS-U780_IMG_6933.jpg" width="300" height="">
 
 
-(If both are even then this is a non-polarised cap and does not matter)
+(If both legs are even then this is a non-polarised cap and does not matter.)
 
 You can test your test points with a 10-sec capture at this point with no displays connected via probes.
 
@@ -908,23 +978,24 @@ Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame.
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG" width="500" height="">
 
 
+-----
+
 Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads. 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="500" height="">
+
+----
+
+Panasonic-HD630 with ADA4857 amplifyer.
+
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
 
-Panasonic-HD630 with ADA4857 amplifyer
+Video RF + HiFi RF routed to the Amplifyer then to BNC bulkheads.
 
-<img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Back-Ports-Sony-ILCE-7RM3-2022.10.03-01.00.27.JPG" width="" height="">
-
-
-
-# Installing Amplifyers 
-
-
-There is two parts to this process, finding your imput termination and finding your gain level
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Cropped_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
 
 
 
@@ -939,6 +1010,9 @@ There is two parts to this process, finding your imput termination and finding y
 > There is a [Cables & Adapters List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)!
 
 
+## DdD
+
+
 Use 50Ohm BNC cables or a [direct coupler](https://s.click.aliexpress.com/e/_DBSsTZv) for the [DomesDayDuplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator).
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
@@ -946,9 +1020,17 @@ Use 50Ohm BNC cables or a [direct coupler](https://s.click.aliexpress.com/e/_DBS
 > [!CAUTION]
 > The DdD should always have a shielded case and or be isolated from contact with the metal lids of VCRs.
 
-For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable for stock cards, Vmux1 via[BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
+
+## CX Cards
+
+
+For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use) breakout cable for stock cards, Vmux1 via [BNC if modified](https://github.com/happycube/cxadc-linux3/wiki/Modifications#cx-card-modification).
 
 <img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="500" height="">
+
+
+## Clockgen Mod
+
 
 [Clockgen mod](Clockgen-Mod) has 2x CX Card with BNC Mod, C31 Mod, one for Video RF + HiFi + Linear in sync.
 
