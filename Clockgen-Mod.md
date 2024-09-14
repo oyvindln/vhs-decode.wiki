@@ -31,6 +31,18 @@ This doc is a 1 page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 
 
+## Preset your CX Card settings 
+
+
+To avoid any worrys of permissions of configration we want to set the system to use the same config on every re-boot, to do this we use the udev rules.
+
+    /etc/udev/rules/
+
+Inside this folder using admin privliges made place a `cxadc.rules` file with your desired configuration.
+
+[This example config](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/cxadc.rules) should be ample for most users current setups.
+
+
 # Capture Workflow Method 1: Simple Bash Scripts
 
 
@@ -114,14 +126,14 @@ FFmpeg:
     ffmpeg -i input1.wav -i input2.wav -i input3.wav -i input4.wav -filter_complex '[0:0][1:0][2:0][3:0] concat=n=4:v=0:a=1[out]' -map '[out]' output.wav
 
 
-# Auto Audio Align
+Auto Audio Align
 
 
 - [Download The Latest Binary](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
 
 - [Install Mono (Linux / MacOS)](https://www.mono-project.com/download/stable/#download-lin)
 
-After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file  
+After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file.
 
 With a standard configuration you just need to alter the following:
 
@@ -130,8 +142,12 @@ With a standard configuration you just need to alter the following:
 - `--json capture.tbc.json` - Input TBC JSON from decoding
 - `baseband_aligned.flac` - Output name at the end (also s16 will do 16-bit if s24 is replaced)
 
-## Linux & MacOS:
 
+> [!TIP]  
+> Below is premade commands for usage:
+
+
+## Linux & MacOS:
 
 
 ### Stereo
