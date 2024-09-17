@@ -314,9 +314,11 @@ Reflow parts, if fail use another board, or replace all SMD components on PCB Ji
 ## Hardware Fabrication & Setup
 
 
-PCB Fab - [Here's the Gerber's](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/releases) I like [PCBway](https://www.pcbway.com/) but you can use [JLCPCB](https://jlcpcb.com/) or any domestic fab house or make them at home even have fun!
+Direct PCB Fab - [Here's the Gerber's](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/releases) 
 
-Is it worth using a PCB fab to populate parts? no not really doing it yourself is very easy and the price of having 2 boards populated, you can buy the tools and learn a invaluable skill, if not physically able then you can also ask in the discord or send off a email to Harry the community is always happy to help get hardware in hands. 
+I like [PCBway](https://www.pcbway.com/) but you can use [JLCPCB](https://jlcpcb.com/) or any domestic fab house or make them at home even have fun!
+
+Is it worth using a PCB fab to populate parts? no not really doing it yourself is very easy and the price of having 2 boards populated, you can buy the tools and learn a invaluable skill, or if would like to support the work and save some time then you can order the pre-made boards off Harry's [Kofi-Store](https://ko-fi.com/harrypm/shop).
 
 Cables: 
 
@@ -327,7 +329,7 @@ Cables:
 
 Tools:
 
-It's worth reading the [Hardware Installation Guide](Hardware-Installation-Guide) if your new to soldering and or tools of the trade.
+It's worth reading the [Hardware Installation Guide](Hardware-Installation-Guide) as this fully covers what tools are recommneded to build boards and do RF Tappping! 
 
 - 3rd Arm Clip Holder or Vice Clamp
 - Soldering Iron / Bevel Type Tip
@@ -415,6 +417,9 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 
 ## Mainboard 
 
+
+> [!TIP]  
+> You can order pre-assmbled mainboards or bare PCBs [here!](https://ko-fi.com/s/ef0ed6126c)
 
 > [!WARNING]  
 > Always check via line indicator on SMD ports the polarity of diodes are in-line with indicator on PCB
