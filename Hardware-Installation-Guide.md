@@ -998,6 +998,11 @@ Video RF + HiFi RF routed to the Amplifyer then to BNC bulkheads.
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Cropped_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
 
 
+# Amplifyers
+
+
+This segment is under construction drafting and will be added soon! 
+
 
 # Hook-up your capture device & capture some FM RF archives!
 
