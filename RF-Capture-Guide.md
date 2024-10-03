@@ -30,9 +30,9 @@ Its a complex concept involving (C6H1O5)n & C3H8O
 
 Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, press on the drum **lightly** and hand rotate **slowly** **don't go up and down** and always **gently pull away** from drum once you have rotated for 10 seconds repeat until clean.
 
-Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads directly as the fibres will tare them off they are fine however for linear audio heads, that's it really clean heads and ensure lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
+Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads directly as the fibres will tare them off. They are fine however for linear audio heads and the drum rim to rollers but brush and airblow off after your done, that's it really clean heads and ensure lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
 
-VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm camcorders chamois swabs are a go to.
+VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm camcorders chamois swabs are the way to go.
 
 
 # Capture Device Support
