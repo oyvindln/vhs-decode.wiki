@@ -8,13 +8,37 @@ This guide is for testing processing speed on hardware configurations with new o
 ## Current Records 
 
 
-7.95 fps - Ryzen 9 7950x (x86) DDR5-4400 128GB config using `super-mario-all-stars-video-pal-crosshatch-sample-1m.flac.ldf`
+21.21fps - Apple M3 Pro 16GB - `Rush_Hour_2_Sample_1_16msps_8bit.oga` with `-l 500 --level_detect_divisor 6 --no_resample --use_saved_levels --threads 8 -f 16` (6.41 FPS 40msps) [Discord Key](https://discord.com/channels/665557267189334046/665834485975351307/1283380268006244454)
 
 14.9FPS - Ryzen 9 7950x (x86) DDR5-4400 128GB config using `16msps 09_wnbc_friends_1997` with `--no_resample`
 
 16fps   - Apple M2 Mac Mini 16GB DDR5 config using `16msps 09_wnbc_friends_1997`
 
 8fps    - Apple M2 Mac Mini 16GB DDR5 config using `Wrapscallion_SMPTEbars_VHS_NTSC_SVO-5800_DdD_gain8.5.ldf` with `vhs-decode -l 500 --level_detect_divisor 6 --no_resample --use_saved_levels --threads 8`
+
+7.95 fps - Ryzen 9 7950x (x86) DDR5-4400 128GB config using `super-mario-all-stars-video-pal-crosshatch-sample-1m.flac.ldf` (40msps)
+
+
+## Notes of Apple M3 Pro
+
+
+Using 4 of the 5 performance cores is the best current speed ratio. 
+
+| Threads | FPS  |
+| ------- | ---- |
+| 1       | 4.92 |
+| 2       | 6.24 |
+| 3       | 6.46 |
+| 4       | 6.47 |
+| 5       | 6.4  |
+| 6       | 6.25 |
+| 7       | 6.22 |
+| 8       | 6.1  |
+| 9       | 6.07 |
+| 10      | 6.07 |
+| 11      | 5.97 |
+| 12      | 5.91 |
+
 
 
 ## Logging Commands & Info 
