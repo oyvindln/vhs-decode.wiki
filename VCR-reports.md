@@ -138,6 +138,24 @@ Sony camcorders are tapped via jig points [Sony 8mm Formats](https://github.com/
 - [Sony Digital8 DCR-TR8000E]()
     - harrypm, required 10uf cap, solid reliable signal at 8.5 gain on the DdD, black SNR of 45-48 dB on tapes tested with current code as good if not better then S-Video reference, Uses a 20 pin 0.5mm FPC for tap, pin 5 PB RF, Pin 6 GND.
 
+- [Sony Digital8 DCR-TRV210E]()
+    - [orikson88](https://discord.com/channels/665557267189334046/782578245408653313/1290427755506434130), Pin 6 (REG GND) and Pin 5 (RF PB) on connector CN910 on board VC-213. No internal capacitor. 20 pin Jig Board, 47 uF external capacity added to jig board.
+
+DCR-TRV103/TRV110/TRV110E/TRV110P/TRV203/TRV210/TRV210E/TRV310/TRV310E/TRV310P/TRV315/DCR-TR7000/TR7000E/TR7100E all share the same service manual. So this information might be true for all of those
+
+
+Output impedence values, tested via POT & T-Connector method with the Tektronix TDS2024B DSO & Metrahit M250A Mulimeater.
+
+Sony SLV-T2000 VHS = 1 kOhm
+
+Sony SLV-T2000 Video8 = 200 Ohm
+
+Sony EV-S1000E = 1 kOhm
+
+Sony EV-S9000E = 1.3 kOhm
+
+Sony DCR-TRV210E = 1 kOhm
+
 
 # Of Interest - Harry Munday
 
