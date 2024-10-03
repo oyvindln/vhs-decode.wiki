@@ -99,15 +99,19 @@ Your options are quite simple:
 - Manually Align in an NLE (with refrance capture)
 
 
-# Auto Audio Align
+<details closed>
 
+<summary>Auto Audio Align</summary>
+<br>
 
 > [!WARNING]
 > This works only for clock syncronoised data this means Video8/Hi8/Betamax NTSC/LaserDisc captures can work with AAA directly, but VHS/Betamax PAL etc will require a clockgen setup.
  
 
-
 - [Download The Latest Binary](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
+
+- [Install Mono (Linux / MacOS)](https://www.mono-project.com/download/stable/#download-lin)
+
 
 After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file  
 
@@ -117,6 +121,22 @@ With a standard configuration you just need to alter the following:
 - `-i baseband.wave` - Input PCM Audio File
 - `--json capture.tbc.json` - Input TBC JSON from decoding
 - `baseband_aligned.flac` - Output name at the end (also s16 will do 16-bit if s24 is replaced)
+
+
+## Linux & MacOS:
+
+
+
+### Stereo
+
+
+`ffmpeg -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
+
+
+### Mono
+
+
+`ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
 
 
 ## Windows:
@@ -134,25 +154,12 @@ With a standard configuration you just need to alter the following:
 `"ffmpeg.exe" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
 
 
-## Linux & MacOS:
+</details>
 
+<details closed>
 
-You need to [install mono](https://www.mono-project.com/docs/getting-started/install/)
-
-
-### Stereo
-
-
-`ffmpeg -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
-
-
-### Mono
-
-
-`ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s24 baseband_aligned.flac`
-
-
-## Muxing Audio
+<summary>Muxing Audio</summary>
+<br>
 
 
 To embed an audio file use `--audio-track`
@@ -192,6 +199,8 @@ Example Advanced
 `--process-efm-dts` Decodes 5.1 DTS to file.
 
 
+</details>
+
 
 ## FFmpeg Profiles
 
@@ -207,6 +216,12 @@ We have implemented ProRes & PCM audio modes for better support in [NLEs](https:
 > You can make/share you own FFmpeg profiles by editing the `tbc-video-export.json` as needed, however it may need to be edited every major update.
 
 Define your profile with for example: `--profile ffv1_8bit_pcm`
+
+
+<details closed>
+
+<summary>Encoding Profile List</summary>
+<br>
 
 Standard Profiles:
 
@@ -244,6 +259,10 @@ Broadcast Profiles:
 > [!NOTE]
 > The D10 or IMX50 standard is 720x512 NTSC & 720x608 PAL (SD + 32 lines for VBI area) standard for SD archive delivery and used by the BBC archive and many other broadcasters.
 
+</details>
+
+> [!WARNING]
+> You probbaly missed the dropdown table tab directly above, this is very handy to read & refrance!
 
 ## Chroma-Decoder
 
@@ -284,7 +303,6 @@ Monochrome: `mono`
 PAL: `pal2d`, `transform2d`, `transform3d`
 
 NTSC: `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
-
 
 
 
@@ -456,7 +474,8 @@ This should only be used for PC as it will break TV Legal levels of `16-255`
 <img src="assets/images/Post-Processing/Resolve-Curves-Adjustment-SD-Full-Frame.PNG" width="1000" height="">
 
 
-(**NOTE** BetaMax media releases will have ColourBars at the start for reference use with a vector scope to do proper corrections.)
+> [!NOTE]  
+> Most BetaMax media releases will have Colour Bars at the start for reference use, which with a vector scope you can set the gain/phase correctly. 
 
 
 # Test your images on different displays 
