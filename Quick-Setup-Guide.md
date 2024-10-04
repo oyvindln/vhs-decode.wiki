@@ -5,28 +5,37 @@ Previous Page [Home](Home)
 
 Sub-Page [FAQ - Frequently Asked Questions](FAQ)
 
-## Read the Readme
 
-This may sound all too common but the basic full setup of the software side is all on the readme's it does not take more than an hour to go over the readme as all and setup the software its fairly copy-paste read copy-paste.
+# System Hardware Requirements 
 
-> [!WARNING]  
-> For Sony Video8 & Hi8 tape owners please read [Sony 8mm Formats](Sony-8mm-Formats) first! 
 
-## Hardware Requirements 
+## Recommended:
+
+
+Desktop/Laptop/Server Platform
+
+- CPU: Ryzen 5000/7000 | Apple Arm M series | Intel i7 6th gen or newer
+- Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding & CUDA acclecrated FLAC compression)
+- Oprarating System: Linux (Ubuntu 22.04 or newer)
+- Storage Capture: 2-8TB   SSD or RAID Recommended
+- Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc)
+
+
+## Minium:
+
+
+Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS MacOS 11 "Big Sur" (or newer)
+
+Office PC with a Intel i7 or i5 from 2008-Current day should be powerful enough to capture, but decoding should not be expected to be faster then 2-3fps. 
+Storage: 500GB+ 
+
 
 For non-Linux and just people who are new to CLI or Command Line Interfaces users we recommend [Linux Mint Cinnamon](https://www.linuxmint.com/download.php) over Ubuntu if your entirely unfamiliar with Linux with a [simple setup guide](https://www.wikihow.com/Install-Linux-Mint).
 
 The most flexible capture and decode setup will be with Linux, but MacOS/Windows are entirely workflow supported for decoding and exporting to video files.
 
-Any standard decent office PC from 2008-Current day should be powerful enough to capture, but decoding will run on anything but more modern systems such as a Apple Arm M series systems or Ryzen 7000 will decode a lot faster then any lower end system.
 
-Storage:
-
-- 500GB-2TB SSD (NVME is ideal but SATA works fine)
-- 8-22TB HDD (WD/Seagate/HGST etc)
-
-
-## Decode Software 
+## Decode Software Suite
 
 
 There is 2 ways to use the decode software suite, self-contained or built locally.
@@ -37,9 +46,18 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 - [MacOS Install Docs](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
 
 > [!TIP]  
-> If making archives you will want to bundle the source code and self-contained binary's.
+> If making cold store archives you will want to bundle the source code and self-contained binary's together.
 
 - [Demo Media to Test](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data)
+
+
+# Pick your capture hardware
+
+
+- DomesDayDuplicator (DdD)
+- CX Card 
+- Clockgen Mod (Based around the CX Card & Pi Pico with a ADC for audio)
+
 
 
 ## Basic Command line Guide
@@ -144,7 +162,6 @@ Rule of thumb always sample higher then required if using a stock card 28msps 8-
 ## [FLAC Compression Command List](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
 
 
-
 In technicality, you can down sample to 6-bits before any real world information loss occurs, but the ideal clock and sampling rate for CX Cards is 40mhz or 40msps 8-bit to make the most of the 10-bit ADC chip for initial captures, however for space-saving down sampling to 20msps 8-bit is a treading standard but has risks of causing issues for out of spec captures and SoX on windows can generate invalid data.
 
 
@@ -199,7 +216,6 @@ Having a conventional capture and viewing for reference is very useful to unders
 You can have a complete reference capture setup for around 50USD or less globally if you look around properly.
 
 
-
 # Storage Solutions!
 
 
@@ -217,7 +233,6 @@ There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+
 
 
 ## Cloud Services 
-
 
 
 [Backblase](https://www.backblaze.com/cloud-backup.html) Personal Backup Plan *7USD/m
@@ -250,7 +265,7 @@ Once written all modern DVD/BluRay readers/writers & players support the UDF dat
 
 **Note!** open the image in another tab or download it to view full scale in case of viewing issues.
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="800" height="">
+<img src="assets/images/graphics/VHS-Decode-Workflow-16-by-9-Overview-Current.png" width="800" height="">
 
 
 # Page End 
