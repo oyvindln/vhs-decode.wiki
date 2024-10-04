@@ -336,19 +336,34 @@ Due to the removable back service panel easy bulkhead space for BNC's.
 
 ## Panasonic AG-7150 (Professional 3U Rackmount Player)
 
+
 Due to the removable back service panel easy bulkhead space for BNC's.
 
-<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Overview-Sony-ILCE-7RM3-2022.10.12-19.02.32.JPG" width="600" height="">
 
 1.  Video board 1, TP4 ENV - Video RF (works with and without caps good signal) 
 
 2.  HiFi - Audio board A2 TP707 (TP4707 In manual) underneath plastic retaining clamp.
 
+<img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150_Backplate_Sony_ILCE-7RM3_2024.05.15_22.01.45.jpg" width="600" height="">
+
+> 3D Printed Plate holding 2 standard BNC bulkheads.
+
+### Direct Head Amp Tap 
+
+
+Ideal for this deck due to wide space to deploy an ADA amplifyer with SMA connectors.
+
+<img src="assets/images/vhs/Panasonic-AG-7150/Rene_Wolf/Cropped_IMG_20240414_110141.jpg" width="400" height="">
+
+
+### Test Point Tap 
+
+
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-Video-board-1-RF-Tapped-10uf-Sony-ILCE-7RM3-2022.10.12-22.06.06.JPG" width="400" height="">
 
-<img src="assets/images/vhs/Panasonic-AG-7150/Sony_ILCE-7RM3_2024.05.15_22.01.45.jpg" width="400" height="">
 
 
 ## Panasonic AG-5260 (Compact K-Mech)
@@ -377,7 +392,8 @@ Direct Head Amp Taps are needed for full hifi, this allows this deck to do HiFi 
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Service-Manual-Head-Amp-Noted.PNG" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg" width="400" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-23.jpg" width="550" height="">
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg"
+
 
 With the bottom of the shield corner being cut off there is enough space for RG178/RG316 routed out the testing cut out of the main PCB.
 
@@ -918,6 +934,113 @@ TP3002 for video FM RF left hand side, easy to remove TV pack via de-soldering.
 <img src="assets/images/vhs/Panasonic-PV-4522/Panasonic-PV-4522-3.jpg" width="600" height="">
 
 
+## Panasonic NV-8500
+
+
+Has full Video RF on "RF Out" but is not very good SNR on testing sadly
+
+<img src="assets/images/vhs/Panasonic-NV-8500/Panasonic-NV-8500_Front.png" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-NV-8500/Panasonic-NV-8500-Backports.png" width="400" height="">
+
+
+## JVC SR MV45
+
+
+Also MV40 etc 
+
+Test points top left of mech 
+
+PB FM - TP106 - Video RF 
+
+A.PB FM - TP2253 - HiFi RF
+
+
+<img src="assets/images/vhs/JVC-SR-MV45/JVC-SR-MV45-Overview.jpg" width="400" height="">
+
+<img src="assets/images/vhs/JVC-SR-MV45/JVC-SR-MV45-Test-Points.jpg" width="400" height="">
+
+
+
+## Toshiba A-SB9 Arena
+
+
+5-pin 2.54mm DuPont header connector P506
+
+Pin 4 = GND
+Pin 5 = ENV / PB RF
+
+<img src="assets/images/vhs/Toshiba-A-SB9-Arena/20240611_025310.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Toshiba-A-SB9-Arena/20240611_025609.jpg" width="400" height="">
+
+
+## Sony SLV-67HF
+
+
+HiFi audio is to the left of RF Video. 
+
+HiFi audio is point 2 for ground, point 3 for RF. 
+
+RF Video is point 3 for RF, point 4 for ground.
+
+
+<img src="assets/images/vhs/Sony-SLV-678HF/slv-678HF_overview.jpg" width="400" height="">
+
+
+HiFi Tap:
+
+<img src="assets/images/vhs/Sony-SLV-678HF/slv-678hf_HiFiAudiotap.jpg" width="400" height="">
+
+
+Vide RF:
+
+<img src="assets/images/vhs/Sony-SLV-678HF/slv-678HF_videoRF.jpg" width="400" height="">
+
+
+# Combo Decks
+
+
+Combo Decks or Combination decks fall into 3 types in the standard 19" chassis frame.
+
+MiniDV & VHS / Video8/H8 & VHS / DVD/BluRay & VHS 
+
+
+## Sony SLV-T2000
+
+
+DdD Tested 
+
+DdD to capture the Video RF
+DdD gain on the VHS part was set to maximum (8), which resulted in ~0.5 maximum amplitude (measured in Audacity)
+DdD gain on the Video8 part was set to 4, which resulted in ~0.8 - 0.9 maximum amplitude (measured in Audacity)
+Black SNR on old (1986 - 2000) Video8-tapes was up to 50 dB in some cases, lowest was ~44dB
+
+100 uF electrolytic capacitor in line with the SMA-cable and did not solder it directly to the VCR
+
+For VHS Audio two pins need to be soldered to the rear of the RV-50 board. 
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_1.jpg" width="400" height=""><img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_2.jpg" width="400" height="">
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_Video8_Tapping_1.jpg" width="427" height="">
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_Video8_Tapping_2.jpg" width="400" height="">
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_4.jpg" width="400" height="">
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_6.jpg" width="400" height="">
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/" width="400" height="">
+
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN901_for_RF_Audio.png" width="400" height="">
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_Video8_Hi8_pin_header_CN102_for_RF_Video_Audio.png" width="400" height=""><img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN2_for_RF_Video.png" width="400" height="">
+
+
+
+
+
+
+
 
 
 
@@ -1006,110 +1129,17 @@ Various captures attached for reference with variable info in file names
 <img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_RF_Video_Tap_Point_Overhead.jpg"  width="400" height=""><img src="assets/images/Beta/Sony_SL-2710/Sony_SL-2710_RF_Video_Tap_Point.JPG"  width="400" height="">
 
 
-## Panasonic NV-8500
+
+## Sony SL-HF85D-SL-HF860
 
 
-Has full Video RF on "RF Out" but is not very good SNR on testing sadly
+<img src="assets/images/Beta/Sony-SL-HF85D-SL-HF860/IMG_5149.jpeg"  width="400" height="">
 
-<img src="assets/images/vhs/Panasonic-NV-8500/Panasonic-NV-8500_Front.png" width="400" height="">
+<img src="assets/images/Beta/Sony-SL-HF85D-SL-HF860/IMG_5152.jpeg"  width="400" height="">
 
-<img src="assets/images/vhs/Panasonic-NV-8500/Panasonic-NV-8500-Backports.png" width="400" height="">
+<img src="assets/images/Beta/Sony-SL-HF85D-SL-HF860/IMG_5157.jpeg"  width="400" height="">
 
-
-
-## Sony SLV-67HF
-
-
-HiFi audio is to the left of RF Video. 
-
-HiFi audio is point 2 for ground, point 3 for RF. 
-
-RF Video is point 3 for RF, point 4 for ground.
-
-
-<img src="assets/images/vhs/Sony-SLV-678HF/slv-678HF_overview.jpg" width="400" height="">
-
-
-HiFi Tap:
-
-<img src="assets/images/vhs/Sony-SLV-678HF/slv-678hf_HiFiAudiotap.jpg" width="400" height="">
-
-
-Vide RF:
-
-<img src="assets/images/vhs/Sony-SLV-678HF/slv-678HF_videoRF.jpg" width="400" height="">
-
-
-## Toshiba A-SB9 Arena
-
-
-5-pin 2.54mm DuPont header connector P506
-
-Pin 4 = GND
-Pin 5 = ENV / PB RF
-
-<img src="assets/images/vhs/Toshiba-A-SB9-Arena/20240611_025310.jpg" width="400" height="">
-
-<img src="assets/images/vhs/Toshiba-A-SB9-Arena/20240611_025609.jpg" width="400" height="">
-
-
-
-# Combo Decks
-
-
-Combo Decks or Combination decks fall into 3 types in the standard 19" chassis frame.
-
-MiniDV & VHS / Video8/H8 & VHS / DVD/BluRay & VHS 
-
-
-## Sony SLV-T2000
-
-
-DdD Tested 
-
-DdD to capture the Video RF
-DdD gain on the VHS part was set to maximum (8), which resulted in ~0.5 maximum amplitude (measured in Audacity)
-DdD gain on the Video8 part was set to 4, which resulted in ~0.8 - 0.9 maximum amplitude (measured in Audacity)
-Black SNR on old (1986 - 2000) Video8-tapes was up to 50 dB in some cases, lowest was ~44dB
-
-100 uF electrolytic capacitor in line with the SMA-cable and did not solder it directly to the VCR
-
-For VHS Audio two pins need to be soldered to the rear of the RV-50 board. 
-
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_1.jpg" width="400" height=""><img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_2.jpg" width="400" height="">
-
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_Video8_Tapping_1.jpg" width="427" height="">
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_Video8_Tapping_2.jpg" width="400" height="">
-
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_4.jpg" width="400" height="">
-
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Sony-SLV-T2000_VHS_Tapping_6.jpg" width="400" height="">
-
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/" width="400" height="">
-
-
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN901_for_RF_Audio.png" width="400" height="">
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_Video8_Hi8_pin_header_CN102_for_RF_Video_Audio.png" width="400" height=""><img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN2_for_RF_Video.png" width="400" height="">
-
-
-## JVC SR MV45
-
-
-Also MV40 etc 
-
-Test points top left of mech 
-
-PB FM - TP106 - Video RF 
-
-A.PB FM - TP2253 - HiFi RF
-
-
-<img src="assets/images/vhs/JVC-SR-MV45/JVC-SR-MV45-Overview.jpg" width="400" height="">
-
-<img src="assets/images/vhs/JVC-SR-MV45/JVC-SR-MV45-Test-Points.jpg" width="400" height="">
-
-
-
+<img src="assets/images/Beta/Sony-SL-HF85D-SL-HF860/IMG_5159.jpeg"  width="400" height="">
 
 
 
@@ -1140,7 +1170,9 @@ Sony's newer 8mm camcorders can already give excellent results with lossless con
 # Digital8
 
 
+
 ## Sony Digital8 DCR-TRV840 (Video8 & Hi8) (NTSC)
+
 
 Also Applys to,  DCR-TRV738E, DCR-TRV740, and DCR-TRV740E.
 
@@ -1385,13 +1417,33 @@ Pin 8 - Ground
 
 
 
+
+
+
+
+
 # Broadcast Tape Formats
 
 
-These are video-tape formats that have Composite video and or chroma/luma separated tracks on tape instead of colour-under tapes like the consumer~prosumer formats.
+These are video-tape formats that were used in broadcasting and prosumer production this ranges from 2" Quad to Umatic the only pro level colour-under format, ware as formats like SMPTE-C are closer to LaserDisc. 
+
+Formats like BetaCam have chroma/luma separated tracks for notable example. 
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Umatic Decks
+
 
 
 There is two types of Umatic decks standard Umatic with Lo-Band PAL/NTSC and Hi-Band PAL and then the later to last generation decks with Umatic SP with HiBand PAL/NTSC.
@@ -1488,6 +1540,7 @@ Use a capacitor, especially if you want to monitor the composite output at the s
 
 
 # BetaCam & Betacam SP
+
 
 Decks Yet to be tapped and tested 
 
