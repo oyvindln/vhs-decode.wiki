@@ -16,7 +16,7 @@ Desktop/Laptop/Server Platform
 
 - CPU: Ryzen 5000/7000 | Apple Arm M series | Intel i7 6th gen or newer
 - Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding & CUDA acclecrated FLAC compression)
-- Oprarating System: Linux (Ubuntu 22.04 or newer)
+- Oprarating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage Capture: 2-8TB   SSD or RAID Recommended
 - Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc)
 
@@ -24,15 +24,24 @@ Desktop/Laptop/Server Platform
 ## Minium:
 
 
-Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS MacOS 11 "Big Sur" (or newer)
 
-Office PC with a Intel i7 or i5 from 2008-Current day should be powerful enough to capture, but decoding should not be expected to be faster then 2-3fps. 
-Storage: 500GB+ 
+- CPU: Intel 3rd gen / Ryzen 1000 Series
+- Graphics Card: Intergrated Graphics
+- Oprarating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
+- Storage 500GB-2TB 7200 RPM HDD
+
+Office PC with a Intel i7 or i5 from 2008-Current day should be powerful enough to capture, but decoding should not be expected to be faster then 2-3fps.
+
+
+> [!TIP]  
+> Used high end hardware from a couple years ago is always better then very old low end or modern low to middle end hardware.
 
 
 For non-Linux and just people who are new to CLI or Command Line Interfaces users we recommend [Linux Mint Cinnamon](https://www.linuxmint.com/download.php) over Ubuntu if your entirely unfamiliar with Linux with a [simple setup guide](https://www.wikihow.com/Install-Linux-Mint).
 
-The most flexible capture and decode setup will be with Linux, but MacOS/Windows are entirely workflow supported for decoding and exporting to video files.
+The most flexible and cost effective capture and decode setup will be with Linux, but inital capture can always be done though a in-expesive USB boot using the Linux Live Boot workflow with CX Cards. 
+
+MacOS/Windows are entirely workflow supported for decoding and exporting to video files.
 
 
 ## Decode Software Suite
@@ -57,7 +66,6 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 - DomesDayDuplicator (DdD)
 - CX Card 
 - Clockgen Mod (Based around the CX Card & Pi Pico with a ADC for audio)
-
 
 
 ## Basic Command line Guide
