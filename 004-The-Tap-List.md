@@ -3,12 +3,15 @@
 
 This list contains a large library of images and details on "RF Taps" community members have done to get signals out of there VCRs, VTRs, Camcorders & Open-Reel systems for FM RF capture, varying from probes to more permanent BNC installs.
 
+
 ## You can help expand this list!
+
 
 Via posting your VCR setup in the [DD86 Discord](https://discord.com/invite/pVVrrxd), [Sub-Reddit](https://www.reddit.com/r/vhsdecode/) or via emailing harry@opcomedia.com directly.
 
 
 ## Notes 
+
 
 > [!IMPORTANT]  
 > For step by step instructions and general guidance on RF Tapping please read the [Hardware Installation Guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide).
@@ -16,13 +19,13 @@ Via posting your VCR setup in the [DD86 Discord](https://discord.com/invite/pVVr
 
 There are 4 types of RF taps you will observe:
 
-* Test Point + Capacitor on a Bar/Floating-Bar/Poll/Hook Type Points.
+- Test Point + Capacitor on a Bar/Floating-Bar/Poll/Hook Type Points.
 
-* 2.54mm Header to DuPont Connector used on most Sony VCRs. [Best Example](#sony-slv-677hf)
+- 2.54mm Header to DuPont Connector used on most Sony VCRs. [Best Example](#sony-slv-677hf)
 
-* Jig-Hookup for some camcorders Video8/Hi8/Digital8 there is a 0.5mm pitch (16/18/20 Pin) ribbon cable slot as observed with the [Sony DCR-TRV840](#sony-digital8-dcr-trv840-video8--Hi8-ntsc) camcorder.
+- Jig-Hookup for some camcorders Video8/Hi8/Digital8 there is a 0.5mm pitch (16/18/20 Pin) ribbon cable slot as observed with the [Sony DCR-TRV840](#sony-digital8-dcr-trv840-video8--Hi8-ntsc) camcorder.
 
-* Direct Head Amplifier Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000) & [NV-HS950B](#panasonic-nv-hs950b) for examples for this.
+- Direct Head Amplifier Tap see Panasonic [NV-HS1000](#panasonic-nv-hs1000), [NV-HS950B](#panasonic-nv-hs950b) & [AG-7150](#panasonic-ag-7150) for examples for this.
 
 
 ## Index 
@@ -76,6 +79,7 @@ Standard test point tap this can fit a 25v 10uf cap nicely inside the removable 
 
 ### Direct Head Amplifier Tap Example 01
 
+
 > [!NOTE]  
 > This is a direct tap testing deck, you do not need to directly tap the head amplifiers but if you do it will require a capacitor added in-line, and the pin wedge method will be easier.
 
@@ -119,7 +123,7 @@ From left to right:
 The pin tap method wedges the capacitor negative leg between the ribbon cable and the board connector, 3.3uf electrolytic tested and working well.
 
 
-## Panasonic AG1980P
+## Panasonic AG-1980P
 
 01. TP1 ENV - Video RF 
 
@@ -129,7 +133,7 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 
 
-## Panasonic AG5700
+## Panasonic AG-5700
 
 
 01. TP3301 ENV Test point on top of main PCB (which is RF C from head amp via 0.01 uf capacitor) - tested ok with DDD
@@ -334,8 +338,10 @@ pal/secam/ntsc Thomson vp-4650
 Due to the removable back service panel easy bulkhead space for BNC's.
 
 
-## Panasonic AG-7150 (Professional 3U Rackmount Player)
+## Panasonic AG-7150
 
+
+Professional 3U Rackmount Player
 
 Due to the removable back service panel easy bulkhead space for BNC's.
 
@@ -764,6 +770,7 @@ TP1: Video RF
 
 ## Fisher FVH-P450S (Sanyo)
 
+
 <img src="assets/images/vhs/Fisher-FVH-P450S/fvh-p450s.jpg"  width="600" height="">
 
 Test points on head amplifier unit
@@ -792,7 +799,6 @@ J28 - Ground
 ## Panasonic NV-FS200
 
 
-
 <img src="assets/images/vhs/Panasonic-NV-FS200/Itewreed/nv-fs200_ada-amp_01.png" width="600" height="">
 
 <img src="assets/images/vhs/Panasonic-NV-FS200/Itewreed/nv-fs200_ada-amp_02.png" width="600" height="">
@@ -808,8 +814,6 @@ Video RF - TW3001
 <img src="assets/images/vhs/Panasonic-NV-HV51/Panasonic-NV-HV51-Tap-2.jpg" width="600" height="">
 <img src="assets/images/vhs/Panasonic-NV-HV51/Panasonic-NV-HV51-Tap-3.jpg" width="600" height="">
 <img src="assets/images/vhs/Panasonic-NV-HV51/Panasonic-NV-HV51-Tap-4.jpg" width="600" height="">
-
-
 
 
 ## Panasonic PV-840F
@@ -1009,14 +1013,21 @@ MiniDV & VHS / Video8/H8 & VHS / DVD/BluRay & VHS
 ## Sony SLV-T2000
 
 
-DdD Tested 
+DdD used for testing to capture the Video RF
 
-DdD to capture the Video RF
 DdD gain on the VHS part was set to maximum (8), which resulted in ~0.5 maximum amplitude (measured in Audacity)
+
 DdD gain on the Video8 part was set to 4, which resulted in ~0.8 - 0.9 maximum amplitude (measured in Audacity)
+
 Black SNR on old (1986 - 2000) Video8-tapes was up to 50 dB in some cases, lowest was ~44dB
 
 100 uF electrolytic capacitor in line with the SMA-cable and did not solder it directly to the VCR
+
+Output Impedence:
+
+Sony SLV-T2000 VHS = 1 kOhm
+
+Sony SLV-T2000 Video8 = 200 Ohm
 
 For VHS Audio two pins need to be soldered to the rear of the RV-50 board. 
 
@@ -1033,7 +1044,25 @@ For VHS Audio two pins need to be soldered to the rear of the RV-50 board.
 
 
 <img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN901_for_RF_Audio.png" width="400" height="">
-<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_Video8_Hi8_pin_header_CN102_for_RF_Video_Audio.png" width="400" height=""><img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN2_for_RF_Video.png" width="400" height="">
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_Video8_Hi8_pin_header_CN102_for_RF_Video_Audio.png" width="400" height="">
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-SLV-T2000-Video8-VHS/Pinning_of_VHS_pin_header_CN2_for_RF_Video.png" width="400" height="">
+
+
+## LG V271
+
+
+Test Point on the top right hand side of the mech, pads style test point.
+
+<img src="assets/images/vhs/LG-V271/20241005_155707.jpg" width="400" height="">
+
+<img src="assets/images/vhs/LG-V271/20241005_160609.jpg" width="400" height="">
+
+<img src="assets/images/vhs/LG-V271/20241005_160602.jpg" width="400" height="">
+
+
+
 
 
 
@@ -1226,6 +1255,7 @@ Requires Capacitor In Line
 
 ## Sony Digital8 DCR-TRV320E
 
+
 20 Pin Jig
 
 Pin 5 - Signal 
@@ -1274,6 +1304,41 @@ Pin 6 - Ground
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV460/Sony-Digital8-DCR-TRV460-16-pin-jig-10uf-cap.jpg" width="400" height="">
 
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV460/Sony-Digital8-DCR-TRV460-Test-Points.png" width="400" height="">
+
+
+## Sony Digital8 DCR-TRV210E
+
+
+Pin 6 (REG GND)
+
+Pin 5 (RF PB) 
+
+Connector CN910 on board VC-213. No internal capacitor. 
+
+20 pin Jig Board, 47 uF external capacity added to jig board.
+
+Sony DCR-TRV210E = 1 kOhm Output Impedence
+
+DCR-TRV103/TRV110/TRV110E/TRV110P/TRV203/TRV210/TRV210E/TRV310/TRV310E/TRV310P/TRV315/DCR-TR7000/TR7000E/TR7100E 
+
+All share the same service manual. So this information might be true for all of those
+
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV210E/DCR-TRV210E_Schematic.png" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV210E/DCR-TRV210E_Schematic_2.png" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV210E/DCR-TRV210E_Tapping.jpeg" width="400" height="">
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1392,7 +1457,42 @@ Pin 8 - Ground
 <img src="assets/images/Sony-8mm/Sony-Hi8-CCD-TRV615/Sony-Hi8-CCD-TRV615-Jig.jpg" width="400" height="">
 
 
-## Sony Video8 CCDTRV310
+## Sony Hi8 EV-S1000E
+
+
+Pin 1 (GND)
+
+Pin 7 (PB RF) 
+
+Sony EV-S1000E = 1 kOhm - Output Impedence
+
+Connector CN005 on board RP-74 behind the mechm, no internal capacitor.
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-EV-S1000E/EV-S1000_Schematic.png" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-EV-S1000E/EV-S1000_Tapping_1.jpeg" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-EV-S1000E/EV-S1000_Tapping_2.jpeg" width="400" height="">
+
+
+## Sony Hi8 EV-S9000
+
+
+Pin 1 (GND)
+
+Pin 3 (PB Y) 
+
+Sony EV-S9000E = 1.3 kOhm - Output Impedence
+
+Connector CN001 on board RP-165, no internal capacitor.
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-EV-S9000/EV-S9000_Schematic.png" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-EV-S9000/EV-S9000_Tapping_1.jpeg" width="400" height="">
+
+<img src="assets/images/Sony-8mm/Sony-Hi8-EV-S9000/EV-S9000_Tapping_2.jpeg" width="400" height="">
+
+
 
 
 
@@ -1401,13 +1501,13 @@ Pin 8 - Ground
 # Philips VCR
 
 
-# N1500
+## N1500
 
 
-# N1700
+## N1700
 
 
-# N1481
+## N1481
 
 
 <img src="assets/images/RF-Tapped-Decks/Philips-VCR/Phlips-VCR-N1481/PXL_20230524_133227492.jpg" width="400" height="">
@@ -1415,8 +1515,7 @@ Pin 8 - Ground
 <img src="assets/images/RF-Tapped-Decks/Philips-VCR/Phlips-VCR-N1481/PXL_20230524_135406628.jpg" width="400" height="">
 <img src="assets/images/RF-Tapped-Decks/Philips-VCR/Phlips-VCR-N1481/PXL_20230524_141215687.jpg" width="400" height="">
 
-
-
+## VR2020
 
 
 
