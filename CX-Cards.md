@@ -26,7 +26,7 @@ This page has overview information, for more in-depth information on the driver 
 > [!NOTE]
 > It appears, venders that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get such!
 
-Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.com/e/_DBXJ7Cl) [Link 2](https://s.click.aliexpress.com/e/_DBBRKPR) [Link 3](https://s.click.aliexpress.com/e/_Dkhwebf) (16~30 USD)
+Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.com/e/_DBXJ7Cl) / [Link 2](https://s.click.aliexpress.com/e/_DBBRKPR) / [Link 3](https://s.click.aliexpress.com/e/_Dkhwebf) (16~30 USD)
 
 
 **Why PCIe 1x Cards and not any old PCI card?**
