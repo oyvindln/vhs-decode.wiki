@@ -23,7 +23,9 @@ If you know what you are looking for on the right-hand side, the dropdown tab of
 
 FM RF capture is universal in terms of supported hardware!
 
-VHS/SVHS/Video8/Hi8/Beta/ED-Beta/Umatic/EIAJ/SMPTE-C/SMPTE-B/LaserDisc etc practically it's all the same and the FM RF capture method is hardware agnostic.
+VHS/SVHS/Video8/Hi8/Beta/ED-Beta/Umatic/EIAJ/SMPTE-C/SMPTE-B/LaserDisc etc 
+
+Practically it's all the same and the FM RF capture method is hardware generic, and decoding is entirely platform agnostic.
 
 Whether it's an NTSC/PAL/PAL-M/NTSC-J/SECAM/MESECAM tape this does not matter as long as the deck runs and picks up the signal.
 
@@ -72,11 +74,11 @@ Each guide will have sub-pages or docs that expand on subjects relating to that 
 ## Q: How resource-intensive is software decoding?
 
 
-<img src="assets/images/Hardware/vhs-decode-usage-windows-2023.PNG"  width="" height="">
+<img src="assets/images/Hardware/vhs-decode-usage-windows-2023.PNG"  width="400" height="">
 
-Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and processes at around 2~5fps.
+Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and processes at around 2~5fps using less then 1GB of RAM normally.
 
-On current Ryzen 9 7950x that's `14.9fps`, and `16fps` M2 Apple Macs using 16msps down-sampled captures that are FLAC compressed.
+On current Ryzen 9 7950x that's `14.9fps`, and `21fps` M3 Apple Macs using 16msps down-sampled captures that are FLAC compressed.
 
 The Chroma-Decoder can run faster than real-time and use up to 35GB of ram if available, this is the heaviest processing task but it will be limited by system resources in terms of speed, this also limits scrubbing speed inside `ld-analyse`
 
@@ -119,6 +121,17 @@ Overall very simple operation of just change the input/output names on each capt
 While SP will always have a better signal, decode supports LP & EP just as well as SP in VHS & SVHS.
 
 
+## Q: Can I capture NTSC & SECAM on a PAL deck?
+
+
+Q: Yes, most 1990-2000's era PAL VCRs from the Europe lineups support PAL & NTSC with some supporting SECAM or MESCAM, but withNTSC this is virtually always converted colour or PAL60 output in the case of NTSC, some decks support NTSC 4.43 output too (NTSC on PAL TV), FM RF capture will provide native NTSC 3.58 colour signal however.
+
+[TV Systems](TV-Systems) is a highly useful read for knowing what media your dealing with in what region.
+
+> [!WARNING]  
+> This is not a "vise-versa" situation NTSC land decks do not support 625-line or PAL/SECAM speeds only muli-system and a few pro-level decks ever did support both standards in that market, this excludes Video8/Hi8 on Digital8 era camcorders as all models are belived to support both speed rates, but not native coluor systems. 
+
+
 ## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
 
 
@@ -148,7 +161,8 @@ Digital time base correctors typically feature manual but mostly hands-off autom
 
 `ld-dropout-correct` after decoding dropout corrects your decoded S-Video or CVBS type TBC files.
 
-Note: VHS-Decode is not a frame-store. (Typically the TBC format can handle progressive frames also)
+> [!NOTE]  
+> Decode is not a frame-store. (Typically the TBC format can handle progressive frames also)
 
 Automatic signal correction and drop-out detection are built into the decoding process alongside the hands-off TBC that applies to the entire signal a `full-frame TBC in simple conventional terms` with decoded information to a single Composite `.tbc` for composite modulated formats like Laserdisc/SMPTE-C or S-Video for Colour-Under formats like VHS/Beta etc which makes a separate `_chroma.tbc` allowing colour to be decoded separately and combined later to a [video file](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide).
 
@@ -179,11 +193,15 @@ Digital tape can have progressive but interlacing is almost always Bottom Field 
 ## Q: Why does the colour sometimes look weird in ld-analyse?
 
 
-As [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for inspecting and adjusting for export.
+As [ld-analyse](ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for inspecting and adjusting levels for export.
 
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`.
 
-To see actual quality output make a short 500 frame video export with the following command:
+> [!TIP]  
+> Save your changes to JSON outherwise corrections won't be carryed though the procesing chain. 
+
+
+To see the real final file output make a short 500 frame video export with the following command:
 
     tbc-video-export -l 500 input.tbc
 
@@ -203,9 +221,11 @@ But its always looking at [RF Hardware Guide](https://github.com/oyvindln/vhs-de
 ## Q: Do I need a normal capture card or a conventional setup?
 
 
-Yes, some basic capture setup such as a GV-USB2 / DMR-ES10 + BlackMagic SDI etc is recommend, alongside a modern TV or CRT for live monitoring if you already have a basic or easycrap setup its good enough just to get you reference runtime & audio sync from the deck.
+A: Yes & No.
 
-SDI or AIO IC based capture devices are recommended as they keep audio/video in sync.
+Some basic capture setup such as a GV-USB2 / DMR-ES10 + BlackMagic SDI etc is recommend, alongside a modern TV or CRT for live monitoring if you already have a basic or easycrap setup, well it's good enough just to get you reference runtime & audio sync from the deck.
+
+SDI or AIO IC based capture devices are recommended as they keep audio/video in relative sync.
 
 If you can get your hands on a CRT, especially something like a Sony PVM or JVC equivalent it will make your life easier to check for VBI area data, and adjusting of tracking on a VCR/VTR.
 
@@ -219,23 +239,28 @@ But any basic TV/CRT would allow you to visually adjust the tracking to a accept
 
 There is 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM Digital`
 
-The RCA or Balanced XLR outputs on decks are always `Baseband` ready for speaker use or digitation.
+The `RCA` or `Balanced XLR` outputs on decks are always `Baseband` ready for speaker use or direct digitation with standard line-input or line level able audio cards.
 
-PCM digital is mainly found on Hi8 and rare SVHS tapes, and there is a few flavours of studio PCM that used video frames for data, basically a stream of QR code data blocks and yes there is decoders for that like SDVPCM Decoder
-
-Video8/Hi8 HiFi is always captured on its 1 RF point alongside video/timecode on different carriers, with PCM being lossless via FireWire DV25 reference capture alongside ideally a S-Video reference capture as DV25 is too compressed for SD video.
-
-(S)VHS & Betamax PAL have 2 separate signals one for Video and one for HiFi audio if your tapes only have Linear then you will need to conventionally capture the audio regardless, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift.
-
-This issue of drift and post sync is becoming non-critical when synchronised setups are used such as [Clockgen Mod](CX-Cards) or the [MISRC](MISRC).
+PCM digital is mainly found on Hi8 and rare SVHS tapes, and dedicated PCM multi track tapes, there is a few flavours of studio PCM that used video frames for data, basically a stream of QR code style data blocks and yes there is decoders for that like [SDVPCM Decoder](https://github.com/Fagear/SDVPCMdecoder).
 
 
-## Linear Audio
+There is 2 types of signal capture, `Baseband` & `FM RF` but there is diffrent ways FM RF is captured between formats.
+
+Video8/Hi8/LaserDisc & Betamax NTSC - Single Channel capture formats i.e 1 signal path 1 ADC required. 
+
+(S)VHS & Betamax PAL - Dual Channel capture formats i.e 2 signals paths hifi/video RF are seprate 2 ADCs are required.
+
+> [!NOTE]
+> - If your tapes only have Linear then you will need to conventionally capture the audio regardless, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift.
+> - This issue of drift and post sync is becoming a non-issue thanks to synchronised setups i.e [Clockgen Mod](CX-Cards) or the [MISRC](MISRC).
+
+
+### Linear Audio
 
 
 SMPTE-C, SMPTE-B, EIAJ alongside Beta/VHS first gen decks are Linear Audio only. (Low end 80s for VHS etc)
 
-For Linear Capture we now recommend [Clockgen Mod](CX-Cards) which has 2 audio channel inputs using a standard 96khz ADC, allowing truly hardware synchronised Linear/HiFi/Video signals off the same clock source.
+For Linear Capture with video RF capture we now recommend [CX Card Clockgen Mod](Clockgen-Mod) which has 2 audio channel inputs using a standard 96khz ADC, allowing truly hardware synchronised Linear/HiFi/Video signals off the same clock source.
 
 If your not using that then a modern reference capture workflow from an SDI or GV-USB2 chain is acceptable, linear does not have a higher dynmic range then any 16/24-bit audio ADC chip can do today.
 
@@ -246,7 +271,7 @@ You can also use line inputs or desktop interfaces, this capture method tops out
 (Fun fact Linear magnetic is also common on Super8/Standard8 film formats, ware as 16/35mm has had digital optical since the 1980s)
 
 
-## HiFi Audio
+### HiFi Audio
 
 
 [HiFi-Decode](HiFi-Decode) & [RTL-SDR Decode](RTLSDR)
@@ -268,19 +293,23 @@ You have 6 setup options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card
 We now recommend for people starting or just want to tinker at a low cost [2x CX Card + Clockgen Mod](CX-Cards) as it makes post syncing much easier, but an RTLSDR is a very useful tool for testing & adjusting HiFi tracking so its worth getting if possible.
 
 
-## Q: Does VHS-Decode output a better picture than something like a Panasonic AG-1980P/NV-HS950B with its TBC/DNR for example?
+## Q: Does VHS-Decode output a better picture than a high end SVHS deck?
 
 
-A: It does everything broadcast and consumer TBCs like the FA-310P and TBC-3000 can do and more down to frame or even RF sample-level control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed the best example of this is the `--recheck_phase` & `--chroma_trap` commands that correct video colour phase on every single frame and filters the colour signal out of the luminance one producing a cleaner picture.
+i.g Panasonic AG-1980P (NTSC) or NV-HS950B (PAL) with its built-in TBC/DNR for example.
+
+A: Yes.
+
+Decode can do everything broadcast and consumer TBCs like a FA-310P or TBC-3000, far supassing internal deck TBC cards, as with software decoding we can do to frame or even RF sample-level of processing control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed, a near endless level of post production control potential.
+
+The best example of this is the `--recheck_phase` & `--chroma_trap` commands that correct video colour phase on every single frame and filters the colour signal out of the luminance one producing a cleaner picture.
 
 | NV-HS950B Internal TBC - Conventional | NV-HS950B Decoded RF from ENV Point - VHS-Decode |
 |------------------------|-------------------------------------|
 | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg" width="800" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg" width="840" height=""> |
-> 2021 Example
-
-S-Video to Blackmagic Analogue to SDI (*ADV7842 Based Unit*) V210 10-bit (720x576)
-
-VHS-Decode --> Chroma-Decoder transform2d --> FFV1 10-bit (928x576)
+> 2021 VHS PAL Example
+> - S-Video to Blackmagic Analogue to SDI (*ADV7842 Based Unit*) V210 10-bit (720x576)
+> - VHS-Decode --> Chroma-Decoder using transform 2D --> FFV1 10-bit (928x576)
 
 As it's not baked-in like a video file you're not stuck with a fixed quality level or fixed processing just the potential of the media format itself, saving valuable head & tape life and your time.
 
@@ -329,20 +358,16 @@ A: If the signal portion is intact, almost any data in the vertical blanking are
 You can also manually use the full signal 1135x625 PAL & 910x525 NTSC `.tbc` (not the _chroma.tbc) [with FFmpeg](https://github.com/oyvindln/vhs-decode/wiki/Command-List#ffmpeg-quick-export-luma-bw-ffv1-mkv) as its just standard `GREY16` raw video data.
 
 
-## Q: Why does decode only run at 2-14.9fps on x86 hardware and 7-16fps on an M1 Max and M2 Apple Silicone
+## Q: Why does decode run slow?
 
 
-A: CPU & Cache speed are the main bias in terms of frame processing speed, the vbi processing and chroma decoder can run in real-time but the de-modulation and time base correction phase is limited due to a lack of multi-threading.
+A: CPU & Cache speed are the main bias in terms of frame processing speed. HiFi-Decode alongside VBI processing and the chroma-decoder (TBC to YUV) can run in real-time but the time base correction part of the code is limited (bottlenecked) due to a lack of multi-threading which is being slowly worked on.
 
-However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this option may interest you however we do not have scripted tools to automate this yet.
+Currently on X86 (Intel/AMD) 3-15fps is about as fast as current code allows, but we have hit 7-21fps on M1-M3 Apple Silicone and newer hardware in the next 3-4 years may well just be able to brute force past the real-time barrier if effective multi-threading or GPU accelration is not implimented.
 
+A single running instance of a decoder will only utlise 4-6 cores, even if you have a modern 16-64 core CPU you will not see any speed benifits.
 
-## Q: Will VHS-Decode ever be real-time?
-
-
-The software is nowhere near-complete nor extremely optimised for multi-threading past 6 threads, but at the current development pace and state the decoder with 3-6 years newer hardware will be able to do ''brute force'' faster then real-time, if GPU support is implemented than faster then real-time would be easy today.
-
-Chroma-decoding i.e converting the S-Video/Composite signal in a TBC file to YUV video streams or encoding them to files is already realtime on most modern CPUs.
+However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this option may interest you however we do not have scripted tools to automate this yet, but are open to pull-requests!
 
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
@@ -356,9 +381,9 @@ They may be fancy for standard playback but in reality, not the best option betw
 ## Q: Can this be used on Windows & Mac systems? 
 
 
-Yes we have full decoding & media export support for Linux/Windows/MacOS.
+Yes, today we have full decoding & media export support for Linux/Windows/MacOS.
 
-[Windows Builds](https://github.com/oyvindln/vhs-decode/wiki/Windows-Build) / [MacOS Builds](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build) 
+[Windows Builds](Windows-Build) / [MacOS Builds](MacOS-Build) / [Linux Builds](Linux-Build)
 
 Capture on windows is limited to the DomesDayDuplicator and other USB/TB based SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install.
 
@@ -380,13 +405,13 @@ You can also create TBC files with the [chroma-encoder](https://github.com/happy
 
 While we do share the same concept and basic scope of abilities it ends past the RF Tap point.
 
-Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proprietary RF Capture & FPGA Processing boards --> Digital Files.
+- Quadriga: FM RF Taps --> Custom Amplifier Boards --> Proprietary RF Capture & FPGA Processing boards --> Digital Files.
 
-VHS-Decode: FM RF Taps --> Open-Source Amplifier Boards --> Open-Source RF Capture via any generic ADC/SDR system to Digital files --> Open-Source Software Video & Audio Processing --> Digital Files.
+- Decode: FM RF Taps --> Open-Source Amplifier Boards --> Open-Source RF Capture via any generic ADC/SDR system to Digital files --> Open-Source Software Video & Audio Processing --> Digital Files.
 
-Thanks to the [External Clock CX Card Mod](CX-Cards) we now can say we surpass there "RF Direct Trasfer" offerings.
+Thanks to the [CX Card Clockgen Mod](Clockgen-Mod) we now can say we surpass there "RF Direct Trasfer" offerings as you can actually [buy the hardware](https://ko-fi.com/harrypm/shop). 
 
-The suite of decoders is built and tested to run on standard computer hardware and is entirely open-source, so it can be ported to anything, ware as Quadriga uses an entirely closed-source code base physically running on a Xilinx FFPGA, while it does have a lot of benefits like real-time RF processing, any real world debate or comparison to the decode projects is academic as consumers cant even obtain the hardware in the first place.
+The suite of decoders is built and tested to run on standard computer hardware and is entirely open-source. It can be ported to anything new, ware as Quadriga uses an entirely closed-source code base physically running on a Xilinx FFPGA, its a blackbox limited product solution that you can't as a end user update, maintain or replace easily. While it does have benefits like real-time RF processing, any real world debate or comparison to the decode projects is academic, if an consumer or commerical users can't get ahold of it easily and replicate it's a non-starter in the first place for archival use. 
 
 
 ## Q: What's the catch?
@@ -398,7 +423,7 @@ The final and ongoing cost will be data storage, which is relative to the amount
 
 - `RAW FM RF 625MB~4.5GB per minute of real-time capture space`. (Dependent on capture device & sample rate used*)
 
-- `FLAC Compressed RF 325MB-600MB per minute of permanent space`. (Based 16msps 8-bit to 40msps 16-bit range*)
+- `FLAC Compressed RF 150MB-600MB per minute of permanent space`. (Based 16msps 6-bit to 40msps 16-bit range*)
 
 Compressed raw data rates is dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats more actual video signal information means more data to store. 
 
@@ -410,15 +435,21 @@ Compressed raw data rates is dependent on if the tape is modulated composite lik
 
 - `.mkv` FFV1 8-bit video files are around 45-50mbps 450/500MB per minute.
 
-The decoded TBC files can be deleted after decoding, but always note the command/version used to decode allowing you to 100% recreate those TBC files later if need be, the `JSON` file is automatically embedded into video files when exported via `tbc-video-export` and don't forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [Any VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) wise.
+The decoded TBC files can be deleted after decoding, but **always note the command/version used to decode** allowing you to 100% recreate those TBC files later if need be.
+
+The `JSON` file should always be preserved manually, but can be automatically embedded into video files when exported via `tbc-video-export` and don't forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [Any VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) as unless you make an IMX style or full hight export that VBI space will be lost on the final video output.
 
 
 ## Q: What's the Storage Costs & Compression rates?
 
 
-If you have a lot of tapes over 100+ hours worth, an 2-4TB M.2 NVME drive is ideal for capture and compressing and an 8-22TB (WD/Seagate Sucked Drives are a cheep and good option) for working space is recommended as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space.
+If you have a lot of tapes over 100+ hours worth, an 2-4TB M.2 NVME drive is ideal for capture and compressing and an 8-22TB.
+
+WD/Seagate Sucked Drives are a cheep and good option, but used commerical drives that have not been abused are great deals to be had 2TB for working space is recommended, as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space.
  
-`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data and can be expanded on or edited via human or AI programming tools in the future, but are also available in self contained binary's today, you are better off focusing on archiving the compressed FM RF captures to archival grade optical discs such as M-Disc, DM Archive, DataLifePlus Blu-Ray media they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more into it on the [Media Archival Guide](Media-Archival-Guide).
+`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data in the future the codebase dcan be expanded on or edited via humans or machine learning ("AI") programming tools in the future, but are also available in self contained binary's today.
+
+You are better off focusing on archiving the compressed FM RF captures to archival grade optical discs such as M-Disc, DM Archive, DataLifePlus Blu-Ray media they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more into it on the [Media Archival Guide](Media-Archival-Guide).
 
 
 ### Compressed Captures Sizes & Quality
@@ -431,6 +462,9 @@ FLAC Compression alongside resampling has been employed for space saving.
 Important: This is for VHS, 16msps won't be enough bandwidth for most other formats, with 20msps 8-bit being the safe capture rate for standard VHS.
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
+
+> [!NOTE]  
+> RF Capture is always variable data rate once compressed, only raw samples are near absolute in terms of file size due to fixed rate sampling.
 
 16msps 8-bit with FLAC compression for **VHS NTSC**
 
@@ -447,8 +481,6 @@ Important: This is for VHS, 16msps won't be enough bandwidth for most other form
 | 5-hour  |  97.2GB   | 100GB M-Disk Max                            |
 | 6-hour  |  116.64GB | 128GB Sony Quad Layer BDXL Max / VHS LP Max |
 
-> [!NOTE]  
-> RF Capture is always variable data rate once compressed, only raw samples are near absolute in terms of file size.
 
 A standard BD-R 25GB M-Disk for example costs around 5USD cost (25USD per 5 pack) 25-30USD for a 100GB single disc and 80-100USD for a 5 pack of 100GB discs.
 
@@ -462,7 +494,7 @@ BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Dis
 
 `Black Bias Macroblock Encoding`, as you will notice darker colours will be more blocky and "crunched" by compression artefacts.
 
-But in the 4k to 8k brackets the bitrate is higher and macroblocks are much harder to see outside of pure black images, so videos are best upscaled to 2160p or "4k" bracket i.g `2880x2176` after being QTGMC de-interlaced or IVTC if 24p media and here is some example settings with `spline16` upscaling and QTGMC configured to `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`.
+But in the 4k (2160p) to 8k (4320p) brackets the bitrate is higher and macroblocks are much harder to see outside of pure black images, so videos are best upscaled to 2160p or "4k" bracket i.g `2880x2176` after being QTGMC de-interlaced or IVTC if 24p media and here is some example settings with `spline16` upscaling and QTGMC configured to `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`.
 
 
 ## Page End
