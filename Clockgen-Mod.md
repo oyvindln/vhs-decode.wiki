@@ -12,6 +12,9 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
 
+# Index
+
+
 ## What is this doc?
 
 
@@ -25,7 +28,9 @@ This doc is a 1 page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 
 
 > [!IMPORTANT]  
->This Guide Assumes you have [CXADC](https://github.com/happycube/cxadc-linux3#readme) Installed and have tested your cards before starting modification of them and know the basics of capture with a CX Card, and have at least overview info about its mods, the clockgen + ADC mod assumes external amplifiers are employed for optimal signal to noise ratio of the raw signal's intended to be captured.
+>This Guide Assumes you have [CXADC](https://github.com/happycube/cxadc-linux3#readme) Installed and have tested your cards before starting modification of them and know the basics of capture with a CX Card, and have at least overview info about its mods.
+>
+> The clockgen + ADC mod setup typically assumes external amplifiers are employed, allowing for optimal signal to noise ratio of the raw signal's intended to be captured without need for the CX Cards gain levels to ever be modifyed. 
 
 > [!IMPORTANT]  
 C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
@@ -110,7 +115,9 @@ This web server capture workflow can be done locally on a single computer. This 
 
 
 > [!IMPORTANT]  
-> Read this segment if you are confused by multiple standard audio files! 
+> Read this segment if you are confused by multiple standard audio files from long duration captures!
+
+
 
 For the next step to be easy and fluid captures over 1 hour long typically end up being split into multible `.wav` files by the encoder for the baseband audio capture.
 
@@ -174,6 +181,7 @@ With a standard configuration you just need to alter the following:
 
 
 `ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
+
 
 
 ## Alsamixer
@@ -300,7 +308,7 @@ Restart, try again
 ## Hardware Debugging
 
 
-PC Wont boot 
+- PC Wont boot 
 
 This can be 2 key issues, bad SMA cable, or bad jig.
 
@@ -310,6 +318,8 @@ Solution:
 
 Reflow parts, if fail use another board, or replace all SMD components on PCB Jig.
 
+- [There is a full debugging section here](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/build-guide?ref_type=heads#troubleshooting)
+
 
 ## Hardware Fabrication & Setup
 
@@ -318,7 +328,9 @@ Direct PCB Fab - [Here's the Gerber's](https://gitlab.com/wolfre/cxadc-clock-gen
 
 I like [PCBway](https://www.pcbway.com/) but you can use [JLCPCB](https://jlcpcb.com/) or any domestic fab house or make them at home even have fun!
 
-Is it worth using a PCB fab to populate parts? no not really doing it yourself is very easy and the price of having 2 boards populated, you can buy the tools and learn a invaluable skill, or if would like to support the work and save some time then you can order the pre-made boards off Harry's [Kofi-Store](https://ko-fi.com/harrypm/shop).
+Is it worth using a PCB fab to populate parts? 
+
+No not really doing it yourself is very easy and the price of having 2 boards populated, you can buy the tools and learn a invaluable skill, or if would like to support the work and save some time then you can order the pre-made boards off Harry's [Kofi-Store](https://ko-fi.com/harrypm/shop).
 
 Cables: 
 
@@ -397,7 +409,7 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 > Ensure all parts are populated in the correct orientation as shown in the image below.
 
 
-<img src="assets/cxadc-clockgen-mod/photo_2024-02-20_03-03-41.jpg" width="400" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.09.10_18.04.55.jpg" width="400" height="">
 
 
 - J30: SMA Edge Mount
@@ -424,7 +436,9 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 > [!WARNING]  
 > Always check via line indicator on SMD ports the polarity of diodes are in-line with indicator on PCB
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.02.04_23.29.43.jpg" width="400" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.09.27_20.42.39.jpg" width="400" height="">
+
+> Gen 2 PCB using SMA for Headswitch input and 2 clock lines, compatible with the orignal 3D printed case. 
 
 <img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
 
