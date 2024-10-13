@@ -1,31 +1,38 @@
 ## Encyclopaedia of Video Signal Errors 
 
 
-This is doc much required for archival, understanding what is a result of errors of recording onto media, physical damage on the media to errors of capture and software decoding visually knowing what your looking at is key to getting the best possible results out of any media preservation or analysis.
+This is doc much required for archival, understanding what is a result of errors of recording onto media, physical damage on the media to errors of capture and software decoding is only possible if you understand visually.
+
+Knowing what your looking at is key to getting the best possible results out of any media preservation or image/signal analysis.
 
 
-### Note Right Click & Open Image In a new tab to view full-size images.
+> [!IMPORTANT]  
+> `Right Click` --> `Open Image In a new tab` to view full-size images you may miss details in a scaled page preview of them!
 
 
 ## How to make an export
 
 
-Inside ld-analyse do <kbd>CTRL</kbd>+<kbd>S</kbd> to save the current frame as a PNG file, this will save what's displayed, we use the luma channel only for error examples mostly, but errors are more variable for colour as it has to interact with the chroma-decoder, and a fully decoded to video file colour image should be made before calling it an actual error.
+> [!TIP]  
+> Inside ld-analyse do <kbd>CTRL</kbd>+<kbd>S</kbd> to save the current frame as a PNG file.
+
+This will save what's displayed, we use the luma or Y channel only for error examples mostly, but errors are more variable for colour as it has to interact with the chroma-decoder, and a fully decoded to video file colour image should be made before calling it an actual error and both should be submitted.
+
 
 
 ## Clean Capture & Decode
 
 
-This is achieved there are little to no errors in the top VBI area or the active picture area, and the lines are consistent with each other.
+This is achieved there are little to no errors in the top VBI area or the active picture area, and the lines are consistent with each other, as can be observed with the Y/Lumma channel 4fsc examples below.
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/Clean-Decoded-Macrovision_2023-03-25_04-43-09.tbc.png" width="400" height="">
 
-> Inspector Gadget 1999 - With MacroVison & Closed Captions
+> VHS PAL (Inspector Gadget 1999) - With MacroVison & Closed Captions
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_ar43_37350_Video8_Tape_2_2024_02_12_19_08_54_tbc.png" width="400" height="">
 
 > Video8 PAL 1995
->
+
 
 ## TBC Failure
 
@@ -34,7 +41,8 @@ This is where the image is skewed, fields are miss-aligned, and there is lots of
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_176_family-cut-16msps-8bit.tbc.png" width="400" height="">
 
-This is a *simulated image* from a 40msps source, down-sampled RF data can result in loss of key signal information and result in issues like this.
+> [!NOTE]  
+> This is a *simulated image* from a 40msps source, down-sampled RF data can result in loss of key signal information and result in issues like this, as when viewed fully the fields are not aligned. 
 
 
 ## RF Signal Loss
@@ -84,6 +92,7 @@ This is ware one field has a drasticlly diffrent SNR when being slowly clogged.
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_y_ar43_16630_RIMD-1971-VHS.tbc.png" width="600" height="">
 
+One head is clogged causing one field to be filled with heavy "snow" dropouts.
 
 
 ## Cross Hatch (Diamond)
@@ -107,7 +116,8 @@ Luma TBC Image
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/Wavy-RF-Interferance-Judgment-Day-1997-Luma.png" width="600" height="">
 
-Note: This capture has the head switch position moved into the H-Sync area.
+> [!NOTE]  
+> This capture has the head switch position moved into the H-Sync area.
 
 
 ## Sync Loss Error 
