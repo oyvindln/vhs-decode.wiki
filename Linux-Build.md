@@ -54,6 +54,10 @@ For Ubuntu 22.04 that is:
 
     sudo apt install git qtbase5-dev libqwt-qt5-dev libfftw3-dev libavformat-dev libavcodec-dev libavutil-dev ffmpeg pv pkg-config make cmake pipx
 
+For Arch Linux
+
+    pacman -S base-devel git qt5-base qwt fftw ffmpeg pv cmake sox python python-pipx
+
 Set up pipx
 
     pipx ensurepath
