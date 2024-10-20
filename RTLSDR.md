@@ -4,12 +4,22 @@
 RTL SDRs are one of the cheapest and most generic USB 2.0 Software Defined Radio (SDR) devices on the market while not enough sampling for video has become quite useful for HiFi decoding and calibration.
 
 
-### RF Connector Adapters BNC Male to SMA Male [Aliexpress Link](https://www.aliexpress.com/item/1005003752819752.html?)
+> [!TIP]
+> Owning an [RTLSDR](RTLSDR) is ideal for calibrating HiFi while servicing or adjusting an Tape VCR in real-time, or if you already have a DomesDay Duplicator (DdD) it's a defacto addition for HiFi FM RF capture from tape decks i.g VHS, if you wish to manually sync everything in post. 
 
 
-![Nooelec RTLSDR V5](assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg)
+> [!WARNING]
+> The RTLSDR does not have enough bandwidth for FM Video, so is not viable for video RF capture unlike [CX Cards](CX-Cards), The DomesDay Duplicator (DdD) or the new MISRC. 
+
+
+### RF Connector Adaptors BNC Male to SMA Male [Aliexpress Link](https://www.aliexpress.com/item/1005003752819752.html?)
+
+<img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="600" height="">
 
 Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/)
+
+> [!NOTE]
+> There is many generic re-branded versions of the original RTLSDR with the same hardware and SMA connector, these will all work with the GNURadio scripts.
 
 
 # RTL-SDR HiFi-Decode 
@@ -117,8 +127,10 @@ RTL-SDR Rates In GNU Radio
 1.9 MSPS = `1920000.000000`
 
 
-## Credit 
+## Credits
 
 
 [Adam R](https://github.com/AR1972) for creating these scripts and [Tony Andersan](https://github.com/tandersn) for R&D. 
 
+
+# Page End
