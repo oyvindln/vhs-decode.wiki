@@ -1,7 +1,7 @@
 # What is a CX Card?
 
 
-Conexant CX2388x-xx is an 2002 era PCI-based chip, today found with a PCIe bridge chip (Asmedia or ITE) in the 1x PCIe desktop card form factor.
+Conexant CX2388x-xx lis an 2002 era PCI-based chip line-up, today found with a PCIe bridge chip (Asmedia or ITE) in the 1x PCIe desktop card form factor.
 
 With [CXADC](https://github.com/happycube/cxadc-linux3/) it becomes an powerful 28-40msps 8-bit Analogue to Digital Converter!
 
@@ -20,6 +20,9 @@ This page has overview information, for more in-depth information on the driver 
 - [Wiki](https://github.com/happycube/cxadc-linux3/wiki/) - Detailed Hardware Information
 
 
+> [!NOTE]
+> The CXADC driver now supports up to 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
+
 # Where do I buy a CX Card?
 
 
@@ -31,28 +34,44 @@ Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.co
 
 **Why PCIe 1x Cards and not any old PCI card?**
 
-Hardware standardization makes it easier to support the software/hardware interoperability for RF Capture. A standardized PCB layout, with predictable and dependably similar performance, allows for easy modification, standardized guides, and sample comparison.
+Standardised hardware makes it easier to support the software/hardware interoperability for RF Capture. A standardised PCB layout, with predictable and dependably similar performance, allows for easy modification, standardised guides, and sample comparison.
 
 
 ## Should I buy more than one card?
 
 
-For Video8/Hi8/LaserDisc PAL & NTSC (Betamax NTSC is also combined signal) FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
+If you have a multi-channel format **yes** upto 3 cards, if you have a signal channel format **possibly no**.
 
-For SMPTE-C/SMPTE-B you will only need one card for Video RF but will require a synchronised solution for Audio/Timecode.
+------------
 
-Buy 2 or more if you wish to do 
-
-- VHS/SVHS & (Betamax PAL) - Video & HiFi (With the Clockgen or Clockgen Lite)
-- Betacam/Betacam SP/MI/MII/W-VHS dual video channel track capture.
-- Have a flexible setup or do multiple decks at the same time.
-
-Owning an [RTLSDR](RTLSDR) is ideal for calibrating HiFi while servicing or adjusting an VCR, or If you already have a DomesDay Duplicator it's a defacto addition for HiFi FM capture.
-
-The CXADC driver now supports up to 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
+### Single channel formats
 
 
-# Cables & Adapters
+1 physically single path for Video RF 7 HiFi RF capture.
+
+- Video8/Hi8/LaserDisc PAL & NTSC (Betamax NTSC is also combined signal) 
+
+FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
+
+- For SMPTE-A/B/C to 2" Quaduplex 
+
+You only need one card for Video RF, but you will need a [clockgen mod](Clockgen-Mod) setup which has a standard audio ADC for capturing the baseband (linear), audio or timecode tracks.
+
+
+------------
+
+### Multi-Channel formats
+
+
+2 physically separate paths for Video RF & HiFi RF audio capture, ideal to setup with a [clockgen mod](Clockgen-Mod) setup. 
+
+- VHS/SVHS & (Betamax PAL) - Video & HiFi.
+- Betacam/Betacam SP/MI/MII/W-VHS dual video channel track capture + HiFi Audio. 
+
+------------
+
+
+# Cables & Adaptors
 
 
 On the white card without physical modification, it's recommended to use the **S-Video port (Luma or Y signal pin and ground) for FM RF signal capture** if you wish to not solder your own cables or modify the card in any way, but C31 removal mod is encouraged.
@@ -68,12 +87,12 @@ On the white card without physical modification, it's recommended to use the **S
 
 ## YouTube Modification Video
 
+
 - [YouTube](http://www.youtube.com/watch?feature=player_embedded&v=O8pYwFwY9VY) / [Odysee](https://odysee.com/@vhs-decode:7/CX-Cards-Basic-Modification-Guide-2023:3)
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=O8pYwFwY9VY" target="_blank">
  <img src="assets/images/video-thumbnails/CX-Card-Modification-1-2023.PNG" alt="Watch the video" width="500" height="" border="" />
 </a>
-
 
 
 # External Amplification
@@ -101,7 +120,8 @@ The dual channel ADA4857 IC based amplifier board is has been designed to work w
 
 Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) & [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 
-
+> [!TIP]
+> If being used externally with a Sony 8mm Camcorder for example, you may want to use a small 12v 9ah standard lead-acid battery these are fairly common & cheap but also produce pure DC power and will last over a day of capturing before requiring a recharge or swap out. 
 
 
 ## AD8367
@@ -115,11 +135,15 @@ Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) & [ADA4857 PCBway](h
 > The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required.
 > Jumper configuration in automatic gain mode "AGC" is both pairs with jumpers as shown in image.
 
-[AD8367 with Pot AliExpress Link](https://s.click.aliexpress.com/e/_DkNkmkT) / [4.5v AA Battery Holder](https://s.click.aliexpress.com/e/_DdvAVK3)
+Order Links: [AD8367 with Pot AliExpress Link](https://s.click.aliexpress.com/e/_DkNkmkT) / [4.5v AA Battery Holder](https://s.click.aliexpress.com/e/_DdvAVK3)
 
 
 # Cooling Mod 
 
+
+Features:
+
+- Improved operating stability
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="345" height="">
 
@@ -130,7 +154,7 @@ Faster sampling data output = more heat = shorter hardware life and possible los
 
 File the heat sink's mounts down, so as not to touch board components. Secure the heat sink & fan unit onto the chip. Do NOT forget to use thermal paste and/or thermal pad on the heat sink, putting tape around the metal is also a good idea but be sure not to obstruct the chip.
 
-Silicone is recommended over hot glue due to the risk of melting, and ease of removal without damaging parts.
+Silicone is recommended over hot glue due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
 
 Requirements: 
 
@@ -145,7 +169,7 @@ Requirements:
 
 Features:
 
-- Improved signal to noise ratio
+- Improved signal-to-noise ratio (SNR)
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-Card-White-C31-Removed-Sony-ILCE-7RM3-2023.05.13-13.23.54.jpg"  width="400" height="">
 
@@ -158,6 +182,10 @@ Its best to always remove either with a iron tap both sides then lightly pressur
 
 ## RCA to BNC Replacement
 
+
+Features:
+
+- Improved physical connection (locking BNC)
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-BNC-Mod-Sony-ILCE-7RM3-2023.05.13-13.47.03.jpg"  width="400" height="">
 
@@ -205,17 +233,19 @@ This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc 
 # Clockgen Mod
 
 
+Features:
+
+- Improved capture workflow
+- Software Defined Crystal Rate 20/28/40/50mhz modes (40mhz is optimal)
+- Hardware Synchronised Multi-Card Capture (shared clock source)
+- Additional ADC for Synchronized Baseband (Linear or Decoded HiFi from the deck) Audio Capture
+
 - [Dedicated Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
 The most advanced mod available today, using an external crystal timing source we can have drift free capture with 2-4 CX Cards and audio feeds.
 
-Features:
-
-- Software Defined Crystal Rate
-- Hardware Synchronised Multi-Card Capture (shared clock source)
-- Additional ADC for Synchronised Linear/Baseband Audio Capture
 
 This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
@@ -243,10 +273,10 @@ Clock Speed rate (20/28/40/50 modes) is controlled by a CLI application per card
 <img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
 
 
-# LaserDisc Users
+# LaserDisc Users Mods
 
 
-For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and ampifyer modding to optmise souly for LaserDisc.
+For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and amplifier modding to optimize for LaserDisc only use. 
 
 - [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
 
