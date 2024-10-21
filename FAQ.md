@@ -49,7 +49,12 @@ What comes out of the VCR's normal video and audio connections Yellow RCA / S-Vi
 
 <img src="assets/images/graphics/VHS-Decode-Workflow-16-by-9-Overview-Current.png" width="800" height="">
 
-With VHS-Decode the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analogue and digital domains and every year of updates and provide better gains later down the line.
+-----------
+
+With software decoding the saying ''we'll fix it in post'' has never been more true because just like RAW digital video we have full control over the processing of the media in both the analogue and digital domains. With every year of updates and providing better gains in quality potential & performance for free. 
+
+
+<img src="assets/images/graphics/Signals-Path-Of-Decode.png" width="800" height="">
 
 
 ## Q: How do I get started is there a quick setup guide?
