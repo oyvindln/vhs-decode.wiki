@@ -46,6 +46,7 @@ This is the workflow to manually build the decoders and toolchain.
 The vhs-decode repository also has [hifi-decode](hifi-decode), [cvbs-decode](cvbs-decode) & [ld-decode](https://github.com/happycube/ld-decode) included.
 
 
+
 ## Install all dependencies
 
     sudo apt install clang python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-default libqwt-qt5-dev libfftw3-dev python3-tk python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-setuptools make cython3 cmake pipx
@@ -57,6 +58,11 @@ For Ubuntu 22.04 that is:
 For Arch Linux
 
     pacman -S base-devel git qt5-base qwt fftw ffmpeg pv cmake sox python python-pipx
+
+
+> [!NOTE]
+> NixOS Linux has pre-made [nur-packages](https://github.com/JuniorIsAJitterbug/nur-packages) for vhs-decode, cxadc and outer tools within the projects.
+
 
 Set up pipx
 
@@ -81,7 +87,7 @@ Also Requires FlaLDF [Download & Install via .deb for Linux](https://github.com/
 
 
 > [!NOTE]
-> HiFi-Decode preview function - the python library sounddevice requires portaudio (libportaudio2 on ubuntu) this is not included in the self contained binaries and has to be installed locally if not already installed. (included with most desktop environments)
+> HiFi-Decode preview function - the python library sounddevice requires portaudio (libportaudio2 on ubuntu) this is not included in the self-contained binaries and has to be installed locally if not already installed. (included with most desktop environments)
 
 When installing from source, if you want the gui you have `hifi_gui` and `hifi_gui_qt6`
 
@@ -126,7 +132,7 @@ Go back to the main directory with
 ## Updating
 
 
-To update the decoders and tools do `git pull` while inside of the vhs-decode directory, and repeat the above build & compile steps. 
+To update the decoders and tools do `git pull` while inside the vhs-decode directory, and repeat the above build & compile steps. 
 
 Binary versions, there is no automatic updates simply check back on the [releases](https://github.com/oyvindln/vhs-decode/releases) page from time to time.
 
