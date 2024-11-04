@@ -25,8 +25,8 @@ Video2000
 
 ## Open Reel Formats
 
-   - [EIAJ-1](#eiaj)
-   - [EIAJ-2](#eiaj)
+   - [EIAJ](#eiaj)
+
 
 ## Colour Under Formats
 
@@ -37,7 +37,7 @@ Video2000
      - [Video8](#video8)
      - [HI8](#hi8)
    - [Umatic](#umatic)
-   - [VCR](#vcr)
+   - [Phlips VCR](#vcr)
    - [Video2000](#video-2000)
 
 
@@ -163,6 +163,7 @@ Extended Definition Betamax
 
 # Umatic
 
+
 More Samples & Testing Required!
 
 <img src="assets/images/logos/U-matic_logo.png" width="280" height="">
@@ -197,6 +198,7 @@ Video8/Hi8 Runtime & File Sizes
 | NTSC-LP | 300 minutes  | 5 Hours    | 800GB +-                      | 600GB +-                    |
 
 *Rough numbers based off 1min captures
+
 
 ## Video8
 
