@@ -1062,22 +1062,38 @@ Test Point on the top right hand side of the mech, pads style test point.
 <img src="assets/images/vhs/LG-V271/20241005_160602.jpg" width="400" height="">
 
 
+## Panasonic HS-NV930
 
 
+TW4501 - FM Mix Out (HiFi RF)
+
+PB-FM ENV - (Video RF)
+
+Left-hand side back of the mech, flat bar style test points.
 
 
+<img src="assets/images/vhs/Pansonic-HS-NV930/20241006_204248.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Pansonic-HS-NV930/20241006_204300.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Pansonic-HS-NV930/20241006_105403_highlighted.jpg" width="400" height="">
 
 
+## Panasonic DMR-EX95
 
 
+Linear Tap added with add in PCB 
 
+<img src="assets/images/vhs/Panasonic-DMR-EX95/Panasonic-DMR-EX95-External-1.jpg" width="400" height="">
 
+<img src="assets/images/vhs/Panasonic-DMR-EX95/Panasonic-DMR-EX95-Internal-1.jpg" width="400" height=""><img src="assets/images/vhs/Panasonic-DMR-EX95/Panasonic-DMR-EX95-Internal-2.jpg" width="400" height="">
 
+<img src="assets/images/vhs/Panasonic-DMR-EX95/Linear-Audio-Board.PNG" width="400" height=""
 
 # BetaMax Decks
 
 
-Sony generally used the generic 2.54mm header pins on there VCR formats for test points so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide)
+Sony generally used the generic 2.54mm "DuPont" header pins on their VCR units across formats for test points, so you can easily use DuPont Connectors [Cable Guide & Links](Hardware-Installation-Guide) to tap into these decks.
 
 
 ## Sanyo VTC5000
@@ -1352,11 +1368,11 @@ Right-hand side of the mech, connector CN402
 
 Standard 2.54mm header pins used. 
 
-01. Ground
+Pin 1 - Ground
 
-02. PB RF
+Pin 3 - PB RF
 
-03. PCM PB (Hi8 Models Only)
+Pin 4 - PCM PB (Hi8 Models Only)
 
 
 <img src="assets/images/Sony-8mm/Sony-Video8-EV-A60/Titan91-DSC_3183.JPG"  width="400" height="">
