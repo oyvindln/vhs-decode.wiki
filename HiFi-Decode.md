@@ -5,24 +5,29 @@ Previous Page [Audio](003-Audio)
 
 Next Page [Video Export Guide](TBC-to-Video-Export-Guide)
 
-This page is for the full HiFi decoder, for real-time or adjustment decoding you want to look at the [RTLSDR Decode](RTLSDR) page.
-
 
 ## Capture 
 
 
-Please consult the [Hardware Installation Guide](Hardware-Installation-Guide) for installation.
+Please consult the [Hardware Installation Guide](Hardware-Installation-Guide) for installation of RF Taps.
 
 
-HiFi FM signals can be captured with just about any basic SDR or ADC system its incredibly low bandwidth compared to video so the [RTLSDR Decode](RTLSDR) is a go to for [DdD](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) users can plug and play capture but will want to down-sample to save space in most cases.
+HiFi FM signals can be captured with just about any basic SDR or ADC system, as its incredibly low bandwidth compared to video signal, however how you tap HiFi audio varies per format. 
 
-> [!CAUTION]
-> Older VHS/Betamax/EIAJ/VCR and broadcast formats like Umatic/Betacam/2" Quad/SMPTE-C require ADCs for Linear baseband audio capture a [clockgen](Clockgen-Mod) setup or reference capture is advised.
-
-> [!WARNING]
-> - LaserDisc, Betamax (NTSC), Video8/Hi8 HiFi FM is captured with the video on the same signal path.
+> [!CAUTION]  
+> - `LaserDisc`, `Video8`/`Hi8` & `Betamax NTSC` are single channel FM RF formats, i.e DdD is suitable for use capturing.
 > 
-> - VHS (NTSC/PAL), Betamax (PAL) HiFi FM is on a separate RF path with "A.Out" on some decks being Linear baseband audio not HiFi RF.
+> - `VHS`, `Betamax PAL` and other formats require multiple ADC channels for Video RF & HiFi audio (and Baseband or Linear audio)
+> 
+> - `Umatic` & `SMPTE` and other broadcast formats require an ADC for Video RF but also requires standard audio ADC's for Linear Timecode & audio tracks.
+>
+> - `Betacam` & `W-VHS` require duel ADC's for the video tracks alongside the above-mentioned for audio. 
+>
+> Please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) which provides synchronised at the clock source level capturing of multiple channels of signals.
+
+
+> [!TIP]  
+>This page is for the full HiFi decoder, for real-time decoding you want to look at the [RTLSDR Decode](RTLSDR) page aimed at VHS users.
 
 
 ## Supported Formats 
@@ -35,7 +40,10 @@ HiFi FM signals can be captured with just about any basic SDR or ADC system its 
 > Sony 8mm Video8/Hi8 can have PCM Digital which can only be captured with a Digital8 camcorder/deck but HiFi FM is the standard audio format and captured alongside Video/Timecode as they are on different carriers.
 
 > [!NOTE]
-> PAL Video8, and Betamax decoding are still work in progress, with vhs PAL/NTSC having better then hardware support for stable in-spec media.
+> PAL Video8, and Betamax decoding are still work in progress, with VHS PAL/NTSC having slightly better than hardware support for stable in-spec media.
+
+> [!WARNING]
+> On some VHS (NTSC/PAL) decks with `A.Out` is a baseband audio (Linear) test point, not HiFi RF.
 
 
 ## Supported Features
@@ -150,7 +158,7 @@ With GUI
 
 `--noise_reduction NOISE_REDUCTION` Set noise reduction on/off (default is on)
                                         
-`--auto_fine_tune AUTO_FINE_TUNE` Set auto-tuning of the analogue front end on/off (useful for mixed standards tapes)
+`--auto_fine_tune AUTO_FINE_TUNE` Set auto-tuning of the analogue front end on/off (useful for mixed standards tapes, but may cause issues with 8mm formats.) 
 
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
 

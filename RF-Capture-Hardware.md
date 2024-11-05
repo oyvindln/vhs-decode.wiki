@@ -14,6 +14,21 @@ This is a sub-doc about ADC's & SDRs that can be used for the decode projects th
 You can help expand this list via posting on the Discord, Sub-Reddit or Emailing Harry directly.
 
 
+# Format Divide
+
+
+There are 3 Types of FM RF encoded analogue media.
+
+Single Channel or single path/test point of tapping. Audio & Video alongside timecode is all in one modulated track but separate carriers, such as LaserDisc, Video8, Hi8 and BetaMax NTSC. 
+
+Duel Channel, such as VHS, BetaMax PAL, and others ware the Video RF and HiFi RF are 2 separate RF paths or test points after the head amplifier and tracking stage.
+
+Duel Video Channel, such as W-VHS, BetaCam & BetaCam SP with 2 channels for Video RF and 1 channel for HiFi Audio + 2x Channel baseband for Linear Audio.
+
+> [!NOTE]
+> Older VHS & Betamax have Linear audio only, which requires a standard line-level audio ADC, Umatic, SMPTE-A/B/C and older formats only have Linear audio.
+
+
 ## The Technical bit 
 
 
@@ -29,7 +44,7 @@ Other factors such as input LPF (low pass filters) makes common SDRs a very mixe
 # Standardised 
 
 
-This is the list of devces that ware fully tested and are in active use.
+This is the list of devices that ware fully tested and are in active use.
 
 
 ## CX Card
@@ -144,13 +159,13 @@ DE0-Nano FPGA / FX3 USB 3.0 Board
 ## RTLSDR
 
 
-Used for [HiFi-Decode](003-Audio) & [RTL-SDR Decode](RTLSDR).
+[RTLSDR Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
+
+Used for [HiFi-Decode](003-Audio)
 
 <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="500" height="">
 
 Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/)
-
-[RTLSDR Page](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
 
 # Currently Being Standardised
@@ -164,15 +179,20 @@ Formerly called adc_usb3 / **SMIRF** - Simultaneous Multi Input RF Capture. - [D
 [GitHub](https://github.com/Stefan-Olt/MISRC) / [GitHub Wiki](https://github.com/Stefan-Olt/MISRC/wiki)
 
 
-Price estimates PCB: 20-30USD / Parts 100-150USD
+Price estimates PCB: 20-30USD / Parts 100-150USD (Global Direct Fab Pricing)
 
-Mainboard + FX3 USB 3.0 board
-
-[V1.5 PCBway Order](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0_998c1a4f.html) (PCB + Assembly)
+- [V1.5 PCBway Order](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0_998c1a4f.html) (PCB + Assembly 260)
+- [Tang Nano 20k Order](https://s.click.aliexpress.com/e/_DcwBOX3)
+- [MS2130 Order](https://s.click.aliexpress.com/e/_DBaBiOp)
+- [Tang Nano Adapter Order](https://ko-fi.com/s/617b72ab2c)
 
 Features:
 
-- Off shelf FX3 USB 3.0 board (same as DdD)
+- Simple Firmware Flashing & CLI Capture app
+- Real-Time FLAC compression support
+- CVBS RAW capture support
+
+- Tang Nano 20k FPGA (buffer) + MS2130 RAW HDMI Data capture
 - External Clock Source Output
 - 6 Extra Aux inputs for audio ADC modules etc
 - Duel ADC / Duel Input
@@ -193,7 +213,6 @@ This is a in-development device, if you would like to help the fund development 
 
 
 # Non-Standardised 
-
 
 
 ## RX888 MKII / RX-888 MKII 
@@ -219,10 +238,10 @@ Limited Linux Support, developing slowly, working windows support more testing a
 
 ## HackRF One 
 
+
 [Original](https://greatscottgadgets.com/hackrf/one/) / [AliExpress Clone](https://www.aliexpress.com/item/1005003422032409.html?)
 
-
-<img src="assets/images/Hardware/Hack_RF_One.jpg" width="330" height=""><img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg" width="400" height="">
+<img src="asets/images/Hardware/Hack_RF_One.jpg" width="330" height=""><img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg" width="400" height="">
 
 <img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg" width="300" height="">
 
@@ -260,6 +279,8 @@ https://www.jotrin.com/product/parts/MSI001
 [Follow The Original Discussion On Discord](https://discord.com/channels/665557267189334046/665834485975351307/1131763326624468992)
 
 [07.08.2023 Continued Discussion On Discord](https://discord.com/channels/665557267189334046/665834485975351307/1138198002822037504)
+
+[20.10.2024 Notes about C++ IQ to PCM converter](https://discord.com/channels/665557267189334046/937022500741730394/1297732926494081106)
 
 Notes
 

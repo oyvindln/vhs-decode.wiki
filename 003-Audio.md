@@ -10,6 +10,18 @@ It's recommended to always do some form of standard audio/video capture with you
 HiFi audio capture (included with video FM for LaserDisc, Video8, Hi8) is the same practice as you would for video, but using the dedicated HiFi FM RF test point instead, though due to how HiFi is recorded if the playback hardware is out of spec or tracking slightly off this can cause drastic differences so its a little more fiddly on VHS and Betamax formats.
 
 
+> [!CAUTION]  
+> - `LaserDisc`, `Video8`/`Hi8` & `Betamax NTSC` are single channel FM RF formats, i.e DdD is suitable for use capturing.
+> 
+> - `VHS`, `Betamax PAL` and other formats require multiple ADC channels for Video RF & HiFi audio (and Baseband or Linear audio)
+> 
+> - `Umatic` & `SMPTE` and other broadcast formats require an ADC for Video RF but also requires standard audio ADC's for Linear Timecode & audio tracks.
+>
+> - `Betacam` & `W-VHS` require duel ADC's for the video tracks alongside the above-mentioned for audio. 
+>
+> Please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) which provides synchronised at the clock source level capturing of multiple channels of signals. 
+> 
+
 ## Recorded Information Range
 
 
@@ -25,7 +37,7 @@ HiFi audio capture (included with video FM for LaserDisc, Video8, Hi8) is the sa
 
 HiFi audio only requires 10msps or 5mhz of bandwidth half the 20msps or more recommended for video, as such audio takes up less space feel free to capture higher and down-sample later.
 
-Linear audio, as its a baseband signal requires direct capture as such its recommended to keep the linear heads clean and use conventional ADCs, like the PCM module found in the [clockgen mod](clockgen-mod) CX Card setups. 
+Linear audio, as its a baseband signal requires direct capture as such it's recommended to keep the linear heads clean and use conventional ADCs, like the PCM1802 module found in the [clockgen mod](clockgen-mod) CX Card workflow. 
 
 Linear and or quad track reference capture is best done via SDI analogue to digital converter units, this allows for fluid cross platform setups thanks to affordable cards like the Blackmagic decklink that are supported universally, line-in or modern external audio interfaces & recorders like current Zoom/Sound Devices 32-bit float products such as the F3 or Mix-Pre II, these are ideal due to low self-noise, and ease of integration into capture workflows with standard capture software like virtual dub-2.
 
