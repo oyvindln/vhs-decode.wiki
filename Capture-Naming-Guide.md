@@ -77,16 +77,16 @@ For sample sharing just add an username tag (typically discord etc) to the begin
 **MediaName - MediaType - TV System - VCR_Name - Capture_Device - Gain - BitDepth - SampleRate**
 
 
-Tape format should always stated in the file name if `.ldf`/`.flac`/`.s16`/`.u16`/`.u8` standard extensions are used.
+Tape format should always be stated in the file name with `.ldf`/`.flac`/`.s16`/`.u16`/`.u8` standard extensions being used.
 
 
 #### Example 1: User Submission   
 
-Harrypm-Dialog_2001-vhs-pal-DdD-gain-2.02-Panasonic_AG7150-2022-12-11_04-37-13.flac
+Harrypm-Dialog_2001-vhs-pal-DdD-gain-2.02-Panasonic_AG7150-2022-12-11_04-37-13.ldf
 
 #### Example 2:
 
-Spiderman-vhs-ntsc-Panasonic_AG1980P-CX_Blue_Stock-gain22-cxadc-2022-12-11.vhs
+Spiderman-vhs-ntsc-Panasonic_AG1980P-CX_Blue_Stock-gain22-cxadc-2022-12-11.flac
 
 #### Example 3:
 
@@ -94,7 +94,7 @@ vhs-test-pal-CX_White_Modified-Gain5-8-bit-20msps-2022-12-11.flac
 
 #### Example 4:
 
-EBU_Colourbars-vhs-pal-Panasonic_950B-16msps-8bit-2022-12-11.vhs
+EBU_Colourbars-vhs-pal-Panasonic_950B-16msps-8bit-2022-12-11.flac
 
 
 ## CXADC Designators:
@@ -124,9 +124,9 @@ For modifyed cystal cards and clockgen cards this can also be 20/40/50msps or ev
 ## DomesDay Duplicator (DdD) Designators
 
 
-`.LDS` 40msps Non-Compressed
+`.LDS` 40msps 10-bit Packed Compressed
 
-`.LDF` 40msps FLAC Compressed
+`.LDF` 40msps FLAC Compressed (*far better compression)
 
 
 ## FLAC Compressed Naming Designator's

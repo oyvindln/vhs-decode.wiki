@@ -30,23 +30,24 @@ Video8, Hi8, MiniDV
 # Servicing VCRs
 
 
-This breaks down into 3 category's
+This breaks down into 3 categories
 
 - Cleaning & Re-Lubrication
 - Reflowing
 - Repairing
 
-**Cleaning** & **Lubrication** is the removal of old greases, dust, dirt, finger oils, shredded tape your basic home user maintenance to ensure the mechanical hardware keeps working reliably.
+**Cleaning** & **Lubrication** is the removal of old greases, dust, dirt, finger oils, shredded tape oxide your basic home user maintenance to ensure the mechanical hardware keeps working reliably.
 
 **Reflowing** is the act of simply applying flux and new solder to electronical components and joints removing cold joints or cracked solder joints, such as on the head drum or amplification board.
 
-**Repairing** Is the act of replacing capacitors, replacing flex cables, integrated circlets (IC's) or very simple things like momentary switches for front panel buttons.
+**Repairing** is the act of replacing capacitors, replacing flex cables, integrated circlets (IC's) or very simple things like momentary switches for front panel buttons.
 
 
 # Inspect Your VCR
 
 
 Firstly before you start doing anything, check the model number on the top or back label of the unit, use this to find the service manual online or inside the Discord or Wiki Pages, then open the lid/top panel be careful around the edges on metal ones as it can cut though skin if run across the edge carelessly but should slide off upwards from the back of most standard VCR units.
+
 
 # Colour Atlas of VHS VCR Hardware
 
@@ -131,7 +132,7 @@ Cleaning
 - Lint Free Microfiber Cloth ("Ultra-Fine") ("Nail Wipes" are the Ideal size ones to get) (PEC Pads etc)
 - Isopropanol 99.9% (IPA/Rubbing alcohol) (Never use 40/60/70% due to water content)
 - Q-tips (Cotton Buds/Sticks/Swabs)
-- Wet Wipes (De-ionised Water)
+- Wet Wipes (Deionized Water)
 - Paper Towels (Cleaning in general if lots of dust)
 
 You can also get:

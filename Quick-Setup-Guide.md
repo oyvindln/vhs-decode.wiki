@@ -15,19 +15,18 @@ Sub-Page [FAQ - Frequently Asked Questions](FAQ)
 Desktop/Laptop/Server Platform
 
 - CPU: Ryzen 5000/7000 | Apple Arm M series | Intel i7 6th gen or newer
-- Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding & CUDA acclecrated FLAC compression)
-- Oprarating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
+- Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding & CUDA accelerated FLAC compression)
+- Operating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage Capture: 2-8TB   SSD or RAID Recommended
 - Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc)
 
 
-## Minium:
-
+## Minimum:
 
 
 - CPU: Intel 3rd gen / Ryzen 1000 Series
-- Graphics Card: Intergrated Graphics
-- Oprarating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
+- Graphics Card: Integrated Graphics
+- Operating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage 500GB-2TB 7200 RPM HDD
 
 Office PC with a Intel i7 or i5 from 2008-Current day should be powerful enough to capture, but decoding should not be expected to be faster then 2-3fps.
@@ -39,7 +38,7 @@ Office PC with a Intel i7 or i5 from 2008-Current day should be powerful enough 
 
 For non-Linux and just people who are new to CLI or Command Line Interfaces users we recommend [Linux Mint Cinnamon](https://www.linuxmint.com/download.php) over Ubuntu if your entirely unfamiliar with Linux with a [simple setup guide](https://www.wikihow.com/Install-Linux-Mint).
 
-The most flexible and cost effective capture and decode setup will be with Linux, but inital capture can always be done though a in-expesive USB boot using the Linux Live Boot workflow with CX Cards. 
+The most flexible and cost effective capture and decode setup will be with Linux, but initial capture can always be done though a in-expensive USB boot using the Linux Live Boot workflow with CX Cards. 
 
 MacOS/Windows are entirely workflow supported for decoding and exporting to video files.
 
@@ -63,17 +62,21 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 # Pick your capture hardware
 
 
-- DomesDayDuplicator (DdD)
-- CX Card 
-- Clockgen Mod (Based around the CX Card & Pi Pico with a ADC for audio)
+- CX Card (Ideal for Video8/Hi8, but best to go for clockgen mod for VHS etc)
+- Clockgen Mod (Combines a clock genarator with an standard audio ADC allowing for synchronised multichannel capture on the cheap) 
+
+For USB 3.0 but more expensive is 2 options
+
+- DdD - DomesDay Duplicator 
+- MISRC - Multi Input Simultaneous Raw RF Capture
 
 
-## Basic Command line Guide
+## Basic Command Line Interface "CLI" Guide
 
 
 [Universal Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
 
-A "directory" is simply a folder in the system.
+A "directory" is simply a folder in the system, avoid spaces on files and folders otherwise you will have to `"wrap/the/folder/path"` like so for the applications to find the files this is done automatically on drag and drop for most Command Prompts or Terminals. 
 
 `cd`  To enter into an directory.
 
@@ -83,17 +86,17 @@ A "directory" is simply a folder in the system.
 
 `CTRL + C` Kills the current process in a terminal.
 
-In WSL2 & most Linux install use cases open an terminal and paste `cd vhs-decode` is the only non decode software command needed to remember after setup as this enters into the directory rest is as simple as copy paste edit commands and drag and drop file handling you just need a text editor to edit your commands for copy paste.
+This is universal for Windows / MacOS / Liunx - The tools are CLI easyer to maintain then a GUI, easy to use remotely and very little changes to worry about once learned please read the builds doc for your respective OS your going to operate decode on. 
 
-
-## Naming Your Captures
-
-
-Its recommend to use the [standardised naming guide](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing).
+> [!TIP]  
+> You can write out and or modify example commands and note them down in a txt or md file then simply copy, edit, paste when needed. 
 
 
 # Quick Capture & Process Basics
 
+
+> [!TIP]  
+> Its recommend using the [standardised naming guide](Capture-Naming-Guide) so you and others know what your files are without guess work. 
 
 RF Capture--> FLAC Compress --> Archive 
 
@@ -173,11 +176,10 @@ Rule of thumb always sample higher then required if using a stock card 28msps 8-
 In technicality, you can down sample to 6-bits before any real world information loss occurs, but the ideal clock and sampling rate for CX Cards is 40mhz or 40msps 8-bit to make the most of the 10-bit ADC chip for initial captures, however for space-saving down sampling to 20msps 8-bit is a treading standard but has risks of causing issues for out of spec captures and SoX on windows can generate invalid data.
 
 
-
 ## Fine Adjustments
 
 
-With VCRs assuming no major issues you have 2 main controls physical tape guides and digital tracking IC control, now tracking is normally manipulatable via a knob on a pro deck and channel up/down on prosumer deck front panels, or via remote if you have the remote, however, if its physical guides not aligned you will need to adjust them until the tape plays within spec.
+With VCRs assuming no major issues you have 2 main controls physical tape guides and digital tracking IC control, now tracking is normally manipulable via a knob on a pro deck and channel up/down on consumer to prosumer deck front panels, or via remote if you have the remote, however, if its physical guides not aligned you will need to adjust them until the tape plays within spec.
 
 A CRT TV or video monitor is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with under scan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and under scan modes are preferable, but any old later Sony Trinitron, for example will work fine for most peoples needs.
 
@@ -240,17 +242,7 @@ These are great mass storage drives, however, do not use the included USB caddy 
 There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646) community around these drives due to the low cost per gigabyte new 14TB+ units should be server-grade drives as some 8TB drives are now lower grade on the WD side.
 
 
-## Cloud Services 
-
-
-[Backblase](https://www.backblaze.com/cloud-backup.html) Personal Backup Plan *7USD/m
-
-However for testing or interesting signals & issues you encounter feel free to store them on the [Telegram Group](https://t.me/decodeteam).
-
-Please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing) this ensures sanity of knowing what files are what format.
-
-
-## Creating Archives and Preservation
+# Creating Archives and Preservation
 
 
 [Media Archive Guide](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide) & [LTO Tape Guide](https://github.com/oyvindln/vhs-decode/wiki/LTO-Linear-Open-Tape-Guide)
@@ -264,6 +256,16 @@ These discs are not affected by humidity/thermal shifts/radiation and magnetic f
 Once written all modern DVD/BluRay readers/writers & players support the UDF data format, which can be read on PC/Mac/Linux/Android and even IOS with some select Blu-Ray readers that have file system translation modes.
 
 [Amazon US](https://www.amazon.com/gp/product/B017H13DFS/) / [Amazon UK](https://www.amazon.co.uk/gp/product/B011PIJPOC/) has a constant supply.
+
+
+## Cloud Services 
+
+
+[Backblase](https://www.backblaze.com/cloud-backup.html) Personal Backup Plan *7USD/m
+
+For testing or interesting signals & issues you encounter feel free to store them on the [Telegram Group](https://t.me/decodeteam).
+
+Please be sure to read and use the [Submission Guidelines Naming System](https://docs.google.com/document/d/1MZkBUmwyugljB2uJONPhKLsbcQLz2Q5Glr98EF31XbI/edit?usp=sharing) this ensures sanity of knowing what files are what format.
 
 
 # Reference Diagrams
