@@ -47,15 +47,17 @@ If you have a multi-channel format **yes** upto 3 cards, if you have a signal ch
 ### Single channel formats
 
 
-1 physically single path for Video RF 7 HiFi RF capture.
+- For Video8/Hi8/LaserDisc PAL & NTSC (Betamax NTSC is also combined signal) 
 
-- Video8/Hi8/LaserDisc PAL & NTSC (Betamax NTSC is also combined signal) 
+1 physically single path for Video RF & HiFi RF capture.
 
-FM RF capture you will only need one card for Video/HiFi RF, but will benefit from a crystal mod.
+You will only need one card for Video/HiFi FM RF capture, but will benefit from a 40mhz crystal mod if you don't go got the clockgen mod. 
+
+---------
 
 - For SMPTE-A/B/C to 2" Quaduplex 
 
-You only need one card for Video RF, but you will need a [clockgen mod](Clockgen-Mod) setup which has a standard audio ADC for capturing the baseband (linear), audio or timecode tracks.
+You only need one card for Video RF, but you will need a [clockgen mod](Clockgen-Mod) setup which has a standard audio ADC for capturing the baseband (linear), audio or timecode tracks which are line-level.
 
 
 ------------
@@ -66,7 +68,7 @@ You only need one card for Video RF, but you will need a [clockgen mod](Clockgen
 2 physically separate paths for Video RF & HiFi RF audio capture, ideal to setup with a [clockgen mod](Clockgen-Mod) setup. 
 
 - VHS/SVHS & (Betamax PAL) - Video & HiFi.
-- Betacam/Betacam SP/MI/MII/W-VHS dual video channel track capture + HiFi Audio. 
+- Betacam/Betacam SP/MI/MII/W-VHS - These have dual video channel track capture + HiFi Audio & possibliy Linear Audio. 
 
 ------------
 
