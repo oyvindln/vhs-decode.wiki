@@ -19,7 +19,23 @@ Video2000
 1" SMPTE A/B/C
 
 
+# Capturing Tape Formats
+
+
+> [!CAUTION]  
+> 
+> - `LaserDisc`, `Video8`/`Hi8` & `Betamax NTSC` are single channel FM RF formats, i.e DdD is suitable for use capturing.
+> 
+> - `VHS`, `Betamax PAL` and other formats require multiple ADC channels for Video RF & HiFi audio (and Baseband or Linear audio)
+> 
+> - `Umatic` & `SMPTE` and other broadcast formats require an ADC for Video RF but also requires standard audio ADC's for Linear & timecode audio tracks.
+>
+> - `Betacam` & `W-VHS` require duel ADC's for the video tracks alongside the above-mentioned for audio. 
+>
+> Please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) which provides synchronised at the clock source level capturing of multiple channels of signals. 
+
 # Index 
+
 
 - [CVBS Composite](#cvbs---composite-video)
 
@@ -68,6 +84,7 @@ PAL / PAL-M (525 line with PAL colour encoding)
 SECAM / MESECAM (The French being [French](https://en.wikipedia.org/wiki/SECAM))
 
 HDVS/MUSE/Hi-Vision (1125-lines 1035-lines active 1035i)
+
 
 
 # Composite Video
@@ -341,6 +358,7 @@ RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 chann
 
 
 There is already a [decoder](https://github.com/sevkeifert/pxl-2000-decoder) and [YouTube Documentation](https://www.youtube.com/watch?v=G4hM5X7m5_k) on this.
+
 
 # Page End 
 
