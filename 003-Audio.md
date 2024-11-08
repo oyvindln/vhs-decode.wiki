@@ -20,7 +20,7 @@ HiFi audio capture (included with video FM for LaserDisc, Video8, Hi8) is the sa
 > - `Betacam` & `W-VHS` require duel ADC's for the video tracks alongside the above-mentioned for audio. 
 >
 > Please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) which provides synchronised at the clock source level capturing of multiple channels of signals. 
-> 
+
 
 ## Recorded Information Range
 
@@ -47,22 +47,23 @@ Linear and or quad track reference capture is best done via SDI analogue to digi
 
 FM HiFi Stereo (CH1/CH2) (1 Signal Modulated)
 
-PCM Stereo (1 Signal Modulated) (Used on rare JVC SVHS PCM decks)
-
 Linear Mono (CH1) (1 Signal Baseband)
 
-Linear Stereo (CH1/CH2) (2 Signals Baseband)
+----
+
+PCM Stereo (1 Signal Modulated) (Used on rare JVC SVHS PCM decks)
+
+Linear / Dolby Stereo (CH1/CH2) (2 Signals Baseband) (1980's Prosumer & Broadcast Decks)
 
 [Linear Time Code](https://github.com/oyvindln/vhs-decode/wiki/VITC-&-Subtitles) (CH2) (1 Signal Baseband) (Broadcast Decks) (SMPTE 12M LTC)
 
-Dolby Stereo (CH1/CH2) (2 Signals Baseband) (1980's Prosumer & Broadcast Decks)
 
 > [!NOTE]
 > For VHS most Linear audio tapes will be mono or single left channel unless recorded on a known stereo linear deck or any pro level equipment or dubbed from a 2ch format on a pro deck to VHS.
 > Mono Linear on VHS will be played back as double mono out of most standard VHS VCRs RCA outputs.
 
 > [!NOTE]
-> Early Betamax and EIAJ also had 
+> 1980s VHS, Betamax & EIAJ only had linear audio. 
 
 
 # Types of Audio on Video8 & Hi8
@@ -127,7 +128,7 @@ Video/Audio/Timecode is one one signal RF point.
 
 HiFi decode converts the FM signal into standard digital audio in a simple 1-command decode workflow.
 
-RF Input --> Demodulation --> Noise Reduction --> 192khz 24bit FLAC File
+RF Input --> Demodulation --> Noise Reduction --> 48khz 24bit FLAC File
 
 FLAC Compressed & RAW Uncompressed Captures 8-bit or 16-bit are supported.
 
@@ -221,5 +222,6 @@ While quite rare, there is PCM standard audio on some VHS tapes, but there are n
 
 
 # Page End
+
 
 Next Page [HiFi Decode](HiFi-Decode)
