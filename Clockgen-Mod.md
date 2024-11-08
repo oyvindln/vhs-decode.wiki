@@ -30,7 +30,7 @@ This doc is a 1 page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 > [!IMPORTANT]  
 >This Guide Assumes you have [CXADC](https://github.com/happycube/cxadc-linux3#readme) Installed and have tested your cards before starting modification of them and know the basics of capture with a CX Card, and have at least overview info about its mods.
 >
-> The clockgen + ADC mod setup typically assumes external amplifiers are employed, allowing for optimal signal to noise ratio of the raw signal's intended to be captured without need for the CX Cards gain levels to ever be modifyed. 
+> The clockgen + ADC mod setup typically assumes external amplifiers are employed, allowing for optimal signal-to-noise ratio of the raw signal's intended to be captured without need for the CX Cards gain levels to ever be modified. 
 
 > [!IMPORTANT]  
 C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
@@ -39,11 +39,11 @@ C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 ## Preset your CX Card settings 
 
 
-To avoid any worrys of permissions of configration we want to set the system to use the same config on every re-boot, to do this we use the udev rules.
+To avoid any worries of permissions of configuration we want to set the system to use the same config on every re-boot, to do this we use the udev rules.
 
     /etc/udev/rules/
 
-Inside this folder using admin privliges made place a `cxadc.rules` file with your desired configuration.
+Inside this folder using admin privileges made place a `cxadc.rules` file with your desired configuration.
 
 [This example config](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/cxadc.rules) should be ample for most users current setups.
 
@@ -54,7 +54,7 @@ Inside this folder using admin privliges made place a `cxadc.rules` file with yo
 - Direct capture creates 2 40msps files 
 - Resampling uses SoX on the HiFi RF to make a 10msps 8-bit file
 
-If your system is slow and or very low end direct capture is the most safe option if your noticing differences between decoded HiFi and baseband captures of HiFi for example.
+If your system is slow and or very low-end direct capture is the safest option if you're noticing time differences between decoded HiFi and baseband captures of HiFi for example.
 
 
 - [Direct Capture Script (Without HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-direct.sh)
@@ -66,7 +66,7 @@ If your system is slow and or very low end direct capture is the most safe optio
 ## Capture Script With Resampling 
 
 
-Synchronized capture is all scripted into a single `.sh` file to run it simply download it and define the output path
+Synchronised capture is all scripted into a single `.sh` file to run it simply download it and define the output path
 
 Example:
 
@@ -99,7 +99,10 @@ The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 
 - [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
 
-This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering then the direct script for lower end systems.
+> [!TIP]  
+> For 8mm users and people with mixed setups, this method allows you to pick and choose what hardware is capturing.
+
+This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering than the direct script for lower end systems.
 
     ./local-capture.sh --add-date --video=0 --hifi=1 --convert-linear Your-Tape-Name
 
@@ -108,18 +111,18 @@ This web server capture workflow can be done locally on a single computer. This 
 > Ensure both the script & the capture server itself has read and write permissions for the video group. 
 
 > [!CAUTION]  
-> Only stop/exit with pressing `q` if you do `CTRL + C` as you would for a normal script, it will break USB audio device access and will require restarting.
+> Only stop/exit with pressing `q` if you do `CTRL + C` as you would for a normal script, it will break USB audio device access and will require restarting your system.
 
 
-# Combining Audio 
+# Handling Audio 
 
 
 > [!IMPORTANT]  
 > Read this segment if you are confused by multiple standard audio files from long duration captures!
 
+## Combining Audio Files
 
-
-For the next step to be easy and fluid captures over 1 hour long typically end up being split into multible `.wav` files by the encoder for the baseband audio capture.
+For the next step to be easy and fluid captures over 1 hour long typically end up being split into multiple `.wav` files by the encoder for the baseband audio capture.
 
 You can consolidate these together in an audio editor or DAW such as `Ocen Audio`, `Audacity`, `Adobe Audition`, `iZotope RX` with relative ease or you can use FFmpeg and or SoX.
 
@@ -133,7 +136,7 @@ FFmpeg:
     ffmpeg -i input1.wav -i input2.wav -i input3.wav -i input4.wav -filter_complex '[0:0][1:0][2:0][3:0] concat=n=4:v=0:a=1[out]' -map '[out]' output.wav
 
 
-Auto Audio Align
+## Auto Audio Align
 
 
 - [Download The Latest Binary](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
@@ -431,21 +434,21 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 
 
 > [!TIP]  
-> You can order pre-assmbled mainboards or bare PCBs [here!](https://ko-fi.com/s/ef0ed6126c)
+> You can order pre-assembled mainboards or bare PCBs [here!](https://ko-fi.com/s/ef0ed6126c)
 
 > [!WARNING]  
 > Always check via line indicator on SMD ports the polarity of diodes are in-line with indicator on PCB
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.09.27_20.42.39.jpg" width="400" height="">
 
-> Gen 2 PCB using SMA for Headswitch input and 2 clock lines, compatible with the orignal 3D printed case. 
+> Gen 2 PCB using SMA for Headswitch input and 2 clock lines, compatible with the original [3D printed case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
 
 <img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
 
 
 There is 3 off shelf boards used for this:
 
-AliExpress is most likely the cheapest place to source these but are very available on Amazon and other venders globally.
+AliExpress is most likely the cheapest place to source these but are very available on Amazon and other vendors globally.
 
 - [Raspberry Pi Pico](https://s.click.aliexpress.com/e/_DDZsAcj) as the interface and control board via USB (Clockgen PCB is based around the 1st party green PCB but you can use Micro-USB or USB-C port versions)
 
@@ -483,7 +486,8 @@ Secondary:
 
 - BNC Bulkhead to SMA
 - Copper Tape
-- Duct-Tape
+- Electrical Tape
+- Heatshrink (optional)
 - Metal PCI Bracket & Step Drill Bits (or 3D printer and filament)
 
 
