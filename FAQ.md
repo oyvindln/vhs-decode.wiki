@@ -13,27 +13,26 @@ If you know what you are looking for on the right-hand side, the dropdown tab of
 - [The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals) 
   There have been many documented workflows and processing chains at an overview level this is useful to reference if any part confuses you or you want an idea of how to build a workflow.
 
-- [The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution photos of Consumer/Prosumer/Professional VCR's of different tape formats that have been modified for daily RF capture usage.
-
-- [Supported Tape Formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) - Decoding supports more then just vhs! 
+- [Supported Tape Formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) - Decoding supports more then just VHS! 
 
 
 ## Q: Does xyz deck matter?
 
 
+> [!TIP]  
+> [The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution photos of Consumer/Prosumer/Professional VCR's of different tape formats that have been modified or "RF Tapped" for daily RF capture usage.
+
 FM RF capture is universal in terms of supported hardware!
 
 VHS/SVHS/Video8/Hi8/Beta/ED-Beta/Umatic/EIAJ/SMPTE-C/SMPTE-B/LaserDisc etc 
 
-Practically it's all the same and the FM RF capture method is hardware generic, and decoding is entirely platform agnostic.
+Practically it's all the same and the FM RF Archival method is capture hardware generic, and decoding is entirely platform-agnostic.
 
 Whether it's an NTSC/PAL/PAL-M/NTSC-J/SECAM/MESECAM tape this does not matter as long as the deck runs and picks up the signal.
 
 For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as the later 90's units support SECAM/NTSC (Thanks Linus...)
 
-To see the VCR/VRT/Camcorders that have been RF Tapped see the [The Tap List Example VCRs](004-The-Tap-List).
-
-Now the RF test points that we commonly tap for capture are universal for recording & playback adjustment for video on all video tape decks, regardless of the format/region of the medium making the RF Tap and capture method a drop-in upgrade for almost any video tape deck you can find.
+Now the RF test points that we commonly tap for capture are universal for recording & playback adjustment for video on all videotape decks, regardless of the format/region of the medium making the RF Tap and capture method a drop-in upgrade for almost any videotape deck you can find.
 
 
 ## Q: Why FM RF capture and software decoding instead of normal video capture?
@@ -71,7 +70,10 @@ A: Yes we have a [Quick Setup Guide](https://github.com/oyvindln/vhs-decode/wiki
 
 The workflow of 1-2-3 docs is as follows:
 
-[RF Capture Guide](RF-Capture-Guide) --> [FLAC Compression Guide](RF-Compression-&-Decompression-Guide) --> [Decoding Guide](RF-Capture-Decoding-Guide) --> [TBC-Video-Export](TBC-to-Video-Export-Guide) --> [Post Processing](Post-Processing-Guide) --> [Media Archival Guide](Media-Archival-Guide).
+[RF Capture Guide](RF-Capture-Guide) --> [FLAC Compression Guide](RF-Compression-&-Decompression-Guide) --> [Decoding Guide](RF-Capture-Decoding-Guide)
+
+
+[TBC-Video-Export](TBC-to-Video-Export-Guide) --> [Post Processing](Post-Processing-Guide) --> [Media Archival Guide](Media-Archival-Guide).
 
 Each guide will have sub-pages or docs that expand on subjects relating to that part of the workflow.
 
@@ -115,7 +117,7 @@ Setup normally takes under an hour for hardware and software.
 
 - Chroma decoding `.tbc` (4fsc data) files to normal YUV video is just one command.
 
-ld-analyse is GUI based and all ld-tools are practically 1 single command for processing the TBC files.
+[ld-analyse](ld-analyse-User-Guide) is GUI based and all ld-tools are practically 1 single command for processing the TBC files.
 
 Overall very simple operation of just change the input/output names on each capture/decode after your setup, `copy, paste, edit and run`. 
 
@@ -176,6 +178,7 @@ The Time Base Corrected format (TBC) supports stacking, dropout correction, and 
 
 ## What is 25i & 29.97i?
 
+You can read more about this in full detail on the [TV Systems](TV-Systems) doc.
 
 <img src="assets/images/graphics/TV_Systems_of_The_World.png" width="500" height="">
 
@@ -203,7 +206,7 @@ As [ld-analyse](ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files an
 You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`.
 
 > [!TIP]  
-> Save your changes to JSON outherwise corrections won't be carryed though the procesing chain. 
+> Save your changes to JSON otherwise corrections won't be carried though the processing chain. 
 
 
 To see the real final file output make a short 500 frame video export with the following command:
@@ -216,11 +219,24 @@ To see the real final file output make a short 500 frame video export with the f
 
 A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware & tools you already have available.
 
-The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 20-35USD per card and basic tools/cabling and even [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc but a duel card setup with external clock should be no more then 100USD total from AliExpress in 2023.
+> [!WARNING]  
+> Always have a look at the [RF Hardware Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware) for new and exciting hardware options!
 
-The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost upto 350USD* each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away, but if your a laptop user then the DdD + a [RTLSDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR) is your best option if you don't want to get a 40-60USD Desktop to do captures on.
+The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 16-35USD per card.
 
-But its always looking at [RF Hardware Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware) for new and exciting hardware options!
+Basic tools/cabling and [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc 
+
+A [Clockgen Mod](Clockgen-Mod) setup should be no more if directly built than 120USD total from AliExpress or in 2023, or less with bare and built PCBs and kits now avalible on the [KoFi](https://ko-fi.com/harrypm/shop) store. 
+
+The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost 280-350USD, this is dependent on the inflation of its 2 dedicated development boards, the DdD PCB is only 70-90USD + shipping.
+
+The [RTLSDR](RTLSDR) is 10USD to 60USD (get them from AliExpress never Amazon) (but only does HiFi audio)
+
+can cost upto 350USD* each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away, but if your a laptop user then the DdD + a [RTLSDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR) is your best option if you don't want to get a 40-60USD Desktop to do captures on.
+
+But its 
+
+
 
 
 ## Q: Do I need a normal capture card or a conventional setup?
@@ -228,7 +244,7 @@ But its always looking at [RF Hardware Guide](https://github.com/oyvindln/vhs-de
 
 A: Yes & No.
 
-Some basic capture setup such as a GV-USB2 / DMR-ES10 + BlackMagic SDI etc is recommend, alongside a modern TV or CRT for live monitoring if you already have a basic or easycrap setup, well it's good enough just to get you reference runtime & audio sync from the deck.
+Some basic capture setup such as a GV-USB2 / DMR-ES10 + BlackMagic SDI etc is recommended, alongside a modern TV or CRT for live monitoring if you already have a basic or easycrap setup, well it's good enough just to get you reference runtime & audio sync from the deck.
 
 SDI or AIO IC based capture devices are recommended as they keep audio/video in relative sync.
 
@@ -366,13 +382,15 @@ You can also manually use the full signal 1135x625 PAL & 910x525 NTSC `.tbc` (no
 ## Q: Why does decode run slow?
 
 
-A: CPU & Cache speed are the main bias in terms of frame processing speed. HiFi-Decode alongside VBI processing and the chroma-decoder (TBC to YUV) can run in real-time but the time base correction part of the code is limited (bottlenecked) due to a lack of multi-threading which is being slowly worked on.
+A: CPU & Cache speed are the main bias in terms of frame processing speed. 
 
-Currently on X86 (Intel/AMD) 3-15fps is about as fast as current code allows, but we have hit 7-21fps on M1-M3 Apple Silicone and newer hardware in the next 3-4 years may well just be able to brute force past the real-time barrier if effective multi-threading or GPU accelration is not implimented.
+HiFi-Decode alongside VBI processing and the chroma-decoder (TBC to YUV) can run in real-time but the time base correction part of the code is limited (bottlenecked) due to a lack of multi-threading which is being slowly worked on.
+
+Currently, on X86 (Intel/AMD) 3-15fps is about as fast as current code allows, but we have hit 7-21fps on M1-M3 Apple Silicone and newer hardware in the next 3-4 years may well just be able to brute force past the real-time barrier if effective multi-threading or GPU acceleration is not implemented.
 
 A single running instance of a decoder will only utlise 4-6 cores, even if you have a modern 16-64 core CPU you will not see any speed benifits.
 
-However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this option may interest you however we do not have scripted tools to automate this yet, but are open to pull-requests!
+However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this option may interest you however we do not have offical scripted tools to automate this yet, but are open to pull-requests!
 
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
@@ -414,9 +432,9 @@ While we do share the same concept and basic scope of abilities it ends past the
 
 - Decode: FM RF Taps --> Open-Source Amplifier Boards --> Open-Source RF Capture via any generic ADC/SDR system to Digital files --> Open-Source Software Video & Audio Processing --> Digital Files.
 
-Thanks to the [CX Card Clockgen Mod](Clockgen-Mod) we now can say we surpass there "RF Direct Trasfer" offerings as you can actually [buy the hardware](https://ko-fi.com/harrypm/shop). 
+Thanks to the [CX Card Clockgen Mod](Clockgen-Mod) we now can say we surpass there "RF Direct Transfer" offerings as you can actually [buy the hardware](https://ko-fi.com/harrypm/shop). 
 
-The suite of decoders is built and tested to run on standard computer hardware and is entirely open-source. It can be ported to anything new, ware as Quadriga uses an entirely closed-source code base physically running on a Xilinx FFPGA, its a blackbox limited product solution that you can't as a end user update, maintain or replace easily. While it does have benefits like real-time RF processing, any real world debate or comparison to the decode projects is academic, if an consumer or commerical users can't get ahold of it easily and replicate it's a non-starter in the first place for archival use. 
+The suite of decoders is built and tested to run on standard computer hardware and is entirely open-source. It can be ported to anything new, ware as Quadriga uses an entirely closed-source code base physically running on a Xilinx FFPGA, its a blackbox limited product solution that you can't as a end user update, maintain or replace easily. While it does have benefits like real-time RF processing, any real world debate or comparison to the decode projects is academic, if an consumer or commercial users can't get ahold of it easily and replicate it's a non-starter in the first place for archival use. 
 
 
 ## Q: What's the catch?
@@ -500,6 +518,21 @@ BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Dis
 `Black Bias Macroblock Encoding`, as you will notice darker colours will be more blocky and "crunched" by compression artefacts.
 
 But in the 4k (2160p) to 8k (4320p) brackets the bitrate is higher and macroblocks are much harder to see outside of pure black images, so videos are best upscaled to 2160p or "4k" bracket i.g `2880x2176` after being QTGMC de-interlaced or IVTC if 24p media and here is some example settings with `spline16` upscaling and QTGMC configured to `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`.
+ 
+
+## How can I contribute to the projects?
+
+
+A: There are many ways.
+
+- Join the Discord & Reddit community and share your skills and time and new tapped decks!
+- [Uploading Data to The Internet Archive](The-Internet-Archive), the more demo media the better. 
+- [Test ADCs](RF-Capture-Hardware) and other hardware, the more capture solutions available and tested for FM RF archival the better! 
+- [Donations](Donations) - Money puts new hardware in the hands of developers helping test validate and expand this free and open-source family of projects capability.
+
+If its code related, join the discord and or ask about what changes you wish to make or implement as not to re-invent the wheel with outer users current works otherwise make a PR or pull-request via the GitHub system.
+
+If you would like to help, write a new or expand on existing wiki pages please reach out to `harry@opcomedia.com` or via discord `therealharrypm`, and your changes can be discussed and possibly integrated into the wiki and workflow options. 
 
 
 ## Page End
