@@ -38,7 +38,7 @@ This breaks down into 3 categories
 
 **Cleaning** & **Lubrication** is the removal of old greases, dust, dirt, finger oils, shredded tape oxide your basic home user maintenance to ensure the mechanical hardware keeps working reliably.
 
-**Reflowing** is the act of simply applying flux and new solder to electronical components and joints removing cold joints or cracked solder joints, such as on the head drum or amplification board.
+**Reflowing** is the act of simply applying flux and new solder to electronics components and joints removing cold joints or cracked solder joints, such as on the head drum or amplification board.
 
 **Repairing** is the act of replacing capacitors, replacing flex cables, integrated circlets (IC's) or very simple things like momentary switches for front panel buttons.
 
@@ -46,7 +46,60 @@ This breaks down into 3 categories
 # Inspect Your VCR
 
 
-Firstly before you start doing anything, check the model number on the top or back label of the unit, use this to find the service manual online or inside the Discord or Wiki Pages, then open the lid/top panel be careful around the edges on metal ones as it can cut though skin if run across the edge carelessly but should slide off upwards from the back of most standard VCR units.
+Firstly before you start even powering on or playing a tape in a new or unknown deck do the following.
+
+1.  Check the model number on the top or back label of the unit, use this to find the service manual online or inside the Discord or Wiki Pages.
+
+2. Open the lid/top panel be careful around the edges on metal shells as the pressed cuts on the edges it can cut though skin if run across the edge carelessly, but should slide off upwards from the back of most standard VCR units after 4 screws.
+
+3. Check for debris, dirt and outer contaminates on the decks tape path, this is when you should clean the deck and run a low value test tape though it to verify working state.
+
+
+# Required Items
+
+
+## Cleaning & Lubricating
+
+
+- [Set of Brushes](https://s.click.aliexpress.com/e/_DBqQZOH) (Dusting off components)
+- [Lint Free Microfiber](https://s.click.aliexpress.com/e/_DdWZaol) Cloth ("Ultra-Fine") ("Nail Wipes" are the Ideal size ones to get) (PEC pads are the same stuff)
+- Isopropanol 99.9% (IPA/Rubbing alcohol) (Never use 40/60/70% due to water content)
+- [Q-tips](https://s.click.aliexpress.com/e/_DnEpzjB) (Cotton Buds/Sticks/Swabs)
+- Wet Wipes (Deionized Water)
+- Paper Towels (Cleaning in general if lots of dust)
+
+You can also get:
+
+- Chamois Towels (Sheets of Chamois)
+- Chamois Swabs (Very expensive only worth it for getting into camcorders, or make your own at home with sheets)
+
+Lubricating
+
+- [Super-Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs, Pinch Roller) Loctite 399420
+
+- Generic Sowing Machine Oil (useful on metal bearings such as pinch roller and all metal gears)
+
+> [!WARNING]
+> Acetone can be used to remove very tricky dirt on heads and drums, but can never be used on plastics or PCBs haphazardly as it will melt the plastics & soldermask away, its also helpful if you ever want to destroy adhesives like cheep tissue tape used on heat syncs that should have thermal pads instead. 
+
+
+## Repairing & Reflowing
+
+- Soldering Iron - Bevel/Flow & Chisel Tips 
+- Desoldering vaccume gun 
+- Multimeater / Ossiliscope - 
+
+## Example Videos 
+
+
+Cleaning a VHS Head Drum
+
+[![VCR Cleaning](http://img.youtube.com/vi/6_juqTYutXI/0.jpg)](http://www.youtube.com/watch?v=6_juqTYutXI "VCR Cleaning")
+
+Cleaning a Camcorder (Video8/Hi8/Digital8/MiniDV)
+
+[![Camcorder Cleaning](http://img.youtube.com/vi/1KCz59TCy8E/0.jpg)](https://www.youtube.com/watch?v=1KCz59TCy8E "Camcorder Cleaning")
+
 
 
 # Colour Atlas of VHS VCR Hardware
@@ -58,17 +111,8 @@ Panasonic NV-HD630 For Example
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630-Test-Points-Marked-Atlas-V2-Sony-ILCE-7RM3-2022.10.01-16.01.17.jpg"  width="600" height="">
 
-**Numbered** Boxes <span style="color:RED">In RED</span> test point locations for signals.
-
-1. TW3001 RF C - Video FM
-
-2. TW501 FM Mix Out - HiFi FM RF
-
-3. TW26 CVBS Out - Composite Video Output
-
-4. TW3 CVBS Input - Composite Video Input
-
-5. TW502 - ENVE (HiFi FM RF)
+> [!IMPORTANT]
+> **Numbered** Boxes <span style="color:RED">In RED</span> test point locations for signals, these are different from deck to deck. 
 
 Left Hand Side
 
@@ -88,22 +132,24 @@ Middle
 - <span style="color:Brown">Brown Boxs Center/Right</span> - Head Drum RF Ribbon
 
 
-Right Hand Side
+Right-hand Side
 
 - <span style="color:red">Red</span> - AC Power Supply Stage
 - <span style="color:Green">Green</span> - DC Power Supply Stage  
 
 > [!WARNING]
-> Be careful to not touch the mains power supply area this can shock you and or kill you if you bridge the AC stage but generally, these have metal shielding and are isolated off to one side of the VCR always service equipment after it has been un-plugged and discharged of power.
+> Be careful to not haphazardly touch the mains power supply area this can shock you and or kill you if you bridge the AC stage.
+> 
+> Generally, these have metal shielding and are isolated off to one side of the VCR, always service equipment after it has been un-plugged and discharged of power unless you know what you are doing.
 
 Always Inspect & clean a VCR before running a tape though, it is the best first action, not only so you don't contaminant or break your tapes but to verify the deck is in good working order and already been serviced just clean the heads, and give the drum a light once over.
 
 Check that tape guide tracks are well lubricated if it looks shiny then there's not enough. Pinch rollers bearings can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
 
-Once cleaning has finished double check, if there is signal issues always good to check if there is cracked solder joints on the head drum from transport.
+Once cleaning has finished double check, if there are any signal issues, best to also check if there is cracked solder joints on the head drum from transport.
 
 > [!NOTE]  
-> Always remove the head cleaner off the the side of the drum if there is one, as they are just dirt spreaders and can cause contamination and cant beat a proper manual deep, and light cleaning.
+> Always remove the head cleaner off the side of the drum if there is one, as they are just dirt spreaders and can cause contamination and cant beat a proper manual deep, and light cleaning.
 
 
 <img src="assets/images/Hardware/Head-Cleaners-Sony-ILCE-6000-2023.05.19-06.42.46.jpg" width="400" height="">
@@ -118,65 +164,56 @@ Its a complex concept involving (C6H1O5)n & C3H8O
 
 Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, press on the drum not onto heads directly **lightly** and hand rotate **slowly** **do not go up and down** and always **gently pull away** from drum once you have rotated for 10 seconds repeat until paper is clean.
 
-Its recommended to first clean around the drum the whole cylinder, including its track the metal rim that lines the tape up, then for tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads the fibres will tare them off they however do work for linear audio heads which are flat metal contacts, that's it really clean heads and keep lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
+It’s recommended to first clean around the drum. Clean around the entire drum cylinder, including its track (this id the metal rim that aligns the tape). Clean the tape guides / rollers with swabs; however, never use a cotton swab or Q-Tip on the video heads, as the fibers can damage them. 
 
-**Note!** for Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else.
+Cotton swabs are safe to use on linear audio heads, which are the flat metal contacts. That’s really it: clean heads and lubricated mechanical tracks are all a VCR needs to ensure the best results. 
 
+> [!TIP]  
+> Be sure to clean both before and after use to prevent any contaminants from cross-contaminating tapes.
 
-## Items You Will Need 
-
-
-Cleaning
-
-- Assortment of Brushes (Dusting off components)
-- Lint Free Microfiber Cloth ("Ultra-Fine") ("Nail Wipes" are the Ideal size ones to get) (PEC Pads etc)
-- Isopropanol 99.9% (IPA/Rubbing alcohol) (Never use 40/60/70% due to water content)
-- Q-tips (Cotton Buds/Sticks/Swabs)
-- Wet Wipes (Deionized Water)
-- Paper Towels (Cleaning in general if lots of dust)
-
-You can also get:
-
-- Chamois Towels (Sheets of Chamois)
-- Chamois Swabs (Very expensive only worth it for getting into camcorders, or make your own at home with sheets)
-
-Lubricating
-
-- [Super-Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Plastics, Cogs, Pinch Roller) Loctite 399420
-
-- Generic Sowing Machine Oil (useful on metal bearings such as pinch roller and all metal gears)
+> [!TIP]  
+> Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else, heads on decks such as VHS are able to use slightly more abrasive such as microfiber towels, Nail wipes or PEC pads.
 
 
-## Example Videos 
 
 
-Cleaning a VHS Head Drum
 
-[![VCR Cleaning](http://img.youtube.com/vi/6_juqTYutXI/0.jpg)](http://www.youtube.com/watch?v=6_juqTYutXI "VCR Cleaning")
-
-Cleaning a Camcorder (Video8/Hi8/Digital8/MiniDV)
-
-[![Camcorder Cleaning](http://img.youtube.com/vi/1KCz59TCy8E/0.jpg)](https://www.youtube.com/watch?v=1KCz59TCy8E "Camcorder Cleaning")
+## Cleaning & Lubricating
 
 
-## Cleaning
+`Guides` 
 
+The rollers that take tape and wrap it around the drum, should be wiped off with upwards and downwards motion with a cloth or in an angle with cotton buds. 
 
-Guides & Guide Tracks, initially use wet wipes to remove old grease then apply some Isopropanol to the wipes and lastly do a Isopropanol only wipe.
+------
+`Guide Tracks` 
 
-Pinch Roller, use a microfiber cloth with just clean water.
+Use dry and or wet wipes to remove old grease then apply some Isopropanol to the wipes and do a Isopropanol only wipe to finish.
 
-Head Drum, cut a small strip of printer paper, fold once wet with Isopropanol wait a second then apply to side of drum with one hand then with the other from the top not side of drum hand rotate it for 10-seconds before changing paper, repeat until paper is clean.
+After it is clean and dry apply a coat of super-lube grease on both sides with a gloved finger or cotton bud, run a test or throwaway tape though the vcr to move the lubrication a though the guides, remove excess after repeating this 2-4 times.
 
-Erase Head & Linear Audio head, clean with cotton bud, wipe with microfiber cloth.
+-----------
+`Pinch Roller` 
 
+Use a microfiber cloth with just clean water for basic cleaning, do not use alcohol or chemicals that can dry the rubber.
 
-## Lubricating
+Depending on the type of baring you may use sowing machine oil or just super-lube grease internally, normally 1-2 drops of lubrication on its baring can be a quick fix to squeaky rollers. 
 
+If the roller was exposed to mould, it's best to fully remove, wash & dry with lint free cloths and re-lubricating the baring before re-installing.
 
-Guides & Guide Tracks, after it is clean and dry apply a coat of super-lube grease on both sides run a test or throwaway tape though the vcr to move the lubrication a though the guides, remove excess.
+-----------
 
-Pinch Roller, 1-2 drops of lubrication on its baring can be a quick fix to squeaky rollers, however its more practical to fully remove wash dry with lint free cloths and coat the internal baring with super-lube.
+`Head Drum` 
+
+Cut a small strip of printer paper, fold once wet with Isopropanol wait a second then apply to side of drum with one hand then with the other from the top not side of drum hand rotate it for 10-seconds before changing paper, repeat until paper is clean.
+
+-------
+
+`Erase Head` & `Linear Audio / Control head` 
+
+Clean with cotton bud, wipe with microfiber cloth ensure no debris.
+
+--------
 
 
 ## Reflowing
@@ -184,7 +221,13 @@ Pinch Roller, 1-2 drops of lubrication on its baring can be a quick fix to squea
 
 Good solder joints are paramount to good electrical signal transmission weather it be power or audio/video/data signals, a broken/cracked/cold joint means issues.
 
+<img src="assets/images/Soldering-Guide/Proper-THT-Joints.png" width="400" height="">
+
+
 De-soldering, apply flux, apply copper braid and then iron at 280-340c to all joints for connectors leave the last 2 end pins and do them after re-soldering 1-2 middle pins.
+
+> [!TIP]  
+> [De-soldering vacuum guns](https://s.click.aliexpress.com/e/_De48dcf) are great tools for saving time removing solder and saving your PCBs pads from mechanical and thermal stress and aids in recovering of thru-hole components. 
 
 Cracked Joints Example on a head amplifier module to the head drum of a VHS VCR.
 
@@ -193,7 +236,6 @@ Cracked Joints Example on a head amplifier module to the head drum of a VHS VCR.
 > [!NOTE]  
 > Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors/cable and small PCBs steady while soldering or inspecting them.
 
-<img src="assets/images/Soldering-Guide/Proper-THT-Joints.png" width="400" height="">
 
 Video:
 
@@ -213,4 +255,3 @@ Video:
 Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 Next Page [RF Capture Guide](RF-Capture-Guide)
-
