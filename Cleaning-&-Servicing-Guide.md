@@ -175,9 +175,6 @@ Cotton swabs are safe to use on linear audio heads, which are the flat metal con
 > Betamax players using only alcohol-wetted paper is recommended for head cleaning as they will catch easily on anything else, heads on decks such as VHS are able to use slightly more abrasive such as microfiber towels, Nail wipes or PEC pads.
 
 
-
-
-
 ## Cleaning & Lubricating
 
 
@@ -185,7 +182,11 @@ Cotton swabs are safe to use on linear audio heads, which are the flat metal con
 
 The rollers that take tape and wrap it around the drum, should be wiped off with upwards and downwards motion with a cloth or in an angle with cotton buds. 
 
+<img src="assets/images/Service-Guide/cleaning/VHS_Mech_Guide_Posts_Sony_ILCE-6000_2024.11.13_16.30.37.jpg" width="400" height="">
+
+
 ------
+
 `Guide Tracks` 
 
 Use dry and or wet wipes to remove old grease then apply some Isopropanol to the wipes and do a Isopropanol only wipe to finish.
@@ -207,11 +208,18 @@ If the roller was exposed to mould, it's best to fully remove, wash & dry with l
 
 Cut a small strip of printer paper, fold once wet with Isopropanol wait a second then apply to side of drum with one hand then with the other from the top not side of drum hand rotate it for 10-seconds before changing paper, repeat until paper is clean.
 
+<img src="assets/images/Service-Guide/cleaning/VHS_Mech_Head_Drum_Rim_Track_Sony_ILCE-6000_2024.11.13_16.30.28.jpg" width="400" height="">
+
+
 -------
+
+
 
 `Erase Head` & `Linear Audio / Control head` 
 
 Clean with cotton bud, wipe with microfiber cloth ensure no debris.
+
+<img src="assets/images/Service-Guide/cleaning/VHS_Mech_Linear_&_Control-Head_Sony_ILCE-6000_2024.11.13_16.30.52.jpg" width="400" height="">
 
 --------
 
