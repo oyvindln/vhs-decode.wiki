@@ -83,7 +83,7 @@ PAL / PAL-M (525 line with PAL colour encoding)
 
 SECAM / MESECAM (The French being [French](https://en.wikipedia.org/wiki/SECAM))
 
-HDVS/MUSE/Hi-Vision (1125-lines 1035-lines active 1035i)
+HDVS/MUSE/Hi-Vision/UniHi (1125-lines 1035-lines active 1035i)
 
 
 
@@ -242,7 +242,7 @@ Video8/Hi8 Runtime & File Sizes
 
 *Hi8 requires more work, but video8 is virtually near native hardware decoding for SP tapes. 
 
-*HiFi PAL needs fine tuning. 
+*HiFi PAL needs fine-tuning mode disabled on some tapes, carrier detection code needs updating. 
 
 
 # EIAJ
@@ -256,14 +256,28 @@ Video8/Hi8 Runtime & File Sizes
 | EIAJ        | 300 Lines  | Colour     | 625 PAL   | Yes                | Preliminary      |
 | EIAJ        | 300 Lines  | Colour     | 525 NTSC  | Yes                | Not implemented  |
 
+*Requires `--fallback_vsync` currently
+
+# 2" Quad (Quadruplex)
+
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+| ----------- | ---------- | --------- | ------------------ | ---------------- |
+| 2" Quad     | xxx Lines  | 405 B/W   | Yes                | Pending          |
+| 2" Quad     | xxx Lines  | 819 B/W   | Yes                | Pending          |
+| 2" Quad     | xxx Lines  | 655 PAL   | Yes                | Pending          |
+| 2" Quad     | xxx Lines  | 525 NTSC  | Yes                | Pending          |
+| 2" Quad     | xxx Lines  | 625 PAL   | Yes                | Pending          |
+| 2" Quad     | xxx Lines  | 625 SECAM | Yes                | Pending          |
+
 
 # 1" SMPTE Type C
 
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 |-------------|------------|-----------|--------------------|------------------|
-| Type C      | 430 Lines  | 525 NTSC  | Yes                | Preliminary*     |
-| Type C      | 430 Lines  | 625 PAL   | Yes                | Preliminary*     |
+| Type C      | 430 Lines  | 525 NTSC  | Yes                | Working          |
+| Type C      | 430 Lines  | 625 PAL   | Yes                | Working          |
 | Type C      | 430 Lines  | 625 SECAM | Yes                | Not implemented  |
 
 *Requires `--fallback_vsync` currently
@@ -279,9 +293,21 @@ Video8/Hi8 Runtime & File Sizes
 | Type B      | 430 Lines  | 625 SECAM | Yes                | Not implemented  |
 
 
+# 1" SMPTE Type C
+
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+| ----------- | ---------- | --------- | ------------------ | ---------------- |
+| Type C      | 430 Lines  | 625 PAL   | Yes                | Not implemented  |
+| Type C      | 430 Lines  | 525 NTSC  | Yes                | Not implemented  |
+| Type C      | 430 Lines  | 625 SECAM | Yes                | Not implemented  |
+
+
 # Philips VCR 
 
+
 Philips N1500, Philips N1700
+
 
 <img src="assets/images/logos/Philips_Video_Cassette_Recording_VCR_Logo.png" width="150" height="">
 
@@ -337,7 +363,7 @@ RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 chann
 4ch Baseband Capture but AFM could be RF Captured and run though HiFi-Decode, samples are required. 
 
 
-## MII
+# MII
 
 
 <img src="assets/images/logos/MII_logo.png" width="130" height="">
@@ -348,10 +374,20 @@ Samples are Required!
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 | ----------- | ---------- | --------- | ------------------ | ---------------- |
-| PAL         |     Lines  | 625 PAL   | Yes*               | Not implemented  |
-| NTSC        |     Lines  | 525 NTSC  | Yes*               | Not implemented  |
+| PAL         | xxx Lines  | 625 PAL   | Yes*               | Not implemented  |
+| NTSC        | xxx Lines  | 525 NTSC  | Yes*               | Not implemented  |
 
 RF capture requires MISRC or CX Cards with Clockgen Mod as this requires 2 channels for Video.
+
+
+# UniHi
+
+
+| Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
+| ----------- | ---------- | --------- | ------------------ | ---------------- |
+| UniHi       | 1125i30    | HDTV      | Yes*               | Not implemented  |
+
+*Not enough is known about decks, non of dev group own this format.
 
 
 # PXL-2000
