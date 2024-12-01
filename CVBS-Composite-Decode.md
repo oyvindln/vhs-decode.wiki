@@ -50,7 +50,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 > [!IMPORTANT]  
 >28msps+ is recommended for sampling CVBS signals directly.
 
-[MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture) Has support for native RAW Composite/CVBS and S-Video capture in 12-bit (16-bit 40msps singed or unsigned samples). 
+[MISRC](https://github.com/Stefan-Olt/MISRC) Has support for native RAW Composite/CVBS and S-Video capture in 12-bit (16-bit 40msps singed or unsigned samples). 
 
 [CX Cards](CX-Cards) can try to switch back into standard mode causing wavy, jiggling, and loss of vertical sync frames, **however** if the card is in a fixed low gain state (level 0 / sixdb off) it is possible to get clean stable captures.
 
@@ -58,7 +58,7 @@ There is also using a T adaptor to feed a secondary signal via waveform generato
 
 The DomesDay Duplicator (DdD) input filtering is not suited for said signal range, the input filtering stage needs to be modified currently, this does not work well as it captures the signal improperly.
 
-There is many more options possible thanks to [Hasdoa]()
+There is many more options possible thanks to [Hasdoa](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware#hasdoa-method) workflow enabling a wide range of new ADC platforms to be built such as the MISRC. 
 
 
 ## Installation
