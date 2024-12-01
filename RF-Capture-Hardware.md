@@ -11,7 +11,7 @@ Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 This is a sub-doc about ADC's & SDRs that can be used for the decode projects this list includes standardised and validated methods and workflows and new options. 
 
-You can help expand this list via posting on the Discord, Sub-Reddit or Emailing Harry directly.
+You can help expand this list via posting on the Discord, Sub-Reddit or Emailing Harry (harry@opcomedia.com) directly.
 
 
 # Format Divide
@@ -19,11 +19,17 @@ You can help expand this list via posting on the Discord, Sub-Reddit or Emailing
 
 There are 3 Types of FM RF encoded analogue media.
 
-Single Channel or single path/test point of tapping. Audio & Video alongside timecode is all in one modulated track but separate carriers, such as LaserDisc, Video8, Hi8 and BetaMax NTSC. 
+### `Single Channel`
 
-Duel Channel, such as VHS, BetaMax PAL, and others ware the Video RF and HiFi RF are 2 separate RF paths or test points after the head amplifier and tracking stage.
+These are a path/test point of tapping. Audio & Video alongside outher signals such as timecode is all in one modulated track but separate carriers, such as LaserDisc, Video8, Hi8 and BetaMax NTSC, making these easy to capture. 
 
-Duel Video Channel, such as W-VHS, BetaCam & BetaCam SP with 2 channels for Video RF and 1 channel for HiFi Audio + 2x Channel baseband for Linear Audio.
+### `Duel Channel`
+
+Such as VHS, BetaMax PAL, and others ware the Video RF and HiFi RF are 2 separate RF paths or test points after the head amplifier and tracking stage.
+
+### `Duel Video Channel`
+
+Such as W-VHS, BetaCam & BetaCam SP with 2 channels for Video RF and 1 channel for HiFi Audio + 2x Channel baseband for Linear Audio.
 
 > [!NOTE]
 > Older VHS & Betamax have Linear audio only, which requires a standard line-level audio ADC, Umatic, SMPTE-A/B/C and older formats only have Linear audio.
@@ -50,14 +56,17 @@ This is the list of devices that ware fully tested and are in active use.
 ## CX Card
 
 
+The first and most affordable capture hardware in the decode projects for FM RF captures.
+
+28.6msps 8-bit is the stock max speed, however we have long since modified these cards with drop-in crystal upgrades and then the clockgen mod.
+
+40msps 8-bit / 54msps 8-bit (upto 57msps on some cards) - 
+
+FM RF capture via the CX Card method has been further improved with external amplifiers.
+
 [CX Cards Doc](CX-Cards)
 
 <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12.jpg" width="317" height=""><img src="assets/images/Hardware/CX-White-Sony-ILCE-7RM3-2023.02.02-10.48.18.PNG" width="400" height="">
-
-
-28.6msps 8-bit / 40msps 8-bit / 54msps 8-bit (upto 57msps on some cards)
-
-FM RF capture via the CX Card method has been further improved with external amplifiers.
 
 
 ## Amplifyers
@@ -78,6 +87,7 @@ The dual channel ADA4857 IC based amplifier board is has been designed to work w
 
 ## AD8367
 
+
 > [!NOTE]
 > The AD8367 is no longer recommended as the input termination is internal to the IC, making it hard to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, if having issues please use the ADA4857 instead.
 
@@ -87,6 +97,7 @@ The dual channel ADA4857 IC based amplifier board is has been designed to work w
 > Jumper configuration in automatic gain mode "AGC" is both pairs with jumpers as shown in image.
 
 [AD8367 Pot-less AliExpress Link](https://www.aliexpress.com/item/32860308324.html) / [AD8367 with Pot AliExpress Link](https://www.aliexpress.com/item/1005003457407163.html?) / [4.5v AA Battery Holder](https://www.aliexpress.com/item/4001194487990.html) / [Wiki Setup Link](https://github.com/tandersn/cxadc-hw-mod/wiki/AD8367-RMS-Setup)
+
 
 ## Duel Synchronised ADC CX Cards "Clockgen Mod"
 
@@ -141,7 +152,7 @@ Synchronised capture from all devices is done via scripting.
 
 [DomesDay Duplicator Docs](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
-40msps 10-bit
+The primary single ADC channel 40msps 10-bit capture device for the decode projects.
 
 DE0-Nano FPGA / FX3 USB 3.0 Board
 
@@ -181,18 +192,22 @@ Formerly called adc_usb3 / **SMIRF** - Simultaneous Multi Input RF Capture. - [D
 
 Price estimates PCB: 20-30USD / Parts 100-150USD (Global Direct Fab Pricing)
 
-- [V1.5 PCBway Order](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0_998c1a4f.html) (PCB + Assembly 260)
+- [V1.5 development board order](https://www.pcbway.com/project/shareproject/MISRC_Multi_Input_Simultaneous_Raw_RF_Capture_Rev_1_0_998c1a4f.html) (PCB + Assembly is around 260-280USD)
 - [Tang Nano 20k Order](https://s.click.aliexpress.com/e/_DcwBOX3)
 - [MS2130 Order](https://s.click.aliexpress.com/e/_DBaBiOp)
 - [Tang Nano Adapter Order](https://ko-fi.com/s/617b72ab2c)
 
 Features:
 
-- Simple Firmware Flashing & CLI Capture app
+- Simple Firmware Flashing
+- Simple CLI Capture app
 - Real-Time FLAC compression support
 - CVBS RAW capture support
 
-- Tang Nano 20k FPGA (buffer) + MS2130 RAW HDMI Data capture
+Hardware:
+
+- Tang Nano 20k FPGA (buffer + sends data over YUV)
+- MS2130 RAW HDMI Data capture (takes raw YUV data)
 - External Clock Source Output
 - 6 Extra Aux inputs for audio ADC modules etc
 - Duel ADC / Duel Input
@@ -200,12 +215,17 @@ Features:
 - 2 Channel 12-Bit, 40msps sampling (upto 65msps with IC replacement)
 - AD8138 Driver, Op-Amp / SN74ls541 Buffer / AD9235 ADC
 
-| Revision | Image | Notes | 
-|----------|-------|-------|
-| 1.0      | <img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height=""> | Base development version. | 
-| 1.5      | <img src="assets/images/Hardware/MISRC_v1.5_Tansparnt_Sony_ILCE-7RM3_2024.06.07_14.30.14.png" width="500" height=""> | Updated BOM and BNC/SMA pads for RF inputs. | 
-| 2.0      | <img src="assets/images/Hardware/MISRC_v2.0_Frontside_27.04.2024.jpeg" width="500" height=""> | Added 1x PCM1802 and 2x RCA for L/R audio inputs DIPs modifyed. | 
-| 2.1      | <img src="assets/images/Hardware/MISRC_v2.1_Topside_2024_07_09_at_22.23.07.png" width="500" height=""> | Added 2x PCM1802 and 4x RCA for duel L/R audio inputs, DIPS restored to orignal to confrom PCB size. | 
+
+### Visual History
+
+
+| Revision        | Image                                                                                                                | Notes                                                                                                |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1.0 or 0.0.6    | <img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height="">                  | Base development version. - (Nov 2023)                                                               |
+| 1.5             | <img src="assets/images/Hardware/MISRC_v1.5_Tansparnt_Sony_ILCE-7RM3_2024.06.07_14.30.14.png" width="500" height=""> | Updated BOM and BNC/SMA pads for RF inputs.                                                          |
+| 2.0             | <img src="assets/images/Hardware/MISRC_v2.0_Frontside_27.04.2024.jpeg" width="500" height="">                        | Added 1x PCM1802 and 2x RCA for L/R audio inputs DIPs modifyed.                                      |
+| 2.1             | <img src="assets/images/Hardware/MISRC_v2.1_Topside_2024_07_09_at_22.23.07.png" width="500" height="">               | Added 2x PCM1802 and 4x RCA for duel L/R audio inputs, DIPS restored to orignal to confrom PCB size. |
+| 1.5 + Tang Nano | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="500" height="">                | FX3 Now replaced for the Tang Nano 20k + MS2130 workflow. -  (Oct 2024)                              |
 
 > Image Credit, 1.0 Stefan O, 1.5 Harry Munday, 2.0 Peppi001, 2.1 dhw
 
@@ -213,6 +233,24 @@ This is a in-development device, if you would like to help the fund development 
 
 
 # Non-Standardised 
+
+
+## Hasdoa Method
+
+
+[Hasdoa GitHub](https://github.com/steve-m/hsdaoh)
+
+These are 2 part solutions built around sending data over YUV to inexpensive [MS2130](https://s.click.aliexpress.com/e/_DFxOYDT) or [MS2131](https://s.click.aliexpress.com/e/_DdmlkOH) capture cards, then unpacking and or FLAC compressing said files on system.
+
+[Tang Nano](https://github.com/steve-m/hsdaoh-fpga) / [Pi RP2350](https://github.com/steve-m/hsdaoh-rp2350) - have both been verified working with this workflow with [AD9226](https://s.click.aliexpress.com/e/_DECiwlb) 12-bit 65msps boards. 
+
+<img src="assets/images/Hardware/Hasdoa-TangNano-20k-2x-AD9226.jpg" width="400" height=""><img src="assets/images/Hardware/Hasdoa-RP2350-AD9226.jpeg" width="253" height="">
+
+> Image Credit Steve-M / Metropolis
+
+<img src="assets/images/Hardware/Hasdoa-RP2350-AD9226-PCM1802.jpeg" width="400" height="">
+
+> Image Credit Sev 
 
 
 ## RX888 MKII / RX-888 MKII 
@@ -241,7 +279,7 @@ Limited Linux Support, developing slowly, working windows support more testing a
 
 [Original](https://greatscottgadgets.com/hackrf/one/) / [AliExpress Clone](https://www.aliexpress.com/item/1005003422032409.html?)
 
-<img src="asets/images/Hardware/Hack_RF_One.jpg" width="330" height=""><img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg" width="400" height="">
+<img src="assets/images/Hardware/SDR_HackRF_one_PCB.jpg" width="400" height="">
 
 <img src="assets/images/Hardware/PORTAPACK-de-ltima-versi-n-con-HACKRF-ONE-reloj-TCXO-de-0-5ppm-carcasa-de-metal.jpg" width="300" height="">
 
