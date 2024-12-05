@@ -3,17 +3,17 @@
 
 This spin-off project uses RAW CVBS captures and uses the signal processing and time base correction code, from vhs-decode & ld-decode there is no de-modulation stage unlike FM based media.
 
-<img src="assets/images/vhs-decode-gui/CVBS-Decode-Windows-Overview-2023.png" width="800" height="">
+<img src="assets/ld-analyse-rev8/cvbs-decode-line-vectorscope-overview.png" width="800" height="">
+
+> Full 4fsc CVBS PAL frame with SMPTE color bars. (3D Transform Decoder)
+> 
+> [Internet Archive](https://archive.org/details/wss-wide-screen-signaling) / [Google Drive Mirror](https://drive.google.com/open?id=1PVKRyKeu74RXmwJSAc4Zm2CXZomfhMc9&usp=drive_fs)
+
+<img src="assets/images/example-media/Full-Frame-Exports/SMPTE-PAL-Full-Frame-CVBS-Decode.png" width="200" height="">
 
 
 ## Introduction 
 
-
-<img src="assets/images/example-media/Full-Frame-Exports/SMPTE-PAL-Full-Frame-CVBS-Decode.png" width="500" height="">
-
-> Full 4fsc CVBS PAL frame with SMPTE color bars. - 3D Transform Decoder. 
-> 
-> [Internet Archive](https://archive.org/details/wss-wide-screen-signaling) / [Google Drive Mirror](https://drive.google.com/open?id=1PVKRyKeu74RXmwJSAc4Zm2CXZomfhMc9&usp=drive_fs)
 
 **CVBS** an abbreviation,
 
@@ -38,7 +38,7 @@ Composite analogue video signals have been used from the pre-digital era to earl
 | CVBS          | 625 Lines  | Interlaced   | 625 PAL   | 4:3 / 16:9   | Yes*               | Yes*                   |
 | CVBS          | 655 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implemented |
 | CVBS          | 405 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implemented |
-| CVBS          | 819 Lines  | Interlaced   | PAL       | 4:3          | Yes*               | Not Tested/Implemented |
+| CVBS          | 819 Lines  | Interlaced   | B/W       | 4:3          | Yes*               | Not Tested/Implemented |
 | CVBS 240p     | 240 Lines  | Progressive  | NTSC      | 4:3 / 16:9   | Yes*               | Work in Progress       |
 | CVBS 288p     | 288 Lines  | Progressive  | PAL       | 4:3 / 16:9   | Yes*               | Work in Progress       |
 | 960h CCTV     | 960 x 576  | Interlaced   | N/A       | 16:9 Only    | Yes*               | Not Tested             |
@@ -79,16 +79,21 @@ That's it you are ready to use CVBS-Decode!
 Currently, this decoder will work just fine with <u>stable signals and live media</u>.
 
 > [!WARNING]  
-> Sample/frequency rate of input File & TV System is required for the decoder to work.
+> The following are required for the decoder to work!
+> - Input & Output file names
+> - Sample/frequency rate of input file
+> - TV System or line system of input file
 
 > [!NOTE]  
 >`-A` is mandatory for CVBS-Decode to work currently.
 
 Example Usage Command:
 
-    cvbs-decode --frequency 28 --pal -A composite-test_28msps_8-bit.u8 composite-test
+    cvbs-decode --frequency 28 --pal -A composite-test_28msps_8-bit.u8 composite_test
 
-To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
+Press <kbd>Enter</kbd> to execute the command. 
+
+Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop the decode process.
 
 <details>
 
@@ -157,31 +162,73 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed .u8/u16 etc
 
 cvbs-decode only outputs 3 files
 
-`filename.tbc`        - 4fsc Luminance & Chrominance Image Data
+`filename.tbc`        - 4fsc Luminance & Chrominance Image Data (the TBC'ed CVBS signal)
 
 `filename.tbc.json`   - Frame Descriptor Table (Resolution/Dropouts/SNR/Frames/VBI Data)
 
 `filename.log`        - Timecode Indexed Action/Output Log
 
+This is a lossless digital file of the entire baseband composite signal like a D2/D3 digital tape.
 
-## Inspect TBC and adjust inside ld-analyse
+`Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)`
+
+`Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)`
+
+
+
+## Inspect & adjust TBC files inside ld-analyse
 
     ld-analyse composite.tbc
 
-<img src="assets/ld-analyse-rev7/ld-analyse_main_smpte_bars_pal.png" width="800" height="">
+[ld-analyse User Guide](ld-analyse-User-Guide)
+
+<img src="assets/ld-analyse-rev8/cvbs-decode-line-vectorscope-overview.png" width="800" height="">
+
+You have visual inspection and adjustment tools such as:
+
+- Adjust Comb-Filter (Chroma decoder)
+- Line Scope
+- Vector Scope
+- Waveform Levels (coming soon)
+- Black & White SNR (signal-to-noise ratio)
 
 
 ## Export to Video File 
 
 
-The [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide/) tool will automatically detect NTSC/PAL input, it can also run `ld-dropout correct` & `ld-process-vbi` and will embed the updated .json file inside the mkv, and export a FFV1 10-bit 4:2:2 interlaced file, read the wiki doc for detailed use of its [profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles).
+The [TBC-Video-Export](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide/) tool will automatically detect NTSC/PAL input, it can also run `ld-dropout correct` & `ld-process-vbi` and will embed the updated `.json` file inside the mkv output file.
+
+Stock export is a FFV1 10-bit 4:2:2 interlaced file, read the wiki doc for detailed use of its [profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) & audio muxing. 
 
 Linux, MacOS & Windows:
 
     tbc-video-export composite-test.tbc
 
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png" width="600" height="">
+## Changing the Chroma Decoder
+
+
+> [!TIP]  
+> Transform 3D is the stock setting and normally the best.
+
+Picking your desired chroma decoder / comb filter is the core feature of cvbs-decode (excluding the time base correction). 
+
+
+| System | Filter Name    | Command         |
+|--------|----------------|-----------------|
+| NTSC   | 1D             | `NTSC1D`        | 
+| NTSC   | 2D             | `NTSC2D`        |
+| NTSC   | 3D             | `NTSC3D`        |
+| NTSC   | NTSC3D NOADAPT | `NTSC3DNOADAPT` |
+| PAL    | 2D             | `PAL2D`         |
+| PAL    | Transform 2D   | `TRANSFORM2D`   |
+| PAL    | Transform 3D   | `TRANSFORM3D`   |
+| B/W    | Mono B/W       | `MONO`          |
+
+
+Example with different decoder:
+
+    tbc-video-export composite-test.tbc --chroma-decoder TRANSFORM2D
 
 
 > [!NOTE]  
@@ -198,6 +245,12 @@ This is a lossless digital file of the entire baseband composite signal like a D
 `Full 4fsc 1135x625 PAL (17727262 hz) (25i) (4.2GB/min) (560mbps)`
 
 `Full 4fsc 910x525 NTSC (14318181 hz) (29.97i) (3.4GB/min) (453mbps)`
+
+
+## Enjoy Decoded Video Files!
+
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/cvbs-decode/CVBS-Decode-PAL-3D-Chroma-Decoder.png" width="600" height="">
 
 
 ## Issues 
