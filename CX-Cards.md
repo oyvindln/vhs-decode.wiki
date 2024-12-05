@@ -114,7 +114,7 @@ The ADA4857 board also provides a way to better match the impedance of the test 
 ## ADA4857
 
 
-The dual channel ADA4857 IC based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based setups with stock 75ohm termination providing fixed gain amplification.
+The dual channel ADA4857 IC based amplifier, board has been designed to work well with the high impedance output from a wide range of VCR head amplifiers, ideal for CX Card based setups with stock 75ohm termination providing fixed gain amplification.
 
 
 > [!TIP]
@@ -156,7 +156,7 @@ Faster sampling data output = more heat = shorter hardware life and possible los
 
 File the heat sink's mounts down, so as not to touch board components. Secure the heat sink & fan unit onto the chip. Do NOT forget to use thermal paste and/or thermal pad on the heat sink, putting tape around the metal is also a good idea but be sure not to obstruct the chip.
 
-Silicone is recommended over hot glue due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
+Silicone sealant is recommended over hot glue for affixing heatsyncs to the cards, due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
 
 Requirements: 
 
@@ -179,7 +179,7 @@ Features:
 > [!NOTE]  
 > The label on the white card picture above these cards have a bridging capacitor on pad C31 this bridges the two input pads for RCA/BNC connectors, and causes worse captures due to adding signal reflections.
 
-Its best to always remove either with a iron tap both sides then lightly pressure from one side to knock it off the 2 pads its soldered to, or remove with a gentle twist with tweezers/plyers.
+It's best to always remove either with a iron tap both sides then lightly pressure from one side to knock it off the 2 pads its soldered to, or remove with a gentle twist with tweezers/pliers.
 
 
 ## RCA to BNC Replacement
@@ -278,7 +278,7 @@ Clock Speed rate (20/28/40/50 modes) is controlled by a CLI application per card
 # LaserDisc Users Mods
 
 
-For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and amplifier modding to optimize for LaserDisc only use. 
+For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and amplifier modding to optimise for LaserDisc only use. 
 
 - [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
 
