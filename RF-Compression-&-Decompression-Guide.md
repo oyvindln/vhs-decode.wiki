@@ -147,6 +147,8 @@ You have 2 working capture modes
 > - 10-bit packed initial capture is ideal due to space savings.
 > - FLAC compression (16-bit) lowers size and makes the data highly compatible with audio tools.
 
+> [!TIP]
+> To use this a external folder from the RF data, (such as a network share or external storage drive) open a terminal inside said folder/directory enter ld-compress and then drag and drop the path to the RF file you wish to compress then hit enter, it will then write the compressed file to that location. 
 
 
 ## Linux Scripts
