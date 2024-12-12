@@ -149,6 +149,41 @@ Pre-Pipx switchover
 Pre-Cmake switchover
 
 
+## Manually Building Binaries
+
+
+To have standalone files which can be run without any Python on a destination system the following steps have to be taken.
+
+first install pyinstaller
+
+    pip install pyinstaller
+
+Within the vhs-decode directory:
+
+Before pyinstaller can be used we have to compile the Cython based part of the project run
+
+    python setup.py build_ext --inplace
+
+After that there should be new modules in the vhsdecode subdirectory, for Python3.11 it should look like this
+
+- `hilbert.cpython-311-x86_64-linux-gnu.so`
+- `linear_filter.cpython-311-x86_64-linux-gnu.so`
+- `sync.cpython-311-x86_64-linux-gnu.so`
+
+Create binary for vhs-decode by using pyinstaller
+
+`pyinstaller vhs-decode`
+
+(or if you want it in one file: `pyinstaller --onefile vhs-decode`)
+
+Create binary for hifi-decode by using pyinstaller
+
+`pyinstaller hifi-decode`
+
+(or if you want it in one file: `pyinstaller --onefile hifi-decode`)
+
+Pyinstaller is platform dependent. So compiling on a Windows machine will only give Windows executables. Compiling on Linux only give Linux x86 executable, same applies to Apple X86 and Apple ARM.
+
 # Page End
 
 
