@@ -88,6 +88,8 @@ Example Command
 > [!NOTE]
 > `BETAMAX_HIFI` is for tapes with a HiFi FM track, for Linear audio tapes use just `BETAMAX`.
 
+`--tape_speed` Sets manually the tape speed such as SP, LP, EP, ELP, VP. Forcing a exact sub-emphasis profile of the tape format at said speed. (default is always SP)
+
 `--no_resample` **Experimental** Skips internal resampling to 40mhz, allows for native use of lower sample rates i.e 16-28msps and faster decoding.
 
 `-t`, `--threads` Threads Sets Number of CPU processing threads default is 1, there is no limit but decoding will only utilise 6-8 threads at upto 10fps observed on x86 and upto 16fps on Apple M2 Silicon.
