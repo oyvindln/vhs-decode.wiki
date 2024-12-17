@@ -11,7 +11,7 @@ Previous Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 This is a sub-doc about ADC's & SDRs that can be used for the decode projects this list includes standardised and validated methods and workflows and new options. 
 
-You can help expand this list via posting on the Discord, Sub-Reddit or Emailing Harry (harry@opcomedia.com) directly.
+You can help expand this list via posting on the [Discord](https://discord.com/invite/pVVrrxd), [Sub-Reddit](https://www.reddit.com/r/vhsdecode/) or by emailing or messaging Harry (therealharrypm) (harry@opcomedia.com) directly.
 
 
 # Format Divide
@@ -19,15 +19,21 @@ You can help expand this list via posting on the Discord, Sub-Reddit or Emailing
 
 There are 3 Types of FM RF encoded analogue media.
 
+
 ### `Single Channel`
+
 
 These are a path/test point of tapping. Audio & Video alongside outher signals such as timecode is all in one modulated track but separate carriers, such as LaserDisc, Video8, Hi8 and BetaMax NTSC, making these easy to capture. 
 
+
 ### `Duel Channel`
+
 
 Such as VHS, BetaMax PAL, and others ware the Video RF and HiFi RF are 2 separate RF paths or test points after the head amplifier and tracking stage.
 
+
 ### `Duel Video Channel`
+
 
 Such as W-VHS, BetaCam & BetaCam SP with 2 channels for Video RF and 1 channel for HiFi Audio + 2x Channel baseband for Linear Audio.
 
@@ -42,7 +48,7 @@ The input frequency range required for most of the signals from HiFi to CVBS vid
 
 2msps = 1 Mhz of Bandwidth
 
-So most archival class solutions today will be based around the 28-40msps minimum range sampling wise, of course this is wholly format dependent with HiFi RF requiring less then 10msps.
+So most archival class solutions today will be based around the 28-40msps minimum range sampling wise, of course this is wholly format dependent with HiFi RF requiring less than 10msps.
 
 Other factors such as input LPF (low pass filters) makes common SDRs a very mixed viability for straight to file and onto decoding with ease.
 
@@ -80,7 +86,7 @@ FM RF capture via the CX Card method has been further improved with external amp
 ## ADA4857
 
 
-The dual channel ADA4857 IC based amplifier board is has been designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based Clockgen Mod setups with stock 75ohm termination providing fixed gain amplification with 2 channels for Video RF and HiFi RF.
+The dual channel ADA4857 IC based amplifier board is designed to work well with the high impedance output from the VCR head amplifiers, ideal for CX Card based Clockgen Mod setups with stock 75ohm termination providing fixed gain amplification with 2 channels for Video RF and HiFi RF.
 
 [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 
@@ -114,7 +120,7 @@ This allows duel channel video formats such as Betacam to be captured, or Video 
 
 Possible thanks to [cxadc-clock-generator-audio-adc](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc) By Rene Wolf
 
-External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for headswiching timing signals.
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has an extra input for headswiching timing signals.
 
 
 - [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) as the interface and control board.
@@ -225,11 +231,11 @@ Hardware:
 | 1.5             | <img src="assets/images/Hardware/MISRC_v1.5_Tansparnt_Sony_ILCE-7RM3_2024.06.07_14.30.14.png" width="500" height=""> | Updated BOM and BNC/SMA pads for RF inputs.                                                          |
 | 2.0             | <img src="assets/images/Hardware/MISRC_v2.0_Frontside_27.04.2024.jpeg" width="500" height="">                        | Added 1x PCM1802 and 2x RCA for L/R audio inputs DIPs modifyed.                                      |
 | 2.1             | <img src="assets/images/Hardware/MISRC_v2.1_Topside_2024_07_09_at_22.23.07.png" width="500" height="">               | Added 2x PCM1802 and 4x RCA for duel L/R audio inputs, DIPS restored to orignal to confrom PCB size. |
-| 1.5 + Tang Nano | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="500" height="">                | FX3 Now replaced for the Tang Nano 20k + MS2130 workflow. -  (Oct 2024)                              |
+| 1.5 + Tang Nano | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="500" height="">                | FX3 Now replaced for the Tang Nano 20k + MS2130 workflow. - (Oct 2024)                               |
 
 > Image Credit, 1.0 Stefan O, 1.5 Harry Munday, 2.0 Peppi001, 2.1 dhw
 
-This is a in-development device, if you would like to help the fund development and test batches please head over to [Donations](Donations).
+This is an in-development device, if you would like to help the fund development and test batches please head over to [Donations](Donations).
 
 
 # Non-Standardised 
@@ -302,11 +308,7 @@ The original has been used by several members for testing but the clones that ar
 
 There is two main physical versions, the physical multi input and the compact DIP switch configurable ones.
 
-[AliExpress Compact DIP Bare](https://www.aliexpress.com/item/1005004898879316.html?)
-
-[AliExpress Compact DIP With Shell](https://www.aliexpress.com/item/1005003800470360.html)
-
-[AliExpress Physical Breakout](https://www.aliexpress.com/item/1005005585598816.html?)
+[AliExpress Compact DIP Bare](https://s.click.aliexpress.com/e/_oDhcFUn) / [AliExpress Compact DIP With Shell](https://s.click.aliexpress.com/e/_omtFVOj)
 
 [Extensive Docs](https://github.com/EndlessEden/msiSDR/commit/b96ffa89716914aed1496883bd6110a02c6373cc)
 
@@ -320,7 +322,7 @@ https://www.jotrin.com/product/parts/MSI001
 
 [20.10.2024 Notes about C++ IQ to PCM converter](https://discord.com/channels/665557267189334046/937022500741730394/1297732926494081106)
 
-Notes
+### Notes
 
 The msi2500 is a variable bit (8 to 14 bit) ADC and DSP with USB interface. (See: msi2500-BlockDiagram.jpg)
 
@@ -351,19 +353,19 @@ One of the most early open-source ADCs eyed by the members of the decode project
 ## Hantek Oscilloscopes
 
 
-[HanTek SDR](https://github.com/steve-m/sigrok-firmware-fx2lafw)
+<img src="assets/images/Hardware/Hantek-PSO2020.JPG" width="375" height="">
 
-[First Discord Notation](https://discord.com/channels/665557267189334046/782578245408653313/1195292273013948466)
+[HanTek SDR](https://github.com/steve-m/sigrok-firmware-fx2lafw) / [First Discord Notation](https://discord.com/channels/665557267189334046/782578245408653313/1195292273013948466)
 
-PSO2020 [Wiki](https://sigrok.org/wiki/Hantek_PSO2020) / [AliExpress](https://www.aliexpress.com/item/1005006035963552.html?)
+PSO2020 [Wiki](https://sigrok.org/wiki/Hantek_PSO2020) / [AliExpress](https://s.click.aliexpress.com/e/_oDcUFmb)
 
-8-bit 30MSPS
+This mod forces direct stream 8-bit 30MSPS capture over the FX2 USB interface. 
 
 [Cypress FX2](https://www.infineon.com/cms/en/product/universal-serial-bus/usb-2.0-peripheral-controllers/ez-usb-fx2lp-fx2g2-usb-2.0-peripheral-controller) / [AD9288](https://www.analog.com/media/en/technical-documentation/data-sheets/AD9288.pdf)
 
 Software;
 
-sigrok-firmware-fx2lafw with librtlsdr modified for continuous write mode.
+`sigrok-firmware-fx2lafw` with `librtlsdr` modified for continuous write mode.
 
 This can also apply to the 6022BE a duel input BNC Oscilloscope.
 
