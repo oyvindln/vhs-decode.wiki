@@ -125,11 +125,27 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 
 ## Panasonic AG-1980P
 
-01. TP1 ENV - Video RF 
+
+<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P-Front.jpg" width="800" height="">
+
+[User Manual](assets/images/vhs/Panasonic-AG1980P/Panasonic_AG1980P_User_Manual.pdf) / [Service Manual](assets/images/vhs/Panasonic-AG1980P/Panasonic_AG1980P_Service_Manual.pdf)
+
+1. TP1 ENV - Video RF
+2. Pin 4 of P4812 or Pin 16 of P4806 - HiFi RF 
+
+<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_main_board_tap_points.jpg" width="400" height="">
+
+
+The AG1980P also has a dedicated head amplifier module that can be RF tapped directly for external amplifier use. 
+
+
+<img src="assets/images/vhs/Panasonic-AG1980P/internals_etc/panasonic_ag_1980p_internals_8_head_amplifyer.jpg" width="400" height="">
+
 
 <img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg" width="400" height="">
 
-<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012208540.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P-Back.jpg" width="800" height="">
 
 
 
