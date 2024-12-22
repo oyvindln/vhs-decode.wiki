@@ -241,20 +241,20 @@ This is an in-development device, if you would like to help the fund development
 # Non-Standardised 
 
 
-## Hasdoa Method
+## Hsdaoh Method
 
 
-[Hasdoa GitHub](https://github.com/steve-m/hsdaoh)
+[Hsdaoh GitHub](https://github.com/steve-m/hsdaoh)
 
 These are 2 part solutions built around sending data over YUV to inexpensive [MS2130](https://s.click.aliexpress.com/e/_DFxOYDT) or [MS2131](https://s.click.aliexpress.com/e/_DdmlkOH) capture cards, then unpacking and or FLAC compressing said files on system.
 
 [Tang Nano](https://github.com/steve-m/hsdaoh-fpga) / [Pi RP2350](https://github.com/steve-m/hsdaoh-rp2350) - have both been verified working with this workflow with [AD9226](https://s.click.aliexpress.com/e/_DECiwlb) 12-bit 65msps boards. 
 
-<img src="assets/images/Hardware/Hasdoa-TangNano-20k-2x-AD9226.jpg" width="400" height=""><img src="assets/images/Hardware/Hasdoa-RP2350-AD9226.jpeg" width="253" height="">
+<img src="assets/images/Hardware/Hsdaoh-TangNano-20k-2x-AD9226.jpg" width="400" height=""><img src="assets/images/Hardware/Hsdaoh-RP2350-AD9226.jpeg" width="253" height="">
 
 > Image Credit Steve-M / Metropolis
 
-<img src="assets/images/Hardware/Hasdoa-RP2350-AD9226-PCM1802.jpeg" width="400" height="">
+<img src="assets/images/Hardware/Hsdaoh-RP2350-AD9226-PCM1802.jpeg" width="400" height="">
 
 > Image Credit Sev 
 
