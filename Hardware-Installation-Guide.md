@@ -160,11 +160,13 @@ Worth it for anything related to electronic's work, and can make life a lot easy
 
 - Analog Benchtop Oscilloscope (20-40mhz)
 
-- [Digital Store Oscilloscope](https://s.click.aliexpress.com/e/_DcYubW9) (DHO804 70mhz + Firmware mod to 100mhz mode recommended)
+- Digital Store Oscilloscope (40-200mhz)
 
-Modern Combo DMMs (True RMS Digital Mulimeater + Oscilloscope + Signal Genarator) save a lot of space and have great multi-use value.
+The [Rigol DHO804](https://s.click.aliexpress.com/e/_DcYubW9) is recommended as the best value modern benchtop DSO type oscilloscope, as not only is it compact, but can be [Firmware/Hardware upgraded](https://docs.google.com/document/d/1m4uu2SbBgG5H5snbT8Sr1aPApiKY-61r_LGc-mkIq_A/edit?usp=sharing) to the 925S model for 1/5th the cost. With the base DHO804 comming in at under 300USD globally during sales. 
 
-The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) in one unit and a good recommendation as the line-up has almost eveything feature wise needed at a reasonable price point but has one key feature over most outhers in the market, a bright a daylight useable display, of course the lower end models are also cheeper.
+Modern Combo DMMs (True RMS Digital Mulimeater + Oscilloscope + Signal Genarator) save a lot of space and have great multi-use value, but are a "jack of all traits" device.
+
+The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) is an all-in-one unit recommendation as the entire line-up has almost eveything feature wise needed at a reasonable price point but has one key feature over most outhers in the market, a bright a daylight useable display, of course the lower end models are also cheeper but the 100/200mhz versions are the most useful. 
 
 
 ## Building a Soldering Kit
