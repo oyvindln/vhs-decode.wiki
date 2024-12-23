@@ -187,16 +187,19 @@ It's best to always remove either with a iron tap both sides then lightly pressu
 
 Features:
 
-- Improved physical connection (locking BNC)
+- Improved physical connection (Secure locking BNC)
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-BNC-Mod-Sony-ILCE-7RM3-2023.05.13-13.47.03.jpg"  width="400" height="">
 
 
 With de-soldering and a pair of flush cutters, you can replace the RCA connector and or add another input with BNC which is a lot more reliable and flexible than RCA.
 
-Can I just use the unpopulated pad? (get a drill bit and make a new hole bracket and you can)
+Can I just use the un-populated pad? Yes! Just get a drill bit and make a new hole on the bracket. 
 
 [AliExpress 1](https://s.click.aliexpress.com/e/_DESK6C7) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU) / [OEM DOSIN-801-0073](https://www.lcsc.com/product-detail/RF-Connectors-Coaxial-Connectors_dosinconn-DOSIN-801-0073_C5155164.html)
+
+> [!TIP]  
+> Use some low-melt solder such as ChipQuick or casting solder, can be used to flow onto the RCA connector pads to remove it in one peice easily with pliers. 
 
 
 # Crystal Mod - (5-25USD)
