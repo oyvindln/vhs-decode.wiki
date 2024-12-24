@@ -166,7 +166,7 @@ The [Rigol DHO804](https://s.click.aliexpress.com/e/_DcYubW9) is recommended as 
 
 Modern Combo DMMs (True RMS Digital Mulimeater + Oscilloscope + Signal Genarator) save a lot of space and have great multi-use value, but are a "jack of all traits" device.
 
-The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) is an all-in-one unit recommendation as the entire line-up has almost eveything feature wise needed at a reasonable price point but has one key feature over most outhers in the market, a bright a daylight useable display, of course the lower end models are also cheeper but the 100/200mhz versions are the most useful. 
+The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) / [8000mAh Battery Upgrade](https://s.click.aliexpress.com/e/_olgOldN) is an all-in-one unit recommendation as the entire line-up has almost eveything feature wise needed at a reasonable price point but has one key feature over most outhers in the market, a bright a daylight useable display, of course the lower end models are also cheeper but the 100/200mhz versions are the most useful. 
 
 
 ## Building a Soldering Kit
@@ -177,6 +177,8 @@ The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_
 - Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) (50ml jar) or [Antech Tacky](https://amtechdirect.com/shop/amtech-nws-4200-tf-water-washable-anti-oxidation-tacky-solder-flux-orm1-30cc-syringe/)
 
 - [Brass Wire ball cleaner](https://s.click.aliexpress.com/e/_DDkeQXt)
+
+- [Hakko-FH300 Iron Holder](https://www.google.com/search?q=hakko+FH+300)
 
 > [!TIP]
 > - A clean & tinned soldering tip, is a happy long-lasting tip.
@@ -207,7 +209,7 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 <img src="assets/images/Hardware-Guide/KATSU-Desoldering-Rework-Station-140W.jpg" width="600" height="">
 
 
-## Extra Soldering Iron Tips
+## Soldering Iron Tips
 
 
 - [More TS100 Type Tips](https://s.click.aliexpress.com/e/_DBeLZPV) - For PINCEL/TS100/TS101 (Hotswap self heating tips)
@@ -224,15 +226,13 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 
 The Example image here contains the following 
 
-- 100uf / 10uf 50v / 10uf 25v Electrolytic Capacitors  
-- BNC Bulkhead solderable and larger premade RG316 Cable Bulkhead
-- RG316 or RG178 Cable
+
+- 10uf Capacitors [(Ceramic Recommended)](https://s.click.aliexpress.com/e/_DmDtwNV) (but Electrolotic can work if nothing else)
+
+- 50-100cm of [RG316](https://s.click.aliexpress.com/e/_DFyyFmn) or [RG178](https://s.click.aliexpress.com/e/_oplhlYx) 50Ohm coaxial cable.
 
 - 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://s.click.aliexpress.com/e/_DEg06yf), or [solder able thread mounted](https://s.click.aliexpress.com/e/_DDyaS27).
 
-- 50-100cm of [RG316](https://s.click.aliexpress.com/e/_DFyyFmn) or [RG178](https://s.click.aliexpress.com/e/_DBV8R4x) 50Ohm coaxial cable.
-
-- 10uf Capacitors [(Ceramic Recommended)](https://s.click.aliexpress.com/e/_DmDtwNV) or audio grade like Nichicon if you like.
 
 
 <img src="assets/images/Hardware-Guide/Caps-BNC-Sony-ILCE-6000-2022.10.10-15.35.12.JPG" width="600" height="">
@@ -353,7 +353,7 @@ These can be marked and then poked through and slowly rimmed into a round hole v
 ### Metal Units 
 
 
-These may require a 1/2-inch, or steping drill-bit ideal for bigger premade bulkhead cables this is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
+These may require a 1/2-inch, or [steping drill-bit](https://s.click.aliexpress.com/e/_oDYg5Lt) ideal for bigger premade bulkhead cables this is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
 
 
 ## Camcorders
@@ -369,9 +369,9 @@ Video8/Hi8/Digital8 Camcorders
 ## Full Size Decks
 
 
-- Firstly before you start doing anything, check the model number on the top/back/bottom label use this to find the service manual for your device via google.
+- Firstly before you start doing anything, check the model number on the top/back/bottom label use this to find the service manual for your device via the wiki, if not then Google/Yahoo/DuckDuckGo is a good bet.
 
-- Disconnect power then press power button and wait a few seconds to discharge your deck.
+- Disconnect power, press power button and wait a few seconds to discharge your deck.
 
 - Undo the 4 side securing screws
   
@@ -383,7 +383,9 @@ Video8/Hi8/Digital8 Camcorders
 
 ----------
 
+
 # Step 01: Find FM RF Test Points
+
 
 <details closed>
 
@@ -466,7 +468,8 @@ These are the relative names, you may also want to look for `chroma amp` and `au
 
 `RF C`, `RF Y`, `RF Y+C`, `V RF`, `PB`, `PB.FM`, `V ENV`, `ENV`, `ENVE`, `ENVELOPE`, `VIDEO ENVE`, `VIDEO ENVELOPE`
 
-Note that 'ENVELOPE' in various forms can also sometimes refer to a voltage level signal derived from the FM signal used for auto-tracking so it's important to check with the service manual.
+> [!IMPORTANT]
+> "ENVELOPE" in various forms can also sometimes refer to a voltage level signal derived from the FM signal used for auto-tracking so it's important to check with the service manual.
 
 **HiFi Audio FM Signal:**
 
@@ -664,7 +667,7 @@ If you wish to not hard modify players or a jig board then you can install a cap
 
 <img src="assets/images/Hardware-Guide/Ceramic_Capasitor_In-Line_Sony_ILCE-6000_2024.04.05_05.33.37.jpg" width="400" height="">
 
-- BNC DC Blocker Adapter [AliExpress](https://s.click.aliexpress.com/e/_DFUMNyP)
+- BNC DC Blocker Adapter [AliExpress](https://s.click.aliexpress.com/e/_ombwZNl)
 
 <img src="assets/images/Hardware-Guide/DC-Blocker-BNC.png" width="300" height="">
 
