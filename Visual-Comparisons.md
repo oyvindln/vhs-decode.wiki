@@ -3,21 +3,21 @@
 
 This doc has a list of basic visual examples of the same frames from the same media via conventional methods and FM RF decoded images, these examples vary from setup to TV System.
 
+
 # Media Examples
 
 
-RAW & Processed data can be directly obtained for viewing, testing and or presenting the projects [Here](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data).
+RAW & Processed data can be directly obtained for viewing, testing and or presenting the projects [on this page](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data) but for "click and play examples" look at the following:
 
-[Offical Tape/CVBS Odysee](https://odysee.com/@vhs-decode:7) - TheRealHarrypm
+[Offical Tape/CVBS Odysee](https://odysee.com/@vhs-decode:7) - Mantained by TheRealHarrypm 
 
-[TheRealHarrypm](https://www.youtube.com/channel/UCamq62X7K1bRB-CBhnKMDLA) - Harry Munday (YouTube)
+[TheRealHarrypm](https://www.youtube.com/channel/UCamq62X7K1bRB-CBhnKMDLA) - TheRealHarrypm (YouTube)
 
 [The Rewinding](https://odysee.com/@therewinding:4) - MrCarter (Odysee)
 
 [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - Jitterbug (YouTube)
 
 [Zcooger](https://odysee.com/@Zcooger:1) - Zcooger (Odysee)
-
 
 
 ## Titan91
@@ -42,7 +42,7 @@ https://imgsli.com/MjAxNTIw
 <img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h45m50s889.png" width="455" height=""><img src="assets/images/Comparison-Data/Titan91_NTSC_VHS/vlcsnap-2023-08-28-20h43m45s797.png" width="500" height="">
 
 
-## Harrypm
+## TheRealHarrypm (Harry Munday) 
 
 
 Lorrane Wedding Tape VHS PAL SP.
@@ -104,3 +104,6 @@ https://imgsli.com/MjI4MjA5
 https://imgsli.com/MjI4MjEw
 
 <img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/9/old.png" width="482" height=""><img src="assets/images/Comparison-Data/DoaJC_Blogger_NTSC_VHS/pinnacle710usb_vs_rf/9/new.png" width="488" height="">
+
+
+# Page End
