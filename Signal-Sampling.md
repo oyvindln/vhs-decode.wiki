@@ -9,11 +9,11 @@
 
 <img src="assets/images/Signal-Examples/Analog-to-Digital-Converters-Sample-Rate.png"  width="800" height="">
 
-Digital sampling is a simple concept, your taking wave of voltage information and giving it a high/low vlaue so a 1 or 0 to map the signal into a waveform, higher the sampling more accurate the wave is to a point of 1:1 digital replcia. 
+Digital sampling is a simple concept, your taking wave of voltage information and giving it a high/low value so a 1 or 0 to map the signal into a waveform, higher the sampling more accurate the wave is to a point of 1:1 digital replica. 
 
 Detail level per each simple is defined by bit depth so 8-bit means 256 values of information per each sample thinkable in terms of steps of detail and 10-bit means 1024 values. 
 
-Bandwith or sampling speed the amount of information an ADC can accept and convert to useful information is defined by sample rate in sps or msps normally samples per second and million samples per second.
+Bandwidth or sampling speed the amount of information an ADC can accept and convert to useful information is defined by sample rate in SPS or MSPS normally `samples per second` and `million samples per second` respectively.
 
 
 <img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/Munday_Demo_Tape_Adobe_Audition_Frame_Level.png"  width="800" height="">
@@ -26,13 +26,13 @@ Bandwith or sampling speed the amount of information an ADC can accept and conve
 
 Less is worse more is better. 
 
-The best layman's example of this is HiFi 20hz to 20khz (Witch is around the average human hearing range) CD audio is digital 44.1khz just over 2:1 sampling, so 48khz covers the entire range of human speech, ware as 192khz would cover an large array of multiple sound information points like a orchestra.
+The best layman's example of this is HiFi 20hz to 20khz (Witch is around the average human hearing range) CD audio is digital 44.1khz just over 2:1 sampling, so 48khz covers the entire range of human speech, ware as 192khz would cover a large array of multiple sound information points like a orchestra.
 
 * kHz is 1000hz
 * mHz is a million Hz
-* MSPS is million samples per second
+* MSPS is a million samples per second
 
-Oversampling is just the practice of capturing far more information then the potential of the source information, this just wastes space in simple terms and is always the preference to underdamping ware signal information is lost. 
+Oversampling is just the practice of capturing far more information than the potential of the source information, this just wastes space in simple terms and is always the preference to undersamping ware signal information is lost. 
 
 
 # 4fsc
@@ -81,7 +81,7 @@ Examples include the provision of colour in a black and white television system 
 
 In simple terms, lets say you have a 5mhz signal, inside this you have audio at 1.2mhz for left and 1.8mhz for right 2.2mhz has a timecode signal and 4.5mhz has the video signal all these signals are modulated
 
-Some good real world examples is the HiFi carrier positions on common video tape formats. 
+Some good real world examples are the HiFi carrier positions on common videotape formats. 
 
 
 ### VHS HiFi
@@ -136,7 +136,6 @@ In simple terms the same system used for D2/D3 tape.
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png" width="600" height="">
 
 > Page 172
-
 
 
 # Page End
