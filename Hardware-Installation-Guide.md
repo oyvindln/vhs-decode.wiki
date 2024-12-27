@@ -69,6 +69,9 @@ If you go the Dupont pin method use an In-line Capacitor (Limits signal draw to 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="500" height="">
 
 
+### [Dedicated Sony 8mm Page](Sony-8mm-Formats)
+
+
 On most Sony Video8, Hi8 and later Digital8 camcorders that had support backwards playback, at the battery area, there is a cover plate with a single screw, once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin FPC type connector with a 0.5mm pitch, with is readily available and generic cables & jigs being off-shelf parts.
 
 This is the go-to method for Video8/Hi8 tape formats, RF capture also only requires 1 ADC like LaserDisc.
