@@ -404,7 +404,7 @@ Scaled `720x608 PAL` & `720x508 NTSC` (IMX/D10)
 ## `--full-vertical`
 
 
-Unscaled `928x608 PAL` & `760x508 NTSC` includes top and bottom sync, useful for cropping and conforming in post rather then in inital export. 
+Unscaled `928x608 PAL` & `760x508 NTSC` includes top and bottom sync, useful for cropping and conforming in post rather than in initial export. 
 
 
 ## `--full-frame` 
@@ -413,7 +413,7 @@ Unscaled `928x608 PAL` & `760x508 NTSC` includes top and bottom sync, useful for
 Full 4fsc Signal Frame
 
 > [!NOTE]  
-> This has to be manually done via editing the JSON video area values. 
+> This has to be manually done via editing the `.JSON` files video area values, in a text editor, below are the fields you need to find and change to apply this effect.
 
 - 625-line `"activeVideoStart":20,"activeVideoEnd":1120}`
 
@@ -425,6 +425,7 @@ Full 4fsc Signal Frame
 
 
 ## `--luma-4fsc`
+
 
 This option passes the TBC files to FFmpeg directly and exports only luma information.
 
@@ -512,26 +513,31 @@ Example of a blank and correctly flagged progressive exports for NTSC & PAL usin
 ## YouTube Upload 
 
 
-Firstly, the correct way to word a video involving the projects is to state its an `FM RF Capture` decoded with xxx version of decode not "domesday method" etc this causes conflation about the method and workflow. 
+Firstly, the correct way to word a video involving the projects is to state it's a `FM RF Capture` decoded with `xxx version` of decode not "domesday method" etc as this causes conflation about the methodolgy and workflow involved.
 
 That RF Capture is decoded with `VHS-Decode`, `LD-Decode` and or `HiFi-Decode` etc for example.
 
-Its always best to separate current software generated video files when representing the projects from the hardware.
+It's always best to separate current software generated video files, from the hardware capture projects reffering to it together as "FM RF Archival method" is the most accurate way to describe it.
 
-RF captures is just the archive, not the decoded results as they can always be improved so never be considered a "final" so if possible its recommended to always share source FLAC compressed RF on [The Internet Archive](The-Internet-Archive).
+RF captures are just the archive, not the decoded results as they can always be improved so never be considered a "final" so if possible It's recommended to always share source FLAC compressed RF on [The Internet Archive](The-Internet-Archive) if publishing any sort of decode related content. 
 
-To upload anything on YouTube you will **need** to upscale to the 2160p or "4k" bracket `2880x2176` to avoid horrible macro blocking due to forced re-compression its best to start with lossless FFV1 10-bit export and then do your upscaling and de-interlacing via StaxRip or Hybrid or Vapoursynth directly.
+To upload anything on YouTube in as close to orignal visual quality as possible you will **need** to upscale to the 2160p or "4k" bracket which is why we use `2880x2176` with `4:3` aspect ratio, encoded with `HEVC 8-bit 4:2:0` at `CBR 120mbps` for example. 
 
-Here is 2 very basic all FFmpeg based scripts but QTGMC is normally better and IVTC for 24p wrapped media.
+Using the "4K" bracket of YouTube avoids horrible black/dark colour bias compression macro block artifacts, this is due to forced re-compression, so it's best to start with lossless FFV1 10-bit export and then do your upscaling and deinterlacing via StaxRip or Hybrid or Vapoursynth directly.
+
+Here is 2 very basic all FFmpeg based scripts using BDWIF, but QTGMC is normally better and IVTC for 24p wrapped media, and if using Vapoursynth Spline64 is always a good goto for upscaling.
+
+----------------
 
 PAL
 
-`ffmpeg.exe -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries bt470bg -colorspace bt470bg -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
+`ffmpeg -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries bt470bg -colorspace bt470bg -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
 
 NTSC
 
-`ffmpeg.exe -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
+`ffmpeg -hwaccel auto -i "%~1" yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"`
 
+----------------
 
 For use on Odysee or anything that supports direct streaming: 
 
@@ -541,7 +547,7 @@ You can pick either `x264_web` or `x265_web` depending on how much system/client
 
 
 > [!NOTE]
-> Odysee uses direct streaming, no on the fly transcode/re-encoding so care has to be taken to avoid client side playback issues, i.g non phone users.
+> [Odysee](https://odysee.com/) uses direct streaming, no on the fly transcode/re-encoding so care has to be taken to avoid client side playback issues, i.g non phone users.
 
 
 ## Export Tool Features 
