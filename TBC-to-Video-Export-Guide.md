@@ -96,7 +96,7 @@ Your options are quite simple:
 
 - Direct Mux
 - Align with AAA
-- Manually Align in an NLE (with refrance capture)
+- Manually Align in an NLE (with reference capture)
 
 
 <details closed>
@@ -260,8 +260,10 @@ Broadcast Profiles:
 
 </details>
 
+
 > [!WARNING]
-> You probbaly missed the dropdown table tab directly above, this is very handy to read & refrance!
+> You probably missed the dropdown table tab directly above, this is very handy to read & reference!
+
 
 ## Chroma-Decoder
 
