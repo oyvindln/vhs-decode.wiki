@@ -46,7 +46,7 @@ Playback tools
 - [MPV](https://mpv.io/)
 - [VLC](https://www.videolan.org/)
 
-Media Server Tools 
+Media Server Tools
 
 - [Jellyfin](https://jellyfin.org/)
 
@@ -62,10 +62,97 @@ Editing Tools (NLE - Non-Linear Editors)
 - [Lossless Cut](https://github.com/mifi/lossless-cut/releases) (Basic Quick Editor, Handy for cutting and chapters)
 
 
+# Davinchi Resolve 
+
+
+Why do we love it?
+
+- FFV1 In/Out support
+- MKV Container/Wrapper support
+- FLAC audio support (mostly, its buggy with it inside mkv files but fine on the timeline)
+- It's 100% free for SD interlaced or progressive editing
+
+
 # Windows 
 
 
 StaxRip, Hybrid, Resolve
+
+
+## StaxRip
+
+
+[StaxRip](https://github.com/staxrip/staxrip/wiki/) - Your new best media friend
+
+
+[Pre-Made StaxRip Bundle V0.3 - Windows](https://drive.google.com/open?id=1XE_NHKbvzQrS6TcdVpMhSK83U5xL9Ctr&usp=drive_fs) 
+
+
+StaxRip has `FFmpeg`, `Avisynth+`, `Vapoursynth` and over 40 tools for muxing, subtitling, and audio timing but one thing it has always provided is a decent visual cropping tool and simple in-cut and out-cut mode for the most basic of chop together editing.
+
+It's not a 1-click encoder it's a 5 click and your ready for production encoder.
+
+
+### Basic Usage 
+
+
+Crop - This lets you crop using a mouse wheel or dragging margin (to the pixel level of control)
+
+Cutting - Preview --> Set your playing position --> HOME for the start point and END for stop point.
+
+If you set multiple cut points it will chop the video up into one cut with those scenes. 
+
+
+### Profiles
+
+
+There are templates for drag and drop de-interlacing & upscaling. 
+
+Profiles for NTSC & PAL with FFV1/ProRes/V210/V410 progressive & interlaced export are available.
+
+PAL FFV1 to Progressive FFV1: 
+
+<img src="assets/images/Post-Processing/StaxRip_FFV1_PAL_Progressive.png"  width="500" height="">
+
+
+NTSC FFV1 to ProRes HQ Progressive:
+
+<img src="assets/images/Post-Processing/StaxRip_FFV1_ProRes_HQ_NTSC.png"  width="500" height="">
+
+
+### Layout
+
+
+Top Left - Input file & info about file
+
+Top Right - Output file & info about file (Turns red on render finish)
+
+Bottom Left - Your filters (manipulators for video)
+
+Centre - Resolution & Aspect ratio control
+
+Bottom - First 2 Audio tracks (4 Channels in 2 stereo tracks is all analogue has anyways)
+
+
+### Always Check and Set Aspect Ratio
+
+
+If using profiles you only need to flag the aspect ratio correctly before export as this can change sometimes.
+
+For 4:3 this will in most cases be `DAR: 1.363636` / `SAR: 1.25` / `PAR: 12:11` inside StaxRip.
+
+In FFmpeg directly this is `-aspect 1.333333` for 4:3 for example
+
+Breakdown:
+
+`1.333333` = 4:3 (Full-Frame with 4:3 as well)
+
+`1.777777` = 16:9 (Letterbox Crop or Anamorphic)
+
+`1.255555` = 5:4 
+
+`1.555555` = 3:2 (Full Frame with 16:9 Media)
+
 
 
 # MacOS 
@@ -211,6 +298,7 @@ PAUSE
 
 ## Odysee Upload
 
+
 > [!NOTE]  
 > Odysee uses direct streaming, no transcode/re-encoding so care has to be taken with client side playback issues, i.g non phone users.
 
@@ -237,82 +325,8 @@ These provide NLE or Non-Linear-Editing environments for quick cutting or full p
 
 These give you basic editing to quickly handle uncompressed files across operating systems, and for Windows users an easy FFmpeg/AviSynth/Vapoursynth encoding and 
 
-QTGMC de-interlacing experience, and full colour grading and post production ability.
+QTGMC de-interlacing experience, and full colour grading and post-production ability.
 
-
-# StaxRip
-
-
-[StaxRip](https://github.com/staxrip/staxrip/wiki/) - Your new best media friend
-
-
-[Pre-Made StaxRip Bundle V0.3 - Windows](https://drive.google.com/open?id=1XE_NHKbvzQrS6TcdVpMhSK83U5xL9Ctr&usp=drive_fs) 
-
-
-StaxRip has `FFmpeg`, `Avisynth+`, `Vapoursynth` and over 40 tools for muxing, subtitling, and audio timing but one thing it has always provided is a decent visual cropping tool and simple in-cut and out-cut mode for the most basic of chop together editing.
-
-It's not a 1-click encoder it's a 5 click and your ready for production encoder.
-
-
-## Basic Usage 
-
-
-Crop - This lets you crop using a mouse wheel or dragging margin (to the pixel level of control)
-
-Cutting - Preview --> Set your playing position --> HOME for the start point and END for stop point.
-
-If you set multiple cut points it will chop the video up into one cut with those scenes. 
-
-
-## Profiles
-
-
-There are templates for drag and drop de-interlacing & upscaling. 
-
-Profiles for NTSC & PAL with FFV1/ProRes/V210/V410 progressive & interlaced export are available.
-
-PAL:
-
-<img src="assets/images/Post-Processing/StaxRip_FFV1_PAL_Progressive.png"  width="500" height="">
-
-
-NTSC FFV1 to ProRes HQ Progressive:
-
-<img src="assets/images/Post-Processing/StaxRip_FFV1_ProRes_HQ_NTSC.png"  width="500" height="">
-
-
-### Layout
-
-
-Top Left - Input file & info about file
-
-Top Right - Output file & info about file (Turns red on render finish)
-
-Bottom Left - Your filters (manipulators for video)
-
-Centre - Resolution & Aspect ratio control
-
-Bottom - First 2 Audio tracks (4 Channels in 2 stereo tracks is all analogue has anyways)
-
-
-## Always Check and Set Aspect Ratio
-
-
-If using profiles you only need to flag the aspect ratio correctly before export as this can change sometimes.
-
-For 4:3 this will in most cases be `DAR: 1.363636` / `SAR: 1.25` / `PAR: 12:11` inside StaxRip.
-
-In FFmpeg directly this is `-aspect 1.333333` for 4:3 for example
-
-Breakdown:
-
-`1.333333` = 4:3 (Full-Frame with 4:3 as well)
-
-`1.777777` = 16:9 (Letterbox Crop or Anamorphic)
-
-`1.255555` = 5:4 
-
-`1.555555` = 3:2 (Full Frame with 16:9 Media)
 
 
 ## Deinterlacing - Interlaced Media to Progressive
@@ -320,23 +334,34 @@ Breakdown:
 
 Today de-interlacing is not a daunting task hard or complex just requires correct handling.
 
-Interlaced video is 2 fields of information that are timed together to make a solid picture to the human eye, ware as progressive video is a solid single frame followed by the next, every single frame is its own picture.
+Interlaced video is 2 fields of information that are timed together to make a solid picture to the human eye.
 
-Instead of wasting time like most YouTube videos will do, 90% of the time today you will use QTGMC, most people used to use dedicated scripts, but today script loading software like StaxRip combine multiple tools and have a very simple and easy to edit workflow alongside telling you what's broken when mistakes are made.
+Progressive video is a solid single frame followed by the next single frame, every single frame is its own picture. 
 
-Analogue is always top field first or TFF, ware as digital tapes are almost always bottom field first or BFF.
+---------
+
+Instead of wasting time like most YouTube videos will do, 90% of the time today you will use QTGMC, on Windows/MacOS use a dedicated tool, Linux your going to have to play with scripting. 
+
+
+Most people used to use dedicated scripts, but today script loading software like StaxRip combine multiple tools and have a very simple and easy to edit workflow alongside telling you what's broken when mistakes are made in a GUI manner.
+
+If you have film media i.g somthing shot on 16-35mm and or cell frame animated you want IVTC in most cases. 
+
+---------
+
+Analogue is almost always top field first or TFF, ware as digital tapes are almost always bottom field first or BFF.
 
 Camcorder Tapes are 25i PAL / 29.97i NTSC ---> Deinterlacing --> 50p PAL / 59.94p NTSC 
 
 TV Recordings & Mastered Media is 24fps telecine'ed to 25i/29.97i.
 
-(60i or 30i etc does not exist for analogue colour formats, it's always 25i PAL 29.97i NTSC)
+(60i or 30i etc does not exist for standard SD analogue colour format media, it's always 25i PAL 29.97i NTSC)
 
 Movies, Anime etc are 12p and 24p content and can use the IVTC/Anime IVTC filters.
 
 De-interlacing can be done via FFmpeg, StaxRip, Hybrid, or any Vapursynth/Avisynth based workflow.
 
-FFmpeg has: W3DIF, BDWIF, NEDDI
+FFmpeg has: `W3DIF`, `BDWIF`, `NEDDI`
 
 
 ## FFmpeg Based Deinterlacing
@@ -344,17 +369,19 @@ FFmpeg has: W3DIF, BDWIF, NEDDI
 
 Using only FFmpeg filters is considered very limited but a a good exercise in knowing what filters can be used 
 
-For digital video sources bwdif/w3fdif do a wonderful job on HD era content.
+For digital video sources `bwdif`/`w3fdif` do a wonderful job on HD era content and there is also `NEDDI`
 
 `bwdif` stands for "Bob Weaver Deinterlacing Filter"
 
 Motion adaptive deinterlacing based on `yadif` with the use of `w3fdif` and cubic interpolation algorithms.
 
-A high speed modern deinterlacer ideal for digital content.
+A high speed modern deinterlacer ideal for digital content
 
+</details>
 
-
-
+<details closed>
+<summary>BDWIF FFmpeg Command Options</summary>
+<br>
 
 'mode'
 The interlacing mode to adopt. It accepts one of the following values:
@@ -392,18 +419,53 @@ Only deinterlace frames marked as interlaced.
 
 The default value is all.
 
+</details>
+
 
 ## Chroma Subsampling 
 
 
-4:2:2 covers the entire colour bandwidth of Composite video, 
+4:2:2 covers the entire colour bandwidth of Composite video
+
+4:2:0 has universal device support pre-2016 era hardware.
+
+HDR or BT-2020 supporting hardware 2016 onwards supports 10-bit 4:2:0 and higher end devices support 4:2:2.
+
+`-pix_fmt yuv422p`     - 8-bit 4:2:2
 
 `-pix_fmt yuv422p10le` - 10-bit 4:2:2 
 
 `-pix_fmt p010le`      - 10-bit 4:2:0
 
+`-pix_fmt yuv420p`     - 8-bit 4:2:0
+
+
+## Colourist & Tone Mapping Notes
+
+
+Colour Spaces for NTSC/PAL and a TRC flag to Rec 709 is handled via tbc-video-export.
+
+There are a couple of issues in NTSC-J to Rec 709 conversion:
+
+The YCbCr<->RGB matrix transforms use different co-efficients
+
+Kraz3yIvan — Today at 09:19
+
+Yeah i read that Japanese NTSC never changed primaries and whitepoint to SMPTE "C", continuing to use the 1953 NTSC primaries and whitepoint.
+
+Stephen_Neal — Today at 09:20
+
+The RGB primaries used in NTSC-J and Rec 709 are different - so you need to map or tone-map between them.
+
+You need to know what the actual NTSC-J RGB primaries are in CIE space - as the primaries in the spec may not be the ones actually used in the telecine that transferred the film in reality (and going to this level of detail may be impossible and send you mad)
+
+Gamma... (Not really that well defined or stuck to)
+
+NTSC-J lack of set-up (and whether it's been followed on the NTSC content you have) plus film stuff can often be given a 'look' (crushed blacks, raised blacks, gamma tweaked, colour cast, saturation change etc.) in the telecine intentionally by a director or colourist wanting a specific look.  Without being in their heads 'correct' is difficult to define.
+
 
 # Page End
+
 
 Back Page [Decoding RF Data](RF-Capture-Decoding-Guide)
 
