@@ -139,7 +139,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--sl`, `--sharpness` Sharpness Level 0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
 
-`--ire0_adjust` Automtically adjust the black level on a per-field basis, using the back porch level. Unlike `--clamp` this is done after time base correction. Therefore it can fix the per-field variations caused by the slight carrier shift of VHS-HQ and S-VHS. ([more info](https://github.com/oyvindln/vhs-decode/pull/163))
+`--ire0_adjust` Automatically adjust the black level on a per-field basis, using the back porch level. Unlike `--clamp` this is done after time base correction. Therefore it can fix the per-field variations caused by the slight carrier shift of VHS-HQ and S-VHS. ([more info](https://github.com/oyvindln/vhs-decode/pull/163))
 
 `-L`,`--level_adjust` Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
@@ -286,7 +286,7 @@ You can also download [self contained binary's](https://github.com/JuniorIsAJitt
 
 This tool is an more advanced evolution of the `gen_chroma_vid.sh`, using python and bringing with it cross-platform and a full suite of automation features.
 
-- Automaticaly can run ld-process-vbi, ld-dropout-correct, ld-efm-decoder 
+- Automatically can run ld-process-vbi, ld-dropout-correct, ld-efm-decoder 
 - Supports both CVBS & S-Video TBC Sets
 - Supports auto audio muxing & ld-decode output
 - Supports VITC timecode 
@@ -955,5 +955,6 @@ NTSC
 PAL
 
     ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v prores -profile:v 5 -vendor apl0 -bits_per_mb 8000 -mbs_per_slice 8 -f mov -top 1 -vf setfield=tff -flags +ilme+ildct -pix_fmt yuv444p10le -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -vf setdar=4/3,setfield=tff OUTPUT.mov
+
 
 # Page End
