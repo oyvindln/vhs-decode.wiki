@@ -10,12 +10,7 @@ You can order them via the [KoFi Store](https://ko-fi.com/s/757bc4adbd) which ca
 You will also want to get a [0805 Resistor Assortment Book](https://s.click.aliexpress.com/e/_Ddn4Yan).
 
 > [!TIP]
-> 1% / 5% / 10% / 20% - Tolerances of parts will use different codes, always have a 3/4 digit calculator website or app handy to double-check if your confused by values in a picture. 
-
-<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="600" height="">
-
-> [!NOTE]
-> The Input impedance resistors are 2 for each path with each path using 2 resistors of the same value. 
+> 1% / 5% / 10% / 20% - Tolerances of parts will use different codes, always have a 3/4 digit calculator website or app handy to double-check if your confused by values in a picture, and probe them with your multi-meter while non-soldered to be sure of there value.
 
 
 ## Soldering Advice & Tools 
@@ -32,7 +27,13 @@ As you will be dealing with an amplifier possibly mounted inside a VCR, solderin
 4. Clean off with 99.9% IPA once finished, you can be optionally conformal coat the pads once you are 100% happy with the setup of the amplifier. 
 
 
-## Setting up the AD4857 amplifier 
+# Setting up the AD4857 amplifier 
+
+
+<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="600" height="">
+
+> [!NOTE]
+> The Input impedance resistors are 2 for each path with each path using 2 resistors of the same value. 
 
 
 There are two parts to this process:
@@ -41,6 +42,60 @@ There are two parts to this process:
 - `finding your gain level`
 
 This is done via 4 0805 resistors on each channel, 2x the same value for input resistance, and 2x for gain control level. 
+
+
+## Find Power
+
+
+Almost all VCR/VRT systems will have a 3/5/12/36v DC power rail, normally these are all exposed on test points for easy checking and are clearly labled.
+
+If you have a linear power supply it will be fairly clean power, if you are worried about the power from a modern (90s onwards) switch mode power supply then use a hobbyist 12v 6ah lead acid battery with a switch, it will last days of capture with the mA power draw of the amplifiers. 
+
+
+## Setting Input Resistors
+
+
+Use the same value on the input path set of pads.  
+
+R11 / R12 - Input Path 1
+
+R21 / R22 - Input Path 2
+
+
+## Setting Gain Resistors
+
+
+
+R14 / R13 - Gain Setting 1 
+
+R24 / R23 - Gain Setting 2 
+
+---------
+
+The below table lists Rf and Rin values, the mapping is as follows:
+
+- Path A
+  - Rf = R14
+  - Rin = R13
+
+- Path B
+  - Rf = R24
+  - Rin = R23
+
+| Rf (Ohms) | Rin (Ohms) | Gain | Est. upper -3dB bandwidth (MHz) | Est. lower -3dB bandwidth (Hz) |
+| --------- | ---------- | ---- | ------------------------------- | ------------------------------ |
+| 560       | 1000       | 1.6  | 500                             | 22                             |
+| 560       | 560        | 2.0  | 350                             | 22                             |
+| 560       | 270        | 3.0  | 180                             | 22                             |
+| 560       | 180        | 4.1  | 120                             | 22                             |
+| 560       | 150        | 4.7  | 95                              | 22                             |
+| 560       | 120        | 5.6  | 75                              | 28                             |
+| 560       | 100        | 6.6  | 60                              | 33                             |
+| 560       | 82         | 7.8  | 55                              | 41                             |
+| 560       | 68         | 9.2  | 45                              | 50                             |
+| 560       | 56         | 11.0 | 35                              | 60                             |
+| 560       | 47         | 12.9 | 30                              | 72                             |
+| 560       | 39         | 15.4 | 25                              | 87                             |
 
 
 # High Impedance Amplifier Input
@@ -212,65 +267,6 @@ Your SNR value should also have a levelling off point visually speaking in ld-an
 
 It's best to have a good commercial or freshly recorded SP tape to figure out if there is a ceiling you're hitting.
 
-
-# Configure Your Amplifyer 
-
-
-## Setting Input Resistors
-
-
-Use the same value on the input path set of pads.  
-
-R11 / R12 - Input Path 1
-
-R21 / R22 - Input Path 2
-
-
-## Setting Gain Resistors
-
-
-
-R14 / R13 - Gain Setting 1 
-
-R24 / R23 - Gain Setting 2 
-
----------
-
-The below table lists Rf and Rin values, the mapping is as follows:
-
-- Path A
-  - Rf = R14
-  - Rin = R13
-
-- Path B
-  - Rf = R24
-  - Rin = R23
-
-| Rf (Ohms) | Rin (Ohms) | Gain | Est. upper -3dB bandwidth (MHz) | Est. lower -3dB bandwidth (Hz) |
-| --------- | ---------- | ---- | ------------------------------- | ------------------------------ |
-| 560       | 1000       | 1.6  | 500                             | 22                             |
-| 560       | 560        | 2.0  | 350                             | 22                             |
-| 560       | 270        | 3.0  | 180                             | 22                             |
-| 560       | 180        | 4.1  | 120                             | 22                             |
-| 560       | 150        | 4.7  | 95                              | 22                             |
-| 560       | 120        | 5.6  | 75                              | 28                             |
-| 560       | 100        | 6.6  | 60                              | 33                             |
-| 560       | 82         | 7.8  | 55                              | 41                             |
-| 560       | 68         | 9.2  | 45                              | 50                             |
-| 560       | 56         | 11.0 | 35                              | 60                             |
-| 560       | 47         | 12.9 | 30                              | 72                             |
-| 560       | 39         | 15.4 | 25                              | 87                             |
-
-----------------
-
-The upper bandwidth estimations are based on an extrapolation for the couple values from the data sheet.
-They are only rough guidelines and don't take into account anything but the amp IC.
-
-So no tap point quality, PCB design, connector losses, cabling limits, etc.
-
-The lower bandwidth estimations are based on the high pass filter of the Rin with the 47uF DC blocking capacitor.
-
-For lower gain settings, the lower bandwidth is further limited by the 150 Ohms output load and the 47 uF DC blocking capacitor.
 
 
 # Page End
