@@ -82,10 +82,6 @@ Then build ld-tools suite:
     cmake --build build -j8
     cmake --install build 
 
-Install tbc-video-export
-
-    pipx install tbc-video-export
-
 This should install the binaries in your bin folder, otherwise you can run them from the vhs-decode folder.
 
 
