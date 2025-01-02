@@ -28,7 +28,7 @@ You can read the study [here](Technical-Breakdowns) in the technical breakdowns 
 ## Basics of RF and RF Compression 
 
 
-FM RF captures commonly called samples or sampled data etc is just like audio data just electrical signal values digitised into binary bits of information, but this is brightness and colour information in a different waveform pattern than normal sound waves, as such we can use lossless audio codecs like FLAC to compress captured FM RF data down A LOT or lossy ones to just break the files in fun ways too! 
+FM RF captures commonly called samples or sampled data, is just like standard common PCM audio data just electrical signal values digitised into binary bits of information, but this is brightness and colour information in a different waveform pattern than normal sound waves, but due to being the same data format as PCM audio, we can use lossless audio codecs such as FLAC to compress captured FM RF data down A LOT or lossy ones to just break the files in fun ways too! 
 
 In terms of software support 8-bit and 16-bit singed/unsigned are what's common and universally used by most tools, including the decode suit, these data files are equivocal to audio files but with MHz of information instead of KHz.
 
@@ -36,7 +36,7 @@ But lets say our ADC captures 10-bit / 14-bit etc then normally you get scaled 1
 
 FLAC compression essentially drops those extra 6 values to 0 in the case of 16-bit files alongside its standard compression methods.
 
-Now in the real world 8-bit is more then enough for tape formats initial sampling, its the msps or million samples per second rate that actually matters and as low as 6-bit is enough to store VHS and Video8.
+Now in the real world 8-bit is more then enough for tape formats initial sampling, it's the msps or a million samples per second rate that actually matters and as low as 6-bit is enough to store VHS and Video8.
 
 
 ## How does it work?
@@ -45,9 +45,13 @@ Now in the real world 8-bit is more then enough for tape formats initial samplin
 `RF Data at 40msps in 10-bit packed` --> `ld-lds-converter` --> `16-bit singed unpacked data` --> `Down Sampling via SoX or GNURadio with lowpass filtering` --> `16msps 8-bit unsinged FLAC output`
 
 
-**D**own-**S**ampling is a method of cutting file size down with controlled loss of data more accurately removing background noise or dead space for example a 10-bit ADC only has 10-bits of information but can only be saved in a 16-bit format FLAC will remove those 6 extra bits of essentially 0 value information, alongside filtering cut off removing anything else recorded outside of the real-world usable signal range for said particular audio or video format, simmer to how a XLR microphone will have a cut off for 75hz to remove buzzing sounds from lights or power transformers.
+**D**own-**S**ampling is a method of cutting file size down with controlled loss of data more accurately removing background noise or dead space for example a 10-bit ADC only has 10-bits of information but can only be saved in a 16-bit format FLAC will remove those 6 extra bits of essentially 0 value information, alongside filtering cut off removing anything else recorded outside the real-world usable signal range for said particular audio or video format, simmer to how a XLR microphone will have a cut-off for 75hz to remove buzzing sounds from lights or power transformers.
 
 This process can be done for low bandwidth formats like HiFi FM signals with little worry but with video formats its more a stricter practice and the bandwidth also changes between PAL/NTSC and tape formats.
+
+
+> [!NOTE]
+> We use SoX and dedicated builds of FLAC, not the FFmpeg FLAC for compressing RF data. 
 
 
 ## Compression Rate Tables
@@ -193,6 +197,12 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
 > - Only stable media that is within spec of the format is recommended to ever be down sampled.
 
 
+<details closed>
+<summary>40msps 16-bit scaled to 8-bit down-sampled
+</summary>
+<br>
+
+
 ### 40msps to 24msps 8-bit - NTSC/PAL 
 
     #!/bin/bash
@@ -210,7 +220,8 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
     echo "Conversion of 10-bit 40msps .lds to 8-bit 20msps PAL .flac has 
     started"
 
-    ld-lds-converter -i $1 | sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 20000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
+    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 20000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
+
 
 ### 40msps to 10msps 8-bit (S)VHS-HiFi
 
@@ -220,6 +231,52 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
     started"
 
     ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000 -c 1 -t flac $1_VHS_HiFi_10msps_8-bit.flac sinc -n 2500 0-3050
+
+
+40msps 8-bit scaled to 8-bit down-sampled
+
+
+</details>
+
+
+<details closed>
+<summary>40msps 8-bit to 8-bit down-sampled
+</summary>
+<br>
+
+
+### 40msps to 24msps 8-bit - NTSC/PAL 
+
+    #!/bin/bash
+
+    echo "Conversion of 8-bit 40msps .lds to 8-bit 24msps PAL .flac has 
+    started"
+
+    ld-lds-converter -i $1 | sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 24000 -c 1 -t flac $1_24msps_8-bit.flac sinc -n 2500 0-9400
+ 
+
+### 40msps to 20msps 8-bit - NTSC/PAL VHS 
+
+    #!/bin/bash
+
+    echo "Conversion of 8-bit 40msps .lds to 8-bit 20msps PAL .flac has 
+    started"
+
+    ld-lds-converter -i $1 | sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 20000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
+
+
+### 40msps to 10msps 8-bit (S)VHS-HiFi
+
+    #!/bin/bash
+
+    echo "Conversion of 8-bit 40msps .lds to 8-bit 10msps PAL .flac has 
+    started"
+
+    ld-lds-converter -i $1 | sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 10000 -c 1 -t flac $1_VHS_HiFi_10msps_8-bit.flac sinc -n 2500 0-3050
+
+
+</details>
+
 
 
 # SoX Commands
