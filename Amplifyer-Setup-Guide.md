@@ -5,6 +5,8 @@ Today all refined FM RF Archival setups are based around the [vhs-rf-amp-ada4857
 
 This amplifier unlike off-shelf boards from AliExpress based around 3-5v, is instead using internal 12v to 36v power from your VCR or VTR videotape decks thus allowing for direct in-unit installation.
 
+This is a fixed gain amplifier witch is ideal for FM RF applications and turn-key deployments.
+
 You can order them via the [KoFi Store](https://ko-fi.com/s/757bc4adbd) which can be faster and supports the work, or via [PCBWay](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html) if you need to make 5-10 units and can wait awhile.
 
 You will also want to get a [0805 Resistor Assortment Book](https://s.click.aliexpress.com/e/_Ddn4Yan).
@@ -157,21 +159,22 @@ In doubt select the next lower gain to get more headroom on the ADC input.
 
 You will need the following tools:
 
-- Oscilloscope
-- Multimeter
-- Test Point Tap or Direct Tap (either raw cable end or SMA/BNC connection works)
+- Oscilloscope (Such as [Rigol DHO804](https://s.click.aliexpress.com/e/_DcYubW9) or [OWON HDS2202](https://s.click.aliexpress.com/e/_DBXVYJt))
+- Multimeter [Basic](https://s.click.aliexpress.com/e/_oDDPr4R) or [Advanced](https://s.click.aliexpress.com/e/_DBXVYJt).
+- [Test Point Tap or Direct Tap](Hardware-Installation-Guide) (either raw cable end or SMA/BNC connection works) of your desired player.
 - Test tape of your media format. (Ideally EBU or SMPTE Colour bars)
 
+-------------------
 
-- 1x  Potentiometer/Trim Pot (Virtually any 10 kOhm)
+- 1x [10 kOhm Potentiometer/Trim Pot](https://s.click.aliexpress.com/e/_ol9e7jV)
 
 <img src="assets/images/Hardware-Guide/10k_Pot_Sony_ILCE-6000_2024.12.28_13.16.27.jpg" width="300" height="">
 
-- 1x BNC T-connector with 1 x BNC male, 2 x BNC female configuration.
+- 1x [BNC T-connector](https://s.click.aliexpress.com/e/_opgGRA7) with 1 x BNC male, 2 x BNC female configuration.
 
 <img src="assets/images/Hardware-Guide/T_Connector_Sony_ILCE-6000_2024.12.28_13.16.37.jpg" width="400" height="">
 
-- 1x BNC Probe cable (hook or crocodile/alligator clip) to connect to the middle (wiper) and any of the outer pins of the potentiometer.
+- 1x [BNC Hook Probe cable](https://s.click.aliexpress.com/e/_DDhV15p) (hook or crocodile/alligator clip) to connect to the middle (wiper) and any of the outer pins of the potentiometer.
 
 <img src="assets/images/Hardware-Guide/10k_Pot_&_T-Connector_Sony_ILCE-6000_2024.12.28_13.16.16.jpg" width="400" height="">
 
