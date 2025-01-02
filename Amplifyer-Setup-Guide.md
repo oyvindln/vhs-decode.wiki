@@ -13,7 +13,7 @@ You will also want to get a [0805 Resistor Assortment Book](https://s.click.alie
 
 > [!TIP]
 > 1% / 5% / 10% / 20% - Tolerances of parts will use different codes, always have a 3/4 digit calculator website or app handy to double-check if your confused by values in a picture, and probe them with your multi-meter while non-soldered to be sure of there value.
-
+> - [smdcalc](https://www.hobby-hour.com/electronics/smdcalc.php) / [kiloohm Info](https://kiloohm.info/smd4-resistor/3601)
 
 ## Soldering Advice & Tools 
 
@@ -43,13 +43,13 @@ There are two parts to this process:
 - `finding your input termination`
 - `finding your gain level`
 
-This is done via 4 0805 resistors on each channel, 2x the same value for input resistance, and 2x for gain control level. 
+This is done via 4 SMD 0805 resistors on each channel, 2x the same value for input resistance, and 2x for gain control level. 
 
 
 ## Find Power
 
 
-Almost all VCR/VRT systems will have a 3/5/12/36v DC power rail, normally these are all exposed on test points for easy checking and are clearly labled.
+Almost all VCR/VRT systems will have a 3/5/12/36v DC power rail, normally these are all exposed on test points for easy checking and are clearly marked on the solder mask with lables, either around the power supply area or easy access points. 
 
 If you have a linear power supply it will be fairly clean power, if you are worried about the power from a modern (90s onwards) switch mode power supply then use a hobbyist 12v 6ah lead acid battery with a switch, it will last days of capture with the mA power draw of the amplifiers. 
 
@@ -108,37 +108,6 @@ Lick your signal, do not eat it whole.
 Is the simple concept when using amplifiers on a signal, to take enough of the input electrical signal to not disrupt (due to current draw) the head amplifier/tracking ICs but enough to get the most amount of information possible from said signal.
 
 The benefits to a dedicated amplifier on a per-deck adjusted basis, is quite simple in practice it allows for ease of use with any ADC solution that may be used to capture the signals, without worrying about adjusting or modifying gain levels on the ADC's driver amplifier. 
-
-
-## Voltage Levels
-
-
-Once you have your input stage setup, you need to choose the gain for each signal path.
-
-To do that, observe the video and audio RF signal levels from your tap points when playing different VHS tapes.
-
-Different tapes will have different signal levels (test newer and older tapes, NTSC and PAL, etc).
-
-Consulting the service manual for your player may also give you a good idea about the expected signal levels.
-
-Based on this you now need to choose the values for R13 + R14 (path A) and R23 + R24 (path B).
-
-Again every VCR or VRT is slightly different, but just for reference, the video levels could be somewhere around `100mVpp to 300mVpp`.
-
-HiFi RF signal levels are usually higher than video levels, so maybe `500mVpp ~ 1000mVpp`.
-
-You should also know what your target capture device needs as a good input range.
-
-CX Cards seems to be fine with about 1.5Vpp (peak-to-peak).
-
-So lets say you observe 0.5Vpp (500mVpp) of signal level and your device is a CX based capture card, so a target of 1.5Vpp is the goal but 0.2vpp difference is fine in most cases. 
-
-This means we need 6x gain, here's why: from 0.5V to 1.5V is a 3x gain, but you also need to have 2x for the transmission line, 2 x 3 gives a gain of 6.
-
-In doubt select the next lower gain to get more headroom on the ADC input.
-
-> [!NOTE]  
-> An configuration aimed at the CX Cards (8-bit) should work fine for the DdD (10-bit) or MISRC (12-bit) for example if the output impedance and internal amplifiers are set to low or passthough level.
 
 
 # Finding A Decks Output Impedance
@@ -270,6 +239,36 @@ Your SNR value should also have a levelling off point visually speaking in ld-an
 
 It's best to have a good commercial or freshly recorded SP tape to figure out if there is a ceiling you're hitting.
 
+
+## Voltage Levels
+
+
+Once you have your input stage setup, you need to choose the gain for each signal path.
+
+To do that, observe the video and audio RF signal levels from your tap points when playing different tapes.
+
+Different tapes will have different signal levels (test newer and older tapes, NTSC and PAL, etc).
+
+Consulting the service manual for your player may also give you a good idea about the expected signal levels.
+
+Based on this you now need to choose the values for R13 + R14 (path A) and R23 + R24 (path B).
+
+Again every VCR or VRT is slightly different, but just for reference, the video levels could be somewhere around `100mVpp to 300mVpp`.
+
+HiFi RF signal levels are usually higher than video levels, so maybe `500mVpp ~ 1000mVpp`.
+
+You should also know what your target capture device needs as a good input range.
+
+CX Cards seems to be fine with about 1.5Vpp (peak-to-peak).
+
+So lets say you observe 0.5Vpp (500mVpp) of signal level and your device is a CX based capture card, so a target of 1.5Vpp is the goal but 0.2vpp difference is fine in most cases. 
+
+This means we need 6x gain, here's why: from 0.5V to 1.5V is a 3x gain, but you also need to have 2x for the transmission line, 2 x 3 gives a gain of 6.
+
+In doubt select the next lower gain to get more headroom on the ADC input.
+
+> [!NOTE]  
+> An configuration aimed at the CX Cards (8-bit) should work fine for the DdD (10-bit) or MISRC (12-bit) for example if the output impedance and internal amplifiers are set to low or passthough level.
 
 
 # Page End
