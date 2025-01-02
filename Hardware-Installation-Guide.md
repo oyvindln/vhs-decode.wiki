@@ -151,13 +151,13 @@ You will need the following items
 
 - [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
 
-- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_DmNwgGB) (DMM)
+- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM)
 
 
 ## Advanced Tools
 
 
-Worth it for anything related to electronic's work, and can make life a lot easyer for servicing and fine-tuning.
+Worth it for anything related to electronic's work, and can make life a lot easier for servicing and fine-tuning.
 
 - LCR readers [Dedicated](https://s.click.aliexpress.com/e/_DEeW5Zb) / [Tweezer](https://www.aliexpress.com/item/1005007943998749.html?)
 
