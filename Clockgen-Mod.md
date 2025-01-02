@@ -48,7 +48,29 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 [This example config](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/cxadc.rules) should be ample for most users current setups.
 
 
-# Capture Workflow Method 1: Simple Bash Scripts
+# Capture Workflow 
+
+
+## Method 1: Namazso's Web Server 
+
+- [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
+
+> [!TIP]  
+> For 8mm users and people with mixed setups, this method allows you to pick and choose what hardware is capturing.
+
+This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering than the direct script for lower end systems.
+
+    ./local-capture.sh --add-date --video=0 --hifi=1 --convert-linear Your-Tape-Name
+
+
+> [!IMPORTANT]  
+> Ensure both the script & the capture server itself has read and write permissions for the video group. 
+
+> [!CAUTION]  
+> Only stop/exit with pressing `q` if you do `CTRL + C` as you would for a normal script, it will break USB audio device access and will require restarting your system.
+
+
+## Method 2: Simple Bash Scripts
 
 
 - Direct capture creates 2 40msps files 
@@ -94,35 +116,17 @@ You will want to map this to 2 separate audio tracks for muxing into a final vid
 The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 
 
-# Workflow Method 2: Namazso's Web Server 
-
-
-- [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
-
-> [!TIP]  
-> For 8mm users and people with mixed setups, this method allows you to pick and choose what hardware is capturing.
-
-This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering than the direct script for lower end systems.
-
-    ./local-capture.sh --add-date --video=0 --hifi=1 --convert-linear Your-Tape-Name
-
-
-> [!IMPORTANT]  
-> Ensure both the script & the capture server itself has read and write permissions for the video group. 
-
-> [!CAUTION]  
-> Only stop/exit with pressing `q` if you do `CTRL + C` as you would for a normal script, it will break USB audio device access and will require restarting your system.
-
-
 # Handling Audio 
 
 
-> [!IMPORTANT]  
-> Read this segment if you are confused by multiple standard audio files from long duration captures!
+> [!IMPORTANT]
+> Read this segment if you are confused by multiple standard audio files from long duration captures with basic scripts.
+
 
 ## Combining Audio Files
 
-For the next step to be easy and fluid captures over 1 hour long typically end up being split into multiple `.wav` files by the encoder for the baseband audio capture.
+
+For the next step to be easy and fluid captures over 1 hour long, using the bash script method typically end up being split into multiple `.wav` files by the encoder for the baseband audio capture.
 
 You can consolidate these together in an audio editor or DAW such as `Ocen Audio`, `Audacity`, `Adobe Audition`, `iZotope RX` with relative ease or you can use FFmpeg and or SoX.
 
@@ -157,7 +161,12 @@ With a standard configuration you just need to alter the following:
 > Below is premade commands for usage:
 
 
-## Linux & MacOS:
+</details>
+
+
+<details closed>
+<summary>Linux & MacOS</summary>
+<br>
 
 
 ### Stereo
@@ -171,7 +180,13 @@ With a standard configuration you just need to alter the following:
 
 `"ffmpeg" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
 
-## Windows:
+
+</details>
+
+
+<details closed>
+<summary>Windows</summary>
+<br>
 
 
 ### Stereo
@@ -186,9 +201,22 @@ With a standard configuration you just need to alter the following:
 `ffmpeg -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875  --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
 
 
+</details>
 
-## Alsamixer
 
+# Setup Your Clockgen
+
+
+## Software Setup
+
+
+Install asmixer 
+
+    sudo apt install asmixer 
+
+Run alsamixer with:
+
+    alsamixer
 
 Sample rate modes are the following:
 
@@ -217,24 +245,15 @@ Press `Space` to enable audio control.
 That is about it, you only play with these settings when doing manual overrides for stock settings.
 
 
-# Setup 
+## Fix Capture Script Permissions
 
-
-## Software Setup
-
-
-Install asmixer 
-
-
-    sudo apt install asmixer 
-
-Run alsamixer with:
-
-    alsamixer
 
 Fix Capture Script Permissions 
 
 `chmod +x cxadc-sync-capture.sh`
+
+
+# Buidling the Clockgen
 
 
 ## Pi Pico Firmware Flashing
@@ -527,7 +546,7 @@ MODE0 with 3.3v Bridge Mod
 
 
 > [!TIP]  
-> When soldering the ground the the RCA lugs you can have it slightly shorter to sang proof the cable so no tugging or tension is on the signal wires. 
+> When soldering the ground the RCA lugs you can have it slightly shorter to sang proof the cable so no tugging or tension is on the signal wires. 
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.40.36.jpg" width="500" height="">
 
@@ -536,11 +555,16 @@ MODE0 with 3.3v Bridge Mod
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.47.05.jpg" width="500" height="">
 
 
-# Finished
-
+# Finished Setup
 
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="1000" height="">
+
+> [!TIP]  
+> If you have space adding a side fan such as 80mm or 120mm can provide plenty of extra airflow and saves space taken by using fans on the cards/headsyncs directly.
+
+
+<img src="assets/cxadc-clockgen-mod/Clockgen-with-80mm-fan-Sony_ILCE-7RM3_2024.05.15_21.51.35.jpg" width="1000" height="">
 
 
 # Page End 
