@@ -35,11 +35,11 @@ Teletext decoding has NVidia CUDA/OpenGL acceleration available alongside CPU if
 
 Decode "Deconvolve" Teletext Data With 
 
-    teletext deconvolve --keep-empty -c ddd-tbc INPUT.tbc
+    teletext deconvolve --keep-empty -c tbc INPUT.tbc
 
 View Teletext Data With
 
-    teletext vbiview -c ddd-tbc INPUT.tbc
+    teletext vbiview -c tbc INPUT.tbc
 
 
 So what you want is the `--keep-empty mode` when deconvolving. It will insert empty packets in the t42 when there's no line identified, thus the output t42 hs the same number of "lines" as the input tbc, and you can go from a t42 packet back to the original. - Ali123 (2024)
