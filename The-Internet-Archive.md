@@ -22,7 +22,6 @@ An FM RF archive, needs to have a few basic things to be easily indexed and disc
 - Version of decode used at the time. (build version for Windows, Commit version for MacOS/Linux)
 
 
-
 # Making an Archive
 
 
@@ -33,13 +32,14 @@ An FM RF archive, needs to have a few basic things to be easily indexed and disc
 - Create a folder for your RF, Decoded Audio & Video, Video Proxys, and TBC files if included.
 - Use the x264_web export to make a basic preview file from tbc-video-export.
 - FLAC compressed audio is playable so that can be un-touched.
+- Web playable files must be inside the .mp4 container.
 
 
 ### Contents 
 
 
 - FM RF Data (FLAC Compressed)
-- FFV1 8-bit 4:2:2 Video Files
+- FFV1 10-bit (or 8-bit) 4:2:2 Video Files
 - Notes file on commands used and post processing if any
 - Label/Cover scans in TIFF or PNG lossless
 
