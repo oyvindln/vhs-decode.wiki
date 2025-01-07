@@ -157,3 +157,4 @@ These do exist in interlaced production world, but is mainly progressive 50p/59.
 
 
 - [Home](home)
+- World Analogue Television Standards and Waveforms - [Archive Link](http://web.archive.org/web/20190506044136/http://www.radios-tv.co.uk/Pembers/World-TV-Standards/index.html)
