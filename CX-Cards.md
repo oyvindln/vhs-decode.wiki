@@ -16,12 +16,13 @@ With [CXADC](https://github.com/happycube/cxadc-linux3/) it becomes an powerful 
 
 This page has overview information, for more in-depth information on the driver and cards click the links below.
 
-- [Driver](https://github.com/happycube/cxadc-linux3/) - Software Installation & Usage
+- [Linux Driver](https://github.com/happycube/cxadc-linux3/) - Software Installation & Usage
 - [Wiki](https://github.com/happycube/cxadc-linux3/wiki/) - Detailed Hardware Information
-
+- [Windows Driver](https://github.com/JuniorIsAJitterbug/cxadc-win) - Windows Driver of CXADC
 
 > [!NOTE]
 > The CXADC driver now supports up to 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
+
 
 # Where do I buy a CX Card?
 
@@ -118,7 +119,7 @@ The dual channel ADA4857 IC based amplifier, board has been designed to work wel
 
 
 > [!TIP]
-> Do not use PCBway for less then 5 unit orders, you will pay 3 times more then KoFi for a single built amplifyer. 
+> Do not use PCBway for less than 5 unit orders, you will pay 3 times more than KoFi for a single built amplifier. 
 
 Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) & [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 
@@ -147,7 +148,7 @@ Features:
 
 - Improved operating stability
 
-<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Card-Heatsync-Fan-Mod-Sony-ILCE-7RM3-2023.05.14-01.29.09.jpg"  width="400" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="345" height="">
+<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="345" height="">
 
 
 Adding a 40x40mm heatsink is recommended, you may mount a fan or place a external fan to provide airflow, please check spacing in your PC case.
@@ -156,7 +157,8 @@ Faster sampling data output = more heat = shorter hardware life and possible los
 
 File the heat sink's mounts down, so as not to touch board components. Secure the heat sink & fan unit onto the chip. Do NOT forget to use thermal paste and/or thermal pad on the heat sink, putting tape around the metal is also a good idea but be sure not to obstruct the chip.
 
-Silicone sealant is recommended over hot glue for affixing heatsyncs to the cards, due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
+> [!TIP]  
+> Silicone sealant is recommended over hot glue for affixing heatsyncs to the cards, due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
 
 Requirements: 
 
@@ -215,7 +217,7 @@ Features:
 - Increased Signal to Noise
 
 > [!NOTE]  
-> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as its the most optimal SNR (Signal to Noise) wise for the ADC. 
+> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as it's the most optimal SNR (Signal to Noise) wise for the ADC. 
 
 
 
@@ -229,10 +231,10 @@ This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc 
 
 
 > [!CAUTION]  
->  Adding a 40mm heat sync & fan is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
+>  Adding a 40mm heat sync & an direct fan or pointed at fan for extra airlfow is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
 
 > [!NOTE]  
-> Not all crystals are perfect and some can be defective and dramatically out of spec, so its recommended to order a few. 
+> Not all crystals are perfect and some can be defective and dramatically out of spec, so It's recommended to order a few. 
 
 
 # Clockgen Mod
