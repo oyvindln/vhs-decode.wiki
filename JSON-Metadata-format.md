@@ -1,7 +1,7 @@
 # Purpose
 
 
-The decode projects are made up of a series of decoders and tools which form a processing tool-chain for processing, analysing decoded RF samples.  In order for each tool in the chain to communicate in an efficient manner a JSON metadata file is used to store and communicate information about the decoded RF capture and any data that has been determined.  
+The decode projects are made up of a series of decoders and tools which form a processing tool-chain for processing, analysing decoded RF samples.  In order for each tool in the chain to communicate efficiently this is facilitated by a JSON metadata file is used to store and communicate information about the decoded RF capture and any data that has been determined.
 
 Tools should (as appropriate) be able to accept metadata as well as output metadata.
 
@@ -12,6 +12,7 @@ This document describes the metadata format to be used by all tools in the decod
 
 
 ## Supported JSON data types
+
 
 | **Name**    | **Qt Equivalent** | **Description**                |
 | ----------- | ----------------- | ------------------------------ |
@@ -81,7 +82,8 @@ VBI frame numbers, sequential field numbers and field-lines are numbered startin
 
 ## Notes:
 
-A video system is a combination of a line standard and a colour standard - see [World TV Standards](http://web.archive.org/web/20190506044136/http://www.radios-tv.co.uk/Pembers/World-TV-Standards/index.html). `"PAL"` is standard 625-line PAL, and `"NTSC"` is standard 525-line NTSC; these are the only two systems used on LaserDisc. `"PAL-M"` is the 525-line PAL system used in Brazil, and is supported by vhs-decode. Other systems may be supported in the future.
+
+A video system is a combination of a line standard and a colour standard - see [TV Systems](TV-Systems). `"PAL"` is standard 625-line PAL, and `"NTSC"` is standard 525-line NTSC; these are the only two systems used on LaserDisc. `"PAL-M"` is the 525-line PAL system used in Brazil, and is supported by vhs-decode. Other systems may be supported in the future.
 
 The 'blackLevelStart' and 'blackLevelEnd' parameters point to a recommended section of the scan-line from which the average black level IRE can be determined.  This is typically from the end of the colour-burst (with some safety margin) to the beginning of the active video (again with some safety margin).
 
@@ -169,7 +171,7 @@ Additional fields With --verboseVITS:
 
 
 > [!NOTE]  
->  This object is preliminary, and is subject to change as features are implemented within the decoders or vbi-processing tool or newer tools.
+> This object is preliminary, and is subject to change as features are implemented within the decoders or vbi-processing tool or newer tools.
 
 
 ## vbi
@@ -319,3 +321,5 @@ number (32-bit integer)
 
 
 # Page End
+
+- [File & Data Formats](File-&-Data-Formats)

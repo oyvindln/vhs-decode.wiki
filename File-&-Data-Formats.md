@@ -39,13 +39,15 @@ MISRC 32-bit word file (2x 40msps 12-bit channels + 8-bit aux interleaved)
 
 `.json`     - JSON metadata containing all information about its relating tbc files. (critical file)
 
-The decoders accepts RF data in 10-bit packed 8-bit raw and 16-bit raw sample formats and FLAC compressed bit depth is automatic.
+The decoders accept RF data in 10-bit packed 8-bit raw and 16-bit raw sample formats.
+
+FLAC compressed captures the bit depth is automatic, so the file extension can be renamed anything and still work. 
 
 Decoders internal sample rate is 40msps by default, anything different has to be manually defined via `-f 20`/`-f 16` for 20/16msps for example.
 
 Archives have been standardised to native capture rate + FLAC compression, although some formats can be down sampled in sample rate and bit depth.
 
-VHS and Video8 NTSC can be compressed down lower then 325MB/min with with 16msps 6-bit down sampling in the FLAC codec for example.
+VHS and Video8 NTSC can be compressed down lower than 325MB/min with 16msps 6-bit down sampling in the FLAC codec for example.
 
 
 # TBC Data Output Formats
@@ -65,7 +67,7 @@ VHS and Video8 NTSC can be compressed down lower then 325MB/min with with 16msps
 
 TBC Acronym, Time Base Corrected .TBC is a lossless digital file format containing time base corrected digitized composite signal.
 
-A TBC retimes a video signal to make video lines (like a shredded piece of paper) more accurately the same length when displayed i.e correcting the time base of each line/field this fixes wobbly or skewed images as observed on lower-quality and or out of calibration VCRs the lines vary in length across the picture.
+A TBC re-times a video signal to make video lines (like a shredded piece of paper) more accurately the same length when displayed i.e correcting the time base of each line/field this fixes wobbly or skewed images as observed on lower-quality and or out of calibration VCRs the lines vary in length across the picture.
 
 The software decoders are <u>not a frame store</u> so what you get is what you get, fully dropped frames of signal data just don't exist.
 
@@ -77,22 +79,28 @@ The time base corrected file or files are created directly after the signal de-m
 
 Decoding takes the 2 channels chrominance and luminance (C & Y) and creates separate TBC files for each respectively this allows for very clinical post adjustments and the ability to remove Croma entirely if unstable and or source is black and white media for example.
 
-Originally developed for LD-Decode, the TBC format contains the full time base corrected [4fsc](Signal-Sampling) video signal in the digital component space using standard 16-bit unsigned greyscale values or `GREY16`, however the chrominance (colour data) and luminance (image data) are separated for tape decoding as these are separated signals on the [colour-under-tape formats] this allows more post decoding control with the gen chroma scripts that interact with the chroma decoder to combine the two TBC files in real time for FFMPEG to take and encode to a normal video file.
+Originally developed for decoded LaserDiscs, the TBC format contains the full time base corrected [4fsc](Signal-Sampling) video signal frame data in the digital component space, using standard 16-bit unsigned greyscale values or `GREY16`, however the chrominance (colour data) and luminance (image data) are separated for colour-under-tape tape decoding in an S-Video style ware as for LaserDisc and composite modulated formats such as SMPTE-C or 2" Quad are a single tbc file.
+
+As S-Video style offers more range of adjustment for post decoding control via the tbc-video-export tool that interacts with the chroma decoder to decode and combine the data in real time to YUV or RGB for FFmpeg to then take the video stream and encode it to the format the end user desires.
 
 
 # The JSON Metadata Format
 
 
-Please read the [JSON Metadata Format](JSON-Metadata-format) doc for full information about the metadata pipeline.
+Please read the [JSON Metadata Format](JSON-Metadata-format) doc for full information about the metadata pipeline as its a fairly large document in of itself.
 
-Tape format is determined by input format.
+Media format is determined by input format.
 
 VITC/Closed Captions are decoded with `ld-process-vbi` and test signal readout and white SNR is obtained with `ld-process-vits` (if VITS is present)
 
 
-
 ## Technical Data Stream Information
 
+
+| TBC Variant | Frequency   | Bitrate    | Aspect Ratio | Total Lines (per frame) | Active Samples (per line) | Active Lines | Frame Rate | Field Rate |
+| ----------- | ----------- | ---------- | ------------ | ----------------------- | ------------------------- | ------------ | ---------- | ---------- |
+| NTSC        | 14318181 Hz | 453 Mbit/s | 4:3 or 16:9  | 525                     | 760                       | 488          | 29.97i     | 59.94      |
+| PAL         | 17727262 Hz | 560 Mbit/s | 4:3 or 16:9  | 625                     | 928                       | 576          | 25i        | 50         |
 
 The format is a stream of 16-bit unsigned values; each value representing a single 8-bit grey-scale value in a header-less data file.
 
@@ -106,15 +114,10 @@ So you end with a composite 4fsc "full-frame" digital video file of the video si
 
 Sample rate is always 4fsc, it's just stored a little weird in the .tbc for convenience: a 526th empty line in NTSC and a 626th line in PAL that has 4 samples - 2 from each field.
 
-Note: Header-less data files are very resilient data i.e power loss or system issue and bit corruption will only damage or lose few pixels frames of information.
+> [!NOTE]
+> Header-less data files are very resilient data i.e power loss or system issue and bit corruption will only damage or lose few pixels frames of information.
 
 Digital TBC is an uncompressed 16-bit `GREY16` header-less video with the `.TBC` extension, with a `/JSON` descriptor file.
-
-| TBC Variant | Frequency   | Bitrate    | Aspect Ratio | Total Lines (per frame) | Active Samples (per line) | Active Lines | Frame Rate | Field Rate |
-| ------------|-------------|------------|--------------|-------------------------|---------------------------|--------------|------------|------------|
-| NTSC        | 14318181 Hz | 453 Mbit/s | 4:3 or 16:9  | 525                     | 760                       | 488          | 29.97i     | 59.94      |
-| PAL         | 17727262 Hz | 560 Mbit/s | 4:3 or 16:9  | 625                     | 928                       | 576          | 25i        | 50         |
-
 
 Half lines don't *currently* exist in the TBC format, so there is padding effectively an extra dummy line included.
 
@@ -122,7 +125,7 @@ NTSC is 526 lines and PAL is 626.
 
 The extra 4 PAL samples (two from each field) would go on 626
 
-These have to be removed to play the files back via ADC.
+These have to be removed to play the files back via DAC (Digital to Analog Converter).
 
 
 ## Frame Sizes 
@@ -157,7 +160,7 @@ These have to be removed to play the files back via ADC.
 # TBC-Video-Export & Chroma-Decoder
 
 
-The tbc-video-export.py and its exe version does several things, run the luma TBC though dropout compensation, combine Croma & Luma TBC's image data with FFmpeg with a filter complex and then pipes the merged image to encode a full-colour video stream, alongside embedding .json data, and setting timecode based off VITC if present.
+The tbc-video-export does several things, run the luma TBC though dropout compensation, combine Croma & Luma TBC's image data with FFmpeg with a filter complex and then pipes the merged image to encode a full-colour video stream, alongside embedding .json data, and setting timecode based off VITC if present.
 
 Dropout correction/compensation can be done separately with `ld-disk-stack` and `median stack` via vapoursynth allowing for stacking to compensate for normal running operation dropouts.
 
@@ -169,9 +172,11 @@ This gives you an uncompressed YUY 4:2:2 video file
 
 `tbc-video-export tapename.tbc Output_Name`
 
-This gives you a Lossless Compressed FFV1 YUY 4:2:2 encoded colour video file in the .mkv container.
+This gives you a Lossless Compressed FFV1 YUY 4:2:2 encoded colour video file in the .mkv container, but has many pre-made FFmpeg based export profiles for production use.
 
-Standard Active Area output is 70-100mbps
+Standard Active Area output is 70-80mbps
+
+IMX Standard (Active + VBI) is about 73-85mbps
 
 Full-Frame output is 100-130mbps
 
