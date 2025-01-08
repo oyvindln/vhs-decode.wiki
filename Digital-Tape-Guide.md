@@ -38,27 +38,32 @@ Why? because while digital tapes are the least complex for ingest they still req
 
 DV & MiniDV: `DV`/`DVCam`/`HDV`
 
-<img src="assets/images/meterials-handling-guide/DV_Cassettes.gif"  width="200" height="">
+<img src="assets/images/meterials-handling-guide/DV_Cassettes.gif" width="200" height="">
 
 Panasonic DVC: `DVCPro / D7`/`DVCPro50`/`DVCProHD`
 
 (25Mbps DV 4:1:1 in both 525/59.94 and 625/50 formats)
 
-<img src="assets/images/meterials-handling-guide/DVC_Cassetes.png"  width="400" height="">
+<img src="assets/images/meterials-handling-guide/DVC_Cassetes.png" width="400" height="">
 
-Sony 8mm: `Digital8` (DV Codec)
+Sony MicroMV: Smallest Digital Tape Format (MPEG-2 12mbps)
 
-<img src="assets/images/meterials-handling-guide/Sony_8mm_Format.jpg"  width="400" height="">
+<img src="assets/images/meterials-handling-guide/MicroMV-front-1.jpg" width="200" height="">
+
+Sony 8mm: `Digital8` (DV25 Codec)
+
+<img src="assets/images/meterials-handling-guide/Sony_8mm_Format.jpg" width="400" height="">
 
 VHS: `D-VHS` (There is Encrypted & Unencrypted tapes)
 
-<img src="assets/images/meterials-handling-guide/D_VHS.webp"  width="300" height="">
+<img src="assets/images/meterials-handling-guide/D_VHS.webp" width="300" height="">
 
 Sony: `XDCAM Optical`
 
 This format had USB/FireWire digital interfaces.
 
 <img src="assets/images/meterials-handling-guide/Sony-PD23SL-XDCAM-Professional-Disc.png" width="150" height=""><img src="assets/images/meterials-handling-guide/sony_pfd50dlax_pfd_50_xdcam_professional_disc_1248450.png" width="150" height=""><img src="assets/images/meterials-handling-guide/sony_pfd100tlax_pfd_100_xdcam_professional_disc_1248451.png" width="150" height=""><img src="assets/images/meterials-handling-guide/sony_pfd128qlwx_quad_layer_write_once_disc_xdcam_1248452.png" width="150" height="">
+
 
 ## SDI Based 
 
