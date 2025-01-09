@@ -33,15 +33,16 @@ Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call too
 <img src="assets/images/Hardware/DdD_MacOS_2023-07-15_at_9.09.46_PM.png" width="400" height="">
 
 
-Builds for MacOS (Arm) can be found [here](https://github.com/harrypm/DomesdayDuplicator#macos-software-installation)
+Builds for MacOS (Arm) can be found [here](https://github.com/harrypm/DomesdayDuplicator/wiki/Software-Setup-User-Guide#installing-the-software).
 
 
 # Manually Building
 
+
 MacOS x86 & Arm is supported.
 
 > [!WARNING]
-> Only MacOS 11 "Big Sur" and newer is supported with native building and self contained binaries. 
+> Only MacOS 11 "Big Sur" and newer is supported with native building and self-contained binaries. 
 
 > [!NOTE]
 > Brew is required to pull down the correct packages.
