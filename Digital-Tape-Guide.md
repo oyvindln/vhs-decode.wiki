@@ -254,6 +254,17 @@ FW800 = 800mbps
 Interface can do & 400mbps for 4pin and 800mbps for 9pin.
 
 
+### Laptops with FireWire
+
+
+Apple MacBooks
+
+<img src="assets/images/Hardware/MacBook-Ports-Across-Genarations.png"  width="300" height="">
+
+> [!NOTE]  
+> ThinkPads, AlienWare and outhers pre-2014 era mainly had FireWire 4pin mini and some had 6-pin late 2000s and early 2010 pre-build desktops also may have firewire built-into the motherboard.  
+
+
 ------------------
 
 
@@ -439,7 +450,7 @@ Most users getting into SDI may not have a higher end workstation able to encode
 
 The container formats used in archives today is either `MXF` or `MKV` if your going for consumer/public archive MKV is fine, if you need production ready files ready to edit across the spectrum of available tools or are in broadcasting MXF is more suitable, these are just wrappers that hold your data tracks.
 
-its upto weather you need more editing/broadcasting software support or just want to keep in-line with most media archives.
+Its upto weather you need more editing/broadcasting software support or just want to keep in-line with most media archives.
 
 
 # Transfer Software 
