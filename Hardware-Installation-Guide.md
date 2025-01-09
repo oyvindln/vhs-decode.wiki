@@ -967,7 +967,29 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 
------
+# Aplifyer Setup 
+
+
+> [!WARNING]
+> This section is in its own dedicated wiki page, as amplifyers are ment to be deployed after inital setup and testing phase of deplying a deck for FM RF arhcival, byt they can be deployed direcly if you plan and prepare ahead of time.
+
+
+## [The AD4857 amplifier install guide](Amplifyer-Setup-Guide)
+
+
+<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="600" height="">
+
+> [!NOTE]
+> The Input impedance resistors are 2 for each path with each path using 2 resistors of the same value. 
+
+
+There are two parts to this process:
+
+- `finding your input termination`
+- `finding your gain level`
+
+This is done via 4 SMD 0805 resistors on each channel, 2x the same value for input resistance, and 2x for gain control level. 
+
 
 
 ## Examples
@@ -1010,12 +1032,6 @@ Panasonic-HD630 with ADA4857 amplifier.
 Video RF + HiFi RF routed to the amplifier then to BNC bulkheads.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Cropped_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
-
-
-# Amplifiers
-
-
-This segment is under construction drafting and will be added soon! 
 
 
 # Hook-up your capture device & capture some FM RF archives!

@@ -15,6 +15,7 @@ You will also want to get a [0805 Resistor Assortment Book](https://s.click.alie
 > 1% / 5% / 10% / 20% - Tolerances of parts will use different codes, always have a 3/4 digit calculator website or app handy to double-check if your confused by values in a picture, and probe them with your multi-meter while non-soldered to be sure of there value.
 > - [smdcalc](https://www.hobby-hour.com/electronics/smdcalc.php) / [kiloohm Info](https://kiloohm.info/smd4-resistor/3601)
 
+
 ## Soldering Advice & Tools 
 
 
@@ -273,3 +274,4 @@ In doubt select the next lower gain to get more headroom on the ADC input.
 
 # Page End
 
+- [Hardware Installation Guide](Hardware-Installation-Guide)
