@@ -4,8 +4,10 @@
 RTL SDRs are one of the cheapest and most generic USB 2.0 Software Defined Radio (SDR) devices on the market while not enough sampling speed and bandwith for video RF it has become quite useful for HiFi decoding and calibration testing for VHS deck users. 
 
 
+- [Order an RTLSDR](https://s.click.aliexpress.com/e/_oEukZad)
+
 > [!WARNING]
-> - The RTLSDR does not have enough bandwidth for FM Video, so is not viable for video RF capture unlike the.
+> - The RTLSDR does not have enough bandwidth for FM Video, so is not viable for video RF capture.
 > - The RTLSDR is only usable on a dedicated HiFi Tap for VHS, not on the video channel RF Tap point.
 
 
@@ -13,12 +15,12 @@ RTL SDRs are one of the cheapest and most generic USB 2.0 Software Defined Radio
 > Owning an [RTLSDR](RTLSDR) is ideal for DomesDay Duplicator (DdD) users, it's a defacto addition for HiFi FM RF capture, but without the benefits of the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) which provides synchronised at the clock source level capturing of multiple channels of FM RF and audio signals avoiding the majority of manual post work for audio and video alignment. 
 
 
-### RF Connector Adaptors BNC Male to SMA Male [Aliexpress Link](https://s.click.aliexpress.com/e/_DEh9sSz)
+### RF Connector Adaptors BNC Male to SMA Male [AliExpress Link](https://s.click.aliexpress.com/e/_DEh9sSz)
 
 
 <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="600" height="">
 
-Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/)
+Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/).
 
 > [!NOTE]
 > There is many generic re-branded versions of the original RTLSDR with the same hardware and SMA connector, these will all work with the GNURadio scripts.
