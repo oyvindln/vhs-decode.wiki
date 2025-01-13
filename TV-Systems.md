@@ -52,7 +52,7 @@ The 3 Global SD Signal Standards (Camera to Device Output/Input)
 
 > PAL - B,D,G,H,I broadcast transmission types are FM Modulated for broadcast per region.
 
-A key thing in baseband and recorded format world is that source feeds and production footage is virtually only from NTSC/PAL native camara sources and there is some SECAM but that was virtually all converted to PAL or supported by PAL conversion by the time of digital era production.
+A key thing in baseband and recorded format world is that source feeds and production footage is virtually only from NTSC/PAL native camera sources and there is some SECAM, but that was virtually all converted to PAL or supported by PAL conversion by the time of digital era production.
 
 Notably these regional differences in broadcasting can have there own quality factors.
 
