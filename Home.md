@@ -55,7 +55,7 @@ YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - `J
 ## Summary
 
 
-Thanks to low-cost analogue to digital converters [CX Cards](CX-Cards) & [RTLSDR](RTLSDR) alongside the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) direct digitisation and archival of many magnetic analogue media formats can be done not only properly, but affordably with [original FM RF](https://github.com/oyvindln/vhs-decode/wiki/Signal-Sampling) (Frequency Modulated Radio Frequency) signals being captured and preserved in the digital file realm in generic PCM samples.
+Thanks to low-cost analogue to digital converters [CX Cards](CX-Cards) & [RTLSDR](RTLSDR) alongside the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) direct digitisation and archival of many magnetic analogue media formats can be done not only properly, but affordably with [original FM RF](Signal-Sampling) (Frequency Modulated Radio Frequency) signals being captured and preserved in the digital file realm in generic PCM samples.
 
 This is dubbed as the "FM RF Archival" method. 
 
@@ -75,7 +75,7 @@ Rather than a wide range of different video capture equipment with highly variab
 
 With the conversion from raw data to baseband, then to digital video being a fluid copy-paste drag 'n drop experience in the software domain for [many tape formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) not limited to just VHS or SVHS, the burden of effort for professional archives is no longer tied to high cost real-time equipment.
 
-Your only limited to the potential of the media format instead of just some capture card or codec used to transfer it! 
+You are only limited to the potential of the media format instead of just some capture card or codec used to transfer it! 
 
 - Open-Source Workflow.
 
@@ -106,7 +106,7 @@ For various tape media formats we create what we call an "RF Tap" and its as sim
 
 The more optimised workflow employs a high impedance amplifier
 
-- RF Tap (Direct) [Amplifier](Amplifyer-Setup-Guide) --> RF Capture Hardware (CX Card, DdD, MIRSC, RLTSDR or other ADC) -> 8-bit or 16-bit stream of RF Samples --> RF Data File --> Software Processing.
+- RF Tap (Direct) --> [Amplifier](Amplifyer-Setup-Guide) --> RF Capture Hardware (CX Card, DdD, MIRSC, RLTSDR or other ADC) -> 8-bit or 16-bit stream of RF Samples --> RF Data File --> Software Processing.
 
 -----
 
