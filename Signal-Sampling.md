@@ -16,7 +16,25 @@ Detail level per each simple is defined by bit depth so 8-bit means 256 values o
 Bandwidth or sampling speed the amount of information an ADC can accept and convert to useful information is defined by sample rate in SPS or MSPS normally `samples per second` and `million samples per second` respectively.
 
 
-<img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/Munday_Demo_Tape_Adobe_Audition_Frame_Level.png"  width="800" height="">
+## Lines, Fields & Frames
+
+
+Below is the Munday Demo Tape [Google Drive](https://drive.google.com/open?id=1Y5xS2M14CKKi2ryjYQXBi9uGVKJ9C52b&usp=drive_fs) / [Internet Archive](https://archive.org/details/vhs-decode-munday-demo-tape-2022) loaded into an audio DAW [OcentAudio](https://www.ocenaudio.com/).
+
+Highlighted is a "frame" of signal information made by 2 separate fields:
+
+<img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_fields.png"  width="500" height="">
+
+
+Highlighted is a "line" of signal information:
+
+<img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_lines.png"  width="500" height="">
+
+
+With cutting it down to just 2 fields, inside the DAW you can decode a single frame of information from the exported FLAC file:
+
+<img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_whole_frame_2_fields_split_view.png
+"  width="800" height="">
 
 
 # Nyquist Sampling
