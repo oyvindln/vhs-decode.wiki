@@ -1,4 +1,4 @@
-This document contains advanced modify-able options inside of ld-decode, vhs-decode, hifi-decode.
+This document contains advanced modify-able options inside ld-decode, vhs-decode, hifi-decode.
 
 These are called "advanced parameters" but are more accurately, just tinkering with core components of the decoders.
 
@@ -96,7 +96,7 @@ and `--nld`
 
 [Discord Note](https://discord.com/channels/665557267189334046/665834485975351307/1070047012810137685)
 
-Modificaiton to `addons/chromaAFC.py`
+Modification to `addons/chromaAFC.py`
 
 ![](assets/images/Advanced-AdjustmentchromaAFC-Tweak.png)
 
@@ -122,6 +122,7 @@ Bottom is:
 
 
 ## NTSC
+
 
 Titan91#1526's adjustments for NTSC video.
 

@@ -1,7 +1,7 @@
 # Acronyms Guide
 
 
-This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common short-hand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity.
+This guide is something most projects forget, technical detail while needed to understand the scope and scale of abilities, is not easy to learn from the outside nor is common short-hand speak between new and current userbase members or the layman users who may stumble upon the project, we hope this guide provides some clarity, and a refresher on modern related technology. 
 
 
 ## Basic Electrical Terms
@@ -17,7 +17,7 @@ This guide is something most projects forget, technical detail while needed to u
 
 Electrolytic Cap - Fluid Wrap Based Capacitor (no longer recommended)
 
-Ceramic Cap - Solid State Capacitor (defacto for FM RF taps)
+Ceramic Cap - Solid State Capacitor (de facto for FM RF taps today)
 
 "DC" - Direct Current i.e battery/internal transformer
 
@@ -157,7 +157,7 @@ There are three versions of S-video:
 # Time Base Correction
 
 
-Time Base Correctors, Abbreviated as "TBC" is a analog signal correction method and also has dedicated hardware devices. 
+Time Base Corrector, Abbreviated as "TBC" is an analog signal correction method and also has dedicated hardware devices. 
 
 Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal. 
 
@@ -256,14 +256,14 @@ Depth Range: `8-bit`/`10-bit`/`16-bit`
 
 Sampling Rate: `Hz`, `kHz`, `MHz`
 
-This is a device that converts electrical values such as sound or video signals into digital data this is binary 0 & 1 values with bit depth such as 8 & 10 defining the range or "depth" of information on each sample 10-bit is industry standard as its within margin of error for accuracy but higher depths can be used, data however is formatted only in 8-bit or 16-bit on hardware level, software can then convert this to formats like 10-bit packed used by the DomesDayDuplicator.
+This is a device that converts electrical values such as sound or video signals into digital data this is binary 0 & 1 values with bit depth such as 8 & 10 defining the range or "depth" of information on each sample 10-bit is industry standard as it's within margin of error for accuracy, but higher depths can be used, data however is formatted only in 8-bit or 16-bit on hardware level, software can then convert this to formats like 10-bit packed used by the DomesDay Duplicator.
 
 The rate at which these devices can convert signals is normally in 
 
 - SPS - Samples Per Second and MSPS 
 - Million Samples Per Second
   
-You may also hear the term MHz of bandwidth used semi-interchangeably with sampling bandiwth.
+You may also hear the term MHz of bandwidth used semi-interchangeably with sampling bandwidth.
 
 Example; 
 
@@ -366,7 +366,7 @@ These are the most common and affordable (16-25USD) RF capture cards on the mark
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif"  width="400" height="">
 
-This is a modified Linux driver that replaces the stock control & capture driver for CX Cards onboard hardware.
+This is a modified Linux driver that replaces the stock control & capture driver for [CX Cards](CX-Cards) onboard hardware, there is also a Windows driver. 
 
 This allows via a testing mode called `RAW16` to output all signal information that's digitised directly to a RAW file `.u8` & `.u16` instead of just digitising and decoding TV Signals and Composite ones to video streams as it was originally made to do.
 
@@ -379,7 +379,7 @@ This allows via a testing mode called `RAW16` to output all signal information t
 
 Lord Poynton, Saint Poynton, The God of standards Poynton.
 
-Its Charles A. Poynton the guy who wrote the bible that everyone in video engineering or practical deployment and or development of analogue to HD era video systems has read his 2004/2012 books they are the gold reference for how's what's and whys of analogue and current era HDTV digital systems.
+Its Charles A. Poynton the guy who wrote the bible that everyone in video engineering or practical deployment and or development of analogue to HD "1080" era of video systems has read his 2004/2012 books, they are the gold reference for how's what's and why's of analogue and current era HDTV digital systems.
 
 The books you need to get your hands on to understand why are the following (PDFs available for free online from many institutions)
 
@@ -418,9 +418,10 @@ For example `V210` is lossless YUV and `R410` is lossless RGB, `ProRes HQ` is vi
 
 When people talk about a `mp4` file they generally are encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video which is why lossy codecs should never really be used for analogue media as FFV1 8-bit is smaller then even DVCPro50 an common lossy capture codec.
 
+
 ## Containers 
 
-Also called `Wrappers` interchangably. 
+Also called `Wrappers` interchangeably. 
 
 These fall into 3 main types
 
@@ -430,7 +431,7 @@ Containers like Matroska or `.mkv` are a lot better then MPEG-4 `.mp4` or QuickT
 
 Making `MKV` a far more practical container for archives ware as the former have a header/atom which if damaged makes the video stream non-usable without painful recovery, so muxing or rehousing the files data to safe containers is standard practice for archive and cold storage.
 
-There is key terms here in standard video world, 
+There are key terms here in standard video world, 
 
 `Mux` & `Muxing` is to change a format without altering its content, 
 
@@ -440,7 +441,7 @@ There is key terms here in standard video world,
 
 `Decode` is to playback the media.
 
-Hardware codecs are also a thing but its outside of the scope, but hardware supported codecs does affect playback support on devices.
+"Hardware codecs" are also a thing, but it's outside the scope, but hardware supported codecs does affect playback support on devices.
 
 
 # Magnetic Storage Mediums HDD, SSHD, SSD, NVME.
@@ -454,7 +455,7 @@ HDDs in consumer world use SATA. (SAS is more common for commercial)
 
 SAS & Fibre Channel is used by HDDs, SSDs, LTO Tape, Sony ODA and direct server to server storage such as SANs.
 
-There is two main interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express) 
+There are two main interfaces internally used by computer systems and phones today, SATA III, NVME (PCIe Express) 
 
 There is also SAS using an extended version of the SATA connector which has 12GB/s instead of SATA's 6GB/s speed used in the datacenter/server space, controller cards are available and work on consumer PC's this is note worthy if a good deal is found for HDD sales.
 
@@ -462,7 +463,7 @@ There is also SAS using an extended version of the SATA connector which has 12GB
 ## HDD - Hard Disk Drive
 
 
-Affectionately called spinning rust this is a plater of magnetic disks in an airtight helium-filled box they go upto 22TB in storage capacity in the 3.5-inch desktop sizing form factor.
+Affectionately called spinning rust this is a platter of magnetic disks in an airtight helium-filled box they go upto 30TB in storage capacity in the 3.5-inch desktop sizing form factor.
 
 1-2TB (7mm depth) (7200rpm) and 2-5TB (15mm depth) (5400rpm) in the laptop 2.5 inch form factor
 
@@ -472,10 +473,10 @@ HDD's are speed limited to around 200-320MB/s per drive at the 7200rpm spec this
 ## SSHD - Solid State Hard Drive
 
 
-SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster then the mechanical drive.
+SSHD's go up to 4TB its basically an HDD with an 8-64GB solid-state buffer (flash/nvme) that caches data for quick use from writing data to the drive locally faster or storing heavy use files like small game data for quick loading, however, this adds a layer of reliability and recovery issues as the SSD part can fail a lot faster than the mechanical drive.
 
 > [!CAUTION]
-> HDD and SSD offshelf prices are lower then ever so SSHD drives are no longer recommended to ever practically buy unless used in a RAID.
+> HDD and SSD offshelf prices are lower than ever so SSHD drives are no longer recommended to ever practically buy unless used in a RAID.
 
 
 ## SSD - Solid State Drive
@@ -516,7 +517,7 @@ Current fastest speed consumer drive:
 ## DVD
 
 
-One of the most common disc formats made, with dye based ones being cheep as anything, with much more stable metal/composite based discs being the defacto today.
+One of the most common disc formats made, with dye based ones being cheep as anything, with much more stable metal/composite based discs being the de facto today.
 
 * DVD-R Single layer 4.7GB (4.37GiB)
 
@@ -538,7 +539,7 @@ BD or Blu-Ray Disks same physical size & mechanical operation as CD/DVD (120mm) 
 
 * BDXL-QL Quadruple layer 128GB (119.2GiB)
 
-There are also re-writable versions of note their usage in the Sony XDCAM cameras before the flash storage switchover.
+There are also re-writable versions of note their usage in the Sony XDCAM cameras before they moved to using flash storage.
 
 * BD-RE Single layer RE-writeable 25 GB (23.3GiB)
 
@@ -554,7 +555,7 @@ Millennial Disc made by Millenniata (Fabricated and sold by Verbatim/Ritek today
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/M-disc-comparison-blank-vs-written.jpg"  width="300" height="">
 
-M-Discs have a black/grey look when burned, shiny golden look when non-burned, sliver looking discs are not M-Discs and most likey DataLifePlus discs which are still of archival grade. 
+M-Discs have a black/grey look when burned, shiny golden look when non-burned, sliver looking discs are not M-Discs and most likely DataLifePlus discs which are still of archival grade. 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Blu-Ray-&-BDXL-Sony-ILCE-6000-2023.04.02-19.22.16.jpg"  width="400" height="">
 
@@ -598,7 +599,7 @@ This is the newest system standardised by Japan for Blu-Ray based discs using th
 
 [Pioneer IPS-BD11J03P](https://www.amazon.co.jp/-/en/gp/product/B0BSB7WNRS/) BD-R 25GB - Certified Discs (3 Pack)
 
-Limited to 25GB Discs possible to see upto 128GB in the future.
+Limited to 25GB Discs possible to see up to 128GB in the future.
 
 
 ## GlassMaserDisc
@@ -626,7 +627,7 @@ A very cost-effective solution for large archives i.e 100+ 3-6 hour tapes, but a
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/ODA_Petasite_Library_Components.png"  width="300" height="">
 
-Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference cant damage this format in most real-world disaster situations.
+Rackmount scale in 7U units [PetaSite](https://pro.sony/en_GB/products/optical-disc/petasite-solutions) system with automated loading and unloading of cartridges providing a full-scale optical version of LTO, meant primarily for permanent offline or recovery backup storage as they can't be overwritten by software and require mechanical destruction to be erased, water chemical and electronic interference can't damage this format in most real-world disaster situations.
 
 
 ## LTO Linear Tape-Open
@@ -656,9 +657,9 @@ Like with Sony's system this scales from desktop units to rackmount scale units 
 
 Current datacentres, broadcasters, production houses and small to large businesses will most likely have LTO tape for on-site and off-site backup and or long-term archival.
 
-LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods but they are good for 20-35 years of shelf life in stable environments but have a high media migration cost to consumers.
+LTO tapes use high partial density magnetic tape, with current data storage encoding methods and physical manufacturing methods, sadly these are still very susceptible to high electromagnetic radiation but more so heat and moisture alongside mechanical ware and like videotape, these won't last long in high temperatures or survive floods, but they are good for 20-35 years of shelf life in stable environments but have a high media migration cost to consumers.
 
-High Density, Kinetically un affected by physical travel, and standardised fixed sizing allows this format to me a replace readers upgrade path for autoloader systems making it very affordable at the 100TB mark or higher of archival requirement.
+High density, and kinetically unaffected by physical travel, and standardised fixed sizing allows this format to be a "replace readers" and autoloader systems can automatically cosolidate and upgrade media to the new LTO standard, it's the most affordable at the 100TB mark or higher of archival requirement. 
 
 
 # Page End

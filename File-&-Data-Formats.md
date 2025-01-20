@@ -133,9 +133,11 @@ These have to be removed to play the files back via DAC (Digital to Analog Conve
 
 ## Full-Frame
 
+
 1135x624 PAL
 
 910x524 NTSC
+
 
 #### Active Image Area (Default)
 
@@ -144,13 +146,17 @@ These have to be removed to play the files back via DAC (Digital to Analog Conve
 
 760x488 NTSC SD
 
+
 ##### Full Vertical (VBI Area)
+
 
 928x624 PAL SD
 
 760x528 NTSC SD
 
+
 ##### IMX D10 (+32 Lines)
+
 
 720x608 PAL SD
 
