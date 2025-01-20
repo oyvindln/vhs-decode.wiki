@@ -10,6 +10,29 @@ Sub-Page [Troubleshooting Guide](Troubleshooting-Guide)
 Previous Page [The Tap List](004-The-Tap-List)
 
 
+## Table of Contents
+
+- [First please look at The Tap list Example VCR's](#first-please-look-at-the-tap-list-example-vcrs)
+- [Helpful Videos for Absolute Beginners](#helpful-videos-for-absolute-beginners)
+- [Tooling \& Equipment](#tooling--equipment)
+  - [Essentials](#essentials)
+  - [Advanced Tools](#advanced-tools)
+  - [Cleaning Supplies](#cleaning-supplies)
+  - [Maintenance Supplies](#maintenance-supplies)
+- [Step 00: Inspect \& Clean Your Device](#step-00-inspect--clean-your-device)
+- [Step 01: Find FM RF Test Points](#step-01-find-fm-rf-test-points)
+- [Step 02: Cabling \& Planning](#step-02-cabling--planning)
+- [Step 03: Mounting \& Routing](#step-03-mounting--routing)
+- [Step 04: Striping \& Soldering Cables](#step-04-striping--soldering-cables)
+- [Step 05: Installing a capacitor on your RF tap](#step-05-installing-a-capacitor-on-your-rf-tap)
+- [Step 06 Amplifier Setup](#step-06-amplifyer-setup)
+- [RF Tap Setup Examples](#rf-tap-setup-examples)
+- [Connect your RF Capture Device & Capture!](#connect-your-rf-capture-device--capture)
+  - [DdD](#ddd)
+  - [CX Cards](#cx-cards)
+  - [Clockgen Mod](#clockgen-mod)
+
+
 # [First please look at The Tap list Example VCR's](004-The-Tap-List)
 
 
@@ -968,7 +991,7 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 
-# Step 06 Aplifyer Setup 
+# Step 06 Amplifyer Setup 
 
 
 > [!WARNING]
@@ -979,7 +1002,7 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 > - DdD & MISRC both have internal-amplifyers of high quality, so while an in-deck amplifyer may not be 100% needed, it will provide a crtical perpouse of proper impedence setting to limit signal draw and potential artifacts from said signal draw on your VCR/VTR's heads pre-amplifyer.
 
 
-## [The AD4857 amplifier install guide](Amplifyer-Setup-Guide)
+## [The AD4857 Amplifier Install Guide](Amplifyer-Setup-Guide)
 
 
 <img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="600" height="">
@@ -996,10 +1019,10 @@ There are two parts to this process:
 This is physically configured via 4 SMD 0805 resistors on each of the two channels, so 2x the same value for input resistance, and 2x for gain control level. 
 
 
-## Examples
+# RF Tap Setup Examples
 
 
-Sony 8mm Camcorders 
+## Sony 8mm Camcorders 
 
 
 Sony-Hi8-CCD-TRV66E
@@ -1011,7 +1034,7 @@ Sony-Digital8-DCR-TRV238E
 <img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="400" height="">
 
 
------
+## VHS Decks
 
 Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame. 
 
@@ -1020,7 +1043,7 @@ Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame.
 
 -----
 
-Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads. 
+Panasonic NV-HD630B Video/HiFi FM & and extra composite tap mounted to BNC Bulkheads. 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
@@ -1028,7 +1051,7 @@ Panasonic-HD630 Video/HiFi FM & CVBS mounted to BNC Bulkheads.
 
 ----
 
-Panasonic-HD630 with ADA4857 amplifier.
+Panasonic NV-HD630B with ADA4857 amplifier.
 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
@@ -1038,15 +1061,7 @@ Video RF + HiFi RF routed to the amplifier then to BNC bulkheads.
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Cropped_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
 
 
-
-
-
-
-
-
-
-
-# Hook-up your capture device & capture some FM RF archives!
+# Connect your RF Capture Device & Capture! 
 
 
 > [!NOTE]
