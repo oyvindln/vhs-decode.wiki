@@ -54,7 +54,7 @@ Metadata Tools
 
 - [MediaInfo](https://mediaarea.net/en/MediaInfo)
 - [MediaInfo Lite](https://www.majorgeeks.com/files/details/mediainfo_lite.html) (Windows context menu quicktool)
-- [DVanalyse](https://mediaarea.net/DVAnalyzer) (Lossless Cut Supports Extracted Timecode Data from this tool)
+- [DVanalyse](https://mediaarea.net/DVAnalyzer) (Lossless Cut supports extracted timecode Data from this tool)
 
 Editing Tools (NLE - Non-Linear Editors)
 
@@ -62,7 +62,7 @@ Editing Tools (NLE - Non-Linear Editors)
 - [Lossless Cut](https://github.com/mifi/lossless-cut/releases) (Basic Quick Editor, Handy for cutting and chapters)
 
 
-# Davinchi Resolve 
+# DaVinchi Resolve 
 
 
 Why do we love it?
