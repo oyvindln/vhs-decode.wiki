@@ -268,7 +268,7 @@ Fix Capture Script Permissions
 
 3. The Pi Pico displays as a USB storage device if working.
 
-4. Simply drag and drop the test firmware onto the filesystem and it will automatically flash
+4. Simply drag and drop the test firmware onto the filesystem, and it will automatically flash
 
 > [!NOTE]  
 > If the unit blinks then its all good to reset and proceed.
@@ -284,15 +284,15 @@ After a successful flashing, the Pi Pico will show up as a microphone 3ch 48khz 
 
 Internal USB headers can be used for the data connection to the Pi Pico
 
-Normally PC's and Servers have internal USB 2.0 header's for basic devices.
+Normally PC's and Servers have internal USB 2.0 headers for basic devices.
 
 
 ## Shielded Case & Bracket
 
 
-As the audio ADC is unbalanced, and the clock gen board is sensitive to EMI due to high frequency clock signals being generated its recommended to shield the setup.
+As the audio ADC is unbalanced, and the clock gen board is sensitive to EMI due to high frequency clock signals being generated it's recommended to shield the setup.
 
-You can print a PCI bracket or you can drill out metal brackets.
+You can print a PCI bracket, or you can drill out metal brackets.
 
 Copper Tape + [3D Printed Case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads)
 
@@ -403,7 +403,7 @@ Part Sizes
 
 Front & Back
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.52.53.jpg" width="372" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.35.16.jpg" width="550" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.52.53.jpg" width="372" height=""><img src="assets/cxadc-clockgen-mod/Clockgen_Card_Back_Sony_ILCE-6000_2024.12.01_02.25.52.jpg" width="550" height="">
 
 
 ### Heatsinks
@@ -414,11 +414,11 @@ Front & Back
 
 L 40mm X W 40mm X H 11mm heatsinks are readily available. 
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
-
-Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://www.amazon.co.uk/Tuloka-Heatsink-heat-conducting-40-pack/dp/B07JD2NQFC/)
+<img src="assets/cxadc-clockgen-mod/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="442" height="">
 
 AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver](https://www.aliexpress.com/item/4000516293020.html?) 
+
+Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://www.amazon.co.uk/Tuloka-Heatsink-heat-conducting-40-pack/dp/B07JD2NQFC/)
 
 
 ## Jig Board 
@@ -432,7 +432,7 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 > Ensure all parts are populated in the correct orientation as shown in the image below.
 
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.09.10_18.04.55.jpg" width="400" height="">
+<img src="assets/cxadc-clockgen-mod/Clockgen_Jig_Sony_ILCE-7RM3_2025.01.18_00.52.14.jpg" width="400" height="">
 
 
 - J30: SMA Edge Mount
@@ -441,10 +441,10 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 - R1: 1K Ohm (5% tolerance or better)
 - R2: 1K Ohm (5% tolerance or better)
 - R3: 10K Ohm (5% tolerance or better)
-- 2mm thick 25mm wide double sided foam tape. 
+- 2mm thick 25mm wide double-sided foam tape. 
 - 26AGW wire in 4 colours [Link](https://s.click.aliexpress.com/e/_DC356AP)
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.53.53.jpg" width="500" height="">
+<img src="assets/cxadc-clockgen-mod/Clockgen_Jig_Mounted_Sony_ILCE-6000_2025.01.19_23.59.01.jpg" width="500" height="">
 
 > [!CAUTION]  
 > This PCB when connected to a CX Card will be under tension, ensure strong adhesive tape is used or use glue/epoxy and ensure both surfaces are cleaned with 99.9% IPA and dry before adhering.
@@ -463,7 +463,7 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 
 > Gen 2 PCB using SMA for Headswitch input and 2 clock lines, compatible with the original [3D printed case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
+<img src="assets/cxadc-clockgen-mod/Clockgen_Mainboard_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.40.33.jpg" width="400" height="">
 
 
 There is 3 off shelf boards used for this:
@@ -559,10 +559,23 @@ MODE0 with 3.3v Bridge Mod
 # Finished Setup
 
 
+<img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="1000" height="">
+
+
+# PC Installation
+
+1. Turn off system
+2. Find two available PCIe slots with 1x gen 2 or better bandwith.
+3. Find one USB 2.0 motherboard header
+4. Connect your cards to the slots and connect your SMA clock lines
+5. Connect your clockgen mainboard to the USB Header via cable or adatper.
+6. Turn the power on and follow the software guide portion of this page for configuration. 
+
+
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="1000" height="">
 
 > [!TIP]  
-> If you have space adding a side fan such as 80mm or 120mm can provide plenty of extra airflow and saves space taken by using fans on the cards/headsyncs directly.
+> If you have space adding a side fan such as 80mm or 120mm can provide plenty of extra airflow and saves space taken by using fans on the cards/heatsinks directly.
 
 
 <img src="assets/cxadc-clockgen-mod/Clockgen-with-80mm-fan-Sony_ILCE-7RM3_2024.05.15_21.51.35.jpg" width="1000" height="">
