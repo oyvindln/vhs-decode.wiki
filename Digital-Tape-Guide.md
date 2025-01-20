@@ -327,7 +327,8 @@ Digital formats without a direct to file interface, fall into SDI capture territ
 
 `SDI Out` ---> `SDI Card`  ---> `YUV Stream Out` ---> `YUV File.`
 
-It should be noted that there is multiple versions of `SD-SDI` and some standards can not be used today
+> [!NOTE]  
+> There are multiple versions of `SD-SDI` and some standards can not be used today.
 
 SDI also has playout cards to playout to video monitors and dubbing back to tape
 
@@ -339,7 +340,7 @@ SDI also has playout cards to playout to video monitors and dubbing back to tape
 
 If you have D1/D2/D3 tapes read this if not, you may ignore it!
 
-Ambridged from a conversation with [Stephen Neal](https://discord.com/channels/665557267189334046/665559943461601280/1263398625120096266) - 18/07/2024
+Abridged from a conversation with [Stephen Neal](https://discord.com/channels/665557267189334046/665559943461601280/1263398625120096266) - 18/07/2024
 
 
 As others have said - the `.tbc` file format used for composite storage in vhs/ld-decode is based on the 4fsc format (It is true 4fsc for NTSC sources, but not quite 4fsc for PAL because it has a whole number of samples for every line - 1135 - whereas EBU PAL 4fsc has 1135+(4/625) samples each line (The EBU 4fsc format has one line with 2 additional samples in each field to keep things frame repetitive - because the PAL subcarrier whilst derived from fH like NTSC, doesn't have a whole number of subcarrier samples per line, unlike NTSC) 
@@ -354,7 +355,6 @@ As they were the only real 4fsc digital sources and destinations (often used as 
 
 A lot of 4:2:2 SD-SDI stuff is also limited to 8-bit (even though the standard supports 10-bit) - so anything that went through a 4:2:2 SDI chain (where vision mixers and DVEs may have been limited to 8-bit) may well also be capped at 8-bit (even if recorded to 10-bit capable Digital Betacam)
 
-
 So the reality is that if you're capturing content that was edited on 2", 1", D2 or D3 - there's no real point in capturing at a significantly higher bit-depth. D2 and D3 were deemed the gold standard of recorders for composite analogue (and many broadcasters copied their 2" and 1" archive to those formats to preserve it). (Component analogue VTRs like Betacam SP and MII were used in composite production too - and they too had 8-bit depth TBCs and CTDM chroma processing on and off tape)
 
 The reality is that there are very few composite sources (other than a live camera output) that would benefit from >8 bit sampling?  The broadcast industry certainly didn't deem it worth using for a potential quantisation noise reduction (the sources are noisy enough that your benefits of reducing quantisation noise are likely to give you minimal returns)
@@ -367,7 +367,8 @@ The reality is that there are very few composite sources (other than a live came
 
 Cheapest most readily available SDI/HDMI capture cards with modern drivers.
 
-*Note on there monitor out/playout modes for the decklink 4k video formats have to be V210/DVCPro50 or similarly compliant flagged formats.
+> [!WARNING]  
+> The monitor out/playout modes for the decklink 4k video formats have to be V210/DVCPro50/ProRes or similarly compliant flagged formats.
 
 <img src="assets/images/Conventional/blackmagic-decklink_mini.png" width="400" height="">
 
@@ -538,7 +539,7 @@ Lightweight version of media info with context menu option when right clicking f
 
 Image needed of current Magex suite*
 
-[StaxRip](https://github.com/staxrip/staxrip) a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/) / [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool. (Windows Only Currently) - Easy QTGMC Deinterlacing for windows users.
+[StaxRip](https://github.com/staxrip/staxrip) a [Avisynth](http://avisynth.nl/index.php/Main_Page) / [Vapoursynth](https://www.vapoursynth.com/) / [FFmpeg](https://ffmpeg.org/) Graphical Scripting Tool. (Windows Only Currently) - Easy QTGMC deinterlacing for Windows users.
 
 <img src="assets/images/Post-Processing/StaxRip_Digital8_Job_Demo.png"  width="400" height="">
 
@@ -593,7 +594,7 @@ Monitoring Window
 ## Processing Ingested Tapes
 
 
-There is 3 things you can do, 
+There are 3 things you can do, 
 
 - `Metadata`
 - `Deinterlace`
@@ -606,7 +607,7 @@ Denoising and deblocking is a matter of personal preference as its already digit
 
 It is recommended when re-encoding lossy codecs like DV/HDV etc to always encode to a 4:2:2 chroma sampled codec like ProRes HQ or FFV1 to prevent any chroma scaling issues.
 
-It's recommended to break files by date cuts, and save each file's metadata with `Media Info` to a .TXT file so the original metadata is human readable and better from a asset management perspective.
+It's recommended to break files by date cuts, and save each file's metadata with `Media Info` to a .TXT file, so the original metadata is human-readable and better from a asset management perspective.
 
 For SDI capture formats, capture V210 then re-encode to Lossless FFV1 with FLAC compressed audio, unless you have V-Record setup then directly capture lossless compressed to save time.
 
@@ -624,7 +625,7 @@ The example here is an `.avi` capture (via Adobe Premier Pro) which only breaks 
 `DVAnalyse Tape File` --> `Export DVAnalyse Summary` --> `Import Media & Summary to Lossless Cut`
 
 
-This is now the first and only fully viable cross platform workflow that preserves original metadata.
+This is now the first and only fully viable cross-platform workflow that preserves original metadata.
 
 <img src="assets/images/Post-Processing/DV_Analyzer_File_Summary.png"  width="500" height=""><img src="assets/images/Post-Processing/LosslessCut_Import-DVAnlyse.png"  width="600" height="">
 
@@ -755,7 +756,7 @@ Too Be Added
 
 There is a [dedicated sub-doc](Deinterlacing) on the subject of interlaced & de-interlacing
 
-There is 2 options today QTGMC & BWDIF unless your stuck to FFmpeg only then QTGMC is always recommended. 
+There are 2 options today QTGMC & BWDIF unless your stuck to FFmpeg only then QTGMC is always recommended. 
 
 Deinterlacing with Avisynth/Vapoursynth - [StaxRip Is here with a range of templates](https://drive.google.com/file/d/1ewhcYjIPZByM6CP9sMlvMm2mrULN7ei3/view?usp=sharing).
 
@@ -778,16 +779,16 @@ Replace `bwdif` with `bwdif_cuda` if you want to use NVidia GPU accelerated enco
 
 PAL:
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:-1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
 
 NTSC: 
 
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:-1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
 
 HD:
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:-1:0 -c:v prores -profile:v 3 -vendor apl0 -bits_per_mb 8000 -quant_mat hq -mbs_per_slice 8 -pix_fmt yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 -c:a pcm_s16le -ar 48000 OUTPUT_BDWIF_Progressive.mov
 
 </details>
 
@@ -801,19 +802,19 @@ HD:
 
 PAL:
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:-1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -top 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt470bg -colorspace bt470bg c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
 
 NTSC: 
 
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:-1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries smpte170m -colorspace smpte170m c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
 
 HD:
 
 
-    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
+    ffmpeg -i INPUT.xxx -movflags use_metadata_tags -map_metadata 0 -vf bwdif=1:-1:0 -c:v ffv1 -coder 1 -context 1 -g 1 -level 3 -slices 16 -slicecrc 1 -pixel_format yuv422p10le -color_range tv -color_primaries bt709 -colorspace bt709 c:a flac -sample_fmt s16 -ar 48000 OUTPUT_BDWIF_Progressive.mkv
 
 
 </details>
@@ -822,7 +823,7 @@ HD:
 ## Using FFmpeg with digital tapes 
 
 
-This short hand list breaks down the basic arguments used for processing files with FFmpeg.
+This shorthand list breaks down the basic arguments used for processing files with FFmpeg.
 
 Audio comes in `48khz 16-bit` & `32khz 12-bit` with 4 channels in PCM uncompressed. 
 
@@ -876,7 +877,7 @@ Example of a blank and correctly flagged progressive exports for NTSC & PAL usin
 ## Preserving Timecode & Flagging 
 
 
-Ancillary Data can be a pain so `AMCDX Video Patcher` allows us to manually take the metadata values we can read from files with tools like `Media Info` and update the values in our final processed file if its an `.mov`, `.mp4` or `.mxf`.
+Ancillary Data can be a pain so `AMCDX Video Patcher` allows us to manually take the metadata values we can read from files with tools like `Media Info` and update the values in our final processed file if it's a `.mov`, `.mp4` or `.mxf`.
 
 
 The value to read and copy is `subcode timecode` It looks like this:
@@ -910,7 +911,7 @@ For media archival this falls to
 - Optical (Blu-Ray)
 - NAS/RAID HDD arrays 
 
-Proper cold store archives are key to be made as soon as possible after ingest and inspection, before committing to a large transfer its best to run the numbers are prepare cold storage beforehand. 
+Proper cold store archives are key to be made as soon as possible after ingest and inspection, before committing to a large transfer it's best to run the numbers to properly prepare and allocate space for cold storage beforehand. 
 
 For example 1x MiniDV will fit on a 25GB Optical Disc alongside notes and photos of the physical tape.
 

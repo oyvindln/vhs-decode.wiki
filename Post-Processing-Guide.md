@@ -182,8 +182,6 @@ Install Vapoursynth Editor
     apt-get install vapoursynth-editor
 
 
-
-
 # Index 
 
 
@@ -207,7 +205,6 @@ StaxRip, Hybrid
 Manual/Advanced Scripting
 
 AvsPMod
-
 
 
 # De-Noising
@@ -279,7 +276,7 @@ PAL
 :: Upscale PAL video to the 4k bracket for YT use.
 pushd %~dp0
 echo Upscaling to 4k bracket 
-ffmpeg.exe -hwaccel auto -i "%~1" -pix_fmt yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries bt470bg -colorspace bt470bg -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"
+ffmpeg.exe -hwaccel auto -i "%~1" -pix_fmt yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bwdif=1:-1:0 -c:a copy -color_range tv -color_primaries bt470bg -colorspace bt470bg -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"
 echo Done. 
 PAUSE
 ``````````````
@@ -290,7 +287,7 @@ NTSC
 :: Upscale NTSC video to the 4k bracket for YT use.
 pushd %~dp0
 echo Upscaling to 4k bracket 
-ffmpeg.exe -hwaccel auto -i "%~1" -pix_fmt yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bdwif auto -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"
+ffmpeg.exe -hwaccel auto -i "%~1" -pix_fmt yuv422p10le -vf scale=2880:2176 -c:v ffv1 -aspect 4:3 -vf bwdif=1:-1:0 -c:a copy -color_range tv -color_primaries smpte170m -colorspace smpte170m -color_trc bt709 "%~n1_YT_4k_Scaled.mkv"
 echo Done. 
 PAUSE
 ``````````````
@@ -383,38 +380,59 @@ A high speed modern deinterlacer ideal for digital content
 <summary>BDWIF FFmpeg Command Options</summary>
 <br>
 
-'mode'
+Example:
+
+    ffmpeg -i input.mkv -c:a aac -b:a 320k -c:v libx264 -b:v 10M -maxrate 20M -bufsize 2M -vf bwdif=1:-1:0,format=yuv420p,scale=720:576 -tune grain -aspect 4:3 output.mp4
+
+`-vf bwdif=1:-1:0` - is the most common usage if your files are flagged properly. 
+
+
+## Mode
+
+
 The interlacing mode to adopt. It accepts one of the following values:
 
 '0, send_frame'
+
 Output one frame for each frame.
 
 '1, send_field'
+
 Output one frame for each field.
 
 The default value is send_field.
 
-'parity'
+
+## Parity
+
+
 The picture field parity assumed for the input interlaced video. It accepts one of the following values:
 
 '0, tff'
-Assume the top field is first.
+
+Assume the top field is first. (analog tapes)
 
 '1, bff'
-Assume the bottom field is first.
+
+Assume the bottom field is first. (digital tapes)
 
 '-1, auto'
+
 Enable automatic detection of field parity.
 
 The default value is auto. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.
 
-'deint'
+## Deint
+
+
 Specify which frames to deinterlace. Accept one of the following values:
 
 '0, all'
+
 Deinterlace all frames.
 
 '1, interlaced'
+
 Only deinterlace frames marked as interlaced.
 
 The default value is all.
@@ -459,7 +477,7 @@ The RGB primaries used in NTSC-J and Rec 709 are different - so you need to map 
 
 You need to know what the actual NTSC-J RGB primaries are in CIE space - as the primaries in the spec may not be the ones actually used in the telecine that transferred the film in reality (and going to this level of detail may be impossible and send you mad)
 
-Gamma... (Not really that well defined or stuck to)
+Gamma... (Not really that well-defined or stuck to)
 
 NTSC-J lack of set-up (and whether it's been followed on the NTSC content you have) plus film stuff can often be given a 'look' (crushed blacks, raised blacks, gamma tweaked, colour cast, saturation change etc.) in the telecine intentionally by a director or colourist wanting a specific look.  Without being in their heads 'correct' is difficult to define.
 
