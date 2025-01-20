@@ -12,7 +12,11 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 # Download & Usage
 
 
-Self-Contained Builds: [MacOS (Intel & Arm)](https://github.com/oyvindln/vhs-decode/releases)
+Self-Contained builds are published on the releases page: [MacOS (Intel & Arm)](https://github.com/oyvindln/vhs-decode/releases)
+
+> [!CAUTION]
+> Due to developers not physically owning a range of Apple x86 and Arm systems, this is entirely tested by community members, and virtual environments, binaries may be broken, but we will try to maintain manual building until this situation changes.
+
 
 We have support for Apple Silicone (ARM) and Apple Intel (x86) systems.
  
@@ -21,10 +25,6 @@ Open a terminal after moving the apps to your applications directory.
 Run `decode.app` with `vhs`, `ld`, `cvbs`, `hifi` at the start i.g `decode.app vhs` calls the decoder you desire, commands are universal.
 
 Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call tools via `tbc-tools.app ld-chroma-decoder`.
-
-
-> [!NOTE]  
-> Due to developers not physically owning a range of apple x86 and Arm systems, this is entirely tested by community members, and virtual environments.
 
 
 ## DomesDay Duplicator (DdD)
@@ -84,7 +84,6 @@ Then build ld-tools suite:
     cmake --install build 
 
 This should install the binaries in your bin folder, otherwise you can run them from the vhs-decode folder.
-
 
 
 ## Notes  
