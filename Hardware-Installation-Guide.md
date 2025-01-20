@@ -10,7 +10,7 @@ Sub-Page [Troubleshooting Guide](Troubleshooting-Guide)
 Previous Page [The Tap List](004-The-Tap-List)
 
 
-## [First please look at The Tap list Example VCR's](004-The-Tap-List)
+# [First please look at The Tap list Example VCR's](004-The-Tap-List)
 
 
 Firstly see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, below is the methods we use, but the guide overall focuses on basic soldering which has the most use from both a RF Tapping but also a basic repair skill perspective.
@@ -32,8 +32,9 @@ Either way you go however this **does not mean** you can neglect the basics of c
 ### Soldered Method
 
 
-This involves simple non-complex surface soldering of an signal and ground wire from test points or head amplifiers, with a 3.3uf to 10uf capacitor in-line to limit signal draw to allow normal playback for real-time reference capture during RF capture.
+This involves simple non-complex surface soldering of a signal and ground wire from test points or head amplifiers, with a 3.3uf to 10uf capacitor in-line to limit signal draw to allow normal playback for real-time reference capture during RF capture.
 
+> This example is a direct tap, with only a 10uf cap added in-line. 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
@@ -159,7 +160,7 @@ You will need the following items
 
 Worth it for anything related to electronic's work, and can make life a lot easier for servicing and fine-tuning.
 
-- LCR readers [Dedicated](https://s.click.aliexpress.com/e/_DEeW5Zb) / [Tweezer](https://www.aliexpress.com/item/1005007943998749.html?)
+- LCR readers [Dedicated](https://s.click.aliexpress.com/e/_DEeW5Zb) / [Tweezer](https://s.click.aliexpress.com/e/_oliewJx)
 
 - Analog Benchtop Oscilloscope (20-40mhz)
 
@@ -203,7 +204,7 @@ Here's the PINECIL with a built-up kit.
 - [Extractor](https://s.click.aliexpress.com/e/_Depbvlv) / [Extra Filters](https://s.click.aliexpress.com/e/_De2KoDN)
 - [Hot Air Station](https://s.click.aliexpress.com/e/_DEwgSIR)
 
-A fancy but immense lifespan saving item is a de-soldering vacuum station if you ever plan to remove THT/Though Hole components this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring loaded solder sucker.
+A fancy but immense lifespan saving item is a de-soldering vacuum station if you ever plan to remove THT/Though Hole components this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring-loaded solder sucker which are only practical with low melt/temperature solder being added to a joint first. 
 
 
 - [KATSU / ProsKit Desoldering Station](https://s.click.aliexpress.com/e/_De48dcf) / [Video Demo](https://www.youtube.com/watch?app=desktop&v=tfuXHNDy3zU)
@@ -563,7 +564,7 @@ Some Video8 & Hi8 devices have service jig points via universal flex cables.
 <img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg" width="300" height="">
 
 
-# Types of RF Connectors
+## Types of RF Connectors
 
 
 ## **BNC**  
@@ -675,7 +676,7 @@ If you wish to not hard modify players or a jig board then you can install a cap
 <img src="assets/images/Hardware-Guide/DC-Blocker-BNC.png" width="300" height="">
 
 
-## Step 02: Cabling & Planning
+# Step 02: Cabling & Planning
 
 
 <img src="assets/images/Hardware-Guide/RG316&RG178-Sony-ILCE-7RM3-2022.10.12-19.12.22.JPG" width="700" height="">
@@ -692,7 +693,7 @@ If you wish to not hard modify players or a jig board then you can install a cap
 - Premade BNC bulkheads can be chopped and cut to size, allowing you to mount first and solder later once routing is planned.
 
 
-## Step 02: Mounting & Routing 
+# Step 03: Mounting & Routing 
 
 
 Metal decks will normally need a drill press, but plastics decks can be easily melted and excesses cut away. 
@@ -711,7 +712,7 @@ After finding the best places for the BNC bulkheads and test fitting them you ca
 <img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg" width="600" height="">
 
 
-## Step 03: Striping & Soldering Cables
+# Step 04: Striping & Soldering Cables
 
 
 Keep these 3 things handy at this stage
@@ -790,7 +791,7 @@ Ends are finger twisted, then fresh solder is flowed onto them with a bevel/chis
 <img src="assets/images/Hardware-Guide/RG316_BNC_Soldered_Sony_ILCE-6000_2024.03.28_14.07.22.jpg" width="600" height="">
 
 
-## Insulating Your Connectors
+### Insulating Your Connectors
 
 
 Once you know you have a good weld on the signal and ground solder joints this stops stray contact with dust and other wires.
@@ -809,7 +810,7 @@ You can do this with:
 <img src="assets/images/Hardware-Guide/RG316_BNC_Insulated_Sony_ILCE-6000_2024.03.28_14.21.19.jpg" width="500" height="">
 
 
-# Step 03: Installing a capacitor on your RF tap
+# Step 05: Installing a capacitor on your RF tap
 
 
 ## Bar Style 
@@ -857,7 +858,7 @@ This is very simple in practice.
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.05.26.JPG" width="300" height="">
 
 
-# What NOT to do!
+## What NOT to do!
 
 
 > [!CAUTION]
@@ -967,11 +968,15 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 
-# Aplifyer Setup 
+# Step 06 Aplifyer Setup 
 
 
 > [!WARNING]
-> This section is in its own dedicated wiki page, as amplifyers are ment to be deployed after inital setup and testing phase of deplying a deck for FM RF arhcival, byt they can be deployed direcly if you plan and prepare ahead of time.
+> - This section is in its own dedicated wiki page, as amplifyers are ment to be deployed after inital setup and testing phase of deplying a deck for FM RF capture use.
+> 
+> - Amplifyers can be deployed direcly if you plan and prepare ahead of time.
+> 
+> - DdD & MISRC both have internal-amplifyers of high quality, so while an in-deck amplifyer may not be 100% needed, it will provide a crtical perpouse of proper impedence setting to limit signal draw and potential artifacts from said signal draw on your VCR/VTR's heads pre-amplifyer.
 
 
 ## [The AD4857 amplifier install guide](Amplifyer-Setup-Guide)
@@ -985,11 +990,10 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 
 There are two parts to this process:
 
-- `finding your input termination`
-- `finding your gain level`
+- `finding your output resistance` (this sets your input termination)
+- `finding your gain level` (this is what you base your gain setting off)
 
-This is done via 4 SMD 0805 resistors on each channel, 2x the same value for input resistance, and 2x for gain control level. 
-
+This is physically configured via 4 SMD 0805 resistors on each of the two channels, so 2x the same value for input resistance, and 2x for gain control level. 
 
 
 ## Examples
@@ -1032,6 +1036,14 @@ Panasonic-HD630 with ADA4857 amplifier.
 Video RF + HiFi RF routed to the amplifier then to BNC bulkheads.
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Cropped_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg" width="500" height="">
+
+
+
+
+
+
+
+
 
 
 # Hook-up your capture device & capture some FM RF archives!
