@@ -19,7 +19,6 @@ Knowing what your looking at is key to getting the best possible results out of 
 This will save what's displayed, we use the luma or Y channel only for error examples mostly, but errors are more variable for colour as it has to interact with the chroma-decoder, and a fully decoded to video file colour image should be made before calling it an actual error and both should be submitted.
 
 
-
 ## Clean Capture & Decode
 
 
@@ -84,7 +83,7 @@ Dropouts are normally due to disc rot and are normally hard black.
 
 <img src="assets/images/example-media/Signal-&-Capture-Errors/frame_pal_source_ar43_14998_RIMD_1971_VHS_tbc_single_dirty_head.png" width="600" height="">
 
-This is ware one field has a drasticlly diffrent SNR when being slowly clogged. 
+This is ware one field has a drastically different SNR when being slowly clogged. 
 
 
 ## Head Clog
@@ -129,6 +128,17 @@ https://github.com/oyvindln/vhs-decode/assets/3205312/20f50c02-f510-47ad-babc-99
 ## Horizontal Frame Jitter
 
 https://github.com/oyvindln/vhs-decode/assets/3205312/2580d6d2-dc29-4541-a6df-c2a618802843
+
+
+## Horizontal Line 
+
+Example from [issue #166](https://github.com/oyvindln/vhs-decode/issues/166#issuecomment-2600979826)
+
+https://github.com/user-attachments/assets/831d437f-a272-467e-81b7-af9b6b2e87dc
+
+Fixed 
+
+https://github.com/user-attachments/assets/b7743e2d-ad70-4bc7-b7a1-fc30792a9c1a
 
 
 # Credit & References
