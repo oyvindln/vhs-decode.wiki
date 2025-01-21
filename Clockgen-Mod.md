@@ -18,7 +18,7 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 ## What is this doc?
 
 
-This doc is a 1 page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin off of this just using wires and a Pi Pico on its own. 
+This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin-off of this just using wires and a Pi Pico on its own. 
 
 - [Rene Wolfs Original GitLab](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
 - [Namazso's simplified Version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
@@ -254,7 +254,7 @@ Fix Capture Script Permissions
 `chmod +x cxadc-sync-capture.sh`
 
 
-# Buidling the Clockgen
+# Building the Clockgen
 
 
 ## Pi Pico Firmware Flashing
@@ -512,7 +512,7 @@ Secondary:
 
 
 > [!NOTE]  
-> The Si5351A kit headers are not recommended for socketed connectors, its recommended to solder headers then the board to said 2.54mm headers directly to ensure a secure connection.
+> The Si5351A kit headers are not recommended for socketed connectors, It's recommended to solder headers then the board to said 2.54mm headers directly to ensure a secure connection.
 
 
 ## PCM1802 Board
