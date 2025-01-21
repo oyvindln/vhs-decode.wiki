@@ -46,7 +46,7 @@ This can also allow you to add a Composite output on for example SCART-only PAL 
 # TV Systems 
 
 
-Analog TV Systems
+A small version of the full [TV Systems](TV-Systems) page. 
 
 <img src="assets/images/graphics/TV_Systems_of_The_World.png" width="500" height="">
 
@@ -61,7 +61,7 @@ Each region in the world initially adopted a fixed field/frame rate wise then a 
 
 These are the most common standards but sub-variants like NTSC-J, PAL-N, PAL-M etc can be very confusing SECAM is its own colour-encoding scheme adjacent to PAL at the same frame/field rate.
 
-PAL decks for example can also playback NTSC tapes but the video output will be NTSC 29.97i frame rate with PAL 4.43MHz colour signal out the back video ports, this is what native PAL-N is for example.
+PAL decks for example can also play NTSC tapes however while the video output will be 29.97i frame rate with either upconverted NTSC 4.43 colour or PAL 4.43MHz converted colour signals out the back video ports, this is what native PAL-N is for example.
 
 Australia of note had a 576p50 standard for broadcasting.
 
@@ -92,13 +92,13 @@ S-Video has Y + C (Modulated C) on 2 pairs of shielded signal and ground wires
 
 All use a “colour under” system of recording.
 
-In this system, the luminance (B/W image information) is separated from the chroma (colour) information and sent to dedicated circuits to be processed.
+In this system, the luminance (B/W image information) is both in the FM domain, and physically on the VCR separated from the chroma (colour) information and sent to dedicated circuits to be processed.
 
-The luminance signal is then used to FM modulate a carrier before it is recorded on the videotape, the chroma signal is then heterodyned with a local oscillator signal to down-convert the 3.58 MHz* frequency before being recorded onto the videotape.
+The luminance signal is then used to FM modulate a carrier before it is recorded on the videotape, the chroma signal is then heterodyned with a local oscillator signal to down-convert the 3.58 MHz (NTSC) or 4.43 MHz (PAL) frequency before being recorded onto the videotape.
 
 Ranges slightly differ based on TV system & format.
 
-Hence Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Video" as we now call it.
+Hence, Luminance & Chrominance ends up as 2 separate .TBC files a digital "S-Video" as we now call it.
 
 
 ## Composite & S-Video
@@ -234,7 +234,7 @@ This is an RF signal that has no modulation, such as Linear audio that goes from
 
 **F**requency **M**odulated **R**adio **F**requency
 
-This is an audio or video signal but the information is compressed via modulation onto carriers for transmission or storage like FM Radio or VHS tapes etc.
+This is an audio or video signal however the information is compressed via modulation onto carriers for transmission or storage like FM Radio over the air or recorded onto magnetic tape etc.
 
 Notably formats like Video8/Hi8 use multiple modulated carriers to put video/hifi/timecode and output it via a single signal path on playback ware as formats like vhs/(betamax PAL) have separate audio and video FM signal paths that require capturing.
 
@@ -366,7 +366,7 @@ These are the most common and affordable (16-25USD) RF capture cards on the mark
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Timeout-10sec-CXADC-Capture.gif"  width="400" height="">
 
-This is a modified Linux driver that replaces the stock control & capture driver for [CX Cards](CX-Cards) onboard hardware, there is also a Windows driver. 
+This is a modified Linux driver that replaces the stock control & capture driver for [CX Cards](CX-Cards) hardware, there is also a Windows driver. 
 
 This allows via a testing mode called `RAW16` to output all signal information that's digitised directly to a RAW file `.u8` & `.u16` instead of just digitising and decoding TV Signals and Composite ones to video streams as it was originally made to do.
 
@@ -379,7 +379,7 @@ This allows via a testing mode called `RAW16` to output all signal information t
 
 Lord Poynton, Saint Poynton, The God of standards Poynton.
 
-Its Charles A. Poynton the guy who wrote the bible that everyone in video engineering or practical deployment and or development of analogue to HD "1080" era of video systems has read his 2004/2012 books, they are the gold reference for how's what's and why's of analogue and current era HDTV digital systems.
+Its [Charles A. Poynton](https://www.poynton.ca/) the guy who wrote the bible that everyone in video engineering or practical deployment and or development of analogue to HD "1080" era of video systems has read his 2004/2012 books, they are the gold reference for how's what's and why's of analogue and current era HDTV digital systems.
 
 The books you need to get your hands on to understand why are the following (PDFs available for free online from many institutions)
 
@@ -416,7 +416,7 @@ These fall into pretty clear types
 
 For example `V210` is lossless YUV and `R410` is lossless RGB, `ProRes HQ` is visually lossless, and `FFV1` is lossless compressed, with `FLAC` notably being 2:1 ratio lossless compressed for audio files, and lossy `AVC/H.264` but image quality to bitrate has gotten better with `HEVC/H.265` and the new `AV1` however the less compressed a codec is the less compute power it requires to playback.
 
-When people talk about a `mp4` file they generally are encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video which is why lossy codecs should never really be used for analogue media as FFV1 8-bit is smaller then even DVCPro50 an common lossy capture codec.
+When people talk about a `mp4` file they generally are encoding a video codec like AVC/H.264 to that container without knowing context past higher bitrate good and lower means mushy video which is why lossy codecs should never really be used for analogue media as FFV1 8-bit is smaller than even DVCPro50 an common lossy capture codec.
 
 
 ## Containers 
@@ -498,7 +498,7 @@ Due to the direct high bandwidth connection consumer storage drives have gone in
 
 These are mainly used for Boot/Games/Recording & buffer/cache drives in more advanced use like 1PB array storage servers.
 
-As of 2023 NVME is widely adopted by cameras SD & CF cards are slowly being phased out by SD/CF Express as it's and more universally easier to implement in the mirrorless/cine market, of note CFexpress Type B can use M.2 drives directly in caddies are taking over by storm, alongside CFexpress Type A with external enclosure adapters. 
+As of 2023 NVME is widely adopted by cameras SD & CF cards are slowly being phased out by SD/CF Express as it's universally easier to implement in the mirrorless/cine market, of note CFexpress Type B can use M.2 drives directly in caddies are taking over by storm, alongside CFexpress Type A with external enclosure adaptors. 
 
 Currently, the max capacities on the consumer market are the following:
 
