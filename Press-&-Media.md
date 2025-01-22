@@ -1,7 +1,7 @@
 # Contact
 
 
-Harry Munday (UK - GMT Time) (harry@opcomedia.com)
+Harry Munday (UK - GMT Time) (harry@opcomedia.com) (Discord: therealharrypm)
 
 For questions, live demonstrations or just general support regarding the project I am the best to reach out to for directions.
 
@@ -28,9 +28,9 @@ For quick keyword lookup and historical development references and links please 
 # Wording and naming 
 
 
-The order of explaining and demonstrating the projects one should bare this in mind.
+The order of explaining and demonstrating the projects one should keep in mind.
 
-3 step process is as follows:
+The 3 step process is as follows:
 
 `Hardware FM RF Capture` --> `Decoding FM Audio to PCM` & `Decoding FM Video to CVBS or S-Video .tbc files` 
 
@@ -44,12 +44,12 @@ The order of explaining and demonstrating the projects one should bare this in m
 
 This should be referred to as the `FM RF Archival Method` as its the most direct and clear definition, as capture should not be conflated or limited by association with any particular hardware product or software processing chain, its just the ingest method for the decode projects, but an archival method in of its self using any [analogue to digital converters](https://github.com/oyvindln/vhs-decode/wiki/Technical-Breakdowns) with enough sampling rate and suitable frequency input range per format.
 
-Its the equivalent of just capturing PCM lossless audio from microphones or baseband tape directly in concept and data formatting is a standard waveform just like audio, you can literally open a FLAC compressed archive and cut individual fields/frames out of a signal and decode it via any standard audio editing tools.
+It's the equivalent of just capturing PCM lossless audio from microphones or baseband (linear/non-modulated) tape directly in concept and data formatting it is a standard waveform just like audio, you can literally open a FLAC compressed archive and cut individual fields/frames out of a signal and decode it via any standard audio editing DAW.
 
 
-<img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/Munday_Demo_Tape_3-equals-1-frame-waveform-cutting.png" width="600" height="">
+<img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_whole_frame_2_fields_split_view.png" width="600" height="">
 
-> Munday Demo Tape (30sec) selection and decoded fields from the start of the RF capture segment. 
+> [Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) (30sec) selection and 2 decoded fields or 1 frame.
 
 
 ## Processing
@@ -60,7 +60,7 @@ Its the equivalent of just capturing PCM lossless audio from microphones or base
 This should be accurately referred to as software defined decoding or demodulation, time base correction, baseband processing & colourising data. 
 
 - Software Tape Decoding (FM RF to 4fsc S-Video/CVBS on file `.tbc`)
-- Software VBI data reading, Dropout concealment, Audio Alinement
+- Software VBI data reading, Dropout concealment, Audio Alignment
 - Software Chroma/Comb Decoding (`.tbc` to YUV Video)
 - FFmpeg based video rendering and export tool. (tbc-video-export)
 
@@ -78,16 +78,16 @@ Deinterlaced with QTGMC, encoded with Resolve or FFmpeg etc for example is also 
 
 This document is being made after a certain poorly written hack a day article, we love media coverage but hate when it promotes out of date information and lacks breaking down the most important aspect, that <u>the initial FM RF capture is the preservation method</u> and is very much so agnostic or universal on practically all analogue tape formats using FM modulation.
 
-We can safely say that analogue capture has hit its end in terms of technological acquisition, and archival, now processing it into images, sound and digital data is what vhs-decode/hifi-decode/cvbs-decode/ld-decode endeavours to provide for those archival captures right now and into the far future with the suit being possible to deploy in a entirely self contained archive today on Windows for example, but with Linux based development and MacOS support.
+We can safely say that analogue capture has hit its end in terms of technological acquisition, and archival, now processing it into images, sound and digital data is what vhs-decode/hifi-decode/cvbs-decode/ld-decode endeavours to provide for those archival captures right now and into the far future with the suit being possible to deploy in a entirely self-contained archive today on Windows for example, but with Linux based development and MacOS support.
 
-It should be clearly stated that this is not just a single project, in fact it's a highly accessible media-preserving toolset with a family of projects and developers, tinkers & enthusiasts working together to improve archival and preservation of analogue media in the digital domain, entirely replacing lower quality, old and cost inflated methods, allowing anyone with standard computing hardware to get better then restoration house results at home.
+It should be clearly stated that this is not just a single project, in fact it's a highly accessible media-preserving toolset with a family of projects and developers, tinkers & enthusiasts working together to improve archival and preservation of analogue media in the digital domain, entirely replacing lower quality, old and cost inflated methods, allowing anyone with standard computing hardware to get better than restoration house results at home.
 
 The RF Capture projects & hardware in order of development is CXADC (Driver for PCI/PCIe 1x CX Cards) & DomesDayDuplicator (USB 3.0 based solution), The [RTLSDR](RTLSDR) has also been added for use in HiFi Audio capture and Realtime decoding via [GNU Radio](https://www.gnuradio.org/) scripts.
 
 The Decoding projects and tools are in order of development [LD-Decode](https://github.com/happycube/ld-decode/wiki), [VHS-Decode](https://github.com/oyvindln/vhs-decode#readme), [CVBS-Decode](https://github.com/oyvindln/wiki/CVBS-Composite-Decode), [HiFi-Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage), [TBC-To-Analogue-FL2K](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue), [RTLSDR-Decode](RTLSDR), [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export).
 
 
-The projects are all under the DomesDay86 discord community umbrella with members sharing code, sample data and generally assisting and advancing each others work, with core members and developers in the United Kingdom, United States, Scandinavia & Mainland Europe.
+The projects are all under the DomesDay86 discord community umbrella with members sharing code, sample data and generally assisting and advancing each others works, with core members and developers in the United Kingdom, United States, Scandinavia & Mainland Europe, and a truly global userbase.
 
 
 # Tape Decoding & HiFi Decoding 
@@ -131,9 +131,9 @@ These TBC files can be played and inspected with `ld-analyse` (GNU radio too!), 
 # Is this new technology?
 
 
-Nope, the analogue to digital converter in the DomesDayDuplicator and the CX Cards are both using hardware from 2000~2002 era, but this is the first fully open-source workflow that has a built up a hardware and software tool chain anyone can deploy and that is truly future proofed due to being entirely open-sourced using universal raw data and standard waveform data formats. 
+Nope, the analogue to digital converter in the DomesDayDuplicator and the CX Cards are both using hardware from 2000~2002 era, but this is the first fully open-source workflow that has a built-up a hardware and software tool chain anyone can deploy and that is truly future proofed due to being entirely open-sourced using universal raw data and standard waveform data formats. 
 
-Now anyone who is well informed will know Cube-Tec have there own version of RF capture called "RF Direct Transfer" under the "QUADRIGA" line but all processing is via a "black-box" solution using an FPGA based system, aimed primary at broadcast stable formats like BetaCam/BetaCam SP, witch vhs-decode has the ability to support, however what there solution fails to offer is an open source method to use the RF data captured, nor a universal decoded file format as they used DPX image sequence data rather then generic GREY16 data that can be piped to a DAC to produce CVBS/S-Video playback.
+Now anyone who is well-informed will know Cube-Tec have their own version of RF capture called "RF Direct Transfer" under the "QUADRIGA" line, but all processing is via a "black-box" solution using an FPGA based system, aimed primary at broadcast stable formats like BetaCam/BetaCam SP, witch vhs-decode has the ability to support, however what there solution fails to offer is an open source method to use the RF data captured, nor a universal decoded file format as they used DPX image sequence data rather than generic GREY16 data that can be piped to a DAC to produce CVBS/S-Video playback.
 
 
 ## The RF Capture Hardware
