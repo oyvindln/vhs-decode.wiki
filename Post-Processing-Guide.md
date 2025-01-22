@@ -265,7 +265,7 @@ RF capture files are the archive, not the decode results as they can always be i
 
 To upload anything on YouTube you will need to upscale to the 2160p or "4k" bracket personally I have been using a `2880x2176` scale avoid horrible macro blocking due to forced re-compression.
 
-There is 2 ways to do this `Spline16` or `Spline64` filters in StaxRip/Hybrid
+There are 2 ways to do this `Spline16` or `Spline64` filters in StaxRip/Hybrid
 
 Two FFmpeg scripts for this (copy paste into text document then change extension to .bat)
 
@@ -310,7 +310,7 @@ You can pick either `x264_web` or `x265_web` depending on how much system/client
 # Tools
 
 
-Some useful free tools to note for post processing for upscaling and deinterlacing.
+Some useful free tools to note for post-processing for upscaling and deinterlacing.
 
 [StaxRip](https://github.com/staxrip/staxrip) & [Hybrid](https://www.selur.de/downloads)
 
@@ -337,7 +337,7 @@ Progressive video is a solid single frame followed by the next single frame, eve
 
 ---------
 
-Instead of wasting time like most YouTube videos will do, 90% of the time today you will use QTGMC, on Windows/MacOS use a dedicated tool, Linux your going to have to play with scripting. 
+Instead of wasting time like most YouTube videos will do, 90% of the time today you will use QTGMC, on Windows/MacOS use a dedicated tool, Linux you're going to have to play with scripting. 
 
 
 Most people used to use dedicated scripts, but today script loading software like StaxRip combine multiple tools and have a very simple and easy to edit workflow alongside telling you what's broken when mistakes are made in a GUI manner.
