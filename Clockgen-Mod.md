@@ -39,7 +39,9 @@ C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 ## Preset your CX Card settings 
 
 
-To avoid any worries of permissions of configuration we want to set the system to use the same config on every re-boot, to do this we use the udev rules.
+To avoid any worries of permissions of configuration we want to set the system to use the same config on every re-boot, to do this we use the udev rules
+
+`File System --> etc --> udev --> rules.d`
 
     /etc/udev/rules/
 
