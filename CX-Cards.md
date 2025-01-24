@@ -265,7 +265,7 @@ External crystal timing via 2 additional PCB boards, a Jig with an SMA and mainb
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="500" height="">
 
-Audio inputs and head switch input is on a dedicated bracket you can 3D print or drill a metal one this example is from the [kofi store](https://ko-fi.com/s/757bc4adbd)
+Audio inputs and head switch input is on a dedicated bracket you can 3D print or drill a metal one this example is from the [kofi store](https://ko-fi.com/s/fda0b0569f).
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Card_Back_Sony_ILCE-6000_2024.12.01_02.25.52.jpg" width="500" height="">
 
