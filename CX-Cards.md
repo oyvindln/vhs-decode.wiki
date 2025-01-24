@@ -21,7 +21,7 @@ This page has overview information, for more in-depth information on the driver 
 - [Windows Driver](https://github.com/JuniorIsAJitterbug/cxadc-win) - Windows Driver of CXADC
 
 > [!NOTE]
-> The CXADC driver now supports up to 256 cards so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
+> The CXADC driver now supports up to 256 cards, so setups can be scaled as much as you need, and external timing sources allow it to do clock locked sampling of different signals in the same deck, so zero hardware audio/video drift issues.
 
 
 # Where do I buy a CX Card?
@@ -41,7 +41,7 @@ Standardised hardware makes it easier to support the software/hardware interoper
 ## Should I buy more than one card?
 
 
-If you have a multi-channel format **yes** upto 3 cards, if you have a signal channel format **possibly no**.
+If you have a multichannel format **yes** upto 3 cards, if you have a signal channel format **possibly no**.
 
 ------------
 
@@ -148,7 +148,7 @@ Features:
 
 - Improved operating stability
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="345" height="">
+<img src="assets/images/Hardware/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="345" height="">
 
 
 Adding a 40x40mm heatsink is recommended, you may mount a fan or place a external fan to provide airflow, please check spacing in your PC case.
@@ -256,22 +256,20 @@ The most advanced mod available today, using an external crystal timing source w
 
 This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
-External crystal timing via 2 additional PCB boards, a Jig with an SMA and mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside a extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside an extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
 
 - [Raspberry Pi Pico](https://s.click.aliexpress.com/e/_DDZsAcj) as the interface and control board.
 - [Adafruit Si5351A](https://s.click.aliexpress.com/e/_DFP2LoB) for generating the shared clock source with 5 potential inputs.
 - [PCM1802 PCB](https://s.click.aliexpress.com/e/_DnDNSCj) ADC for L/R input baseband Linear or HiFi audio capture.
 
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="362" height="">
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+<img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="500" height="">
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height="">
+Audio inputs and head switch input is on a dedicated bracket you can 3D print or drill a metal one this example is from the [kofi store](https://ko-fi.com/s/757bc4adbd)
 
-Audio Inputs and Head switch Input is on a dedicated bracket you can 3D print or drill out a metal blank one.
+<img src="assets/cxadc-clockgen-mod/Clockgen_Card_Back_Sony_ILCE-6000_2024.12.01_02.25.52.jpg" width="500" height="">
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.47.05.jpg" width="400" height="">
-
+<img src="assets/images/Hardware/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="400" height="">
 
 Clock Speed rate (20/28/40/50 modes) is controlled by a CLI application per card. 
 
