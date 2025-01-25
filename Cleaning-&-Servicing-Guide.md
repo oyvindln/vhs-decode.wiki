@@ -64,9 +64,11 @@ Firstly before you start even powering on or playing a tape in a new or unknown 
 - [Set of Brushes](https://s.click.aliexpress.com/e/_DBqQZOH) (Dusting off components)
 - [Lint Free Microfiber](https://s.click.aliexpress.com/e/_DdWZaol) Cloth ("Ultra-Fine") ("Nail Wipes" are the Ideal size ones to get) (PEC pads are the same stuff)
 - Isopropanol 99.9% (IPA/Rubbing alcohol) (Never use 40/60/70% due to water content)
+- Acetone 99.9% (NEVER USE ON PLASTICS, for extreme case head/metals cleaning)
 - [Q-tips](https://s.click.aliexpress.com/e/_DnEpzjB) (Cotton Buds/Sticks/Swabs)
-- Wet Wipes (Deionized Water)
+- Wet Wipes (Demonised Water or Lysol)
 - Paper Towels (Cleaning in general if lots of dust)
+- [Air Blower](https://s.click.aliexpress.com/e/_opUCozJ) (blow away fibres and large dust chunks)
 
 You can also get:
 
@@ -85,9 +87,11 @@ Lubricating
 
 ## Repairing & Reflowing
 
+
 - Soldering Iron - Bevel/Flow & Chisel Tips 
 - Desoldering vaccume gun 
 - Multimeater / Ossiliscope - 
+
 
 ## Example Videos 
 
@@ -286,6 +290,25 @@ Video:
 
 > [!NOTE]  
 > A clean & tinned soldering tip is a happy long-lasting tip a light coat of solder or tinning is for good heat transference and for protecting the iron from oxidisation after use, alongside using brass wire ball and never sponge cleaners.
+
+
+# Calibration
+
+
+This chapter contains overview information of understanding what things can be calibrated, as the exact steps slightly differ per VCR and format depending on the service manual. 
+
+
+## Headswitch Adjustment 
+
+
+| Maladjusted | Adjusted |
+|-------------|----------|
+| <img src="assets/images/Service-Guide/headswitch-adjustment/head-switch-maladjusted.jpg" width="400" height=""> | <img src="assets/images/Service-Guide/headswitch-adjustment/headswitch-aligned.jpg" width="400" height=""> |
+
+
+## Guide Adjustment 
+
+
 
 
 # Page End
