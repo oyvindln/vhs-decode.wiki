@@ -18,7 +18,7 @@ VHS-Decode is part of a family of software sharing the same tools & developers!
 - [The Frequently Asked Questions](FAQ)
 - [Discord Community](https://discord.gg/pVVrrxd)
 
-Want to support the work? Visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
+Visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations) if you want to support the work!
 
 
 ## Features of Decode
@@ -37,7 +37,7 @@ Want to support the work? Visit [Donations](https://github.com/oyvindln/vhs-deco
 ## VHS-Decode Example Videos
 
 
-We have a overview YouTube video!
+We have an introduction [YouTube](https://www.youtube.com/watch?v=Xb128g617sg) / [Odyesee](https://odysee.com/@vhs-decode:7/vhs-decode-basic-overview-2024:b) video!
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Xb128g617sg" target="_blank">
  <img src="assets/images/video-thumbnails/decode-basic-video-thumbnail-1-2024.png" alt="Watch the video" width="400" height="" border="" />
