@@ -1,0 +1,90 @@
+# The Capture Workflow Guide
+
+
+This guide goes over what workflow or what set up configuration you need per format as in media format i.g VHS, Betamax, LaserDisc etc. 
+
+This gives you a single source reference guide to know what device to pick for what applicational use. 
+
+Now to be noted here at the start, post-production is pretty unified across formats.
+
+Please read the [Acronyms Guide](Acronyms-Guide).
+
+# Single Channel
+
+
+Formats such as Betamax (NTSC) / Video8 / Hi8 / LaserDisc are true single channel formats everything is on a single FM signal with different carriers. 
+
+This means 1 single ADC channel of capture is required for all audio and video signals, but you may also want to capture audio with a reference capture or in-sync to ensure your not dependent on just the output of hifi-decode for tapes for example. 
+
+Some Hi8 tapes can have PCM audio, this is only directly extractable with Digital8 FireWire transfers currently. 
+
+
+# Single Channel + Baseband 
+
+
+These have a single modulated FM channel which is video, but they only have Linear audio, which is captured from the VCR as baseband or better known as line-level outputs RCA for consumer/prosumer and XLR for broadcast grade decks. 
+
+Formats such as older EIAJ, Betamax/VHS (70s to 90s non-hifi camcorders and decks) 
+
+Pro formats U-Matic / Betacam and 2" Quad to SMPTE 1" Type A/B/C only had Linear audio tracks for sound and timecode, however later formats like BetaCam SP implemented HiFi FM channels. 
+
+This also apply's to direct CVBS or Composite RAW captures.
+
+
+# Multi-Channel 
+
+
+These are formats such as VHS & Beta HiFi which have 2 physically separate paths for Audio HiFi FM and Video FM signals, alongside the potential for 1-2 channels of Linear audio.
+
+
+# Duel Video Channel
+
+
+These are formats such as (but not limited to) Betacam, Betacam SP, W-VHS these have a dedicated channel for chroma and for luma signals or Y & C so require 2 dedicated ADC channels for video capture.
+
+In the case of BetaCam SP a 3rd ADC for the HiFi FM audio channels + 2 Standard ADCs for the baseband linear audio. 
+
+
+# Capture Device Support
+
+
+| Device                                                                    | Image                                                                                                                          | Interface | Type of Capture Ability  |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------ |
+| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0   | Single Channel           |
+| [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png" width="300" height="">     | PCIe 1x   | Single Channel           |
+| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0   | Single Channel (HiFi Only - Low Bandwith)          |
+| [MISRC](https://github.com/Stefan-Olt/MISRC)                              | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0   | Duel Channel + Audio     |
+| [CX Card + Clockgen Mod](Clockgen-Mod)                                    | <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="400" height="">                             | PCIe 1x   | Multi Channel + Audio & Headswitch  | 
+
+
+## System Support
+
+
+| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
+| ----------------- | ----------- | --------------- | -------------- | ------------- |
+| Microsoft Windows | Yes         | Yes (10/11)     | Yes            | Yes*          |
+| Apple MacOS       | Yes         | No              | Yes            | Yes           |
+| Apple MacOS ARM   | Yes         | No              | Yes            | Yes           |
+| Linux             | Yes         | Yes             | Yes            | Yes           |
+| Linux Arm         | ?*          | Yes*            | Yes            | ?*            |
+
+*MISRC Requires testing on Linux Arm platforms.
+
+
+## Media Type Support:
+
+
+| Media RF Type | DdD Support | CX Card Support | RTLSDR Support | MISRC Support | 
+| ------------- | ----------- | --------------- | -------------- | ------------- |
+| Video FM RF   | Yes         | Yes             | No             | Yes           |
+| HiFi FM RF    | Yes         | Yes             | Yes            | Yes           |
+| CVBS RF       | No          | Yes*            | No             | Yes           |
+
+
+*CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with a external amplifier also.
+
+> [!CAUTION]
+> The RTLSDR does not have enough bandwidth for FM video, and is only for HiFi RF.
+
+> [!CAUTION]
+> The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS. 
