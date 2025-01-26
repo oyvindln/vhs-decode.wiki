@@ -17,7 +17,7 @@ Basic rundown of how to use the workflow in 6 minutes:
 
 
 > [!TIP]
-> You can real-world run this eaxct example in the video with [The Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) from the Internet Archive! 
+> You can real-world run this exact example in the video with [The Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) from the Internet Archive! 
 
 
 ## Downloads
@@ -48,7 +48,7 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use port
 
 3. You can use `CMD` (Commandline) or `PowerShell` but if your a Windows 10 or 11 users then you can use [Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) which is much nicer.
 
-4. With your Terminal open inside the `decode` folder enter `decode.exe` followed by a space with `vhs` / `ld` / `cvbs` / `hifi` to call the respective decoder you wish to use, you can run decode independently and with as many instances as you wish in seprate tabs or windows.
+4. With your Terminal open inside the `decode` folder enter `decode.exe` followed by a space with `vhs` / `ld` / `cvbs` / `hifi` to call the respective decoder you wish to use, you can run decode independently and with as many instances as you wish in separate tabs or windows.
 
 > [!TIP]  
 > To have Terminal always open as CMD go into `settings --> default profile --> command prompt` then you can now right click and `open in terminal` inside a folder directory or any outher directory you wish to use the commandline in. 
@@ -175,13 +175,13 @@ Analogue playback (CVBS/S-Video) for TBC files is also somewhat supported via [F
 CVBS & S-Video RAW capture can be provided via the [MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture).
 
 > [!WARNING]  
-> The DomesDay Duplicator can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however.
+> The DomesDay Duplicator older app versions, can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however, please ensure your using the latest build.
 
 > [!NOTE]  
 > The DomesDayDuplicator (Rev 3) does not work for CVBS capture.
 
 > [!NOTE]  
-> The use of Linux via Live USB or dedicated secondary install on a SSD is recommended for capture however decoding/compressing/export can be done all windows side without issue today.
+> The use of Linux via Live USB or dedicated secondary installation on a SSD is recommended for capture however decoding/compressing/export can be done all windows side without issue today.
 
 
 # Manually Building on Windows (WIP)
@@ -192,7 +192,7 @@ CVBS & S-Video RAW capture can be provided via the [MISRC](MISRC-Multi-Input-Sim
 <summary>Manual Install Docs</summary>
 <br>
 
-Install Python then run inside a windows terminal:
+Install Python then run inside a Windows terminal:
 
 ## Install via pypy package
 
