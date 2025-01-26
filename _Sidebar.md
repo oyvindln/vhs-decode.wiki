@@ -82,7 +82,7 @@
 
 - [TBC Format & JSON Metadata](JSON-metadata-format)
 - [File & Data Formats](File-&-Data-Formats)
-- [ld-decode Framing](ld-decode-Framing-(technical-notes))
+- [Signal Sampling](Signal-Sampling)
 
 ## Other Decoders
 
@@ -97,5 +97,3 @@
 - [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
 - [Discord](https://discord.gg/pVVrrxd)
 - [Reddit](https://www.reddit.com/r/vhsdecode/) 
-- [Google Doc Documentation](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit?usp=sharing)
-- [VideoHelp Forum](https://forum.videohelp.com/threads/394168-Current-status-of-ld-decode-vhs-decode-(true-backup-of-RF-signals)#post2558660)

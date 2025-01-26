@@ -33,8 +33,7 @@ Highlighted is a "line" of signal information:
 
 With cutting it down to just 2 fields, inside the DAW you can decode a single frame of information from the exported FLAC file:
 
-<img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_whole_frame_2_fields_split_view.png
-"  width="800" height="">
+<img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_whole_frame_2_fields_split_view.png"  width="800" height="">
 
 
 # Nyquist Sampling
@@ -97,7 +96,7 @@ A subcarrier is a sideband of a radio frequency carrier wave, which is modulated
 
 Examples include the provision of colour in a black and white television system or the provision of stereo in a monophonic radio broadcast. There is no physical difference between a carrier and a subcarrier; the "sub" implies that it has been derived from a carrier, which has been amplitude modulated by a steady signal and has a constant frequency relation to it.
 
-In simple terms, lets say you have a 5mhz signal, inside this you have audio at 1.2mhz for left and 1.8mhz for right 2.2mhz has a timecode signal and 4.5mhz has the video signal all these signals are modulated
+In simple terms, let's say you have a 5mhz signal, inside this you have audio at 1.2mhz for left and 1.8mhz for right 2.2mhz has a timecode signal and 4.5mhz has the video signal all these signals are modulated
 
 Some good real world examples are the HiFi carrier positions on common videotape formats. 
 

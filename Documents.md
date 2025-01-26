@@ -1,7 +1,8 @@
 # Documents
 
 
-[Legacy Google Doc Documentation](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit?usp=sharing)
+- [Legacy Google Doc Documentation](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit?usp=sharing)
+- [Legacy VideoHelp Forum Thread](https://forum.videohelp.com/threads/394168-Current-status-of-ld-decode-vhs-decode-(true-backup-of-RF-signals)#post2558660)
 
 
 # Shared Drive Quick Links
@@ -23,7 +24,7 @@
 ### EBU Audio Normalisation Guidelines "R128"
 
 
-Respectively it just means using -11 Db or LUFS normalization.
+Respectively it just means using -11 Db or LUFS normalisation.
 
 [EBU R128 V4 2020](https://tech.ebu.ch/docs/r/r128v4_0.pdf)
 
