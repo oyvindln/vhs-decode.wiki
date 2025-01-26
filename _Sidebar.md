@@ -20,6 +20,7 @@
 
 ## Capture Hardware
 
+- [Workflow Guide](Workflow-Guide)
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
 - [CX Cards - Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 - [DdD - Domesday Duplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) 
@@ -29,7 +30,7 @@
 
 - [Hardware Installation Guide](Hardware-Installation-Guide)
 - [Finding RF Locations](Hardware-Installation-Guide#test-point-names)
-- [Amplifyer Setup Guide](Amplifyer-Setup-Guide)
+- [Amplifier Setup Guide](Amplifyer-Setup-Guide)
 - [The Tap List Example VCR's](004-The-Tap-List)
 
 ## Software Usage
