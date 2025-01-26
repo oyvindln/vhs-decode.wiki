@@ -1,0 +1,8 @@
+This is the same as most consumer decks but you have an IEC13 with a proper grounding lug, ideal for running your BNCs ground to.
+
+Photo 3, center of image,
+
+TW2 ENVE Out is your video FM
+TW1 FM Mix is your HiFi FM
+
+User: Simas
