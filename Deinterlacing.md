@@ -18,7 +18,7 @@ In proper editing and mastering suits you need to set your display to NTSC/PAL c
 
 So ensure your display is set to 50hz PAL and 60hz NTSC (100hz/120hz for high refresh rate monitors) to have accurate playback of media this goes for progressive content too.
 
-If you cant do this on your computer display you need to use a TV or a CRT display ideally for checking as all modern TV's have support for native interlaced signals and progressive ones.
+If you can't do this on your computer display you need to use a TV or a CRT display ideally for checking as all modern TV's have support for native interlaced signals and progressive ones.
 
 PC you need to adjust this on NVidia/AMD or Intel's graphics control panel. 
 
@@ -51,6 +51,14 @@ Now interlaced media is normally 25 fps PAL and 29.97 fps NTSC but commonly you 
 But you now will say "It looks off if I just deinterlace to 25/30p" with your home video tapes fore example it will be because the motion rate is wrong. 
 
 
+## What is PsF
+
+
+`Progressive segmented Frame`
+
+This is a progressive frame that is captured, and then stored/transmitted as two fields, but unlike interlaced video both fields are from same image.
+
+
 ### Rule of Thumb
 
 
@@ -58,7 +66,11 @@ But you now will say "It looks off if I just deinterlace to 25/30p" with your ho
 
 `p29.97`=`29.97p` & `i29.97`=`59.94i` - all are 29.97fps
 
-letter first = frame rate, letter second = frame rate for progressive, field rate for interlaced.  fps always stands for frames per second
+Letter first = frame rate
+
+Letter second = frame rate for progressive, field rate for interlaced.  
+
+FPS always stands for Frames Per Second.
 
 
 ## Example 1080i to 576i Composite
@@ -79,15 +91,16 @@ De-Interlaced (De-Squeezed 16:9)
 
 ## Exurb
 
+
 Digital Video and HD Algorithms and Interfaces 2nd Edition (Charles Poynton 2012-02-07) (PDF Page 173)
 
-<img src="assets/images/refrance-media/Charles-Poynton/Digital-Video-And-HD-Algorithems-and-interfaces-2nd-Edition-2012/Page-173.png" width="600" height="">
+<img src="assets/images/reference-media/Charles-Poynton/Digital-Video-And-HD-Algorithems-and-interfaces-2nd-Edition-2012/Page-173.png" width="600" height="">
 
 
 ## What is a Deinterlacer?
 
 
-Its a processing method or ''filter'' that combines the half frames to make whole progressive video frames de-interlacing the media to progressive.
+It's a processing method or ''filter'' that combines the half frames to make whole progressive video frames de-interlacing the media to progressive.
 
 This is done via combining both fields together, and for motion accurate de-interlacing this also interpolates the frames doubling the framerate this is how you get smooth 50p and 59.97p images.
 
@@ -119,7 +132,8 @@ A filter is a scripted processing method in basic terms this tells a processing 
 
 You have FFmpeg, [Avisynth](http://avisynth.nl/index.php/Main_Page), [Avisynth+](https://avs-plus.net/), AviSynth Neo, [Vapoursynth](https://www.vapoursynth.com/).
 
-(Note: AviSynth Neo has KTGMC which is Nvidia GPU Accelerated QTGMC)
+> [!TIP]  
+> AviSynth Neo has KTGMC which is a Nvidia GPU accelerated verison of QTGMC.
 
 
 -------------

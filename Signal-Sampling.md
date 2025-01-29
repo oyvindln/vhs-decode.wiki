@@ -78,6 +78,7 @@ Active Picture Area: 720x486 & 720x480
 
 ### PAL (EBU 3280)
 
+
 <img src="assets/images/example-media/Full-Frame-Exports/SVHS-Colourbars-Full-Frame-4fsc-PAL.png"  width="500" height="">
 
 FPS: 25
