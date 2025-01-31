@@ -10,7 +10,9 @@
 ## Reading RF Waveforms
 
 
-The cool thing you can do with full RF captures is taking advantage of any SDR or Audio Processing tools on the market for inspecting the waveforms.
+The cool thing you can do with full RF captures is taking advantage of any SDR or Audio Processing tools on the market for inspecting the waveform.
+
+
 
 
 ## Import Data
@@ -36,7 +38,7 @@ Sample Rate ->
 ## Example of a frame of VHS
 
 
-<img src="assets/images/RF-Analysis/VHS_SP_Wave_Form/Munday_Demo_Tape_3-equals-1-frame-waveform-cutting.png" width="1000" height="">
+<img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_whole_frame_2_fields.png" width="1000" height="">
 
 
 ## Ocenaudio

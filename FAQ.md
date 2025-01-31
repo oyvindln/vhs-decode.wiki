@@ -299,7 +299,7 @@ You can also use line inputs or desktop interfaces, this capture method tops out
 
 HiFi FM audio capture is just as easy as video it's just another tap point, thanks to the low cost RTL-SDR units HiFi tracking adjustment and real-time decoding, alongside capture is very easy to get into, where as full HiFi-Decode offers a greater level of processing as along as the HiFi signal was tracked properly.
 
-However, some decks are better than others, though this is a limit of current software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel so requires a direct head amplifyer tap. 
+However, some decks are better than others, though this is a limit of current software processing not all VCRs have HiFi test points ones with last gen ICs for example, and the AG7000/5000 line of VCRs have a filter on the left channel so requires a direct head amplifier tap. 
 
 1990s prosumer decks from Sony/Panasonic are the most ideal for HiFi tapping.
 

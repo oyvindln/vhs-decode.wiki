@@ -374,7 +374,7 @@ Due to the removable back service panel easy bulkhead space for BNC's.
 ### Direct Head Amp Tap 
 
 
-Ideal for this deck due to wide space to deploy an ADA amplifyer with SMA connectors.
+Ideal for this deck due to wide space to deploy an ADA amplifier with SMA connectors.
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Rene_Wolf/Cropped_IMG_20240414_110141.jpg" width="400" height="">
 
@@ -698,6 +698,7 @@ TP106 PB.FM
 
 
 <img src="assets/images/vhs/JVC-HR3800U/JVC-HR3800U-Grounding.jpg"  width="600" height="">
+
 
 ## Panasonic AW1 
 
@@ -1104,7 +1105,41 @@ Linear Tap added with add in PCB
 
 <img src="assets/images/vhs/Panasonic-DMR-EX95/Panasonic-DMR-EX95-Internal-1.jpg" width="400" height=""><img src="assets/images/vhs/Panasonic-DMR-EX95/Panasonic-DMR-EX95-Internal-2.jpg" width="400" height="">
 
-<img src="assets/images/vhs/Panasonic-DMR-EX95/Linear-Audio-Board.PNG" width="400" height=""
+<img src="assets/images/vhs/Panasonic-DMR-EX95/Linear-Audio-Board.PNG" width="500" height="">
+
+
+## Panasonic AG-2570
+
+
+<img src="assets/images/vhs/Panasonic-AG2570/Panasonic-AG2570-Front.png" width="400" height=""
+
+Photo 3, center of image,
+
+TW2 ENVE Out is your video FM
+TW1 FM Mix is your HiFi FM
+
+<img src="assets/images/vhs/Panasonic-AG2570-Test-Points.png" width="400" height=""
+
+This is the same as most consumer decks of the era, but you have an IEC C13 with a proper grounding lug, ideal for running your BNCs ground to.
+
+
+## JVC SR-MV45
+
+
+<img src="assets/images/vhs/JVC-SR-MV45/JVC-SR-MV45-Overview.jpg" width="400" height="" >
+
+- PB FM - TP105 - Video FM RF
+- A.PB FM - TP2253
+
+<img src="assets/images/vhs/JVC-SR-MV45/jvc-sr-mv45-tap-point.png" width="400" height="" >
+
+<img src="assets/images/vhs/JVC-SR-MV45/jvc-sr-mv45-tap-point-close.png" width="400" height="" >
+
+
+
+
+
+
 
 # BetaMax Decks
 

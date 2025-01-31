@@ -13,7 +13,7 @@ This doc is mostly related to the improvement of the CX Cards SNR or signal-to-n
 
 
 > [!TIP]
-> Do not use PCBway for less then 5 unit orders, you will pay 3 times more then KoFi for a single built amplifyer. 
+> Do not use PCBway for less then 5 unit orders, you will pay 3 times more then KoFi for a single built amplifier. 
 
 Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 

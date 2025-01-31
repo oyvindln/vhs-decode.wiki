@@ -53,7 +53,7 @@ Unlike most colour-under formats Video/HiFi Audio and Timecode (RCTC) is all one
 
 The setup process for RF capture involves running a short cable internally from points that provide the unprocessed video and or audio signals to a BNC jack at back of a metal/plastic VCR chassis or threaded out a vent, this allows direct access to the FM RF signals conveniently & reliably, we call this a Tap Point or RF Tap, for some decks and camcorders however Dupont connectors and ribbon jigs can be used.
 
-VCR ==> Head Drum ==> Amplification & Tracking ==> FM RF signal from head amplifyer IC ===> Test Points with signal 
+VCR ==> Head Drum ==> Amplification & Tracking ==> FM RF signal from head amplifier IC ===> Test Points with signal 
 
 FM RF Capture ==> Software Decoding ==> Lossless TBC Files ==> Audio/Video File Creation.
 

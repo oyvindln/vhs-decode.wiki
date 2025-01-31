@@ -30,7 +30,7 @@ For quick keyword lookup and historical development references and links please 
 
 The order of explaining and demonstrating the projects one should keep in mind.
 
-The 3 step process is as follows:
+The 3 part process is as follows:
 
 `Hardware FM RF Capture` --> `Decoding FM Audio to PCM` & `Decoding FM Video to CVBS or S-Video .tbc files` 
 
@@ -49,11 +49,12 @@ It's the equivalent of just capturing PCM lossless audio from microphones or bas
 
 <img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_whole_frame_2_fields_split_view.png" width="600" height="">
 
-> [Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) (30sec) selection and 2 decoded fields or 1 frame.
+> [Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) (30sec) split visual view selection and 2 decoded fields or 1 whole interlaced frame showed in the signal file/spectrogprah domain. 
 
 
 ## Processing
 
+[YouTube Demo Video](https://www.youtube.com/watch?v=Xb128g617sg)
 
 - `FM RF Decoding`
 
@@ -70,7 +71,7 @@ This is a clear way of avoiding conflation as people have done in the past calli
 
 - `Post Processing`
 
-Deinterlaced with QTGMC, encoded with Resolve or FFmpeg etc for example is also nice to be clear on alongside config as a poor config can lead to poor results no matter the initial quality source.
+Interlaced output files from the decode workflow can be processed into progressive with QTGMC, and easily edited in a lossless format in/out like FFV1 with DaVinchi Resolve today for example is also nice to be clear on alongside config as a poor config can lead to poor results no matter the initial quality source.
 
 
 # Who is this document for and why?
@@ -87,7 +88,7 @@ The RF Capture projects & hardware in order of development is CXADC (Driver for 
 The Decoding projects and tools are in order of development [LD-Decode](https://github.com/happycube/ld-decode/wiki), [VHS-Decode](https://github.com/oyvindln/vhs-decode#readme), [CVBS-Decode](https://github.com/oyvindln/wiki/CVBS-Composite-Decode), [HiFi-Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage), [TBC-To-Analogue-FL2K](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue), [RTLSDR-Decode](RTLSDR), [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export).
 
 
-The projects are all under the DomesDay86 discord community umbrella with members sharing code, sample data and generally assisting and advancing each others works, with core members and developers in the United Kingdom, United States, Scandinavia & Mainland Europe, and a truly global userbase.
+The projects are all under the DomesDay86 discord community umbrella with members sharing code, sample data and generally assisting and advancing each other's works, with core members and developers in the United Kingdom, United States, Scandinavia & Mainland Europe, and a truly global userbase.
 
 
 # Tape Decoding & HiFi Decoding 
@@ -139,25 +140,21 @@ Now anyone who is well-informed will know Cube-Tec have their own version of RF 
 ## The RF Capture Hardware
 
 
-We have three standardised methods.
+We have a few standardised RF Capture devices.
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/DdD-Rev3-CX-White-Sony-ILCE-7RM3-2022.12.20-21.54.48.png"  width="600" height="">
+[DomesDay Duplicator)](https://github.com/harrypm/DomesdayDuplicator) which is a plug and play USB 3.0 capture device that works on Windows/Linux/MacOS, with original fabrication & flashing docs having been re-made so that anyone can order and build at home without any reading past 1 page.
 
->CX Card is propped up on a M.2 to PCIe 8x riser, this does not have any significance, but it can be used on the Pi5.
+[CX Card](https://github.com/happycube/cxadc-linux3#where-to-find-current-pcie-1x-cx2388x-cards--notes) a PCIe 1x computer add-in card, PCIe version was standardised due to noise performance and ease of modification.
 
-----
+[MISRC](https://github.com/Stefan-Olt/MISRC)
 
-[DomesDayDuplicator (Left)](https://github.com/harrypm/DomesdayDuplicator) which is a plug and play USB 3.0 capture device that works on Windows/Linux/MacOS, with original fabrication & flashing docs having been re-made so that anyone can order and build at home without any reading past 1 page.
-
-[CX Card (Right)](https://github.com/happycube/cxadc-linux3#where-to-find-current-pcie-1x-cx2388x-cards--notes) a PCIe 1x computer add-in card, PCIe version was standardised due to noise performance and ease of modification.
-
-[Analogue Devices AD8367 (Green PCB)](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) a basic RMS amplifier that allows you to replace the on-board gain stage of the CX Card or extend cabling.
+[AD4857 Amplifier](https://github.com/oyvindln/vhs-decode/wiki/Amplifyer-Setup-Guide) A key addition to the RF Tap workflow, this high impedance amplifier allows you to replace the on-board gain stage of the CX Card or extend cabling with ease.
 
 ------
 
-[Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) Allows for multiple CX Cards to sample synchronised RF off Video/HiFi alongside linear or hifi baseband audio outputs from decks via off shelf ADC boards. 
+[Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) Allows for multiple CX Cards to capture synchronised RF off Video/HiFi alongside linear and or hifi baseband audio output from decks via off shelf ADC boards. 
 
-<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.02.19_23.30.25.jpg" width="650" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="280" height="">
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="650" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="280" height="">
 
 
 # Media Examples

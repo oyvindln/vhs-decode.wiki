@@ -358,7 +358,7 @@ Movies, Anime etc are 12p and 24p content and can use the IVTC/Anime IVTC filter
 
 De-interlacing can be done via FFmpeg, StaxRip, Hybrid, or any Vapursynth/Avisynth based workflow.
 
-FFmpeg has: `W3DIF`, `BDWIF`, `NEDDI`
+FFmpeg has: `W3DIF`, `BWDIF`, `NEDDI`
 
 
 ## FFmpeg Based Deinterlacing
@@ -377,7 +377,7 @@ A high speed modern deinterlacer ideal for digital content
 </details>
 
 <details closed>
-<summary>BDWIF FFmpeg Command Options</summary>
+<summary>BWDIF FFmpeg Command Options</summary>
 <br>
 
 Example:

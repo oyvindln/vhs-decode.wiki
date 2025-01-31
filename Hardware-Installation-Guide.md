@@ -25,7 +25,7 @@ Previous Page [The Tap List](004-The-Tap-List)
 - [Step 03: Mounting \& Routing](#step-03-mounting--routing)
 - [Step 04: Striping \& Soldering Cables](#step-04-striping--soldering-cables)
 - [Step 05: Installing a capacitor on your RF tap](#step-05-installing-a-capacitor-on-your-rf-tap)
-- [Step 06 Amplifier Setup](#step-06-amplifyer-setup)
+- [Step 06 Amplifier Setup](#step-06-amplifier-setup)
 - [RF Tap Setup Examples](#rf-tap-setup-examples)
 - [Connect your RF Capture Device & Capture!](#connect-your-rf-capture-device--capture)
   - [DdD](#ddd)
@@ -125,10 +125,10 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 ### Pushpin Method 
 
 
-The pin push method is simply just wedging an capacitor leg into the FPC or flex connector pins, a middle-man approach allows you to just solder to the grounding shield exterior and not touch any components of value with the iron for decks with external head amplifyer modules.
+The pin push method is simply just wedging an capacitor leg into the FPC or flex connector pins, a middle-man approach allows you to just solder to the grounding shield exterior and not touch any components of value with the iron for decks with external head amplifier modules.
 
 > [!WARNING]
-> This can easily damage FPC pins if not aligned properly and is recommeneded to just solder (or use test points) as its easyer to shield the taps within a head amplifyer module. 
+> This can easily damage FPC pins if not aligned properly and is recommeneded to just solder (or use test points) as its easyer to shield the taps within a head amplifier module. 
 
 <img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg" width="500" height="">
 
@@ -999,7 +999,7 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 > 
 > - Amplifyers can be deployed direcly if you plan and prepare ahead of time.
 > 
-> - DdD & MISRC both have internal-amplifyers of high quality, so while an in-deck amplifyer may not be 100% needed, it will provide a crtical perpouse of proper impedence setting to limit signal draw and potential artifacts from said signal draw on your VCR/VTR's heads pre-amplifyer.
+> - DdD & MISRC both have internal-amplifyers of high quality, so while an in-deck amplifier may not be 100% needed, it will provide a crtical perpouse of proper impedence setting to limit signal draw and potential artifacts from said signal draw on your VCR/VTR's heads pre-amplifier.
 
 
 ## [The AD4857 Amplifier Install Guide](Amplifyer-Setup-Guide)

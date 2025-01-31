@@ -7,7 +7,8 @@ This gives you a single source reference guide to know what device to pick for w
 
 Now to be noted here at the start, post-production is pretty unified across formats.
 
-Please read the [Acronyms Guide](Acronyms-Guide).
+Please read the [Acronyms Guide](Acronyms-Guide) & [Hardware Installation Guide](Hardware-Installation-Guide) to get a grasp of terminology and physical setup install on your format of device. 
+
 
 # Single Channel
 
@@ -35,6 +36,8 @@ This also apply's to direct CVBS or Composite RAW captures.
 
 
 These are formats such as VHS & Beta HiFi which have 2 physically separate paths for Audio HiFi FM and Video FM signals, alongside the potential for 1-2 channels of Linear audio.
+
+This requires multiple channels with the same capture clock source and timing trigger for start and stop to have accurate post synchronisation.
 
 
 # Duel Video Channel
@@ -68,7 +71,10 @@ In the case of BetaCam SP a 3rd ADC for the HiFi FM audio channels + 2 Standard 
 | Linux             | Yes         | Yes             | Yes            | Yes           |
 | Linux Arm         | ?*          | Yes*            | Yes            | ?*            |
 
-*MISRC Requires testing on Linux Arm platforms.
+> [!NOTE]
+> *MISRC Requires testing on Linux Arm platforms, and is still in-testing for Windows
+> *CX Cards are only properly tested on the Pi5
+> *DdD application has not been build tested for Linux Arm.
 
 
 ## Media Type Support:
@@ -81,10 +87,14 @@ In the case of BetaCam SP a 3rd ADC for the HiFi FM audio channels + 2 Standard 
 | CVBS RF       | No          | Yes*            | No             | Yes           |
 
 
-*CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with a external amplifier also.
+> [!NOTE]
+> *CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with an external amplifier also.
 
 > [!CAUTION]
 > The RTLSDR does not have enough bandwidth for FM video, and is only for HiFi RF.
 
 > [!CAUTION]
 > The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS. 
+
+
+# Page End
