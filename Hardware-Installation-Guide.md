@@ -413,6 +413,8 @@ Video8/Hi8/Digital8 Camcorders
 
 # Step 01: Find FM RF Test Points
 
+> [!TIP]
+> Video8, Hi8, BetaMax NTSC, and Laserdisc are always a single test point for Video & HiFi audio.
 
 <details closed>
 
@@ -836,6 +838,10 @@ You can do this with:
 # Step 05: Installing a capacitor on your RF tap
 
 
+> [!CAUTION]
+> If you are using or planning to use the ADA4857 amplifyer (step 6) you can skip installing a cap on your test points, there will be one intergrated into the amplifyer input. 
+
+
 ## Bar Style 
 
 
@@ -915,7 +921,7 @@ Tapping into the pins of the IC's directly is more ideal in some cases, if you f
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Rene_Wolf/Cropped_IMG_20240414_110141.jpg" width="500" height="">
 
-After soldering caps to the points, we then secure cables with hot glue ensuring no stress on the tap points. 
+Then secure cables with hot glue ensuring no stress on the tap points. 
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Internals-Apple_iPhone_X_2024.04.05_06.28.12.jpg" width="500" height="">
 
