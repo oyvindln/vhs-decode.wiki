@@ -24,6 +24,12 @@ This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 - [Namazso's simplified Version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
 
 
+> [!TIP]  
+> Open images in a new tab for full resolution viewing of images on this page.
+
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-Clockgen-Current.png" width="800" height="">
+
+
 # User Operation
 
 

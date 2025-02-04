@@ -224,19 +224,15 @@ A: It costs 60-300USD* depending on the level of setup you wish to invest in and
 
 The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 16-35USD per card.
 
-Basic tools/cabling and [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards#external-amplification) is 25-100USD depending on how budget restrictive you need to be or if you preferer to get tooling and make cables from the ground up etc 
+Basic tools/cabling and [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/Amplifier-Setup-Guide) is 25-100USD depending on how budget restrictive you need to be or if you prefer to get tooling and make cables from the ground up etc 
 
-A [Clockgen Mod](Clockgen-Mod) setup should be no more if directly built than 120USD total from AliExpress or in 2023, or less with bare and built PCBs and kits now avalible on the [KoFi](https://ko-fi.com/harrypm/shop) store. 
+A [Clockgen Mod](Clockgen-Mod) setup should be no more if directly built than 120USD total from AliExpress or in 2023, or less with bare and built PCBs and kits now available on the [KoFi](https://ko-fi.com/harrypm/shop) store. 
 
-The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost 280-350USD, this is dependent on the inflation of its 2 dedicated development boards, the DdD PCB is only 70-90USD + shipping.
+The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost 280-350USD, this is dependent on the inflation of its 2 dedicated development boards, the DdD PCB is only 70-90USD + shipping. (but is only a single channel capture device)
 
-The [RTLSDR](RTLSDR) is 10USD to 60USD (get them from AliExpress never Amazon) (but only does HiFi audio)
+The [RTLSDR](RTLSDR) is 10USD to 60USD (get them from AliExpress never Amazon) (**but only does HiFi audio*)
 
-can cost upto 350USD* each ware as China has 1000's of CX Cards and amplifier boards available for order so if you already have a VCR/Desktop you are just 2 steps away, but if your a laptop user then the DdD + a [RTLSDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR) is your best option if you don't want to get a 40-60USD Desktop to do captures on.
-
-But its 
-
-
+The [MISRC](https://github.com/Stefan-Olt/MISRC) is 250-300USD but also offers CVBS/S-Video capture support (but lacks the filter for LaserDisc) 
 
 
 ## Q: Do I need a normal capture card or a conventional setup?
@@ -244,13 +240,15 @@ But its
 
 A: Yes & No.
 
-Some basic capture setup such as a GV-USB2 / DMR-ES10 + BlackMagic SDI etc is recommended, alongside a modern TV or CRT for live monitoring if you already have a basic or easycrap setup, well it's good enough just to get you reference runtime & audio sync from the deck.
+Some basic capture setup such as a GV-USB2 or BlackMagic Analog to SDI is about the max recommended with an DVD recorder like a DMR-ES10 or equivalent as a "poormans TBC" this will get you useful reference capture.
+
+A modern TV or more ideally a CRT can be used for live monitoring if you already have a basic or easycrap setup, well it's good enough just to get you reference runtime & audio sync from the deck.
 
 SDI or AIO IC based capture devices are recommended as they keep audio/video in relative sync.
 
 If you can get your hands on a CRT, especially something like a Sony PVM or JVC equivalent it will make your life easier to check for VBI area data, and adjusting of tracking on a VCR/VTR.
 
-But any basic TV/CRT would allow you to visually adjust the tracking to a acceptable level as well using playback then slow advance or pause + fast forward etc to check if the tape is properly tensioned.
+But any basic TV/CRT would allow you to visually adjust the tracking to a acceptable level as well using playback then slow advance or pause + fast-forward etc. To check if the tape is properly tensioned.
 
 
 ## Q: What about Audio Capture?
@@ -258,18 +256,18 @@ But any basic TV/CRT would allow you to visually adjust the tracking to a accept
 
 [Audio Wiki Page](003-Audio)
 
-There is 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM Digital`
+There are 3 types of audio on tape, `Linear`, `HiFi FM` & `PCM Digital`
 
 The `RCA` or `Balanced XLR` outputs on decks are always `Baseband` ready for speaker use or direct digitation with standard line-input or line level able audio cards.
 
-PCM digital is mainly found on Hi8 and rare SVHS tapes, and dedicated PCM multi track tapes, there is a few flavours of studio PCM that used video frames for data, basically a stream of QR code style data blocks and yes there is decoders for that like [SDVPCM Decoder](https://github.com/Fagear/SDVPCMdecoder).
+PCM digital is mainly found on Hi8 and rare SVHS tapes, and dedicated PCM multi-track tapes, there is a few flavours of studio PCM that used video frames for data, basically a stream of QR code style data blocks and yes there are decoders for that like [SDVPCM Decoder](https://github.com/Fagear/SDVPCMdecoder).
 
 
-There is 2 types of signal capture, `Baseband` & `FM RF` but there is diffrent ways FM RF is captured between formats.
+There are 2 types of signal capture, `Baseband` & `FM RF` but there is different ways FM RF is captured between formats.
 
 Video8/Hi8/LaserDisc & Betamax NTSC - Single Channel capture formats i.e 1 signal path 1 ADC required. 
 
-(S)VHS & Betamax PAL - Dual Channel capture formats i.e 2 signals paths hifi/video RF are seprate 2 ADCs are required.
+(S)VHS & Betamax PAL - Dual Channel capture formats i.e 2 signals paths hifi/video RF are separate 2 ADCs are required.
 
 > [!NOTE]
 > - If your tapes only have Linear then you will need to conventionally capture the audio regardless, this is why reference conventional captures are recommended during your RF capture to save on tape re-runs and give you a reference to correct for audio drift.
@@ -283,7 +281,7 @@ SMPTE-C, SMPTE-B, EIAJ alongside Beta/VHS first gen decks are Linear Audio only.
 
 For Linear Capture with video RF capture we now recommend [CX Card Clockgen Mod](Clockgen-Mod) which has 2 audio channel inputs using a standard 96khz ADC, allowing truly hardware synchronised Linear/HiFi/Video signals off the same clock source.
 
-If your not using that then a modern reference capture workflow from an SDI or GV-USB2 chain is acceptable, linear does not have a higher dynmic range then any 16/24-bit audio ADC chip can do today.
+If you're not using that then a modern reference capture workflow from an SDI or GV-USB2 chain is acceptable, linear does not have a higher dynamic range then any 16/24-bit audio ADC chip can do today.
 
 You can also use line inputs or desktop interfaces, this capture method tops out practically speaking at current 32-bit float recorders and desktop interfaces i.g Zoom or SoundDevices units.
 
@@ -321,7 +319,7 @@ i.g Panasonic AG-1980P (NTSC) or NV-HS950B (PAL) with its built-in TBC/DNR for e
 
 A: Yes.
 
-Decode can do everything broadcast and consumer TBCs like a FA-310P or TBC-3000, far supassing internal deck TBC cards, as with software decoding we can do to frame or even RF sample-level of processing control as its entirely processed after the fact every single frame could be decoded differently if absolutely needed, a near endless level of post production control potential.
+Decode can do everything broadcast and consumer TBCs like a FA-310P or TBC-3000, far surpassing internal deck TBC cards, as with software decoding we can do to frame or even RF sample-level of processing control as it's entirely processed after the fact every single frame could be decoded differently if absolutely needed, a near endless level of post-production control potential.
 
 The best example of this is the `--recheck_phase` & `--chroma_trap` commands that correct video colour phase on every single frame and filters the colour signal out of the luminance one producing a cleaner picture.
 
@@ -388,9 +386,9 @@ HiFi-Decode alongside VBI processing and the chroma-decoder (TBC to YUV) can run
 
 Currently, on X86 (Intel/AMD) 3-15fps is about as fast as current code allows, but we have hit 7-21fps on M1-M3 Apple Silicone and newer hardware in the next 3-4 years may well just be able to brute force past the real-time barrier if effective multi-threading or GPU acceleration is not implemented.
 
-A single running instance of a decoder will only utlise 4-6 cores, even if you have a modern 16-64 core CPU you will not see any speed benifits.
+A single running instance of a decoder will only utilise 4-6 cores, even if you have a modern 16-64 core CPU you will not see any speed benefits.
 
-However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this option may interest you however we do not have offical scripted tools to automate this yet, but are open to pull-requests!
+However, this does not stop you from running multiple decodes at separate points on the RF capture, and then stitching the video files afterwards, if you have a Threadripper or Xeon server this option may interest you however we do not have official scripted tools to automate this yet, but are open to pull-requests!
 
 
 ## Q: Why is my expensive JVC Prosumer VCR so low signal?
@@ -422,6 +420,8 @@ Using the FL2K VGA adapters (10USD+-) and breakout cables we have achieved this 
 
 You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded video files and make a single Composite or S-Video separated file.
 
+The [HackDAC](https://github.com/inaxeon/hacktv-hackrf/tree/master?tab=readme-ov-file#hacktv-hackdac) and produce a Composite + Sync signal at broadcast quality, using whatever [HackTV](https://github.com/fsphil/hacktv) supports, currently this will only work on FFV1 output files (and outer video files).
+
 
 ## Q: How does decode compare to Cube-Tec & The Quadriga system?
 
@@ -434,7 +434,7 @@ While we do share the same concept and basic scope of abilities it ends past the
 
 Thanks to the [CX Card Clockgen Mod](Clockgen-Mod) we now can say we surpass there "RF Direct Transfer" offerings as you can actually [buy the hardware](https://ko-fi.com/harrypm/shop). 
 
-The suite of decoders is built and tested to run on standard computer hardware and is entirely open-source. It can be ported to anything new, ware as Quadriga uses an entirely closed-source code base physically running on a Xilinx FFPGA, its a blackbox limited product solution that you can't as a end user update, maintain or replace easily. While it does have benefits like real-time RF processing, any real world debate or comparison to the decode projects is academic, if an consumer or commercial users can't get ahold of it easily and replicate it's a non-starter in the first place for archival use. 
+The suite of decoders is built and tested to run on standard computer hardware and is entirely open-source. It can be ported to anything new, ware as Quadriga uses an entirely closed-source code base physically running on a Xilinx FFPGA, it's a blackbox limited product solution that you can't as an end user update, maintain or replace easily. While it does have benefits like real-time RF processing, any real world debate or comparison to the decode projects is academic, if a consumer or commercial users can't get ahold of it easily and replicate it's a non-starter in the first place for archival use. 
 
 
 ## Q: What's the catch?
@@ -468,11 +468,11 @@ The `JSON` file should always be preserved manually, but can be automatically em
 
 If you have a lot of tapes over 100+ hours worth, an 2-4TB M.2 NVME drive is ideal for capture and compressing and an 8-22TB.
 
-WD/Seagate Sucked Drives are a cheep and good option, but used commerical drives that have not been abused are great deals to be had 2TB for working space is recommended, as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space.
+WD/Seagate Sucked Drives are a cheep and good option, but used commercial drives that have not been abused are great deals to be had 2TB for working space is recommended, as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space.
  
-`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data in the future the codebase dcan be expanded on or edited via humans or machine learning ("AI") programming tools in the future, but are also available in self contained binary's today.
+`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data in the future the codebase can be expanded on or edited via humans or machine learning ("AI") programming tools in the future, but are also available in self contained binary's today.
 
-You are better off focusing on archiving the compressed FM RF captures to archival grade optical discs such as M-Disc, DM Archive, DataLifePlus Blu-Ray media they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more into it on the [Media Archival Guide](Media-Archival-Guide).
+You are better off focusing on archiving the compressed FM RF captures to archival grade optical discs such as M-Disc, DM Archive, DataLifePlus Blu-ray media they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more into it on the [Media Archival Guide](Media-Archival-Guide).
 
 
 ### Compressed Captures Sizes & Quality
