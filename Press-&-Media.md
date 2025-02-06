@@ -32,7 +32,7 @@ The order of explaining and demonstrating the projects one should keep in mind.
 
 The 3 part process is as follows:
 
-`Hardware FM RF Capture` --> `Decoding FM Audio to PCM` & `Decoding FM Video to CVBS or S-Video .tbc files` 
+`Hardware FM RF Capture` --> `Decoding FM Audio to PCM Digital` & `Decoding FM Video to CVBS or S-Video digital .tbc files` 
 
 `Decoding colour from CVBS or S-Video .tbc files` --> `Encoding digital YUV video files`.
 
@@ -42,7 +42,7 @@ The 3 part process is as follows:
 
 - `FM RF Capture` 
 
-This should be referred to as the `FM RF Archival Method` as its the most direct and clear definition, as capture should not be conflated or limited by association with any particular hardware product or software processing chain, its just the ingest method for the decode projects, but an archival method in of its self using any [analogue to digital converters](https://github.com/oyvindln/vhs-decode/wiki/Technical-Breakdowns) with enough sampling rate and suitable frequency input range per format.
+This should be referred to as the `FM RF Archival Method` as it's the most direct and clear definition, as capture should not be conflated or limited by association with any particular hardware product or software processing chain, its just the ingest method for the decode projects, but an archival method in of its self using any [analogue to digital converters](https://github.com/oyvindln/vhs-decode/wiki/Technical-Breakdowns) with enough sampling rate and suitable frequency input range per format.
 
 It's the equivalent of just capturing PCM lossless audio from microphones or baseband (linear/non-modulated) tape directly in concept and data formatting it is a standard waveform just like audio, you can literally open a FLAC compressed archive and cut individual fields/frames out of a signal and decode it via any standard audio editing DAW.
 
@@ -53,6 +53,7 @@ It's the equivalent of just capturing PCM lossless audio from microphones or bas
 
 
 ## Processing
+
 
 [YouTube Demo Video](https://www.youtube.com/watch?v=Xb128g617sg)
 
@@ -71,7 +72,7 @@ This is a clear way of avoiding conflation as people have done in the past calli
 
 - `Post Processing`
 
-Interlaced output files from the decode workflow can be processed into progressive with QTGMC, and easily edited in a lossless format in/out like FFV1 with DaVinchi Resolve today for example is also nice to be clear on alongside config as a poor config can lead to poor results no matter the initial quality source.
+Interlaced output files from the decode workflow can be processed via de-interlacing to progressive with modern filters such as QTGMC, and easily edited in a lossless format in/out like FFV1 with DaVinchi Resolve today for example is also nice to be clear on alongside config as a poor config can lead to poor results no matter the initial quality source.
 
 
 # Who is this document for and why?
@@ -83,9 +84,11 @@ We can safely say that analogue capture has hit its end in terms of technologica
 
 It should be clearly stated that this is not just a single project, in fact it's a highly accessible media-preserving toolset with a family of projects and developers, tinkers & enthusiasts working together to improve archival and preservation of analogue media in the digital domain, entirely replacing lower quality, old and cost inflated methods, allowing anyone with standard computing hardware to get better than restoration house results at home.
 
-The RF Capture projects & hardware in order of development is CXADC (Driver for PCI/PCIe 1x CX Cards) & DomesDayDuplicator (USB 3.0 based solution), The [RTLSDR](RTLSDR) has also been added for use in HiFi Audio capture and Realtime decoding via [GNU Radio](https://www.gnuradio.org/) scripts.
+The RF Capture projects & hardware in order of development is CXADC (Driver for PCI/PCIe 1x CX Cards) & DomesDayDuplicator (USB 3.0 based solution), The [RTLSDR](RTLSDR) has also been added for use in HiFi Audio capture and real-time decoding via [GNU Radio](https://www.gnuradio.org/) scripts.
 
-The Decoding projects and tools are in order of development [LD-Decode](https://github.com/happycube/ld-decode/wiki), [VHS-Decode](https://github.com/oyvindln/vhs-decode#readme), [CVBS-Decode](https://github.com/oyvindln/wiki/CVBS-Composite-Decode), [HiFi-Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage), [TBC-To-Analogue-FL2K](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue), [RTLSDR-Decode](RTLSDR), [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export).
+The Decoding projects and tools are in order of development 
+
+[LD-Decode](https://github.com/happycube/ld-decode/wiki), [VHS-Decode](https://github.com/oyvindln/vhs-decode#readme), [CVBS-Decode](https://github.com/oyvindln/wiki/CVBS-Composite-Decode), [HiFi-Decode](https://github.com/oyvindln/vhs-decode/wiki/003-Audio#hifi-decode-hifi-rf-into-audio-installation-and-usage), [TBC-To-Analogue-FL2K](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue), [RTLSDR-Decode](RTLSDR), [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export).
 
 
 The projects are all under the DomesDay86 discord community umbrella with members sharing code, sample data and generally assisting and advancing each other's works, with core members and developers in the United Kingdom, United States, Scandinavia & Mainland Europe, and a truly global userbase.
@@ -124,7 +127,7 @@ These TBC files can be played and inspected with `ld-analyse` (GNU radio too!), 
 
 - [Teletext](https://github.com/oyvindln/vhs-decode/wiki/PAL-Teletext-Subtitles) - UK/European Subtitles & Information Boards
 
-- [VITC](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) -  Vertical Interval TimeCode, widely found in broadcast and SVHS tapes.
+- [VITC](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) - Vertical Interval TimeCode, widely found in broadcast and SVHS tapes.
 
 - [VITS](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) - Vertical Interval Test Signals, widely found in broadcast.
 
@@ -134,7 +137,7 @@ These TBC files can be played and inspected with `ld-analyse` (GNU radio too!), 
 
 Nope, the analogue to digital converter in the DomesDayDuplicator and the CX Cards are both using hardware from 2000~2002 era, but this is the first fully open-source workflow that has a built-up a hardware and software tool chain anyone can deploy and that is truly future proofed due to being entirely open-sourced using universal raw data and standard waveform data formats. 
 
-Now anyone who is well-informed will know Cube-Tec have their own version of RF capture called "RF Direct Transfer" under the "QUADRIGA" line, but all processing is via a "black-box" solution using an FPGA based system, aimed primary at broadcast stable formats like BetaCam/BetaCam SP, witch vhs-decode has the ability to support, however what there solution fails to offer is an open source method to use the RF data captured, nor a universal decoded file format as they used DPX image sequence data rather than generic GREY16 data that can be piped to a DAC to produce CVBS/S-Video playback.
+Now anyone who is well-informed will know Cube-Tec have their own version of RF capture called "RF Direct Transfer" under the "QUADRIGA" line, however all processing is via a "black-box" solution using an FPGA based system, aimed primary at broadcast stable formats like BetaCam/BetaCam SP, witch vhs-decode has the ability to support, alongside already supporting SMPTE-C and Umatic formats. However, what there solution fails to offer is an open source method to use the RF data captured, nor a universal decoded file format as they used DPX image sequence data rather than generic GREY16 data that can be piped to a DAC to produce CVBS/S-Video playback as the `.tbc` format is a file system equivalent D2/D3 videotape. 
 
 
 ## The RF Capture Hardware
@@ -142,19 +145,37 @@ Now anyone who is well-informed will know Cube-Tec have their own version of RF 
 
 We have a few standardised RF Capture devices.
 
-[DomesDay Duplicator)](https://github.com/harrypm/DomesdayDuplicator) which is a plug and play USB 3.0 capture device that works on Windows/Linux/MacOS, with original fabrication & flashing docs having been re-made so that anyone can order and build at home without any reading past 1 page.
+------------
 
-[CX Card](https://github.com/happycube/cxadc-linux3#where-to-find-current-pcie-1x-cx2388x-cards--notes) a PCIe 1x computer add-in card, PCIe version was standardised due to noise performance and ease of modification.
+[DomesDay Duplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator)
+
+This is a "plug & play" USB 3.0 capture device that works on Windows/Linux/MacOS, with original fabrication & flashing docs having been expanded, so that anyone can order and build at home at the parts cost without technical know how past using a webpage and cutting some pins. 
+
+------------
+
+[CX Card](https://github.com/happycube/cxadc-linux3#where-to-find-current-pcie-1x-cx2388x-cards--notes) 
+
+The first capture hardware of the projects, a PCIe 1x based computer add-in card, PCIe version was standardised due to noise performance and ease of modification.
+
+------------
 
 [MISRC](https://github.com/Stefan-Olt/MISRC)
 
-[AD4857 Amplifier](https://github.com/oyvindln/vhs-decode/wiki/Amplifyer-Setup-Guide) A key addition to the RF Tap workflow, this high impedance amplifier allows you to replace the on-board gain stage of the CX Card or extend cabling with ease.
+The MISRC is an expanded platform based on the DdD, but with duel ADC channels and provisions for 4 channels of audio (and can be expanded more for sync/headswitch capture) it's aimed as a USB 3.0 equivalent of the clockgen mod workflow, but easily re-fit with new chips later down the line.
 
-------
+------------
 
-[Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) Allows for multiple CX Cards to capture synchronised RF off Video/HiFi alongside linear and or hifi baseband audio output from decks via off shelf ADC boards. 
+[Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
+
+Allows for multiple CX Cards to capture synchronised RF off Video/HiFi paths, alongside linear and or hifi baseband audio output from decks via off shelf PCM1802 boards. 
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="650" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="280" height="">
+
+------------
+
+[AD4857 Amplifier](https://github.com/oyvindln/vhs-decode/wiki/Amplifyer-Setup-Guide) 
+
+A key addition to the FM RF tapping and capturing workflow, this high impedance amplifier allows you to replace the on-board gain stage of the CX Card or extend cabling with ease or use any off-shelf ADC with matched output impedance. 
 
 
 # Media Examples
