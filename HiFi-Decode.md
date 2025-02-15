@@ -50,9 +50,11 @@ HiFi FM signals can be captured with just about any basic SDR or ADC system, as 
 
 
 - Noise Reduction (Based on IEC60774-2/1999)
+- Headswitch Noise Reduction
 - Variable Sample Rate Input
 - Amplitude (Gain) Control
 - Multiple Tape Formats
+- Multi-threaded Performance Scaling (faster than real-time decoding)
 
 
 # HiFi Decode
@@ -86,7 +88,7 @@ Windows
 
 With GUI
 
-    decode.exe hifi --gui input.u8 output.flac
+`--gui` added to any command config. 
 
 <img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height=""><img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-main-menu-dropdown.png"  width="389" height="">
 
@@ -127,46 +129,98 @@ With GUI
 `--10cxadc3` 17.9 MHz/16-bit (5fsc) (Technically 4fsc PAL)
 
 
-## HiFi Decode Control Options
+## Input via Pipe 
+
+
+> [!NOTE]
+> Currently, this is faster that using hifi-decode's internal decoder, if there are issues you can fall back on the internal decoder.
+
+
+### FFmpeg Pipe 
+
+
+    ffmpeg -i hifi_rf.flac -f s16le -acodec pcm_s16le - | \
+    hifi-decode -t 16 -n -f 20MHz - hifi_rf_decoded.flac
+
+
+### FLAC Pipe
+
+
+    flac -d -c --force-raw-format --endian little --sign signed hifi_rf.flac | \
+    hifi-decode -t 16 -n -f 20MHz - hifi_rf_decoded.flac
+
+
+### ld-ldf-reader Pipe
+
+    ld-ldf-reader input-hifi.flac | hifi-decode - --pal -f 40 --audio_rate 48000 Decoded_Output.flac
+
+
+# HiFi Decode Control Options
 
 
 `--audio_rate` Audio rate in Hz i.g `44100`, `48000`, `96000`, `192000` (48Khz Default)
 
 ----------
 
-`--audio_mode` Audio mode:
+`--audio_mode` Audio mode (Stereo Default)
 
 - `s`   stereo 
-- `mpx` stereo with mpx
+- `mpx` stereo with mpx (for 8mm format) (also known as M+S)
 - `l`   left channel
 - `r`   right channel
 - `sum` mono sum
 
-------------
+--------
+
+`-t` To set the threads for parallel decoding. (Can support real-time with enough threads)
+
+----------
 
 `--gain` Sets Amplitude size/volume useful for avoiding clipping. (i.g `0.5` = 50%) (default is `1.0`)
 
-`--gui` Opens Graphical User Interface (can require input file and output file name  to be set)
+`--gui` Opens Graphical User Interface (Require's input file and output file name to be set and or manual adding of `.flac` extension)
 
 `--bg` Forces guessing of the carrier bias.
-
-`-t` To set the threads for parallel decoding. (Can support real-time with enough threads)
 
 `--original` To force the use of vhs-decodes fm demodulation.
 
 `--preview` Enables a faster decoder for real-time preview. (faster and noisier)
 
-`--noise_reduction NOISE_REDUCTION` Set noise reduction on/off (default is on)
-                                        
-`--auto_fine_tune AUTO_FINE_TUNE` Set auto-tuning of the analogue front end on/off (useful for mixed standards tapes, but may cause issues with 8mm formats.) 
+`--noise_reduction` - `on/off` Set noise reduction on/off (default is on)
 
-`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
+`--auto_fine_tune` - `on/off` Set auto-tuning of the analogue front end on/off (useful for mixed standards tapes, but may cause issues with 8mm formats.) 
 
 `--8mm` Sony 8mm formats, Video8 & Hi8 HiFi FM.
 
 `--gnuradio` Opens ZMQ REP pipe to GNURadio at port 5555, the sample rate for GNURadio is 8388608 Hz
 
 `--overwrite` Overwrites local file if named file already exists.
+
+-----------
+
+`--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). 
+
+Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
+
+-----------
+
+`--NR_spectral_reduction` `0-1` (default 0.4) amount of spectral noise reduction to apply to audio. 
+
+This can be used to subtlety reduce the noise floor of the audio. This uses a filter to analyze the audio signal overtime and tracks constant frequencies, such as noise, and then filters these out. Use this parameter sparingly as it can cause artefacts and distortion if it's turned up too much.
+
+-----------
+
+`--head_switching_interpolation` `on/off`, (default on) Enable or disable the masking of head switching noise in the audio. 
+
+This uses the known frequency of the head switching (i.e. the field rate per second) and peak detection to identify head switching noise peaks. Then it applies linear interpolation and smoothing to remove the offending noise. This is the same method used on hardware VCRs to mask head switching noise. This is designed and tuned around VHS HIFI, but likely helps with other formats.
+
+--------------
+
+`--resampler_quality` `low/medium/high` (default high). Changes the quality of the IF and audio frequency resampling converter method which improves the output audio quality at the expense of decoding speed. 
+
+In all cases this uses sinc resampling, and the options roughly map between libsamplerates sinc-fastest, sinc-medium, and sinc-best resampling methods.
+
+-----------
 
 
 ## HiFi Decode Output Formats
@@ -190,6 +244,7 @@ HiFi is recorded within a defined limited range the further it deviates from tha
 With `--bg` you will see something like the following as it guesses and finds the L/R carriers.
 
     L carrier found at 1.65 MHz, R carrier found at 1.80 MHz
+
 
 #### Standard Output
 
@@ -229,7 +284,7 @@ You can fix this by adjusting tracking as you would normally for video and fine-
 ## There is also the Videomem's original tool for inspection and tinkering
 
 
-[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HiFi decoding tool. (Ouputs 16-bit 192khz PCM)
+[VideoMem's Superheterodyne Decoding Tools](https://github.com/VideoMem/Superheterodyne-decoding-tools) a [GNU Radio](https://www.gnuradio.org/) script-based HiFi decoding tool. (Outputs 16-bit 192khz PCM)
 
 
 # Post Processing Recommendations?
@@ -259,11 +314,6 @@ For PCM data in video streams you can decode it with [SDVPCM Decoder](https://gi
     ld-lds-converter -u input.lds --debug --unpack --input input.lds --output output_40msps_16-bit.s16
     
 To unpack your capture to 16-bit singed, this is very much worth noting for Video8/Hi8 users with 1 RF capture file.
-
-
-## Using FLAC Compressed Captures Via Pipe
-
-    ld-ldf-reader input-hifi.flac | hifi-decode - --pal -f 40 --audio_rate 48000 Decoded_Output.flac
 
 
 # Page End 
