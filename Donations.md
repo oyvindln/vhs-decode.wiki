@@ -1,7 +1,7 @@
 ## Donations
 
 
-If you would like to donate to Harry Munday for his efforts with daily documentation of the project and writing the wiki, MIRSC and outher developments for the projects and guides you can donate via [Ko-Fi (no fees via stripe)](https://ko-fi.com/harrypm) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=5LDFLEY5HZMLY).
+If you would like to donate to Harry Munday for his efforts with daily documentation of the decode family of project's and writing the wiki's, [MIRSC](https://github.com/Stefan-Olt/MISRC) and outher developments for the projects and guides you can donate via [Ko-Fi](https://ko-fi.com/harrypm) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=5LDFLEY5HZMLY) for one time or recurring donations. 
 
 If you would like to donate hardware to be personally documented, and or modified for use with the project feel free to reach out to harry@opcomedia.com.
 
