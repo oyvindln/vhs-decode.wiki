@@ -36,7 +36,7 @@ This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 > [!IMPORTANT]  
 >This Guide Assumes you have [CXADC](https://github.com/happycube/cxadc-linux3#readme) Installed and have tested your cards before starting modification of them and know the basics of capture with a CX Card, and have at least overview info about its mods.
 >
-> The clockgen + ADC mod setup typically assumes external amplifiers are employed, allowing for optimal signal-to-noise ratio of the raw signal's intended to be captured without need for the CX Cards gain levels to ever be modified. 
+> The clockgen mod setup typically assumes [external amplifiers](Amplifier-Setup-Guide) are employed, allowing for optimal signal-to-noise ratio of the raw signal's intended to be captured without need for the CX Cards gain levels to ever be modified. 
 
 > [!IMPORTANT]  
 C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
@@ -69,6 +69,10 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering than the direct script for lower end systems.
 
     ./local-capture.sh --add-date --video=0 --hifi=1 --convert-linear Your-Tape-Name
+
+With FLAC v1.5.0 you should be able to use level 11 compression on most modern systems.
+
+    ./local-capture.sh --add-date --video=0 --hifi=1 --compress-video --compress-hifi --resample-hifi --convert-linear
 
 
 > [!IMPORTANT]  

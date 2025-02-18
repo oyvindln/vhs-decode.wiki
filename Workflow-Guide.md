@@ -53,7 +53,7 @@ In the case of BetaCam SP a 3rd ADC for the HiFi FM audio channels + 2 Standard 
 
 | Device                                                                    | Image                                                                                                                          | Interface | Type of Capture Ability  |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------ |
-| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0   | Single Channel           |
+| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0   | Single Channel - LaserDisc Focused (50Ohm) |
 | [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png" width="300" height="">     | PCIe 1x   | Single Channel           |
 | [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0   | Single Channel (HiFi Only - Low Bandwith)          |
 | [MISRC](https://github.com/Stefan-Olt/MISRC)                              | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0   | Duel Channel + Audio     |
@@ -63,19 +63,21 @@ In the case of BetaCam SP a 3rd ADC for the HiFi FM audio channels + 2 Standard 
 ## System Support
 
 
-| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
-| ----------------- | ----------- | --------------- | -------------- | ------------- |
-| Microsoft Windows | Yes         | Yes (10/11)     | Yes            | Yes*          |
-| Apple MacOS       | Yes         | No              | Yes            | Yes           |
-| Apple MacOS ARM   | Yes         | No              | Yes            | Yes           |
-| Linux             | Yes         | Yes             | Yes            | Yes           |
-| Linux Arm         | ?*          | Yes*            | Yes            | ?*            |
+| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support (Hasdoah) |
+| ----------------- | ----------- | --------------- | -------------- | ------------------------|
+| Microsoft Windows | Yes (10/11) | Yes (10/11)     | Yes (10/11)    | Yes (10/11)             |
+| Apple MacOS       | Yes         | No              | Yes            | Yes                     |
+| Apple MacOS ARM   | Yes         | No              | Yes            | Yes                     |
+| Linux             | Yes         | Yes             | Yes            | Yes                     |
+| Linux Arm         | ?*          | Yes*            | Yes            | ?*                      |
 
 > [!NOTE]
-> *MISRC Requires testing on Linux Arm platforms, and is still in-testing for Windows
-> *CX Cards are only properly tested on the Pi5
+> *MISRC Requires testing on Linux Arm platforms.
+> *CX Cards are only properly tested on the Pi5 for ARM 
 > *DdD application has not been build tested for Linux Arm.
 
+> [!NOTE]
+> 16.02.2025 - CX Cards Clockgen mod is "out of box" ready for the FLAC 1.5.0 multi-threading update. 
 
 ## Media Type Support:
 
@@ -91,7 +93,7 @@ In the case of BetaCam SP a 3rd ADC for the HiFi FM audio channels + 2 Standard 
 > *CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with an external amplifier also.
 
 > [!CAUTION]
-> The RTLSDR does not have enough bandwidth for FM video, and is only for HiFi RF.
+> The RTLSDR does not have enough bandwidth for FM video, and is only useful for HiFi RF.
 
 > [!CAUTION]
 > The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS. 

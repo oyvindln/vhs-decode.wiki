@@ -12,9 +12,6 @@ Software: LD-Decode, VHS-Decode, CVBS-Decode, HiFi-Decode, TBC-FL2K-Player, CXAD
 Hardware: CX-Cards, DomesDay Duplicator, RTL-SDR, MISRC.
 
 
-For quick keyword lookup and historical development references and links please see my old (semi-deprecated) [Google Doc](https://docs.google.com/document/d/1ZzR3gbW6iSVSNP0qoDIS0ExeRecKehlTQ0EJyx2g568/edit).
-
-
 ## Official Social Media Pages
 
 
@@ -181,12 +178,12 @@ A key addition to the FM RF tapping and capturing workflow, this high impedance 
 # Media Examples
 
 
-RAW & Processed data can be directly obtained for viewing or presenting the projects [Here](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data).
+RAW & Processed data can be directly obtained for viewing or presenting the projects [here](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data).
 
 > [!NOTE]  
 > While this media is publicly available, we respectfully ask for it to be correctly attributed to the contributors of the community as this segment of the project is 100% community member driven.
 
-There are a few people from the community/discord who have published their media online and their channels are listed below the reason why Odyssey is liked is due to zero processing or transcoding of media files witch makes it ideal compared to YouTube witch requires heavy upscaling or black image data will be utterly crushed by compression artefacts and SD video is quite unusable.
+There are a few people from the community/discord who have published their media online and their channels are listed below the reason why Odysee is liked is due to zero processing or transcoding of media files witch makes it ideal compared to YouTube witch requires heavy upscaling or black image data will be utterly crushed by compression artefacts and SD video is quite unusable.
 
 
 [Official Tape/CVBS Odysee](https://odysee.com/@vhs-decode:7) - Harry Munday
