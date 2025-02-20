@@ -42,6 +42,7 @@ The 3 Global SD Signal Standards (Camera to Device Output/Input)
 | PAL60          | 525-line    | PAL            | 4.43 MHz         | NTSC converted to PAL           |
 | PAL-N          | 625-line    | PAL            | 3.582056 MHz     | PAL with NTSC carrier rate      |
 | PAL-M          | 525-line    | NTSC           | 3.575611 MHz     | Near NTSC colour carrier        |
+| Nlinha         | 525-line    | PAL-M          | 3.582056 MHz     | NTSC carrier freq and rotation  |
 | SECAM          | 625-line    | SECAM          | 4.25 and 4.41MHz | Bloody French just had to...    |
 | MESECAM        | 625-line    | Modified SECAM | ?                | Consumer recorded SECAM         |
 | MUSE/Hi-Vision | 1125-line   | HDTV           | ?                | W-VHS / MUSE LD / HDVS / UniHi  | 
@@ -59,6 +60,26 @@ Notably these regional differences in broadcasting can have there own quality fa
 Some NTSC 3.58 / PAL 4.43 only equipment won't support decoding of NTSC 4.43 colour such as Sknet TBC units, but devices like a native PAL DMR-ES10 will convert the signal to a 25i frame shifted PAL colour image for example.
 
 `PAL-M` Brazil 1972-2000 introduced the PAL60 with a 525-line system but PAL colour.
+
+`Nlinha` sub-format made for recording PAL-M on old Brazilian vcrs, using NTSC carrier freq and rotation.
+
+
+<details closed>
+<summary>Expanded note on the Nlinha format.</summary>
+<br>
+
+From inky1003 / Paulo Mateus - 2025 
+
+Because only Betamaxes were PAL-M, and not as popular as VHS (which at the time were imported from the USA, so were native NTSC) so some sound and TV technicians made a gambiarra (brazilian slang for a DIY horrible gadget or engineering), called N-Linha (Oln was calling that signal N-Linha before, If you'd like to search the discord) that was basically a horrible mod that could record PAL-M on, USA NTSC decks.
+
+It was a underground add-in board with a switch to choose between NTSC and N-Linha. When in NTSC, some commercial tapes could be played correctly. When in N-Linha, PAL-M signals would record somehow in a tape.
+
+Normally, you could not playback with colour an N-Linha tape in PAL-M decks (the colours sometimes flicker for a bit and then back to B/W), but somehow the VCRs detect It as NTSC and gives completely wrong colours.
+
+This all ended when PAL-M decks arrived before the mid-80's, even though some were still installing N-Linha in PAL-M decks, so N-Linha tapes would playback normally.
+
+</details>
+
 
 `PAL-N` Argentina, Paraguay & Uruguay, 625-line but with NTSC colour.
 
