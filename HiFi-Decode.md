@@ -198,6 +198,10 @@ With GUI
 
 -----------
 
+`--normalize` When specified will amplify or reduce the total gain of the decoded audio outut to 100%. This can help to amplify quiet decodes that have a peak gain of less than 100% as well as prevent any clipping where the peak gain exceeds 100%. When this option is selected, the decoded audio is stored in a temporary WAVE file as float32 samples. After the decode completes, the temporary file is re-encoded into the final output file with each sample adjusted so that the peak gain is at 100% gain.
+
+-----------
+
 `--NR_sidechain_gain` Sets the noise reduction envelope tracking sidechain gain (default is 33). 
 
 Range (20~100): 100 being a hard gate effect, operating range should be 40 and below (dynamic range decompressor adjustment smaller = more aggressive)
