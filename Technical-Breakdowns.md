@@ -186,9 +186,9 @@ The 2 pass method.  Note that the color below the normal headswitch location is 
 
 The decoded individual head pictures are illustrative of what each head captures, and you can easily ascertain the overlap
 
-<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Frontcut_1_2.png" width="800" height="">
+<img src="assets/images/reference -media/Tonys_Head_Capture_Experiments/Frontcut_1_2.png" width="800" height="">
 
-<img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image.png" width="430" height=""><img src="assets/images/refrance-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image_Decoded_Colour.png" width="550" height="">
+<img src="assets/images/reference -media/Tonys_Head_Capture_Experiments/Combined_TBC_Image.png" width="430" height=""><img src="assets/images/reference -media/Tonys_Head_Capture_Experiments/Combined_TBC_Image_Decoded_Colour.png" width="550" height="">
 
 
 

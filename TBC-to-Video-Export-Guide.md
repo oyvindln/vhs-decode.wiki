@@ -540,7 +540,7 @@ To upload anything on YouTube in as close to orignal visual quality as possible 
 
 Using the "4K" bracket of YouTube avoids horrible black/dark colour bias compression macro block artifacts, this is due to forced re-compression, so it's best to start with lossless FFV1 10-bit export and then do your upscaling and deinterlacing via StaxRip or Hybrid or Vapoursynth directly.
 
-Here is 2 very basic all FFmpeg based scripts using BDWIF, but QTGMC is normally better and IVTC for 24p wrapped media, and if using Vapoursynth Spline64 is always a good goto for upscaling.
+Here is 2 very basic all FFmpeg based scripts using BWDIF, but QTGMC is normally better and IVTC for 24p wrapped media, and if using Vapoursynth Spline64 is always a good goto for upscaling.
 
 ----------------
 
