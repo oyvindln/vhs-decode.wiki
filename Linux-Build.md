@@ -35,7 +35,7 @@ Example: `./decode.AppImage vhs` calls vhs-decode, commands are universal.
 
 Run `./tbc-tools.AppImage` like any normal GUI app to open ld-analyse, the `ld-xxxx` tools are used just like Linux via CLI but within the decode folder.
 
-Run `./tbc-video-export --appimage tbc-tools.AppImage` for 100% self contained use (requires FFmpeg installed system wide)
+Run `./tbc-video-export.AppImage --tbc-tools-appimage tbc-tools.AppImage` for 100% self-contained use (requires FFmpeg installed system-wide)
 
 
 # Manual Building 
