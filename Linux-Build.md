@@ -134,6 +134,9 @@ Go back to the main directory with
 
 To update the decoders and tools do `git pull` while inside the vhs-decode directory, and repeat the above build & compile steps. 
 
+> [!WARNING]
+> You may have to add `--force` when git pull updating i.g `pipx install .[hifi_gui_qt6] --force`
+
 Binary versions, there is no automatic updates simply check back on the [releases](https://github.com/oyvindln/vhs-decode/releases) page from time to time.
 
 
