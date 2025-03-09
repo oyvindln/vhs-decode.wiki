@@ -36,21 +36,7 @@ Combined
 # Sony 8mm RF Capture 
 
 
-8mm formats multiplex there signals into one path meaning Video/HiFi are on the same test point modulated together making your archives a nice simple 1 file per tape using a single capture device such as a CX Card or DomesDayDuplicator.
-
-
-## RF Capture via Jig
-
-
-Jig Setup (Camcorder/Portable Players)
-
-<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="400" height="">
-
-Simply visually check your pin amount and buy the correct jig with the links below.
-
-[Jigs (Unpopulated)](https://s.click.aliexpress.com/e/_DDzalwj) / [Jigs (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DkZFTVv) / [Flex Cable 0.5mm Pitch](https://s.click.aliexpress.com/e/_DD5gRMR) / [DuPont to BNC](https://s.click.aliexpress.com/e/_DBDAGXp) [Type 2 AC-L200 USB Power Adapter](https://s.click.aliexpress.com/e/_DkeCeDl) / [Type 1 AC-L100 USB Power Adapter](https://s.click.aliexpress.com/e/_Dkyoi6R)
-
-Check the service manual to see what pins have the RF signal. Like any RF tap a 10uf capacitor (ceramic) may be required in-line to get a workable signal depending on setup and device. Some users on the [DD86 Discord](https://discord.gg/pVVrrxd) have had some trouble with getting good output from the newer Sony camcorders, so what input impendence values are optimal are not quite ironed out yet for the long list of non-tested devices.
+8mm formats multiplex there signals into one path, meaning the Video/HiFi RF signals are on the same test point, all modulated together making for a nice simple 1 file per tape, using a single [RF capture device](Workflow-Guide) and or channel.
 
 
 ### What is a Jig?
@@ -62,7 +48,30 @@ The Pitch is the space of the flex ribbon cables contacts, Sony use a 0.5mm pitc
 
 (With a calliper can measure pitch and length and easily replace most flex cables in devices such as VCRs)
 
-On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, readily available and generic breakout boards exist so this is the go-to method for capturing Video8/High8 tape formats, decks however have 2.54mm header pins.
+On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, readily available and generic breakout boards exist making this is the go-to method for capturing Video8/Hi8 tape formats, decks however have 2.54mm header pins or DuPont connectors.
+
+
+## RF Capture via Jig
+
+
+Jig Setup (Camcorder/Portable Players)
+
+<img src="assets/images/Sony-8mm/Sony-Digital8-DCR-TRV238E/Sony-Digital8-TVR238E_With_Notes.jpg" width="400" height="">
+
+Simply visually check your pin amount and buy the correct jig with the links below.
+
+[Jigs (Unpopulated)](https://s.click.aliexpress.com/e/_DDzalwj) / [Jigs (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DkZFTVv) / [Flex Cable 0.5mm Pitch](https://s.click.aliexpress.com/e/_DD5gRMR) / [DuPont to BNC](https://s.click.aliexpress.com/e/_DBDAGXp) 
+
+> [!TIP]  
+> Sony Camcorders/Players had 2 types of power connectors, if you have the original OEM power supply in good working order you can still use that. 
+
+[Type 2 AC-L200 USB Power Adapter](https://s.click.aliexpress.com/e/_DkeCeDl) / [Type 1 AC-L100 USB Power Adapter](https://s.click.aliexpress.com/e/_Dkyoi6R)
+
+Check the service manual to see what pins have the RF signal. 
+
+Like any direct RF tap a 10uf capacitor (ceramic) may be required in-line to get a workable signal depending on setup and device. 
+
+Some users on the [DD86 Discord](https://discord.gg/pVVrrxd) have had some trouble with getting good output from the newer Sony camcorders, so deploying a [high-impedence amplifier](Amplifier-Setup-Guide) is the recommended solution.
 
 
 # LANC Control 
@@ -254,14 +263,14 @@ Model / Format / Sound / PCM / DCF / Year / € / Drive Comments
 
 | Model	      | Format Support | Sound Support  | Year      | Price EUR | Drive Type | Frank Hirsinger's Notes                                                                                                    |
 |-------------|----------------|----------------|-----------|-----------|------------|----------------------------------------------------------------------------------------------------------------------------|
-| EV-S1000    | V8 & Hi8       | oo st 1Tr      | 1990-1994 | €1500     | U          | probably the best selling Hi8 video cut VCR with PIP and separated pictures for input and output picture on one screen     |
+| EV-S1000    | V8 & Hi8       | oo st 1Tr      | 1990-1994 | €1500     | U          | probably the best-selling Hi8 video cut VCR with PIP and separated pictures for input and output picture on one screen     |
 | EV-S880     | V8 & Hi8       | st - yes       | 1993-1994 | €1100     | U          | developed from the 1000 with new designed circuit boards for mechanics and electronics                                     |
 | EV-C500     | V8 & Hi8       | st - -         | 1993-1998 | €700      | U          | first handy hi8 VCR developed from the C45 (long time in the market)                                                       |
 | EV-P25      | V8             | st - -         | 1994-1995 | €380      | U          | inexpensive V8 player (no recorder!)                                                                                       |
 | EV-P300     | V8 & Hi8       | st - -         | 1994-1995 | €500      | U          | first inexpensive Hi8 player, developed from the P25                                                                       |
 | EV-C400     | V8 & Hi8       | st - -         | 1996-2000 | €500      | F          | Hi8 VCR developed from the P series, however with the new F mechanics                                                      |
 | EV-C2000    | V8 & Hi8       | st - yes       | 1995-2000 | €900      | F          | cheap version of the 9000 model, however without the motor driven panel. Capable of viewing and recording the RTC Timecode |
-| EV-S9000    | V8 & Hi8       | oost 1Tr. yes  | 1995-1999 | €1750     | F          | last PCM VCR with digital pic. improvements like drop-out filter, digital comb filter; RTC ; Time Base Corrector           |
+| EV-S9000    | V8 & Hi8       | oost 1Tr. yes  | 1995-1999 | €1750     | F          | last PCM VCR with digital pic. Improvements like drop-out filter, digital comb filter; RTC ; Time Base Corrector           |
 | EV-T1       | V8 & Hi8       | VHS st - yes   | 1996-1997 | €1650     | F          | Twin Recorder with Hi8 and VHS mechanics; very good picture due to DCF                                                     |
 | SLV-T2000   | V8 & Hi8       | VHSst - -      | 1997-2001 | €1000     | F          | Inexpensive successor of the EV-T1VC                                                                                       |
 
