@@ -300,7 +300,7 @@ SoX can export a handy spectrogram chart of RF & Audio waveform data.
 
 ## 28msps 8-bit to 18msps 8-bit FLAC
 
-    sox -r 286363 -b 8 -c 1 -e unsigned -t raw infile.u8 -b 8 -r 18000 -c 1 -t flac outfile_18msps_8-bit.flac sinc -n 2500 0-8670
+    sox -r 28636 -b 8 -c 1 -e unsigned -t raw infile.u8 -b 8 -r 18000 -c 1 -t flac outfile_18msps_8-bit.flac sinc -n 2500 0-8670
 
 ## 40msps 8-bit to 18msps 8-bit FLAC
 
