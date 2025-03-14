@@ -411,8 +411,7 @@ Direct Head Amp Taps are needed for full hifi, this allows this deck to do HiFi 
 
 <img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Service-Manual-Head-Amp-Noted.PNG" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg"
-
+<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg" width="450" height="">
 
 With the bottom of the shield corner being cut off there is enough space for RG178/RG316 routed out the testing cut out of the main PCB.
 
