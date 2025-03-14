@@ -83,6 +83,19 @@ This page is for initial and long term notes about VCR testing however not to be
 # (S)VHS NTSC
 
 
+- [Panasonic AG1980P](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List#panasonic-ag-1980p)
+    - [clepsydrae3559](https://discord.com/channels/665557267189334046/782578245408653313/1345911125593821275), 
+
+For video RF: ~40kΩ for R11 and R12, hifi audio RF: ~52kΩ for R21 and R22. For amp factor, video levels were around 320mVpp with one going to 420mVpp. I might size for the 320mVpp range; 2×1500/320 = 9.37, closest lower factor from wiki is 9.2, so R13 68Ω, R14 560Ω. Or maybe I'll go with R13 82Ω (7.8X) or 100Ω (6.6X) since 2×1500/420 = 7.14? (Advice welcome). [Update: advice below is go with the lower amp factor - no point in chasing SNR here.] 
+
+For hifi audio RF, levels were 200-460mVpp for VHS, with some SVHS going to 2Vpp. I plan to use lowest in wiki list of amp factor 1.6, so R23 1kΩ, R24 560Ω. 
+
+(Note: This was determined on an oscilloscope using the standard pot method.)
+
+For tapping: video and hifi audio from the head amp. Video: P501 pin 3, ground at pins 10 or 13. Audio: P551 pin 6, ground pin 4. For powering the ADA4857 amplifyer: PP3006 pin 12, ground at 3, 7, or 14. (see attached pic, updated from previous version).
+
+
+
 ## Sony Consumer / Prosumer Models
 
 
