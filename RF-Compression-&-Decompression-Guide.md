@@ -223,7 +223,7 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
     ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 20000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
 
 
-### 40msps to 10msps 8-bit (S)VHS-HiFi
+### 40msps to 10msps 8-bit VHS & SVHS HiFi
 
     #!/bin/bash
 
@@ -308,7 +308,7 @@ SoX can export a handy spectrogram chart of RF & Audio waveform data.
 
 ## 40msps 16bit to 10msps 8-bit FLAC
 
-    sox -r 40000 -b 8 -c 1 -e signed -t raw infile.s16 -b 8 -r 10000 -c 1 -t flac outfile_10msps_8-bit.flac sinc -n 2500 0-8670
+    sox -r 40000 -b 16 -c 1 -e signed -t raw infile.s16 -b 8 -r 10000 -c 1 -t flac outfile_10msps_8-bit.flac sinc -n 2500 0-8670
 
 
 ## RF Compression & Resampling Commands - Windows Users
