@@ -126,23 +126,25 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 ## Panasonic AG-1980P
 
 
-<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P-Front.jpg" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG-1980P/Panasonic-AG1980P-Front.jpg" width="800" height="">
 
-[User Manual](assets/images/vhs/Panasonic-AG1980P/Panasonic_AG1980P_User_Manual.pdf) / [Service Manual](assets/images/vhs/Panasonic-AG1980P/Panasonic_AG1980P_Service_Manual.pdf)
+[User Manual](assets/images/vhs/Panasonic-AG-1980P/Panasonic_AG1980P_User_Manual.pdf) / [Service Manual](assets/images/vhs/Panasonic-AG-1980P/Panasonic_AG1980P_Service_Manual.pdf)
 
 1. TP1 ENV - Video RF
 2. Pin 4 of P4812 or Pin 16 of P4806 - HiFi RF 
 
-<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_main_board_tap_points.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg" width="400" height="">
+<img src="assets/images/vhs/Panasonic-AG-1980P/Panasonic-AG1980P_main_board_tap_points.jpg" width="450" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg" width="400" height="">
 
 
 The AG1980P also has a dedicated head amplifier module that can be RF tapped directly for external amplifier use. 
 
 
-<img src="assets/images/vhs/Panasonic-AG1980P/head_amp_tap_points_marked..jpg" width="500" height="">
+<img src="assets/images/vhs/Panasonic-AG-1980P/head_amp_tap_points_marked..jpg" width="500" height="">
 
 
-<img src="assets/images/vhs/Panasonic-AG1980P/Panasonic-AG1980P-Back.jpg" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG-1980P/Panasonic-AG1980P-Back.jpg" width="800" height="">
 
 
 
@@ -388,7 +390,7 @@ Ideal for this deck due to wide space to deploy an ADA amplifier with SMA connec
 ## Panasonic AG-5260 (Compact K-Mech)
 
 
-[User Manual](assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-User-Manual.pdf) / [Service Manual](assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Service-Manual.pdf)
+[User Manual](assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260-User-Manual.pdf) / [Service Manual](assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260-Service-Manual.pdf)
 
 Most test points are accessible on the top board or underside of the board which flips out to the side, 10uf cap on Video test point clean and stable both RF and conventional, good S-VHS LP playback.
 
@@ -399,19 +401,19 @@ The RF Points can be accessed via the top or underside, you can also adjust the 
 2.  HiFi ENV TP5 (Top, the back side of the unit) (Filtered Output Not Usable)
 
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.18.10.jpg" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.18.10.jpg" width="800" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.23.37.jpg" width="800" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.23.37.jpg" width="800" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.15.47.jpg" width="500" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.12_06.15.47.jpg" width="500" height="">
 
 
 Direct Head Amp Taps are needed for full hifi, this allows this deck to do HiFi RF + Linear as audio output is selectable on the front panel.
 
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Service-Manual-Head-Amp-Noted.PNG" width="500" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260-Service-Manual-Head-Amp-Noted.PNG" width="500" height="">
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg" width="450" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260-Sony_ILCE-7RM3_2023.12.06_00.37.25.jpg" width="450" height=""><img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260_2023-12-06_16-32-33.jpg" width="450" height="">
 
 With the bottom of the shield corner being cut off there is enough space for RG178/RG316 routed out the testing cut out of the main PCB.
 
@@ -419,11 +421,11 @@ With the bottom of the shield corner being cut off there is enough space for RG1
 
 HiFi Output
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-22_HiFi-Stereo.jpg" width="300" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260_2023-12-12_06-50-22_HiFi-Stereo.jpg" width="300" height="">
 
 Linear Only Output
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG-5260_2023-12-12_06-50-22_Linear-Stereo.jpg" width="300" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG-5260_2023-12-12_06-50-22_Linear-Stereo.jpg" width="300" height="">
 
 
 > [!NOTE]  
@@ -909,25 +911,6 @@ TOSHIBA-VCX689-VC-X690-VC-X794
 
 <img src="assets/images/vhs/TOSHIBA-VCX689-VC-X690-VC-X794/TOSHIBA-VCX689-VC-X690-VC-X794-RF-Tap.png" width="600" height="">
 
-
-## Panasonic AG-2570
-
-
-This is the same as most consumer decks but you have an IEC13 with a proper grounding lug, ideal for running your BNCs ground to.
-
-Photo 3, center of image,
-
-TW2 ENVE Out - Video RF 
-
-TW1 FM Mix -  HiFi RF
-
-<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG-2570_IMG_9873.jpg" width="600" height="">
-
-<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG-2570_IMG_9874.jpg" width="600" height="">
-
-<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG-2570_IMG_9876.jpg" width="600" height="">
-
-
 ## Panasonic PV-840F
 
 
@@ -1107,14 +1090,17 @@ Linear Tap added with add in PCB
 ## Panasonic AG-2570
 
 
-<img src="assets/images/vhs/Panasonic-AG2570/Panasonic-AG2570-Front.png" width="400" height=""
+<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG2570-Front.png" width="600" height="">
 
-Photo 3, center of image,
 
-TW2 ENVE Out is your video FM
-TW1 FM Mix is your HiFi FM
+TW2 ENVE Out - Video RF 
 
-<img src="assets/images/vhs/Panasonic-AG2570-Test-Points.png" width="400" height=""
+TW1 FM Mix -  HiFi RF
+
+<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG2570-Test-Points.png" width="600" height="">
+
+<img src="assets/images/vhs/Panasonic-AG-2570/Panasonic-AG-2570_Overview_IMG_9873.jpg" width="600" height="">
+
 
 This is the same as most consumer decks of the era, but you have an IEC C13 with a proper grounding lug, ideal for running your BNCs ground to.
 
