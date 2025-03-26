@@ -129,10 +129,13 @@ External crystal timing via 2 additional PCB boards, a Jig with an SMA and Mainb
 
 - [PCM1802](https://www.ti.com/product/PCM1802) ADC for L/R input Linear/HiFi audio capture.
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Jig-Horisontal-SMA-Jitterbug.jpg" width="442" height=""><img src="assets/images/Hardware/External-Clock-CX-Card/CX-White-Card-Heatsync-Jig-Horisontal-SMA-Jitterbug.jpg" width="400" height="">
+<img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="500" height="">
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-mainboard-assembled-fully-sma-marked.jpg" width="400" height="">
+Audio inputs and head switch input is on a dedicated bracket you can 3D print or drill a metal one this example is from the [kofi store](https://ko-fi.com/s/fda0b0569f).
 
+<img src="assets/cxadc-clockgen-mod/Clockgen_Card_Back_Sony_ILCE-6000_2024.12.01_02.25.52.jpg" width="500" height="">
+
+<img src="assets/images/Hardware/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="400" height="">
 
 Audio inputs and head switch input is on a dedicated bracket you can 3D print.
 
@@ -143,12 +146,10 @@ Audio inputs and head switch input is on a dedicated bracket you can 3D print.
 Clock Speed & Audio is controlled by Alsamixer.
 
 
-<img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="600" height="">
-
-<img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
+<img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="600" height=""><img src="assets/images/Hardware/device-cxclock-alsamixer.png" width="600" height="">
 
 
-Synchronised capture from all devices is done via scripting.
+Synchronised capture from all devices is done via script's or vhs-capture-server. 
 
 <img src="assets/cxadc-clockgen-mod/cxadc-sync-capture.gif"  width="500" height="">
 
@@ -183,9 +184,6 @@ Used for [HiFi-Decode](003-Audio)
 <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="500" height="">
 
 Pictured Order: TNC Male to SMA Male / TNC Female to SMA Male / BNC Male to SMA Male / BNC Female to SMA Male / [Nooelec RTL-SDR v5](https://www.amazon.co.uk/dp/B01HA642SW/)
-
-
-# Currently Being Standardised
 
 
 ## MISRC - Multi Input Simultaneous Raw RF Capture
@@ -231,14 +229,14 @@ Hardware:
 | 1.5             | <img src="assets/images/Hardware/MISRC_v1.5_Tansparnt_Sony_ILCE-7RM3_2024.06.07_14.30.14.png" width="500" height=""> | Updated BOM and BNC/SMA pads for RF inputs.                                                          |
 | 2.0             | <img src="assets/images/Hardware/MISRC_v2.0_Frontside_27.04.2024.jpeg" width="500" height="">                        | Added 1x PCM1802 and 2x RCA for L/R audio inputs DIPs modifyed.                                      |
 | 2.1             | <img src="assets/images/Hardware/MISRC_v2.1_Topside_2024_07_09_at_22.23.07.png" width="500" height="">               | Added 2x PCM1802 and 4x RCA for duel L/R audio inputs, DIPS restored to orignal to confrom PCB size. |
-| 1.5 + Tang Nano | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="500" height="">                | FX3 Now replaced for the Tang Nano 20k + MS2130 workflow. - (Oct 2024)                               |
+| 1.5 + Tang Nano | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="500" height="">                | FX3 Now replaced for the Tang Nano 20k + MS2130 workflow. - (Oct 2024)      |
 
 > Image Credit, 1.0 Stefan O, 1.5 Harry Munday, 2.0 Peppi001, 2.1 dhw
 
 This is an in-development device, if you would like to help the fund development and test batches please head over to [Donations](Donations).
 
 
-# Non-Standardised 
+# Currently Being Standardised
 
 
 ## Hsdaoh Method
@@ -257,6 +255,9 @@ These are 2 part solutions built around sending data over YUV to inexpensive [MS
 <img src="assets/images/Hardware/Hsdaoh-RP2350-AD9226-PCM1802.jpeg" width="400" height="">
 
 > Image Credit Sev 
+
+
+# Off-Shelf SDRs
 
 
 ## RX888 MKII / RX-888 MKII 
@@ -292,6 +293,8 @@ Limited Linux Support, developing slowly, working windows support more testing a
 
 The original has been used by several members for testing but the clones that are under half the price.
 
+WARNING - RF Input filter is too high, can't capture Video RF directly.
+
 
 ## RSP1 / MSI-SDR / Msi2500 / Msi001
 
@@ -321,6 +324,7 @@ https://www.jotrin.com/product/parts/MSI001
 [07.08.2023 Continued Discussion On Discord](https://discord.com/channels/665557267189334046/665834485975351307/1138198002822037504)
 
 [20.10.2024 Notes about C++ IQ to PCM converter](https://discord.com/channels/665557267189334046/937022500741730394/1297732926494081106)
+
 
 ### Notes
 
