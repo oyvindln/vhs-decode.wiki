@@ -57,10 +57,6 @@ Install Dependencies:
 
     brew install cmake pkg-config qt qwt ffmpeg fftw python pipx
 
-Install Python 3.12 
-
-    pipx install --python python3.12
-
 Download vhs-decode repository
 
     git clone https://github.com/oyvindln/vhs-decode.git vhs-decode
@@ -69,7 +65,7 @@ Download vhs-decode repository
 Once cloned from git, run this to install the python part:
 
     pipx ensurepath
-    pipx install .
+    pipx install . --python python3.12
 
 Install TBC-Video-Export
 
