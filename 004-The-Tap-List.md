@@ -212,6 +212,8 @@ Test points on connector with shielding around it behind head drum (CN262)
 
 Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
 
+<img src="assets/images/vhs/Sony-SLV-SE60/Sony-SLV-SE60_IMG_2991.jpg width="500" height="">
+
 01. GND
 02. HF ADJ - Audio FM (Needs test)
 
@@ -1118,6 +1120,49 @@ This is the same as most consumer decks of the era, but you have an IEC C13 with
 <img src="assets/images/vhs/JVC-SR-MV45/jvc-sr-mv45-tap-point-close.png" width="400" height="" >
 
 
+## Panasonic AG-7500
+
+
+
+<img src="assets/images/vhs/Panasonic-AG-7500/Panasonic-AG-7500-Front_IMG_0561.jpeg" width="600" height="" >
+
+
+<img src="assets/images/vhs/Panasonic-AG-7500/Panasonic-AG-7500-Front_overview_IMG_0562.jpeg" width="400" height="" >
+
+Both taps on the Head Amp board (first board behind the drum)
+
+
+<img src="assets/images/vhs/Panasonic-AG-7500/Panasonic-AG-7500_IMG_0461_2.jpeg" width="400" height="" >
+
+Video RF: Pin 15 Video Amp IC3 (Directly adjacent to the metal tin)
+
+<img src="assets/images/vhs/Panasonic-AG-7500/Panasonic-AG-7500_IMG_0454.jpeg" width="400" height="" >
+
+Hi-Fi RF: Pin 6 Hi-Fi Amp IC2 (Underneath the metal tin)
+
+<img src="assets/images/vhs/Panasonic-AG-7500/Panasonic-AG-7500_IMG_0458.jpeg" width="400" height="" >
+
+I had started working out amp values, and this was as far as I got (so they may be incorrect)
+Input impedance: 10k for both Video and Hi-Fi
+Video: 62-ohm, 9.2 gain (measured roughly 200mV p-p)
+HiFi: No amp necessary? I was measuring around 2V p-p but that could be way wrong.
+
+Unfortunately I got as far as soldering my cables, and as soon as I got my holes drilled and the BNC jacks installed the capstan shit the bed and I couldn't measure/double check anything further. I was able to get a couple of test captures (of like 10-sec) each with a DdD to confirm I had the right spots before going through all the mounting..
+
+Was planning to mount the amp internally (which I have on order atm, you know when those will ship out?). When I get back home I can take a quick pic for the power tap locations. 
+
+The board with all of the fuses towards the back is the power supply, and all the test points on the left side are all of the rails. So easy 5, 12, 24 + gnd places to pull from. I figure the small open cavity off to the left of that (with the two circle cutouts) is probably a good mounting position for one.
+
+<img src="assets/images/vhs/Panasonic-AG-7500/Panasonic-AG-7500-Back-02.jpeg" width="600" height="" >
+
+
+[Discord Ref Link](https://discord.com/channels/665557267189334046/782578245408653313/1353941458536894579)
+
+
+
+
+
+
 
 
 
@@ -1167,7 +1212,7 @@ Note, The numbering in the schematic/block diagrams seems to be the inverse of t
 
 01. PB CTL
 02. RF SW(2)
-03. PB Y-RF  (video RF)
+03. PB Y-RF (video RF)
 04. GND
 05. RF SW(1)
 
