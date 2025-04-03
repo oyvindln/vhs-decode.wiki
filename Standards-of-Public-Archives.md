@@ -4,14 +4,12 @@
 This doc is for presentation of preservation standards for public archives.
 
 
-
 # IA Standard #001 
 
 
 Internet Archive Upload Standard #001 - Analogue Tape Media
 
 [Munday Demo Tape](https://archive.org/details/vhs-decode-munday-demo-tape-2022) & [Dialog 2001 Archive](https://archive.org/details/dialog-2001-vhs-capture)
-
 
 
 ## Time and Date 
@@ -56,6 +54,7 @@ Container: `MKV`
 
 
 ## Audio Technical: 
+
 
 Codec: `PCM` or `FLAC`
 
@@ -103,7 +102,7 @@ Runtime: Hours:Minutes:Seconds:Frames 00:00:00:00
 
 Audio: Yes/No (If Applicable)
 
-Included in this archive is the RF information, log notes [If any] and a self contained binary for the Windows 10 operating system alongside a example decoding command.
+Included in this archive is the RF information, log notes [If any] and a self-contained binary for the Windows 10 operating system alongside a example decoding command.
 
 
 ## Standard Media Template Description (Full-Set)
@@ -130,7 +129,7 @@ This also includes de-modulated and time base corrected 4fsc Composite or Y/C .t
 ### Checksums: 
 
 
-Included in this archive is the RF information, log notes [If any] and self contained binary's for the Windows 10 operating system alongside a example decoding command.
+Included in this archive is the RF information, log notes [If any] and self-contained binary's for the Windows 10 operating system alongside a example decoding command.
 
 - Checksum Format: SHA3-512. (or MD5 etc)
 
@@ -164,7 +163,7 @@ Instagram:
 
 YouTube:
 
-`ADC, analog, analogue, analog to digital, AD, DA, CXADC, CX Card, CX23883-39, CX23883, SDR, Software Defined Radio, VHS-Decode, HiFi-Decode, CVBS-Decode, LD-Decode, Time Base Correction, time base corrected format, .tbc, tbc, TBC, Decode, Decode Projects, vhs, beta, betamax, video8, hi8, umatic, umatic sp, teletext, media archives, tools, composite, radio, tapes, tape, opensourcehardware, opensourcesoftware, vbi data, FFV1, timebase corrector, FM RF, FM RF Capture, FM RF Archive, FM RF Archival, software defined video decoding, software defined audio decoding, Linux, GitHub`
+`ADC,analog,analogue,analog to digital,AD,DA,CXADC,CX Card,CX23883-39,CX23883,SDR,Software Defined Radio,VHS-Decode,HiFi-Decode,CVBS-Decode,LD-Decode,Time Base Correction,time base corrected format,.tbc,tbc,TBC,Decode,Decode Projects,vhs,beta,video8,media archives,composite,radio,tape,opensourcehardware,opensourcesoftware,vbi data,FFV1,timebase corrector,FM RF,FM RF Capture,FM RF Archive,FM RF Archival,software defined video decoding,software defined audio decoding`
 
 
 ## YouTube or Odysee Description
@@ -177,11 +176,12 @@ Vimeo does not crush its files on re-encoding, Odysee is direct file upload so y
 
 Description Example:
 
-    Software: VHS-Decode commit 9bb38e46
-    Deinterlacer: QTGMC faster w/bob TR2=2
+    Software: Decode v0.3.4 
+    Commit 9bb38e46
+    Deinterlacer: QTGMC faster w/bob TR2=2 Shapness 0.3
     VCR: Panasonic NV-HD630
-    RF Capture Device: CX23883-39 w/40msps crystal mod (20mhz/10bit)
-    RF Amplifier: AD8367
+    RF Capture Device: CX23883-39 40msps 8-bit (clockgen mod)
+    RF Amplifier: ADA4857
     Tape: E180 SP
     Date of Recording: 13.08.1996
     Date of Capture: 11.12.2018
@@ -216,11 +216,12 @@ Save file inside your archive folder, if you upload this to older archives this 
 
 Once you have organised your files locally and all your assets are in order you can upload your archive.
 
+- [IA Interact](https://github.com/harrypm/IA-Interact)
 - [Web Upload](https://archive.org/create/)
 - [Torrent Upload](https://help.archive.org/help/archive-bittorrents/#:~:text=Starting%20in%202011%2C%20the%20Internet,are%20available%20for%20the%20Torrent.)
 
-Web Upload is drag & drop via there site, slow and quite unreliable at times.
+Web Upload is drag & drop via there site, slow and quite unreliable at times so CLI tool via IA interact is recommended.
 
 Torrent upload is ware you create a page for your item and then upload a torrent `my-archive.torrent` you have created with your files locally, this will allow slow but reliable upload and verification and allows you to also directly host and share the archive.
 
-You can create a torrent with [qBittorrent](https://www.qbittorrent.org/download) or any full featured client software.
+You can create a torrent with [qBittorrent](https://www.qbittorrent.org/download) or any full-featured client software.
