@@ -25,7 +25,7 @@ Previous Page [The Tap List](004-The-Tap-List)
 - [Step 03: Mounting \& Routing](#step-03-mounting--routing)
 - [Step 04: Striping \& Soldering Cables](#step-04-striping--soldering-cables)
 - [Step 05: Installing a capacitor on your RF tap](#step-05-installing-a-capacitor-on-your-rf-tap)
-- [Step 06 Amplifier Setup](#step-06-amplifier-setup)
+- [Step 06: Amplifier Setup](#step-06-amplifier-setup)
 - [RF Tap Setup Examples](#rf-tap-setup-examples)
 - [Connect your RF Capture Device & Capture!](#connect-your-rf-capture-device--capture)
   - [DdD](#ddd)
@@ -1009,7 +1009,7 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 
-# Step 06 Amplifyer Setup 
+# Step 06: Amplifyer Setup 
 
 
 > [!WARNING]
