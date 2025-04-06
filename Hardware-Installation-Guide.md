@@ -163,25 +163,29 @@ You will need the following items
 ## Essentials
 
 
-- [Philips & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard Screwdrivers
+- [JSI & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard Screwdrivers (JIS are more ideal over Phlips due to head stripping issues)
 
-- [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_DejFcZd) (Camcorders/Anything Japanese)
+- [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_DejFcZd) (Camcorders/Anything Japanese OEM)
 
 - [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
 
-- A Soldering Iron like the modern [PIENCL](https://s.click.aliexpress.com/e/_DErI1KT) / [TS101](https://s.click.aliexpress.com/e/_DlY2NEb) (With digital temp control)
+- Soldering Iron like the modern [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [TS101](https://s.click.aliexpress.com/e/_DlY2NEb) (With digital temp control & easy hot swapping tips) 
 
-- USB Type-C PD 65~100w [Power Bricks](https://s.click.aliexpress.com/e/_DeSpND7) (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
+There is also alternatives that are bulkyer like the [HS-02]https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) and stations like the [FNIRSI DWS-200](https://s.click.aliexpress.com/e/_okZpma5) which are excellent quality.
+
+- USB Type-C PD 65~140w [Power Hubs](https://s.click.aliexpress.com/e/_onoVj45) https://s.click.aliexpress.com/e/_opH5v5f (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
 
 - [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
 
-- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM)
+- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM) (or look at teh OWON ossiliscope combi units mentioned below)
 
 
 ## Advanced Tools
 
 
 Worth it for anything related to electronic's work, and can make life a lot easier for servicing and fine-tuning.
+
+- Soldering Tweezers [SEQURE HT140 (DC/PD)](https://s.click.aliexpress.com/e/_opR28fP) & [YIHUA 938D (AC Only)](https://s.click.aliexpress.com/e/_oog0ech) - These make life much less painful when removing or populating SMD parts such as capasitors on the ADA4857 amplifyer.
 
 - LCR readers [Dedicated](https://s.click.aliexpress.com/e/_DEeW5Zb) / [Tweezer](https://s.click.aliexpress.com/e/_oliewJx)
 
@@ -199,9 +203,9 @@ The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_
 ## Building a Soldering Kit
 
 
-- Sn 60/40 Pb Leaded Solder [Silverline](https://www.silverlinetools.com/en-GB/Product/ProductDetail?ModelName=AS15) / [Weller](https://www.amazon.com/Weller-SnPb-T0051403299-Lead-Solder/dp/B09LDJ4ZDT/) (Good quality solder is key)
+- Sn 63/37 Pb Leaded Solder [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_oozJx6h) (Good quality and better melting point then 60/40)
 
-- Flux [MG Chemicals 8341](https://www.google.co.uk/search?q=MG+Chemicals+8341) (50ml jar) or [Antech Tacky](https://amtechdirect.com/shop/amtech-nws-4200-tf-water-washable-anti-oxidation-tacky-solder-flux-orm1-30cc-syringe/)
+- [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf) / [Antech Tacky Clones](https://s.click.aliexpress.com/e/_oDrv56v) / 
 
 - [Brass Wire ball cleaner](https://s.click.aliexpress.com/e/_DDkeQXt)
 
@@ -219,6 +223,12 @@ Here's the PINECIL with a built-up kit.
 
 <img src="assets/images/Hardware-Guide/Tools-Sony-ILCE-7RM3-2022.10.12-20.11.38.JPG" width="600" height="">
 
+
+> [!WARNING]
+> You will want to consider an extractor or respirator for soldering, flux fumes (not lead) is much more harmful than alchol vapours and or second-hand smoke.
+
+[Basic Carbon / P3 air scrubber](https://s.click.aliexpress.com/e/_oFDxMSN) (block all sides but one facing your workspace for maximum static pressure)
+ 
 
 ### Extra tools 
 
@@ -246,6 +256,8 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 - [More T18 Type Tips](https://s.click.aliexpress.com/e/_DlJ9Crt) - For Hakko/Generic T18 Type Irons
 
 - [More T12 Type Tips](https://s.click.aliexpress.com/e/_DBYpW59) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
+
+- [More C210/C245/C470 Type Tips](https://s.click.aliexpress.com/e/_oET6PcN) - For YIHUA 928D-IV / FNIRSI DWS-200 / FNIRSI HS-02 - Also the [SEQURE HT140](https://s.click.aliexpress.com/e/_opR28fP) tweezers
 
 
 ## Basic Parts for making an RF Tap
