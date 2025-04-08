@@ -22,7 +22,7 @@ You will also want to get a [0805 Resistor Assortment Book](https://s.click.alie
 As you will be dealing with an amplifier possibly mounted inside a VCR, soldering tweezers are a cheep but invaluable tool for removing and populating resistors without any damage. 
 
 - [0805 1% Resistor Parts Book](https://s.click.aliexpress.com/e/_omMnJkJ)
-- [SEQURE HT140 Portable (PD/DC) Tweezers](https://s.click.aliexpress.com/e/_opR28fP) [Extra C210 Tips](https://s.click.aliexpress.com/e/_oET6PcN)
+- [SEQURE HT140 Portable (PD/DC) Tweezers](https://s.click.aliexpress.com/e/_opR28fP) / [Extra C210 Tips](https://s.click.aliexpress.com/e/_oET6PcN)
 - [YIHUA 938D Benchtop (AC Only) Tweezers](https://s.click.aliexpress.com/e/_olmYYMx) / [Extra Tips](https://s.click.aliexpress.com/e/_okZ1A9B)
 
 1. Pre-tin the pads with a light amount of fresh solder.
