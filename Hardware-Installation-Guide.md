@@ -171,7 +171,7 @@ You will need the following items
 
 - Soldering Iron like the modern [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [TS101](https://s.click.aliexpress.com/e/_DlY2NEb) (With digital temp control & easy hot swapping tips) 
 
-There is also alternatives that are bulkyer like the [HS-02]https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) and stations like the [FNIRSI DWS-200](https://s.click.aliexpress.com/e/_okZpma5) which are excellent quality.
+There is also alternatives that are bulkyer like the [HS-02](https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) and stations like the [FNIRSI DWS-200](https://s.click.aliexpress.com/e/_okZpma5) which are excellent quality.
 
 - USB Type-C PD 65~140w [Power Hubs](https://s.click.aliexpress.com/e/_onoVj45) https://s.click.aliexpress.com/e/_opH5v5f (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
 
