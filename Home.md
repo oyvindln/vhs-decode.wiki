@@ -176,9 +176,7 @@ The default output is lossless compressed archival ready `FFV1` & `FLAC` video a
 
 - [Interlacing & Deinterlacing Guide](Deinterlacing)
 
-After inital interlaced video files are created, it can then be be de-interlaced quickly with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif). However, today more powerful deinterlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC) can be easily used inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) or [Hybrid](https://www.selur.de/downloads) with a few clicks, providing a very high-quality motion accurate progressive video files.
-
-After the interlaced video files are created, they can then be deinterlaced quickly with bwdif. However, today there are more powerful deinterlacers, such as QTGMC, that can be easily used inside StaxRip or Hybrid with a few clicks, providing very high-quality motion accurate progressive video files.
+After inital interlaced video files are created, it can then be be de-interlaced quickly with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif). However, today more powerful deinterlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC) can be easily used inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) or [Hybrid](https://www.selur.de/downloads) with a few clicks, providing a very high-quality motion accurate progressive video files, ready for modern progressive system only use.
 
 
 # Current State & Development
@@ -206,4 +204,4 @@ Standard capture rules of thumb such as tracking adjustment per tape/segment wit
 ## Future Ideas & Plans
 
 
-In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do tracking in software, but for now, refining an already tried and working test point path based capture and increasing format support is the clear priority alongside increasing the processing speed, and building on standardised workflows.
+In the future, It would be ideal to capture all head drum signals with a custom amp/capture board and then do tracking in software, but for now, refining an already tried and working test point path based capture and increasing format support is the clear priority alongside increasing the processing speed, and building on [standardised workflows](Workflow-Guide).
