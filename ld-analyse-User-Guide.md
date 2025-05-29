@@ -127,7 +127,9 @@ If the source TBC contains chapter numbers the start and end frame buttons will 
 Note that clicking on the 'interactive oscilloscope' button opens the line oscilloscope.  When the interactive oscilloscope button is activated it is possible to click in the frame viewer to highlight the required line in the line scope.  It is also possible to click-drag the mouse to interactively display video lines (both in the oscilloscope window and the main window).
 
 
-<img src="assets/ld-analyse-rev7/ld-analyse_Oscilloscope.png" width="700" height="">
+<img src="assets/ld-analyse-rev8/ld-analyse_SVHS_Scan-Line-Oscilloscope.png" width="700" height="">
+
+<img src="assets/ld-analyse-rev8/VectorScope-EBU-SVHS.png" width="700" height="">
 
 
 ## Highlight dropouts
@@ -143,7 +145,7 @@ Dropouts are highlighted by clicking on the 'Dropouts Off' button which will the
 ## Source selection
 
 
-For TBC files produced by ld-decode, this button will say 'One Source' and be greyed out.
+For TBC files produced by ld-decode, this button will say `One Source` and be greyed out.
 
 If you opened a TBC file produced by vhs-decode, where luma and chroma are stored in separate files, this button allows you to cycle between three different modes:
 
@@ -397,10 +399,18 @@ If you select `YC` and `Y` or `C`, the `YC` line will dim to allow easier viewin
 ## Vectorscope
 
 
-> [!NOTE]  
-> Final output will be determined by fully running the chroma-decoder so run a 10sec test export.
+`Field 1` / `Field 2`
 
-<img src="assets/ld-analyse-rev7/ld-analyse_75_bars_vectorscope.png" width="480" height=""><img src="assets/images/graphics/Harry-Munday-the-satanic-ouija-board-of-colour-vectorscope.png" width="400" height=""> 
+<img src="assets/ld-analyse-rev8/ld-analyse_vectorscope_field_1.png" width="400" height=""><img src="assets/ld-analyse-rev8/ld-analyse_vectorscope_field_2.png" width="400" height="">
+
+`Field 1 & 2 Combined` (single frame)
+
+<img src="assets/ld-analyse-rev8/ld-analyse_vectorscope_field_1_&_2_combined.png" width="480" height="">
+
+| EBU/SMPTE "Combi Vectorscope Recreation Example | 
+|---------------------|
+| <img src="assets/images/graphics/Harry-Munday-the-satanic-ouija-board-of-colour-vectorscope.png" width="400" height=""> |
+
 
 > The screenshot on the left shows 75% PAL colour bars on the vectorscope. These are correctly adjusted -- the blobs for the colours land in the centre of the graticule targets, on the right is a vector of a universal NTSC/PAL vector scope graticule.
 
@@ -414,7 +424,7 @@ If you select `YC` and `Y` or `C`, the `YC` line will dim to allow easier viewin
 
 The vectorscope shows the colour information within the current frame.
 
-Colour information within composite video is represented using two coordinates, U and V, for each point in the image. The vectorscope is a scatterplot of the U and V colour coordinates for all the samples in the frame. An image consisting of a single solid colour will show a single blob on the vectorscope, and an image consisting of patches of several different colours will show a blob for each colour (with faint lines between them for the transitions between colours).
+Colour information within composite video is represented using two coordinates, U and V, for each point in the image. The vectorscope is a scatterplot of the U and V colour coordinates for all the samples in the frame. An image consisting of a single solid colour will show a single blob on the vectorscope, and an image consisting of patches of several colours will show a blob for each colour (with faint lines between them for the transitions between colours).
 
 The angle around the chart represents the hue -- red is top left, blue is to the right, green is bottom left -- and the distance from the centre of the chart represents the saturation.
 
@@ -458,9 +468,11 @@ The closed captions viewer is as follows:
 ## Video Parameters
 
 
-The Video Parameters window allows you to adjust some of the metadata for the current TBC file. You can save these parameters back to the TBC's JSON file using 'File > Save JSON'.
+The Video Parameters window allows you to adjust some metadata for the current TBC file. 
 
-<img src="assets/ld-analyse-rev7/ld-analyse_Video_parameters_NTSC.png" width="" height="">
+You can save these parameters back to the TBC's JSON file using `File > Save JSON`.
+
+<img src="assets/ld-analyse-rev8/ld-analyse_video_parameters.png" width="" height="">
 
 
 ### Black & White Level
@@ -476,6 +488,11 @@ By default, these are set by the decoder to the standard values for the current 
 
 > [!TIP]  
 > You can also set the black and white level in the Line Scope window, by holding down Shift and left-clicking on the scope view. Clicking in the top half of the scope will set the white level, and in the bottom half will set the black level.
+
+
+## Active Video Start & Width 
+
+This adjusts the JSON metadata for active area output framing, adjusting to the left and right respectively, this allows for centring of the active image area with corect margin if VBI data is present, but it can also be used to force full frame with exporting.
 
 The `Reset` buttons return the black or white level to their standard values. For NTSC video, there are two black level reset buttons, one for standard NTSC and one for the Japanese NTSC-J standard; if you selected the wrong NTSC variant when decoding the video, you can use this to switch between NTSC and NTSC-J.
 
@@ -532,7 +549,7 @@ There are separate tabs for PAL- and NTSC-specific options. In both cases, there
 ### PAL
 
 
-<img src="assets/ld-analyse-rev7/Chroma_Decoder_Config_PAL.png" width="400" height=""> 
+<img src="assets/ld-analyse-rev8/ld-analyse_chroma_pal.png" width="400" height=""> 
 
 
 The `Chroma filter` radio buttons let you select between three different chroma filters, corresponding to `pal2d`, `transform2d` and `transform3d` at the command line. PalColour is a simple PAL-D decoder, like most monitors, that will give reasonably good results on very poor quality or nonstandard video. The others use the BBC's high-quality Transform PAL algorithm: Transform PAL 2D uses a single field, and Transform PAL 3D uses multiple fields for better quality (but is slower).
@@ -547,7 +564,7 @@ Normally the output of Transform PAL is fed through PalColour's PAL-D decoder to
 ### NTSC
 
 
-<img src="assets/ld-analyse-rev7/Chroma_Decoder_Config_NTSC.png" width="400" height="">
+<img src="assets/ld-analyse-rev8/ld-analyse_chroma_ntsc.png" width="400" height="">
 
 
 The `Chroma filter` radio betters let you choose between three different chroma filters, corresponding to `ntsc1d`, `ntsc2d` and `ntsc3d` at the command line. The 1D decoder is a simple notch filter, producing very poor quality output. The 2D decoder is an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field. The 3D decoder uses a heuristic that combines information from lines across five fields. 3D will give the best results, particularly for material like animation that often has repeated content between fields, but it's much slower than 2D.
@@ -567,29 +584,6 @@ Unticking `Enable adaptive filter` disables the 3D filter's heuristic, making it
 
 
 The help menu contains an about option that displays information about the application.
-
-
-# Notes
-
-
-## Y + C Combining With SOX
-
-**(Legacy Updated as of 2022.05.24 LD-Analyse Supports Seprate Chorma TBC Files Now)**
-
-As Luminance & Chrominance are separated into separate .tbc files i.e digital S-Video as it were however LD-Analyse was orignally meant for single .tbc file composite signals, so VHS-Decode files need to be converted currently, you can do this in Debian/Ubuntu or Debian/Ubuntu under WSL2 on windows 10/11 installs with the SOX tool.
-
-> [!WARNING]  
-> This is not a quality preserving method but it's better than nothing for allowing full-colour analysis & demonstration.
-
-PAL:
-
-    sox -m -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars_chroma.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw soxtest.tbc gain 5.75
-
-NTSC:
-
-    sox -m -r 14318181 -b 16 -c 1 -e unsigned -t raw olncolorbars.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw olncolorbars_chroma.tbc -r 17778400 -b 16 -c 1 -e unsigned -t raw soxtest.tbc gain 5.75
-
-Then just copy the original ‘’tapename.tbc.json’’ file to match the new file.  
 
 
 # Page End
