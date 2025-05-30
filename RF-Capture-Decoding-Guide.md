@@ -277,6 +277,9 @@ Sudden dips in the graph are ware there are dropouts, interference or weak signa
 
 `10~20 dB` - Poor Signal 
 
+> [!CAUTION]
+> The SNR measurement is relative and can be  highly affected by format, and is only sampled based off a single line in the VBI space as its code is still from ld-decode directy and does not avarage the whole black area of the VBI and or sync signal spaces. 
+
 
 ## Export Dropout Analysis 
 
