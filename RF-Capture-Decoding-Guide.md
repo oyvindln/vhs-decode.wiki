@@ -267,7 +267,18 @@ LaserDiscs will normally have a curve to the graph ware as tape will mostly be l
 
 Sudden dips in the graph are ware there are dropouts, interference or weak signal.
 
-The SNR measurement is highly affected by format, tape speed in case of video tapes, tape quality and other things. It can be used to compare captures of the same tape with different setups, but there is no clear cut threshold on what value would be good or not for a specific setup.
+`60~70 dB` - Live Composite
+
+`40~50 dB` - Great Signal
+
+`30~40 dB` - Good Signal
+
+`20~30 dB` - Weak Signal
+
+`10~20 dB` - Poor Signal 
+
+> [!CAUTION]
+> The SNR measurement is relative and can be  highly affected by format, and is only sampled based off a single line in the VBI space as its code is still from ld-decode directy and does not avarage the whole black area of the VBI and or sync signal spaces. 
 
 
 ## Export Dropout Analysis 
