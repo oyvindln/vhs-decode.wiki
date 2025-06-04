@@ -56,7 +56,7 @@ In the case of BetaCam SP AFM or FM stereo audio tapes, a 3rd ADC is required al
 | [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0   | 50Ohm     | Single Channel - LaserDisc Focused |
 | [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png" width="300" height="">     | PCIe 1x   | 75Ohm     | Single Channel - Tape Focused      |
 | [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0   | 50Ohm     | Single Channel - HiFi FM Only      |
-| [MISRC](https://github.com/Stefan-Olt/MISRC)                              | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0   | 50/75Ohm  | Duel Channel + Audio (50/75Ohm)    |
+| [MISRC](https://github.com/Stefan-Olt/MISRC)                              | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0   | 50/75Ohm  | Duel Channel + Audio               |
 | [CX Card + Clockgen Mod](Clockgen-Mod)                                    | <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="400" height="">                             | PCIe 1x   | 75Ohm     | Multi Channel + Audio & Headswitch | 
 
 
