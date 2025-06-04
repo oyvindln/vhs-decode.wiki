@@ -884,7 +884,7 @@ TP5C1 - Video RF
 <img src="assets/images/vhs/Mitsubishi-HS-HD2000U/dabhdude/Top_left.jpeg" width="600" height="">
 
 
-## Gradiente V20-3
+## Gradiente VS 20-3
 
 
 2.54mm DuPont headder test point 
@@ -900,6 +900,27 @@ There are some holes on the chassis that help getting the cables out and making 
 <img src="assets/images/vhs/Gradiente-V20-3/Gradiente-V20-3_IMG_2023.11.29_10.53.35.jpg" width="600" height="">
 
 <img src="assets/images/vhs/Gradiente-V20-3/Gradiente-V20-3_IMG_20231128_202835.jpg" width="600" height="">
+
+
+## Gradiente V-7
+
+
+A brazilian possible LG/Goldstar rebranding. The linear audio is good, just as many Gradiente VCRs (like the VS 20/3 model). Tracking stability seems to be good also.
+
+The video tap is a simple bar with enough space to do comfortable soldering. Although It could be a LG rebranding, the HiFi tap works with no need to modify the VCR. Also, It's located between 3 capacitors, so be careful! There is also a Head Switch tap.
+Back/Front:
+
+<img src="assets/images/vhs/Gradiente-V7/front.jpg" width="600" height="">
+<img src="assets/images/vhs/Gradiente-V7/back.jpg" width="600" height="">
+
+Inside view:
+
+<img src="assets/images/vhs/Gradiente-V7/inside-view.jpg" width="600" height="">
+
+Tap locations:
+
+<img src="assets/images/vhs/Gradiente-V7/tap-view.jpg" width="600" height="">
+<img src="assets/images/vhs/Gradiente-V7/tap-locations.jpg" width="600" height="">
 
 
 ## TOSHIBA VCX689
@@ -1157,6 +1178,23 @@ The board with all of the fuses towards the back is the power supply, and all th
 
 
 [Discord Ref Link](https://discord.com/channels/665557267189334046/782578245408653313/1353941458536894579)
+
+
+## Philco Itautec PVC-HF20
+
+
+From the brazilian Philco division. HiFi, Video and head switch taps available in 3 bars, one each, located in the same place, near the tuner. It's easy to find them, but a little hard to solder.
+
+The upper one (next to RCAs) is HiFi tap (marked as HIFI_ENV.)
+The middle one is head switch tap (marked as H.SW.)
+The downside one is Video FM tap (marked as ENV.)
+
+https://discord.com/channels/665557267189334046/687532251868823553/1355669557901263060
+
+
+
+
+
 
 
 
