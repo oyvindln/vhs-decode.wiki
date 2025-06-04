@@ -52,7 +52,7 @@ If you decoded a videotape using vhs-decode, then you will have two TBC files, o
 
 Once a TBC file is opened the main window provides a view of the currently selected video frame as well as information about the current frame.  There are two primary frame views selected by the 'Source' button which changes to 'Chroma' when clicked to indicate the currently selected viewing mode.
 
-When 'Source' is selected the main window displays the raw frame data (which is grey-scale) including both visible and non-visible picture information:
+When 'Source' is selected the main window displays the raw frame data (which is grey-scale) including both visible and non-visible picture information within the 4fsc frame:
 
 <img src="assets/ld-analyse-rev7/ld-analyse_Main_Window_source.png" width="600" height="">
 
@@ -68,7 +68,7 @@ The analyser also allows the source to be viewed in one of three aspect ratios.
 
 <img src="assets/ld-analyse-rev7/ld-analyse_Main_Window_DAR43.png" width="600" height="">
 
-'DAR 16:9' shows the frame as if the Destination Aspect Ration was 16:9:
+'DAR 16:9' shows the frame as if the Destination Aspect Ratio was 16:9:
 
 <img src="assets/ld-analyse-rev7/ld-analyse_Main_Window_DAR169.png" width="600" height="">
 
@@ -79,7 +79,29 @@ The main window shows information about the first and second field including the
 The order of the field lines can be reversed if required.  Please see the section 'Normal/Reverse field order' below.
 
 
-## Understanding the make-up of a frame
+## View Modes
+
+
+Like an LCD or CRT production monitor the ld-analyse has some specialised viewing modes for inspecting frames/fields and lines.
+
+Frame (Luma)
+
+<img src="assets/ld-analyse-rev8/ld-analyse_pal_philips_cvbs_luma_frame.png" width="600" height="">
+
+Frame (Chroma)
+
+<img src="assets/ld-analyse-rev8/ld-analyse_pal_philips_cvbs_chroma_frame.png" width="600" height="">
+
+Field (Chroma)
+
+<img src="assets/ld-analyse-rev8/ld-analyse_pal_philips_cvbs_chroma_field.png" width="600" height="">
+
+Field Split (Chroma)
+
+<img src="assets/ld-analyse-rev8/ld-analyse_pal_philips_cvbs_chroma_split.png" width="600" height="">
+
+
+## Understanding the make-up of the analogue signal frame
 
 
 The decoded frame is made up of several distinct areas.  The following diagram shows the location of the main areas (please see the PAL and NTSC specification documents for more detailed descriptions of the frame contents):
@@ -278,6 +300,10 @@ A rule of thumb scale is as follows:
 - 25-30 - Poor signal
 - 10-20 - Severe Signal loss (rotten or badly damaged media)
 
+> [!IMPORTANT]  
+> bSNR readout is sampled from 1-line of the VBI space it can break or provide non-accurate results if there are dropouts in the VBI space.
+
+
 
 ### Video Tape
 
@@ -407,7 +433,7 @@ If you select `YC` and `Y` or `C`, the `YC` line will dim to allow easier viewin
 
 <img src="assets/ld-analyse-rev8/ld-analyse_vectorscope_field_1_&_2_combined.png" width="480" height="">
 
-| EBU/SMPTE "Combi Vectorscope Recreation Example | 
+| EBU/SMPTE "Combi" Vectorscope Recreation Example | 
 |---------------------|
 | <img src="assets/images/graphics/Harry-Munday-the-satanic-ouija-board-of-colour-vectorscope.png" width="400" height=""> |
 
@@ -449,9 +475,9 @@ The `Defocus` checkbox blurs the dots on the display a little; this can be usefu
 ## Closed Captions
 
 
-On some sources closed caption subtitle information is included, typically 90s and later 2000s movies for tapes and some OTA broadcasts, but was fairly standard for NTSC laserdiscs. 
+On some sources closed caption subtitle information is included, typically 90s and later 2000s movies for tapes and some OTA broadcasts, but was fairly standard for NTSC laserdiscs and VHS tapes even PAL ones for the 1990s to 2000s.  
 
-When the closed caption window is open it is possible to scroll through a contiguous sequence of frames (using the next frame button) - if CC information is present it will be typed out into the closed caption window.  
+When the closed caption window is open it is possible to scroll through a contiguous sequence of frames (using the next frame button) - if CC information is present and has been decoded via `ld-process-vbi` it will be typed out into the closed caption window from the `.JSON` metadata. 
 
 Text in the CC window can be cut and pasted into another application if required.  
 
@@ -492,6 +518,7 @@ By default, these are set by the decoder to the standard values for the current 
 
 ## Active Video Start & Width 
 
+
 This adjusts the JSON metadata for active area output framing, adjusting to the left and right respectively, this allows for centring of the active image area with corect margin if VBI data is present, but it can also be used to force full frame with exporting.
 
 The `Reset` buttons return the black or white level to their standard values. For NTSC video, there are two black level reset buttons, one for standard NTSC and one for the Japanese NTSC-J standard; if you selected the wrong NTSC variant when decoding the video, you can use this to switch between NTSC and NTSC-J.
@@ -527,7 +554,7 @@ In an ideal world, this should be set to 1.0. Because colour information is stor
 ### Chroma Phase
 
 
-The 'Chroma phase' slider adjusts the phase of the chroma signal before it is decoded into colour information. For NTSC, this behaves like the Hue control on a monitor. PAL monitors don't have a Hue control because they cancel phase errors automatically at the cost of reduced saturation; you can adjust this to maximise saturation with a standard PAL decoder, or to minimise Hanover bars with a Simple PAL decoder.
+The `Chroma phase` slider adjusts the phase of the chroma signal before it is decoded into colour information. For NTSC, this behaves like the Hue control on a monitor. PAL monitors don't have a Hue control because they cancel phase errors automatically at the cost of reduced saturation; you can adjust this to maximise saturation with a standard PAL decoder, or to minimise Hanover bars with a Simple PAL decoder.
 
 The best way to adjust chroma gain and phase is to use the vectorscope display with colour bars; see above.
 
@@ -552,9 +579,15 @@ There are separate tabs for PAL- and NTSC-specific options. In both cases, there
 <img src="assets/ld-analyse-rev8/ld-analyse_chroma_pal.png" width="400" height=""> 
 
 
-The `Chroma filter` radio buttons let you select between three different chroma filters, corresponding to `pal2d`, `transform2d` and `transform3d` at the command line. PalColour is a simple PAL-D decoder, like most monitors, that will give reasonably good results on very poor quality or nonstandard video. The others use the BBC's high-quality Transform PAL algorithm: Transform PAL 2D uses a single field, and Transform PAL 3D uses multiple fields for better quality (but is slower).
+The `Chroma filter` radio buttons let you select between three different chroma filters, corresponding to `mono`, `pal2d`, `transform2d` and `transform3d` at the command line. 
 
-The `Transform threshold` slider controls how Transform PAL identifies chroma information. The default value of 0.4 is usually appropriate, but you can adjust the threshold to make it treat more or less information as chroma, which may be useful on extremely noisy video. (The command-line tool has an additional mode that lets you specify per-frequency thresholds; this isn't supported in ld-analyse yet.)
+PalColour is a simple PAL-D decoder, like most monitors, that will give reasonably good results on very poor quality or nonstandard video. 
+
+The "Transform" decoders use the BBC's high-quality Transform PAL algorithm: Transform PAL 2D uses a single field, and Transform PAL 3D uses multiple fields for better quality (but is slower).
+
+The `Transform threshold` slider controls how Transform PAL identifies chroma information. The default value of 0.4 is usually appropriate, but you can adjust the threshold to make it treat more or less information as chroma, which may be useful on extremely noisy video. 
+
+(The command-line tool has an additional mode that lets you specify per-frequency thresholds; this isn't supported in ld-analyse yet.)
 
 `Overlay FFT visualisation` draws a visualisation of the Transform PAL frequency bins on top of the video. If you know a bit about how the Transform PAL algorithm works, you can use this to see how much chroma information it's detecting (brighter colours mean more chroma) and where the symmetries are.
 
@@ -567,7 +600,13 @@ Normally the output of Transform PAL is fed through PalColour's PAL-D decoder to
 <img src="assets/ld-analyse-rev8/ld-analyse_chroma_ntsc.png" width="400" height="">
 
 
-The `Chroma filter` radio betters let you choose between three different chroma filters, corresponding to `ntsc1d`, `ntsc2d` and `ntsc3d` at the command line. The 1D decoder is a simple notch filter, producing very poor quality output. The 2D decoder is an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field. The 3D decoder uses a heuristic that combines information from lines across five fields. 3D will give the best results, particularly for material like animation that often has repeated content between fields, but it's much slower than 2D.
+The `Chroma filter` radio betters let you choose between three different chroma filters, corresponding `Mono`, `ntsc1d`, `ntsc2d` and `ntsc3d` at the command line. 
+
+The 1D decoder is a simple notch filter, producing very poor quality output in most cases.
+
+The 2D decoder is an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field. The 3D decoder uses a heuristic that combines information from lines across five fields. 
+
+- 3D will give the best results, particularly for material like animation that often has repeated content between fields, but it's much slower than 2D.
 
 The 3D filter uses the output from the 2D filter, which in turn uses the output of the 1D filter. So if you're seeing an artefact in the 3D output, you can often check the 2D output and the 1D output to see where it came from.
 
