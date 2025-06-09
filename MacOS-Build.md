@@ -47,6 +47,10 @@ MacOS x86 & Arm is supported.
 > [!NOTE]
 > Brew is required to pull down the correct packages.
 
+> [!TIP]
+> If your having installation problems or want automated installation assistance, use Agent mode with [Warp terminal](https://app.warp.dev/referral/WDW45K), If it manages to solve an installation issue please make an issue ticket, and post your entire start to finish process dialogue on the terminal so documentation can be updated.
+
+
 Install [Brew](https://docs.brew.sh/Installation):
 
 Open a Terminal and paste:
@@ -80,7 +84,6 @@ Then build ld-tools suite:
     cmake --install build 
 
 This should install the binaries in your bin folder, otherwise you can run them from the vhs-decode folder.
-
 
 ## Notes  
 
