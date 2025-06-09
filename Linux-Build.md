@@ -49,6 +49,9 @@ The vhs-decode repository also has [hifi-decode](hifi-decode), [cvbs-decode](cvb
 ## Install all dependencies
 
 
+> [!TIP]
+> If your having installation problems or want automated installation assistance, use Agent mode with [Warp terminal](https://app.warp.dev/referral/WDW45K), If it manages to solve an installation issue please make an issue ticket, and post your entire start to finish process dialogue on the terminal so documentation can be updated.
+
 Install all dependencies required by LD-Decode and VHS-Decode:
 
     sudo apt install git qtbase5-dev libqwt-qt5-dev libfftw3-dev libavformat-dev libavcodec-dev libavutil-dev ffmpeg pv pkg-config make cmake sox pipx g++ python3-dev
