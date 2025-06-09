@@ -55,7 +55,7 @@ Open a Terminal and paste:
 
 Install Dependencies:
 
-    brew install cmake pkg-config qt qwt ffmpeg fftw python pipx
+    brew install cmake pkg-config qt qwt ffmpeg fftw python pipx rust
 
 Download vhs-decode repository
 
