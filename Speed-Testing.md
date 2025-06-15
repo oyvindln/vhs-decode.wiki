@@ -8,13 +8,19 @@ This guide is for testing processing speed on hardware configurations with new o
 ## Current Records 
 
 
+38.45fps - Apple M4 Pro `-l 500 --no_resample --use_saved_levels -f 16 09_wnbc_friends_1997_16msps.oga 09_wnbc_friends_1997_16msps --level_detect_divisor 4 --threads 3`
+
+[Discord Key - M4 Pro Mac Mini 64GB RAM / 14 CPU cores](https://discord.com/channels/665557267189334046/665834485975351307/1382573040667197550)
+
+16.58fps - Apple M4 Pro `--threads 3 --tf vhs --ts EP -f 16 --ntsc --y_comb --ire0_adjust --no_resample zaroff_cableTV5-1989_VHS-EP_NTSC_Panasonic-PV-S7670_CX-White-ClockGen-Lite_16msps_u8.flac bbtw-fm-16`
+
 21.21fps - Apple M3 Pro 16GB - `Rush_Hour_2_Sample_1_16msps_8bit.oga` with `-l 500 --level_detect_divisor 6 --no_resample --use_saved_levels --threads 8 -f 16` (6.41 FPS 40msps) [Discord Key](https://discord.com/channels/665557267189334046/665834485975351307/1283380268006244454)
 
 14.9FPS - Ryzen 9 7950x (x86) DDR5-4400 128GB config using `16msps 09_wnbc_friends_1997` with `--no_resample`
 
-16fps   - Apple M2 Mac Mini 16GB DDR5 config using `16msps 09_wnbc_friends_1997`
+16fps - Apple M2 Mac Mini 16GB DDR5 config using `16msps 09_wnbc_friends_1997`
 
-8fps    - Apple M2 Mac Mini 16GB DDR5 config using `Wrapscallion_SMPTEbars_VHS_NTSC_SVO-5800_DdD_gain8.5.ldf` with `vhs-decode -l 500 --level_detect_divisor 6 --no_resample --use_saved_levels --threads 8`
+8fps  - Apple M2 Mac Mini 16GB DDR5 config using `Wrapscallion_SMPTEbars_VHS_NTSC_SVO-5800_DdD_gain8.5.ldf` with `vhs-decode -l 500 --level_detect_divisor 6 --no_resample --use_saved_levels --threads 8`
 
 7.95 fps - Ryzen 9 7950x (x86) DDR5-4400 128GB config using `super-mario-all-stars-video-pal-crosshatch-sample-1m.flac.ldf` (40msps)
 
@@ -41,7 +47,7 @@ Using 4 of the 5 performance cores is the best current speed ratio.
 
 
 
-## Logging Commands & Info 
+## Logging Commands & Info
 
 
 The `time` command can give you read-out statistics like this
