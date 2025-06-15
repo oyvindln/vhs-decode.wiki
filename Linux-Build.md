@@ -49,55 +49,58 @@ The vhs-decode repository also has [hifi-decode](hifi-decode), [cvbs-decode](cvb
 ## Install all dependencies
 
 
-    sudo apt install clang python3-setuptools python3-numpy python3-scipy python3-matplotlib git qt5-default libqwt-qt5-dev libfftw3-dev python3-tk python3-numba libavformat-dev libavcodec-dev libavutil-dev ffmpeg openssl pv python3-setuptools make cython3 cmake pipx
+> [!TIP]
+> If your having installation problems or want automated installation assistance, use Agent mode with [Warp terminal](https://app.warp.dev/referral/WDW45K), If it manages to solve an installation issue please make an issue ticket, and post your entire start to finish process dialogue on the terminal so documentation can be updated.
 
-For Ubuntu 22.04 that is:
+Install all dependencies required by LD-Decode and VHS-Decode:
 
-    sudo apt install git qtbase5-dev libqwt-qt5-dev libfftw3-dev libavformat-dev libavcodec-dev libavutil-dev ffmpeg pv pkg-config make cmake pipx
+    sudo apt install git qtbase5-dev libqwt-qt5-dev libfftw3-dev libavformat-dev libavcodec-dev libavutil-dev ffmpeg pv pkg-config make cmake sox pipx g++ python3-dev
+
+Install all requirements (redo this after each update)
+
+    pip install -r requirements.txt
+
+Install [Rust Compiler](https://www.rust-lang.org/tools/install) (required for decode v0.3.5 onwards)
+
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+
+Verify Rust Compiler 
+
+    source "$HOME/.cargo/env" && echo "Rust version: $(rustc --version)" && echo "Cargo version: $(cargo --version)"
+
+Ubuntu 22.04/Linux Mint 21/Debian may also need this library installed if one wants to use the GUI version of hifi-decode:
+
+    sudo apt install libxcb-cursor0
 
 For Arch Linux
 
     pacman -S base-devel git qt5-base qwt fftw ffmpeg pv cmake sox python python-pipx
 
-
 > [!NOTE]
 > NixOS Linux has pre-made [nur-packages](https://github.com/JuniorIsAJitterbug/nur-packages) for vhs-decode, cxadc and outer tools within the projects.
-
 
 Set up pipx
 
     pipx ensurepath
 
-(Alternatively, a [python virtual environment](https://docs.python.org/3/library/venv.html) can be used instead of using pipx)
-
 Install TBC-Video-Export
 
     pipx install tbc-video-export
 
-(There is also [self contained builds](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases) if install issues arise)
+(There is also [self-contained builds](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases) if install issues arise)
 
 Optional dependencies for GPU (Nvidia Cards) FLAC compression support:
 
     sudo apt install make ocl-icd-opencl-dev mono-runtime
 
-Also Requires FlaLDF [Download & Install via .deb for Linux](https://github.com/TokugawaHeavyIndustries/FlaLDF/releases/tag/v0.1b).
+Also Requires FlaLDF [Download & Install via .deb for Linux](https://github.com/TokugawaHeavyIndustries/FlaLDF/releases/tag/v0.1b)
+
 
 > [!NOTE]
 > Debian/ubuntu does not have a qt6 version of qwt in repositories as of yet so you have to inform the build script to use Qt5 if both qt5 and qt6 are installed with `-DUSE_QT_VERSION=5` as it might otherwise try to compile with qt6 instead and failing to locate qwt. The option is otherwise not needed.
 
-
 > [!NOTE]
 > HiFi-Decode preview function - the python library sounddevice requires portaudio (libportaudio2 on ubuntu) this is not included in the self-contained binaries and has to be installed locally if not already installed. (included with most desktop environments)
-
-When installing from source, if you want the gui you have `hifi_gui` and `hifi_gui_qt6`
-
-QT5
-
-    pipx install .[hifi_gui]
-
-QT6
-
-    pipx install .[hifi_gui_qt6]
 
 
 ## Build VHS-Decode & LD-Tools Suite
@@ -115,29 +118,22 @@ Install VHS-Decode:
 
 Build and install vhs-decode via pipx, using **one** of the below scripts.
 
-* Base installation
+### Base installation
 
-    ```
     pipx install .
-    ```
 
-* With hifi-decode gui
+### With hifi-decode gui
 
-    ```
-    pipx install .[hifi_gui_qt6]
-    ```
+   pipx install .[hifi_gui_qt6]
 
-* With Intel specific cpu optimizations
+### With Intel specific cpu optimizations
 
-    ```
     pipx install .[intel]
-    ```
 
-* If reinstalling, you may need to add the `--force` flag to overwrite the previous installation.
+### If updating or reinstalling, you may need to add the `--force` flag to overwrite/update the previous installation.
 
-    ```
     pipx install .[intel,hifi_gui_qt6] --force
-    ```
+
 
 Compile and Install ld-tools suite: (Required)
 
@@ -150,7 +146,6 @@ Compile and Install ld-tools suite: (Required)
 Go back to the main directory with 
 
     cd .. 
-
 
 ## How to Update
 
@@ -228,6 +223,7 @@ Create binary for hifi-decode by using pyinstaller
 (or if you want it in one file: `pyinstaller --onefile hifi-decode`)
 
 Pyinstaller is platform dependent. So compiling on a Windows machine will only give Windows executables. Compiling on Linux only give Linux x86 executable, same applies to Apple X86 and Apple ARM.
+
 
 # Page End
 
