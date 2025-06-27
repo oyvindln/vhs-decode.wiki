@@ -40,7 +40,7 @@ This breaks down into 3 categories
 
 **Reflowing** is the act of simply applying flux and new solder to electronics components and joints removing cold joints or cracked solder joints, such as on the head drum or amplification board.
 
-**Repairing** is the act of replacing capacitors, replacing flex cables, integrated circlets (IC's) or very simple things like momentary switches for front panel buttons.
+**Repairing** is the act of replacing capacitors, replacing flex cables, integrated circuits (IC's) or very simple things like momentary switches for front panel buttons.
 
 
 # Inspect Your VCR
