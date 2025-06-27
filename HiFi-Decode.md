@@ -182,7 +182,7 @@ With GUI
 
 `--bg` Forces guessing of the carrier bias.
 
-`--original` To force the use of vhs-decodes fm demodulation.
+`--demod` Changes the FM demodulation type `quadrature` (default/vhs-decode), `hilbert` or `PLL`.
 
 `--preview` Enables a faster decoder for real-time preview. (faster and noisier)
 
