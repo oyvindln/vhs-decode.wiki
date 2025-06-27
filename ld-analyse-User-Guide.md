@@ -508,8 +508,6 @@ The closed captions viewer is as follows:
 ## Video Parameters
 
 
-https://github.com/user-attachments/assets/0d858753-68c7-42e5-bc39-31bdd1efd1b4
-
 The Video Parameters window allows you to adjust some metadata for the current TBC file. 
 
 You can save these parameters back to the TBC's JSON file using `File > Save JSON`.
@@ -518,6 +516,7 @@ You can save these parameters back to the TBC's JSON file using `File > Save JSO
 
 
 ### Black & White Level
+
 
 
 The `Black level` & `White level` adjust the signal levels in the input file that correspond to black and white. 
@@ -534,6 +533,8 @@ By default, these are set by the decoder to the standard values for the current 
 
 ## Active Video Start & Width 
 
+
+https://github.com/user-attachments/assets/0d858753-68c7-42e5-bc39-31bdd1efd1b4
 
 This adjusts the JSON metadata for active area output framing, adjusting to the left and right respectively, this allows for centring of the active image area with corect margin if VBI data is present, but it can also be used to force full frame with exporting.
 
