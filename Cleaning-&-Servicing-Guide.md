@@ -65,7 +65,7 @@ Firstly before you start even powering on or playing a tape in a new or unknown 
 - [Lint Free Microfiber](https://s.click.aliexpress.com/e/_DdWZaol) Cloth ("Ultra-Fine") ("Nail Wipes" are the Ideal size ones to get) (PEC pads are the same stuff)
 - Isopropanol 99.9% (IPA/Rubbing alcohol) (Never use 40/60/70% due to water content)
 - Acetone 99.9% (NEVER USE ON PLASTICS, for extreme case head/metals cleaning)
-- [Q-tips](https://s.click.aliexpress.com/e/_DnEpzjB) (Cotton Buds/Sticks/Swabs)
+- [Precision Q-tips](https://s.click.aliexpress.com/e/_opTNTTG) (Cotton Buds/Sticks/Swabs)
 - Wet Wipes (Demonised Water or Lysol)
 - Paper Towels (Cleaning in general if lots of dust)
 - [Air Blower](https://s.click.aliexpress.com/e/_opUCozJ) (blow away fibres and large dust chunks)
