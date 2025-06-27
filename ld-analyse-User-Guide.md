@@ -508,6 +508,7 @@ The closed captions viewer is as follows:
 ## Video Parameters
 
 
+
 The Video Parameters window allows you to adjust some metadata for the current TBC file. 
 
 You can save these parameters back to the TBC's JSON file using `File > Save JSON`.
