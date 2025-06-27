@@ -508,6 +508,7 @@ The closed captions viewer is as follows:
 ## Video Parameters
 
 
+https://github.com/user-attachments/assets/0d858753-68c7-42e5-bc39-31bdd1efd1b4
 
 The Video Parameters window allows you to adjust some metadata for the current TBC file. 
 
