@@ -11,6 +11,7 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
+> 2x CX Cards (RF Capture) // H/W Left & Right audio on a secondary bracket for baseband capture. 
 
 # Index
 
@@ -18,11 +19,11 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 ## What is this doc?
 
 
-This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin-off of this just using wires and a Pi Pico on its own. 
+This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin-off of this just using wires and a Pi Pico on its own, but only the mainboard based version is the offical "Clockgen Mod" workflow.
 
-- [Rene Wolfs Original GitLab](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
-- [Namazso's simplified Version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
-
+- [Rene Wolfs original GitLab](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
+- [Namazso's simplified version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
+- [Pre-built kits order](https://ko-fi.com/s/ef0ed6126c)
 
 > [!TIP]  
 > Open images in a new tab for full resolution viewing of images on this page.
@@ -167,7 +168,7 @@ With a standard configuration you just need to alter the following:
 - `-i baseband.wave` - Input PCM Audio File
 - `--json capture.tbc.json` - Input TBC JSON from decoding
 - `baseband_aligned.flac` - Output name at the end (also s16 will do 16-bit if s24 is replaced)
-- `--stream-sample-rate-hz` - Input rate of your audio file i.e 46875 for clockgen or 48000 for hifi-decode or 44100 for ld-decode.
+- `--stream-sample-rate-hz` - Input rate of your audio file i.e `46875 for clockgen baseband` or `48000 for hifi-decode` or `44100 for ld-decode`.
 - `--rf-video-sample-rate-hz` capture rate of your base file this normally will always be 40000000 or 40msps
 
 > [!TIP]  
@@ -410,6 +411,10 @@ Part Sizes
 ## Jig Modified CX Card
 
 
+> [!TIP]  
+> You can order pre-assmbled jigs or bare PCBs [here!](https://ko-fi.com/s/a96ce9c656)
+
+
 > [!IMPORTANT]  
 > **Ensure** that the 3 parts C22, R12, C19 below the crystal package are removed.
 
@@ -473,7 +478,7 @@ Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://ww
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.09.27_20.42.39.jpg" width="400" height="">
 
-> Gen 2 PCB using SMA for Headswitch input and 2 clock lines, compatible with the original [3D printed case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
+> Gen 2 PCB using SMA for Headswitch/Sync input and 2 clock lines, compatible with the original [3D printed case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Mainboard_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.40.33.jpg" width="400" height="">
 
@@ -530,6 +535,9 @@ Secondary:
 ## PCM1802 Board
 
 
+> [!TIP]  
+> You can order pre-drilled brackets or whole audio kits [here!](https://ko-fi.com/s/fda0b0569f)
+
 > [!CAUTION]  
 > Ensure all parts are populated on the PCB as shown in the top-down photo below if parts are missing you will have issues!
 
@@ -568,7 +576,7 @@ MODE0 with 3.3v Bridge Mod
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.47.05.jpg" width="500" height="">
 
 
-# Finished Setup
+# Finished Mainboard Setup
 
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="1000" height="">
