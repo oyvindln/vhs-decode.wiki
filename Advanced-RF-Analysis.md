@@ -13,8 +13,6 @@
 The cool thing you can do with full RF captures is taking advantage of any SDR or Audio Processing tools on the market for inspecting the waveform.
 
 
-
-
 ## Import Data
 
 
@@ -24,9 +22,13 @@ Byte Order -> Little Eiden
 
 Sample Rate -> 
 
-4000000 DdD  40MHz/16-bit
+4000000 DdD  40MHz/16-bit (10-bits padded to 16)
 
-2860000 cxadc 28.6 MHz/8-bit
+2860000 CXADC 28.6 MHz/8-bit
+
+
+### Legacy CXADC Modes:
+
 
 3580000 cxadc3 35.8 MHz/8-bit
 
@@ -68,6 +70,7 @@ It's recommended to use 8/16bit FLAC compressed or uncompressed 8/16bit captures
 
 ## Audacity
 
+
 [Download](https://www.audacityteam.org/download/)
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/RF-Analysis/Audacity_Main_Window.png" width="800" height="">
@@ -97,3 +100,6 @@ Black SNR (Signal To Noise Ratio) is your basic quality indicator.
 `20-30 dB` - Weak Signal
 
 `10-20 dB` - Poor Signal 
+
+
+# Page End
