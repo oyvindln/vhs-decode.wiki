@@ -20,7 +20,7 @@
 
 ## Capture Hardware
 
-- [Workflow Guide](Workflow-Guide)
+- [Selecting a Capture Setup - Workflow Guide](Workflow-Guide)
 - [MISRC](https://github.com/Stefan-Olt/MISRC)
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
 - [CX Cards - Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
