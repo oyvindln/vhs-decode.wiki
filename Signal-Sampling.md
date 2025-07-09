@@ -3,6 +3,14 @@
 
 <img src="assets/images/Signal-Examples/Signals-Path-Of-Decode-2.png"  width="1000" height="">
 
+> VHS FM RF / Baseband Composite PAL / 4fsc YUV Decoded Picture 
+
+FM RF Archival is a simple basic preservation scheme to interface, capture and preserve analogue media formats on celluloid (magnetic tape) or optical (pitted) substrate recording mediums 
+
+Source Media Reading --> FM Waveform/Signals on test points --> PCM Sampling (computer) --> FLAC Lossless compression (40-70%)
+
+Software Decoding --> Baseband Composite (combined) or S-Video (Y/C separated) on file --> Chroma-Decoding (comb-filtering) --> YUV Sampling (digital video files).
+
 
 # Analog To Digital
 
@@ -17,7 +25,6 @@ Bandwidth or sampling speed the amount of information an ADC can accept and conv
 
 
 ## Lines, Fields & Frames
-
 
 Below is the Munday Demo Tape [Google Drive](https://drive.google.com/open?id=1Y5xS2M14CKKi2ryjYQXBi9uGVKJ9C52b&usp=drive_fs) / [Internet Archive](https://archive.org/details/vhs-decode-munday-demo-tape-2022) loaded into an audio DAW [OcentAudio](https://www.ocenaudio.com/).
 
@@ -154,6 +161,42 @@ In simple terms the same system used for D2/D3 tape.
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-172.png" width="600" height="">
 
 > Page 172
+
+
+## YUV 4:2:2 10-bit - The Industry Standard
+
+
+A question asked a lot in the digital user meets analog world is why 4:4:4 10-bit is not used for analog video sampling, this section aims to clear this up in practical and conceptual terms.
+
+
+Nyquist is Nyquist - pixel peeping on a PC will always be in the RGB domain pretty much - so you are always doing a 4:2:2/4:4:4 to RGB conversion to pixel peep on a PC.  
+
+You will see a difference in many cases between 4:2:2 and 4:4:4 in this domain (because you can have chroma differences at pixel not pixel-pair resolution)
+
+but those differences don't mean there is source information there. It is often just more noise.  However much, intuitively, it sounds that sampling a 300kHz bandwidth (VHS Chroma) signal 20 times more than you need to rather than 10 times more than you need to will improve things - it won't.  
+
+Once you're past Nyquist for your signal, you're capturing it all.  
+
+As long as you stay within the same sampling structure after this - you don't get loss from conversion. That's why the broadcast and post industry is standardised on 4:2:2 to avoid conversions between 4:2:0, 4:1:1, 4:4:4 etc. 
+
+@Marshalleq
+
+I get what you're saying but I don't think that's how it works.  
+
+Chroma subsampling is not pre-defined holes that always know where to find themselves in subsequent conversions.  
+
+I did some testing and could clearly see loss over generations.  It' s particularly bad in low resolution as there's less detail to begin with. 
+
+ https://digital-archivist.com/index.php/2024/02/20/understanding-whether-you-should-use-a-444-or-422-chroma-subsampling-ratio-for-archiving-low-resolution-analog-sources/
+
+Stephen_Neal — 09/05/2025 04:46 AM
+
+Nyquist is Nyquist though - with 4:2:2 sampling of VHS chroma you are capturing a 0.3MHz bandwidth signal in a channel designed for 2.75MHz bandwidth signal. That's already massive overkill of the order of 10x more than you need.  You are oversampling to a ridiculous degree with 4:2:2 capture of VHS.  With 4:4:4 it's just pointless. You're just more accurately capturing noise. 
+
+
+You can fully capture a 2MHz luminance, 0.3MHz chrominance bandwidth VHS signal with 1.4:0.22:0.22 sampling... 2:0.5:0.5 (i.e.  2.875MHz luminance, 687.5kHz chroma bandwidth) would be overkill and accurately capture the source.
+
+VHS for example can be stored in 320x576 25i 4:1:1 YUV with FFV1 at under 20mbps lossless in terms of luma/chroma, but if this file was to be used in editing it would run into the conversion problems 
 
 
 # Page End
