@@ -42,11 +42,11 @@ Apple also has support for this and modes like inverse telecine for basic hardwa
 
 Analogue video on tape is a bunch of lines like a paper shredder in layman's terms, ware as interlaced video is like a printing press making exact cuts of the paper, this is called a field and you need 2 of them to make a single frame of image information on your display.
 
-Now interlaced media is normally 25 fps PAL and 29.97 fps NTSC but commonly you will read it as 50i & 59.97i this is confusing because you have consumer naming and broadcast naming.
+Now interlaced media is normally 25 fps PAL and 29.97 fps NTSC but commonly you will read it as 50i & 59.94i this is confusing because you have consumer naming and broadcast naming.
 
 25 frames a second, displayed at 50 interlaced fields per second.
 
-29.97 frames a second, displayed at 59.97 interlaced fields per second.
+29.97 frames a second, displayed at 59.94 interlaced fields per second.
 
 But you now will say "It looks off if I just deinterlace to 25/30p" with your home video tapes fore example it will be because the motion rate is wrong. 
 
@@ -151,6 +151,19 @@ Topaz - Just uses BWDIF.
 **NOTE** Weave Mode is Interlaced or Interlacing depending on context (i.g recording or encoding) & [tinterlace filter](http://underpop.online.fr/f/ffmpeg/help/tinterlace.htm.gz) in FFmpeg encodes 50p to 25i interlaced for example.
 
 Shout out to Andrew Swan's [posts about QTGMC with Avisynth](http://macilatthefront.blogspot.com/2021/05/which-deinterlacing-algorithm-is-best.html) Who started me down the QTGMC rabbit hole 3 years ago before StaxRip - Harry
+
+
+#### QTGMC Breakdown
+
+
+QTGMC 'deinterlaces' by doing a spatial interpolation first and then motion compensated binomial weighted temporal blending, this blending (when motion vectors are good) perfectly cancels out bob-shimmer.
+
+The inhernet "noise reduction" is merely an unavoidable byproduct, but if you wanted to make QTGMC not denoise, then you would have to invent an entirely new deinterlacing algorithm 
+
+This blending also blends in detail from many adjacent fields, but at a reduced amplitude.
+Despite the inherent noise reduction you have more 'real details' within each resulting frame compared to something like nnedi3 or bwdif.
+
+Some old lore: the noise reduction was the main complaint of TGMC, so Didee (creator of QTGMC) suggested the idea of denoising, making a diff, then merging the diff after deinterlacing to restore noise back, this idea was later refined and became the initial reason QTGMC was made. Only later did the extra QTGMC bells & whistles like `sourcematch` come into existence.
 
 
 ## Film Frame Rates 
