@@ -26,7 +26,7 @@ Visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations) if you 
 
 - Full Signal Software Time Base Correction "TBC"
 - Cross Platform Support
-- Full Post Signal Decoding Control
+- Full Post Signal Decoding Control (FM Demod to Comb Filtering)
 - Advanced dropout detection and concealment
 - Advanced VBI Data Reader & Metadata Extraction
 - Backwards Support to analogue systems
@@ -55,11 +55,11 @@ YouTube [The Video Dump Channel](https://www.youtube.com/@videodumpchannel) - `J
 ## Summary
 
 
-Thanks to low-cost analogue to digital converters [CX Cards](CX-Cards) & [RTLSDR](RTLSDR) alongside the [DomesDayDuplicator](https://github.com/harrypm/DomesdayDuplicator#readme) direct digitisation and archival of many magnetic analogue media formats can be done not only properly, but affordably with [original FM RF](Signal-Sampling) (Frequency Modulated Radio Frequency) signals being captured and preserved in the digital file realm in generic PCM samples.
+Thanks to a [flexible range](Workflow-Guide) of low-cost analogue to digital converter options direct digitisation and archival of many magnetic analogue media formats can be done not only properly, but affordably with [original FM RF](Signal-Sampling) (Frequency Modulated Radio Frequency) signals being captured and preserved in the digital file realm in generic PCM samples.
 
 This is dubbed as the "FM RF Archival" method. 
 
-Unlike limited baked-in standard S-Video/Composite, or "baseband" video & audio capture, FM RF capture allows the original tape signals to be stored making a true digital master copy of your analogue media, thus removing the need for a expensive time base corrector or even working physical players in the future.
+Unlike limited baked-in standard S-Video/Composite, or "baseband" video & audio capture, FM RF capture allows the original tape signals to be stored making a true digital master copy of your analogue media, thus removing the need for expensive time base corrector or even working physical players in the future.
 
 The decode family of tools brings you a state of the art archival toolchain to make use of these FM RF archives today!
 
@@ -73,7 +73,7 @@ Rather than a wide range of different video capture equipment with highly variab
 
 - Near endless remastering potential. 
 
-With the conversion from raw data to baseband, then to digital video being a fluid copy-paste drag 'n drop experience in the software domain for [many tape formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) not limited to just VHS or SVHS, the burden of effort for professional archives is no longer tied to high cost real-time equipment.
+With the conversion from raw data to baseband, then to digital video being a fluid copy-paste drag 'n drop experience in the software domain for [many tape formats](https://github.com/oyvindln/vhs-decode/wiki/Tape-Format-Support-List) not limited to just VHS or SVHS, the burden of effort for professional archives is no longer tied to high cost real-time equipment, just working well enough machines that can read the FM off tapes.
 
 You are only limited to the potential of the media format instead of just some capture card or codec used to transfer it! 
 
@@ -106,7 +106,7 @@ For various tape media formats we create what we call an "RF Tap" and its as sim
 
 The more optimised workflow employs a high impedance amplifier
 
-- RF Tap (Direct) --> [Amplifier](Amplifyer-Setup-Guide) --> RF Capture Hardware (CX Card, DdD, MIRSC, RLTSDR or other ADC) -> 8-bit or 16-bit stream of RF Samples --> RF Data File --> Software Processing.
+- RF Tap (Direct) --> [ADA4857 Amplifier](Amplifier-Setup-Guide) --> RF Capture Hardware (CX Card, DdD, MIRSC, RLTSDR or other ADC) -> 8-bit or 16-bit stream of RF Samples --> RF Data File --> Software Processing.
 
 -----
 
@@ -176,19 +176,23 @@ The default output is lossless compressed archival ready `FFV1` & `FLAC` video a
 
 - [Interlacing & Deinterlacing Guide](Deinterlacing)
 
-After inital interlaced video files are created, it can then be be de-interlaced quickly with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif). However, today more powerful deinterlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC) can be easily used inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) or [Hybrid](https://www.selur.de/downloads) with a few clicks, providing a very high-quality motion accurate progressive video files, ready for modern progressive system only use.
+After initial interlaced video files are created, it can then be be de-interlaced quickly with [bwdif](https://ffmpeg.org/ffmpeg-filters.html#toc-bwdif). However, today more powerful deinterlacers like [QTGMC](http://avisynth.nl/index.php/QTGMC) can be easily used inside of [StaxRip](https://github.com/staxrip/staxrip/releases/) or [Hybrid](https://www.selur.de/downloads) with a few clicks, providing a very high-quality motion accurate progressive video files, ready for modern progressive system only use.
 
 
-# Current State & Development
+# Current State & Development Notes
 
 
-- VHS-Decode has self-contained cross-platform support, and has standardised multichannel RF capture workflows - 2023
+- Decode now supports 2" Quaduplex 819-line and 405-line, and SECAM colour decoding is established - 2025
 
-- VHS-Decode supports decoding both stable and especially unstable media incredibly well with added support for SMPTE-C/Umatic SP/EIAJ/Philips VCR - 2023
+- HiFi-Decode now is equal if not greater than last generation decks for HiFi FM decoding - 2025
 
-- VHS-Decode has support added for Video8, Hi8 - 2022
+- Decode has self-contained cross-platform support, and has standardised multichannel RF capture workflows - 2023
 
-- VHS-Decode surpasses in-deck time base corrector hardware & rivals dedicated commercial units - 2021
+- Decode supports decoding both stable and especially unstable media incredibly well with added support for SMPTE-C/Umatic SP/EIAJ/Philips VCR - 2023
+
+- Decode has support added for Video8, Hi8 - 2022
+
+- Decode surpasses in-deck time base corrector hardware & rivals dedicated commercial units - 2021
 
 
 ## Limitations
@@ -198,7 +202,7 @@ FM RF capture and post software decoding just cuts out the signal handling, not 
 
 Your VCR needs to be mechanically stable and able to track the tape. This means decks that are dramatically out of spec will have to be serviced/adjusted.
 
-Standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies, as with any tape media playback.
+Standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies, as with any tape media playback as long as the heads read the signal RF capture will work on it. 
 
 
 ## Future Ideas & Plans
