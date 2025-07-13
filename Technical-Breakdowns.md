@@ -96,6 +96,14 @@ Right: if the bandwidth is limited around each signal, the transition is forced 
 <img src="assets/ld-analyse-rev7/ld-analyse_Annotated_video_areas.png"  width="" height="">
 
 
+### TBC Processing Speeds (2025)
+
+
+<img src="assets/test-data/Code-Speed/General-steps-proportion-in-processing-time.png" width="800" height="">
+
+<img src="assets/test-data/Code-Speed/tbc-steps-proortion-in-processing-time.png" width="900" height="">
+
+
 ## The Decode Process 
 
 
@@ -104,6 +112,7 @@ Right: if the bandwidth is limited around each signal, the transition is forced 
 RF -> FFT -> RF Filter -> iFFT -> Demod -> FFT -> VideoFilter(Deemphasis) -> iFFT -> Sync Detection(find fields) -> TBC
 
 TBC (CVBS or Y+C) --> Chroma-Decoder -->  RGB48 or YUV44416P --> FFmpeg Merge Planes --> Standard Video Files. 
+
 
 ## Software Decoding
 
@@ -178,9 +187,9 @@ There are certainly more elegant ways to implement this, especially making the p
 
 It just seemed that if you wanted to do it, moving the head switch is just way less work and supported on lots of VCRs. (edited)
 
-@rewolf
-I just had a thought: what if you change the time of the head switch, i.e. move it forward or delay it ... would this improve the few distorted lines at the bottom? could you push it to the top blanking of the next frame even?
+Rene Wolf:
 
+I just had a thought: what if you change the time of the head switch, i.e. move it forward or delay it ... would this improve the few distorted lines at the bottom? could you push it to the top blanking of the next frame even?
 
 The 2 pass method.  Note that the color below the normal headswitch location is still not correct. The software doesn't handle that currently.
 
@@ -190,18 +199,21 @@ The decoded individual head pictures are illustrative of what each head captures
 
 <img src="assets/images/reference-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image.png" width="430" height=""><img src="assets/images/reference-media/Tonys_Head_Capture_Experiments/Combined_TBC_Image_Decoded_Colour.png" width="550" height="">
 
+> Image Credit: 995tony / Tandersan / Tony Anderson.
 
 
 ## Why Not use more bit depth?
 
 
-https://discord.com/channels/665557267189334046/665834485975351307/1192297281953734677
+[Discord Note](https://discord.com/channels/665557267189334046/665834485975351307/1192297281953734677)
 
-In tape world sampling (msps) > bit-depth for vhs. 
+In tape world sampling (msps) > bit-depth for vhs etc.
 
 You don't have much choice in bit depth - either 8bit (ubiquitous), 10bit (tricky), 12bit (expensive) or 16bit (unobtainable); you have much more flexibility with sampling rate as was already mentioned (and what's the best trade-off). 
 
-Bit depth corresponds to dynamic range of your signal, and that depends on the noise floor of your recording. Noise is still noise even if you record it with higher resolution. For most VHS tapes, the noise floor doesn't warrant more than 256 dynamic levels (8bit). Higher quality recordings (V8, Hi8, SVHS) may benefit from a higher dynamic range (more bits) and also higher sampling rates due to higher bandwidth, but in general anything beyond 12bit is complete overkill for analog video. 
+Bit depth corresponds to dynamic range of your signal, and that depends on the noise floor of your recording. Noise is still noise even if you record it with higher resolution. For most VHS tapes, the noise floor doesn't warrant more than 256 dynamic levels (8bit). 
+
+Higher quality recordings (Hi8, SVHS to SMPTE-C & Betacam SP etc) may benefit from a higher dynamic range (more bits) and also higher sampling rates due to higher bandwidth, but in general anything beyond 12bit is complete overkill for analog video. 
 
 If you only do VHS, you'll be perfectly fine with an 8bit CX card, so don't worry about it. Mostly, the purpose of "more bits" is to give some leeway for the signal preamp: in order to use "all the bits", your RF signal amplitude must exactly fit into the min/max voltage range of your ADC. 
 
@@ -237,7 +249,7 @@ That means, the maximum gain is applied to the signal without clipping for every
 ## The Final Conclusion 
 
 
-With this test dataset's findings `6-bit 16msps` is the lowest viable minimum storage format for Video8 LP and VHS, but this has not been tested on all formats and should be cross checked on SVHS/Hi8/SuperBeta/SMPTE-C formats.
+With this test dataset's findings `6-bit 16msps` is the lowest viable minimum storage format for Video8 LP and VHS, but this has not been tested on all formats and should be cross-checked on SVHS/Hi8/SuperBeta & SMPTE-C/2" Quad formats in the future to find their respective minimum viable rates. 
 
 <img src="assets/test-data/Novgorod-bit-depth-analysis/6bit_16M.png" width="800" height="">
 
@@ -250,7 +262,6 @@ Attached is the image results of these tests:
 <img src="assets/test-data/Novgorod-bit-depth-analysis/5bit_16M.png" width="480" height="">
 <img src="assets/test-data/Novgorod-bit-depth-analysis/4bit_16M.png" width="480" height="">
 <img src="assets/test-data/Novgorod-bit-depth-analysis/3bit_16M.png" width="480" height="">
-
 
 
 # Page End
