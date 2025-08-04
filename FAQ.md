@@ -34,6 +34,9 @@ For SVHS decks in NTSC land (USA/CA) It may be cheaper to import a PAL deck as t
 
 Now the RF test points that we commonly tap for capture are universal for recording & playback adjustment for video on all videotape decks, regardless of the format/region of the medium making the RF Tap and capture method a drop-in upgrade for almost any videotape deck you can find.
 
+> [!NOTE]  
+> Like an SVHS/SuperBeta/Hi8 device decode has S-Video style output for colour-under and Y/C separated formats, thats why there is 2 .tbc files from the decode process with these formats.
+
 
 ## Q: Why FM RF capture and software decoding instead of normal video capture?
 
@@ -85,7 +88,7 @@ Each guide will have sub-pages or docs that expand on subjects relating to that 
 
 Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and processes at around 2~5fps using less then 1GB of RAM normally.
 
-On current Ryzen 9 7950x that's `14.9fps`, and `21fps` M3 Apple Macs using 16msps down-sampled captures that are FLAC compressed.
+On current Ryzen 9 7950x that's `14.9fps`, and `38fps` M4 Apple Macs using FLAC compressed & down-sampled 16msps 8-bit archives.
 
 The Chroma-Decoder can run faster than real-time and use up to 35GB of ram if available, this is the heaviest processing task but it will be limited by system resources in terms of speed, this also limits scrubbing speed inside `ld-analyse`
 
@@ -95,9 +98,9 @@ The Chroma-Decoder can run faster than real-time and use up to 35GB of ram if av
 
 A: Yes, this is the end of methods in real-world terms.
 
-As the [FM RF](Signal-Sampling) method of direct capture preserves the original tape signals just after the initial tracking and amplification stage of your device, there is no alteration of content in any way, this detaches the medium from the fixed limits of video hardware & software capture solutions today.
+As the [FM RF](Signal-Sampling) Archival method of direct capture preserves the original tape signals just after the initial tracking and pre-amplification stage of your device, there is no alteration of content in any visual way, this detaches the medium from the fixed limits of video hardware internal/external processing & limited software capture solutions today.
 
-Since RF signals are basically audio in terms of how software sees it with FLAC compression (a zip file basically) and even re-sampling in some cases a single Sony 128GB Blu-Ray disc can hold 6 hours of lossless analogue media signals and a copy of the tools to decode it, leveraging the full potential of today's tools and tomorrow's software advances.
+Since RF signals are basically audio in terms of how software sees it with FLAC compression (a zip file basically) and even re-sampling in some cases, a single Sony 128GB Blu-Ray disc can hold 6 hours of lossless analogue media signals and a copy of the tools to decode it, leveraging the full potential of today's tools and tomorrow's software advances.
 
 Due to this process, there are fewer worries if there is tape shedding or handling damage happens afterwards if the FM RF data was fine on the first run it can be combined later, so keeping the original media is recommended, RF data is also headerless meaning very resilient to bit-flips and cosmic ray events even if not stored on solid optical archival mediums.
 
@@ -113,9 +116,9 @@ Setup normally takes under an hour for hardware and software.
 
 - Capturing an FM RF signal to file is just one click or command.
 
-- Decoding FM to S-Video or Composite (.tbc) is just one command.
+- Decoding FM to S-Video or CVBS/Composite (.tbc) is just one command.
 
-- Chroma decoding `.tbc` (4fsc data) files to normal YUV video is just one command.
+- Chroma decoding `.tbc` (4fsc data) files to normal YUV video is just one command with tbc-video-export.
 
 [ld-analyse](ld-analyse-User-Guide) is GUI based and all ld-tools are practically 1 single command for processing the TBC files.
 
@@ -178,6 +181,7 @@ The Time Base Corrected format (TBC) supports stacking, dropout correction, and 
 
 ## What is 25i & 29.97i?
 
+
 You can read more about this in full detail on the [TV Systems](TV-Systems) doc.
 
 <img src="assets/images/graphics/TV_Systems_of_The_World.png" width="500" height="">
@@ -186,32 +190,16 @@ The framerate in SD video is commonly miss-represented such as 30i and 60i so we
 
 | TV System    | Frame Rate | Field Rate |
 |--------------|------------|------------|
-| PAL / SECAM  | 25i        | 50         |
-| NTSC         | 29.97i     | 59.94      |
+| PAL / SECAM  | 25         | 50         |
+| NTSC         | 29.97      | 59.94      |
 
-Frames are interlaced into 2 fields for each frame this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate, although for Anime/Telecine Films which is mastered at 24fps these frames are recovered via pull-down de-interlacing.
+Frames are interlaced into 2 fields for each frame hence the "i" notation after fps rate, this is why when [de-interlacing](Deinterlacing) it ends up as 50p & 59.94p as that is motion accurate frames to fields mapping, although for Anime/Telecine Films which is mastered at 24/23.97fps these frames are recovered via pull-down or IVTC de-interlacing.
 
 60p & 60i does not exist, in modern analogue and modern broadcast this is true, but pre-colour era media did have these integer values but is rare to encounter such media today.
 
-Analog tape is always Interlaced, in Top Field First, 
+Analog tape is always Interlaced, almost always in Top Field First for PAL and Bottom Field First for NTSC (TFF / BFF)
 
 Digital tape can have progressive but interlacing is almost always Bottom Field First.
-
-
-## Q: Why does the colour sometimes look weird in ld-analyse?
-
-
-As [ld-analyse](ld-analyse-User-Guide) reads the `.tbc` & `_chroma.tbc` files and combines them together in Realtime with the `ld-chroma-decoder` to the same effect as [SOX combining commands](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide#y--c-combining-with-sox) so consider it semi **experimental** but good enough for inspecting and adjusting levels for export.
-
-You can also change what real-time decoder is used for colour under `Window --> Chroma Decoder Configuration`.
-
-> [!TIP]  
-> Save your changes to JSON otherwise corrections won't be carried though the processing chain. 
-
-
-To see the real final file output make a short 500 frame video export with the following command:
-
-    tbc-video-export -l 500 input.tbc
 
 
 ## Q: What are the costs?
@@ -219,8 +207,9 @@ To see the real final file output make a short 500 frame video export with the f
 
 A: It costs 60-300USD* depending on the level of setup you wish to invest in and what hardware & tools you already have available.
 
+
 > [!WARNING]  
-> Always have a look at the [RF Hardware Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware) for new and exciting hardware options!
+> Always have a look at the [Workflow Guide](https://github.com/oyvindln/vhs-decode/wiki/Workflow-Guide) for new and workflow standardised hardware options!
 
 The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 16-35USD per card.
 
@@ -228,11 +217,11 @@ Basic tools/cabling and [amplifiers](https://github.com/oyvindln/vhs-decode/wiki
 
 A [Clockgen Mod](Clockgen-Mod) setup should be no more if directly built than 120USD total from AliExpress or in 2023, or less with bare and built PCBs and kits now available on the [KoFi](https://ko-fi.com/harrypm/shop) store. 
 
-The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost 280-350USD, this is dependent on the inflation of its 2 dedicated development boards, the DdD PCB is only 70-90USD + shipping. (but is only a single channel capture device)
+The [MISRC](https://github.com/Stefan-Olt/MISRC) is 250-300USD but also offers CVBS/S-Video capture support (but lacks the filtering for LaserDisc) 
+
+The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost 280-350USD, this is dependent on the inflation of its 2 dedicated development boards, the DdD PCB is only 70-90USD + shipping. (but is only a single channel capture device not ideal for VHS etc a multi-channel format)
 
 The [RTLSDR](RTLSDR) is 10USD to 60USD (get them from AliExpress never Amazon) (**but only does HiFi audio*)
-
-The [MISRC](https://github.com/Stefan-Olt/MISRC) is 250-300USD but also offers CVBS/S-Video capture support (but lacks the filter for LaserDisc) 
 
 
 ## Q: Do I need a normal capture card or a conventional setup?
@@ -262,10 +251,9 @@ The `RCA` or `Balanced XLR` outputs on decks are always `Baseband` ready for spe
 
 PCM digital is mainly found on Hi8 and rare SVHS tapes, and dedicated PCM multi-track tapes, there is a few flavours of studio PCM that used video frames for data, basically a stream of QR code style data blocks and yes there are decoders for that like [SDVPCM Decoder](https://github.com/Fagear/SDVPCMdecoder).
 
-
 There are 2 types of signal capture, `Baseband` & `FM RF` but there is different ways FM RF is captured between formats.
 
-Video8/Hi8/LaserDisc & Betamax NTSC - Single Channel capture formats i.e 1 signal path 1 ADC required. 
+Video8/Hi8/LaserDisc & Betamax NTSC (If HiFi tapes) - Single Channel capture formats i.e 1 signal path 1 ADC required.
 
 (S)VHS & Betamax PAL - Dual Channel capture formats i.e 2 signals paths hifi/video RF are separate 2 ADCs are required.
 
@@ -320,6 +308,8 @@ i.g Panasonic AG-1980P (NTSC) or NV-HS950B (PAL) with its built-in TBC/DNR for e
 A: Yes.
 
 Decode can do everything broadcast and consumer TBCs like a FA-310P or TBC-3000, far surpassing internal deck TBC cards, as with software decoding we can do to frame or even RF sample-level of processing control as it's entirely processed after the fact every single frame could be decoded differently if absolutely needed, a near endless level of post-production control potential.
+
+This is stacking up the 3 core benefits, Y/C "S-Video" separated files, 3D/Transform Comb-Filters, Image re-framing and VBI export.
 
 The best example of this is the `--recheck_phase` & `--chroma_trap` commands that correct video colour phase on every single frame and filters the colour signal out of the luminance one producing a cleaner picture.
 
@@ -402,13 +392,11 @@ They may be fancy for standard playback but in reality, not the best option betw
 ## Q: Can this be used on Windows & Mac systems? 
 
 
-Yes, today we have full decoding & media export support for Linux/Windows/MacOS.
+Yes, today we have full capture, decoding & media export support for current versions of Linux/Windows/MacOS. (2025)
 
 [Windows Builds](Windows-Build) / [MacOS Builds](MacOS-Build) / [Linux Builds](Linux-Build)
 
-Capture on windows is limited to the DomesDayDuplicator and other USB/TB based SDR units unless you install a Live Linux Install on a USB drive to use the CX Cards & the CXADC driver with a windows desktop or have a full separate install.
-
-MacOS is limited to DomesDayDuplicator or other SDR units.
+Capture on MacOS is the most limited cost-effective wise due to no support of the CX Card based Clockgen mod, but Windows and Linux have the DdD for single channel and the MISRC for multi-channel RF capture alongside the Clockgen Mod, but like the MISRC, various hsdaoh implimentations are also cross plafrom viable.
 
 
 ## Q: Can I playback my tbc files a TV or CRT?
@@ -420,7 +408,7 @@ Using the FL2K VGA adapters (10USD+-) and breakout cables we have achieved this 
 
 You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded video files and make a single Composite or S-Video separated file.
 
-The [HackDAC](https://github.com/inaxeon/hacktv-hackrf/tree/master?tab=readme-ov-file#hacktv-hackdac) and produce a Composite + Sync signal at broadcast quality, using whatever [HackTV](https://github.com/fsphil/hacktv) supports, currently this will only work on FFV1 output files (and outer video files).
+The [HackDAC](https://github.com/inaxeon/hacktv-hackrf/tree/master?tab=readme-ov-file#hacktv-hackdac) and produce a Composite + Sync signal at broadcast quality, using whatever [HackTV](https://github.com/fsphil/hacktv) supports, currently this will only work on FFV1 output files and outer video files currently, but direct .tbc support is possible.
 
 
 ## Q: How does decode compare to Cube-Tec & The Quadriga system?
@@ -444,21 +432,21 @@ Welcome to the digital era.
 
 The final and ongoing cost will be data storage, which is relative to the amount of media, so if you know how long your media runs for you can get a comprehensive cost calculation + 10-20% for overhead, with current standards expect around:
 
-- `RAW FM RF 625MB~4.5GB per minute of real-time capture space`. (Dependent on capture device & sample rate used*)
+- `RAW FM RF 625MB~2GB per minute of real-time capture space`. (Dependent on capture device & sample rate used*)
 
-- `FLAC Compressed RF 150MB-600MB per minute of permanent space`. (Based 16msps 6-bit to 40msps 16-bit range*)
+- `FLAC Compressed RF 150MB-600MB per minute of permanent space`. (Based 16msps 6-bit to 40msps 12-bit range*)
 
-Compressed raw data rates is dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Beta formats more actual video signal information means more data to store. 
-
-- `.tbc` PAL being `2.1GB/min CVBS` & `4.2GB/min S-Video` (126GB/hour & 252GB/hour)
-
-- `.tbc` NTSC being `1.7GB/min CVBS` & `3.4GB/min S-Video` (102GB/hour & 204GB/hour)
+Compressed raw data rates is dependent on if the tape is modulated composite like SMPTE Type-C, LaserDisc or colour-under like VHS, Umatic, Betamax formats, the more actual video signal information means more data to store and less compression effencency relative to initial capture rates. 
 
 - `.mkv` FFV1 10-bit video files are around 70-80mbps 700/800MB per minute.
 
 - `.mkv` FFV1 8-bit video files are around 45-50mbps 450/500MB per minute.
 
 The decoded TBC files can be deleted after decoding, but **always note the command/version used to decode** allowing you to 100% recreate those TBC files later if need be.
+
+- `.tbc` PAL being `2.1GB/min CVBS` & `4.2GB/min S-Video` (126GB/hour & 252GB/hour)
+
+- `.tbc` NTSC being `1.7GB/min CVBS` & `3.4GB/min S-Video` (102GB/hour & 204GB/hour)
 
 The `JSON` file should always be preserved manually, but can be automatically embedded into video files when exported via `tbc-video-export` and don't forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [Any VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) as unless you make an IMX style or full hight export that VBI space will be lost on the final video output.
 
@@ -470,7 +458,7 @@ If you have a lot of tapes over 100+ hours worth, an 2-4TB M.2 NVME drive is ide
 
 WD/Seagate Sucked Drives are a cheep and good option, but used commercial drives that have not been abused are great deals to be had 2TB for working space is recommended, as this gives enough space to work on 2 full 90min tapes at the same time or capture and compress a single 6-hour tape and or decode it to the HDD if there is not enough SSD space.
  
-`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data in the future the codebase can be expanded on or edited via humans or machine learning ("AI") programming tools in the future, but are also available in self contained binary's today.
+`Saving only the FM RF data is actually more practical than video` considering the decoders and their dependencies are all under 1GB of data in the future the codebase can be expanded on or edited via humans or machine learning ("AI") programming tools in the future, but are also available in self-contained binary's today.
 
 You are better off focusing on archiving the compressed FM RF captures to archival grade optical discs such as M-Disc, DM Archive, DataLifePlus Blu-ray media they all use use the universal disk format (UDF) and have a real-world archive life of 100+ years in a 15-35°C environment you can read more into it on the [Media Archival Guide](Media-Archival-Guide).
 
@@ -517,7 +505,7 @@ BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Dis
 
 `Black Bias Macroblock Encoding`, as you will notice darker colours will be more blocky and "crunched" by compression artefacts.
 
-But in the 4k (2160p) to 8k (4320p) brackets the bitrate is higher and macroblocks are much harder to see outside of pure black images, so videos are best upscaled to 2160p or "4k" bracket i.g `2880x2176` after being QTGMC de-interlaced or IVTC if 24p media and here is some example settings with `spline16` upscaling and QTGMC configured to `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`.
+But in the 4k (2160p) to 8k (4320p) brackets the bitrate is higher and macroblocks are much harder to see outside of pure black images, so videos are best upscaled to 2160p or "4k" bracket i.g `2880x2160` after being QTGMC de-interlaced or IVTC if 24p media and here is some example settings with `spline16` upscaling and QTGMC configured to `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`.
  
 
 ## How can I contribute to the projects?
