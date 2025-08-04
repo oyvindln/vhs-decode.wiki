@@ -69,7 +69,7 @@ The decode family of tools brings you a state of the art archival toolchain to m
 
 - Simpler digitisation.
 
-Rather than a wide range of different video capture equipment with highly variable quality factors (visual results) the hardware for the actual "capture" side of things is much more generic in complexity being direct ADC capture, and generic PCM sample data. 
+Rather than a wide range of different video capture equipment with highly variable quality factors (visual results) the hardware for the actual "capture" side of things is much more generic in complexity being direct ADC capture, and generic PCM sample data, with most setups now capturing directly to lossless compressed FLAC.
 
 - Near endless remastering potential. 
 
@@ -100,25 +100,31 @@ To see more expanded examples, see [The Visual Diagrams Page](Diagram-Visuals).
 ## Capture & Decode Workflow
 
 
-For various tape media formats we create what we call an "RF Tap" and its as simple as the following: 
+For various tape media formats we create what we call an "RF Tap" and it's as simple as the following: (2020-2022 workflow)
 
-- VCR/VTR Player --> Find FM RF Test Points --> Add a Decoupling 10 µF Ceramic Capacitor --> 50 Ohm RG316/RG178 Cabling --> BNC or SMA Bulkhead Connector.
+- VCR/VTR Player --> Find RF Tap test point or direct RF output pins pre-amplifyer IC's --> Add a Decoupling 10 µF Ceramic Capacitor --> 50/75 Ohm RG316/RG178 Cabling --> BNC Bulkhead Connector. 
 
-The more optimised workflow employs a high impedance amplifier
+The more optimised workflow employs a high impedance amplifier between the Video/HiFi tap and your capture devices: (2023-Current)
 
-- RF Tap (Direct) --> [ADA4857 Amplifier](Amplifier-Setup-Guide) --> RF Capture Hardware (CX Card, DdD, MIRSC, RLTSDR or other ADC) -> 8-bit or 16-bit stream of RF Samples --> RF Data File --> Software Processing.
+- Find RF Tap test point or direct RF output pins pre-amplifyer IC's --> 50/75 Ohm RG316/RG178 Cabling --> [ADA4857 Amplifier](Amplifier-Setup-Guide) 50/75 Ohm RG316/RG178 Cabling --> BNC Bulkhead Connector.
+
+RF Capture Hardware (CX Card, CX Cards Clockgen Mod, DdD, MIRSC, or any ADC platforms that can provide PCM sampling will work)
+
+- Real-Time FLAC compression --> 8-bit or 16-bit RF file --> Software Decoding (since Feb 2025 FLAC v1.5.0 update)
 
 -----
 
-1. [Practically Any VCR/VTR/Camcorder](004-The-Tap-List#index) --> [Analog to Digital Converter "ADC" 28-40msps](RF-Capture-Guide) --> [Generic RF File of Video/HiFi Signals](File-&-Data-Formats).
+1. [Practically Any VCR/VTR/Camcorder](004-The-Tap-List#index) --> [Analog to Digital Converter "ADC" 28-40msps](Workflow-Guide) --> [Generic RF File of Video/HiFi Signals](File-&-Data-Formats).
 
-2. [RF File of Tape](File-&-Data-Formats) --> [FLAC Compression](RF-Compression-&-Decompression-Guide) --> [Optical Archive](Media-Archival-Guide) or [LTO Tape Archive](Media-Archival-Guide#lto-linear-tape-open).
+2. [FLAC Compressed RF Capture](RF-Compression-&-Decompression-Guide) --> [Optical Archive](Media-Archival-Guide) or [LTO Tape Archive](Media-Archival-Guide#lto-linear-tape-open).
 
 3.  HiFi FM File (RAW or FLAC) --> [HiFi Decode](HiFi-Decode) --> Demodulation & Noise Reduction --> FLAC 48kHz 24-bit audio file.
 
-4.  Video FM File (RAW or FLAC) --> [VHS-Decode](RF-Capture-Decoding-Guide) ->  Demodulation & Time Base Correction -> Composite or S-Video [.TBC Files](File-&-Data-Formats) `video.tbc` & `video_chroma.tbc` --> [VBI Data Extraction](Identifying-vbi-data) `ld-process-vbi` --> `ld-analyse` Inspection & adjustment --> [TBC Video Export](TBC-to-Video-Export-Guide) FFmpeg & Chroma-Decoder --> RGB/YUV Uncompressed Colour Stream --> FFmpeg Encode -> Final Interlaced Video File.
+4.  Video FM File (RAW or FLAC) --> [VHS-Decode](RF-Capture-Decoding-Guide) -->  Demodulation & Time Base Correction --> Composite or S-Video [.TBC Files](File-&-Data-Formats) `video.tbc` & `video_chroma.tbc` --> [VBI Data Extraction](Identifying-vbi-data) via `ld-process-vbi` (Closed Captions / VITC etc) --> Updated JSON file.
 
-5.  Interlaced Video Files --> [Deinterlacing](Deinterlacing) --> Use on modern devices.
+5.  `ld-analyse` Framing/Levels adjustment & inspection --> [TBC Video Export](TBC-to-Video-Export-Guide) (FFmpeg & Chroma-Decoder) --> Comb Filtering & YUV Encoding --> Final Interlaced FFV1 10-bit 4:2:2 Video File.
+
+6.  Interlaced Video Files --> [Deinterlacing](Deinterlacing) --> Use on modern devices.
 
 
 # Full 4fsc Composite & S-Video in a digital format! 
@@ -148,7 +154,13 @@ This baseband signal file or file set can also be opened in GNUradio it also all
 # Post Inspection & Levels Adjustment
 
 
-Thanks to the ld-tools and [LD-Analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) (TBC Inspection Tool), complete software control over black & white levels and fully software defined 1/2/3D chroma decoders for NTSC & PAL Composite/S-Video provide a massive amount of adjustment in the baseband signal domain. 
+Thanks to the ld-tools suite but critically [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) (TBC Inspection Tool), complete software control & adjustment over decoded 4fsc Composite/S-Video is visually possible in the baseband signal domain, before final YUV conversion replacing legacy scopes and hardware chroma decoding.
+
+- Adjustable Black & White levels
+- Adjustable Active Picture Area Selection
+- 1D/2D/3D NTSC and PAL Transform 2D & Transform 3D Chroma-Decoders (Comb-Filter)
+- Line Scope Adjustment
+- Vectorscope Adjustment
 
 <img src="assets/ld-analyse-rev7/Rev-7-SVHS-Scopes.png" width="900" height="">
 
@@ -156,7 +168,7 @@ Thanks to the ld-tools and [LD-Analyse](https://github.com/oyvindln/vhs-decode/w
 # Video File Output
 
 
-After decoding and inspection/adjustment, the `.tbc` files can then run through the `chroma-decoder` (comb-filter in NTSC speak) which recovers the original colour and can output it as a `RGB` or `YUV` stream this is virtually hands off with `tbc-video-export` with a wide range of FFmpeg profiles for producing [interlaced](Deinterlacing) files ready for playback and further post processing.
+After decoding and inspection/adjustment, the `.tbc` files can then run through the `chroma-decoder` (comb-filter in NTSC speak) which recovers the original colour and can output it as a `RGB` or `YUV` stream merged with the Luma B/W information, however this task today is virtually hands-off with `tbc-video-export`.
 
 For viewing media we recommend players such as [Media Player Classic](https://www.codecguide.com/download_kl.htm) or [VLC](https://www.videolan.org/).
 
@@ -165,8 +177,7 @@ For viewing media we recommend players such as [Media Player Classic](https://ww
 |-----------------------------------------|----------------------------------------------|
 | <img src="assets/images/Post-Processing/TV-PC-Levels.png" width="400" height=""> | <img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height=""> |
 
-
-The default output is lossless compressed archival ready `FFV1` & `FLAC` video and audio streams in the reliable `.mkv` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are available.
+The default output is lossless compressed archival standard [interlaced](Deinterlacing) 10-bit 4:2:2 `FFV1` video & `FLAC` audio in the reliable `.mkv` (Matroska) container, but many [FFmpeg Profiles](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide#ffmpeg-profiles) are available for legacy compatibility including V210, IMX50 & ProRes HQ. 
 
 
 ## Software Post Processing
@@ -181,6 +192,8 @@ After initial interlaced video files are created, it can then be be de-interlace
 
 # Current State & Development Notes
 
+
+- Real-time FLAC compressed FM RF Archival on most hardware due to FLAC v1.5.0 - Feb 2025
 
 - Decode now supports 2" Quaduplex 819-line and 405-line, and SECAM colour decoding is established - 2025
 
