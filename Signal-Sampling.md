@@ -21,7 +21,7 @@ Digital sampling is a simple concept, your taking wave of voltage information an
 
 Detail level per each simple is defined by bit depth so 8-bit means 256 values of information per each sample thinkable in terms of steps of detail and 10-bit means 1024 values. 
 
-Bandwidth or sampling speed the amount of information an ADC can accept and convert to useful information is defined by sample rate in SPS or MSPS normally `samples per second` and `million samples per second` respectively.
+Bandwidth or sampling speed the amount of information an ADC can accept and convert to useful information is defined by sample rate in SPS or MSPS normally `samples per second` and `million samples per second` respectively, 28/54msps are popular due to the 4fsc sampling standard in video world for example, these are typically using 10-bit chips or 12-bit chips despite the signals rarely going over the 8-bit threshold.
 
 
 ## Lines, Fields & Frames
@@ -48,25 +48,29 @@ With cutting it down to just 2 fields, inside the DAW you can decode a single fr
 
 1mhz = 2msps of minimum sampling so a 2:1 ratio
 
-Less is worse more is better. 
+Less is worse, more is better, too much is a fixable issue in post.
 
-The best layman's example of this is HiFi 20hz to 20khz (Witch is around the average human hearing range) CD audio is digital 44.1khz just over 2:1 sampling, so 48khz covers the entire range of human speech, ware as 192khz would cover a large array of multiple sound information points like a orchestra.
+The best layman's example of this is HiFi 20hz to 20khz (Witch is around the average human hearing range) CD audio is digital 44.1khz just over 2:1 sampling, so 48khz covers the entire range of human speech, ware as 192khz would cover a large array of multiple sound information points like a orchestra, detail and range are both relative to scale of information, such as different sound waves and different colours.
 
 * kHz is 1000hz
 * mHz is a million Hz
 * MSPS is a million samples per second
 
-Oversampling is just the practice of capturing far more information than the potential of the source information, this just wastes space in simple terms and is always the preference to undersamping ware signal information is lost. 
+Oversampling is just the practice of capturing far more information than the potential of the source information, this just wastes space in simple terms and is always preferable.
+
+Undersamping where signal information is lost due to lack of range of signals being captured, this can degrade quality or entirely break the source of what's being captured.
+
+Downsampling is where redundant signal information is reduced, typically with an low or high pass filter so signals below or above the range of what's wanted is removed, thus decreasing the space yet also the compression efficiency.
 
 
 # 4fsc
 
 
-Four times the frequency of SC (sub-carrier).
+Four times the frequency of SC (sub-carrier)
 
-The digital sampling rate of a composite video signal with respect to the sub-carrier frequency of an NTSC or PAL analogue video signal.
+The digital sampling rate of a composite baseband video signal with respect to the sub-carrier frequency of an NTSC or PAL analogue video signal.
 
-The 4fsc frequency sample rate is defined based off full spec composite
+If you have ever wondered why there is 14.3/28.6 & 17.7/35.4 rates on equipment like CX Cards it's due to this data acquisition and signal handling standard.
 
 
 ### NTSC (SMPTE 244M)
@@ -82,6 +86,8 @@ Full Signal Frame: 910x525
 
 Active Picture Area: 720x486 & 720x480
 
+IMX Resolution: 720x512 (VBI space preserved, in frame)
+
 
 ### PAL (EBU 3280)
 
@@ -95,6 +101,8 @@ FPS: 25
 Full Signal Frame: 1135x625
 
 Active Picture Area: 720x576
+
+IMX Resolution: 720x608 (VBI space preserved, in frame)
 
 
 # Sub-Carrier
