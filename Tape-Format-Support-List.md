@@ -34,6 +34,7 @@ Video2000
 >
 > Please look at the [Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod) & the new [MISRC](https://github.com/Stefan-Olt/MISRC/) which provides synchronised at the clock source level capturing of multiple channels of signals. 
 
+
 # Index 
 
 
@@ -263,8 +264,8 @@ Video8/Hi8 Runtime & File Sizes
 
 | Tape Format | Resolution | TV System | RF Capture Support | Decoding Support |
 | ----------- | ---------- | --------- | ------------------ | ---------------- |
-| 2" Quad     | xxx Lines  | 405 B/W   | Yes                | Pending          |
-| 2" Quad     | xxx Lines  | 819 B/W   | Yes                | Pending          |
+| 2" Quad     | xxx Lines  | 405 B/W   | Yes                | Yes              |
+| 2" Quad     | xxx Lines  | 819 B/W   | Yes                | Yes              |
 | 2" Quad     | xxx Lines  | 655 PAL   | Yes                | Pending          |
 | 2" Quad     | xxx Lines  | 525 NTSC  | Yes                | Pending          |
 | 2" Quad     | xxx Lines  | 625 PAL   | Yes                | Pending          |
