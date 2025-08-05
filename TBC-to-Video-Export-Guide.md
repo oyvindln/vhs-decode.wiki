@@ -35,7 +35,7 @@ Always backup & keep your `.log` & `.json` files even if you delete your TBC fil
 
 
 > [!TIP]  
-> The output name and directory will the the same as the input unless manually defined by the user.
+> The output name and directory will be the same as the input unless manually defined by the user.
 
 Linux & MacOS
 
@@ -45,8 +45,8 @@ Windows
 
     tbc-video-export.exe Input-Media.tbc
 
-
 The export tool takes `filename.tbc` / `filename_chroma.tbc` and metadata from the `.json` and create video files automatically for PAL or NTSC it can also timecode based off VITC data if present.
+
 
 The default output format is:
 
@@ -57,14 +57,13 @@ The default output format is:
 - `Audio Codec: FLAC`
   
 
-Ideal starting point for post processing footage without VBI data, but will require [de-interlacing](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) for online use.
+Ideal starting point for post-processing footage without VBI data, but will require [de-interlacing](https://github.com/oyvindln/vhs-decode/wiki/Deinterlacing) for online use.
 
 
 ## File Paths
 
 
 Defining input location and output location is useful if your data is not inside the same folder as the export tool.
-
 
 For Linux/MacOS based systems this is like:
 
@@ -86,9 +85,21 @@ For Windows this looks like
 # Audio 
 
 
+> [!TIP]  
+> The audio should be run through alignment tools if from Clockgen/HiFi-Decode.
+
+Linux & MacOS
+
+    tbc-video-export --audio-track Input_baseband.flac Input-Media.tbc
+
+Windows
+
+    tbc-video-export.exe --audio-track Input_baseband.flac Input-Media.tbc
+
+
 On tape Audio can be `Mono`, `Stereo`, `Linear Timecode`
 
-You have 4 possible channels, `2 Linear` & `2 HiFi FM` This is format and tape to tape dependent as Sony 8mm can have PCM digital for example. 
+You have upto 4 channels, `2 Linear` & `2 HiFi FM` on VHS/Betamax HiFi tapes, this is format and tape to tape dependent as Sony 8mm can have PCM digital for example but will mostly have Stereo MPX. 
 
 LaserDisc has 2 Analog channels which one can be populated with `AC-3` or `DTS` digital this can be 4.0 or 5.1 surround.
 
@@ -259,8 +270,8 @@ Web Profiles:
 
 | Profile Name  | Codec         | Compression Type     | Bit-Depth | Chroma Sub-Sampling | Audio Format | Container | File Extension | Bitrate    |
 |---------------|---------------|----------------------|-----------|---------------------|--------------|-----------|----------------|------------|
-| x264_web      | AVC/H.264     | Lossy                | 8-bit     | 4:2:0               | AAC Audio    | QuickTime | .mov           | 8mbps      |
-| x265_web      | HEVC/H.265    | Lossy                | 8-bit     | 4:2:0               | AAC Audio    | QuickTime | .mov           | 8mbps      |
+| x264_web      | AVC/H.264     | Lossy                | 8-bit     | 4:2:0               | AAC Audio    | MPEG4     | .mp4           | 8mbps      |
+| x265_web      | HEVC/H.265    | Lossy                | 8-bit     | 4:2:0               | AAC Audio    | MPEG4     | .mp4           | 8mbps      |
 
 Broadcast Profiles:
 
@@ -321,13 +332,30 @@ PAL: `pal2d`, `transform2d`, `transform3d`
 NTSC: `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
 
-
 ## Metadata 
 
 
+### Set Metadata
+
+`--metadata key value`  
+
+Add metadata to output file, you can use this option multiple times.  
+
+>[!TIP]
+> Example  
+> `--metadata Title VHS --metadata Year 2024`  
+
+`--metadata-file filename`
+
+Add metadata to output file from ffmetadata files. [FFmpeg Docs](https://ffmpeg.org/ffmpeg-formats.html#Metadata-1) for details.  
+
+>[!NOTE]
+> - When using `--export-metadata` the generated ffmetadata file is also used.  
+> - Files defined here are used before any generated metadata and take priority.  
+
 `--export-metadata` 
 
-Run ld-export-metadata before export. (default: no)
+Run ld-export-metadata before export. `(default: no)`
 
 > [!NOTE]  
 > The generated subtitles (closed captions) and ffmetadata will be used when encoding.
@@ -338,8 +366,7 @@ Example:
 
 `--metadata [{"title": "Birthday 2008", "JVC-GX250": "LP"}, {"year": 2008}]` 
 
-
-Too add a custom or standard field to the metadata you can do as such for each article manually:
+To add a custom or standard field to the metadata you can do as such for each article manually:
 
 `--metadata "Video System" "PAL"` & `-metadata title="my title"`
 
@@ -407,9 +434,9 @@ These commands work well for 16:9 widescreen letterbox crop tapes rendering only
 ## `--vbi`
 
 > [!NOTE]  
-> This produces an full-vertical image frame allowing you to visually see VBI data, and syncs however, if your image is not centred properly this may crop the data so ensure you adjust the active area in-ld-analyse before exporting.
+> This produces a full-vertical image frame allowing you to visually see VBI data, and syncs however, if your image is not centred properly this may crop the data so ensure you adjust the active area in-ld-analyse before exporting.
 
-Scaled `720x608 PAL` & `720x508 NTSC` (IMX/D10)
+Scaled `720x608 PAL` & `720x512 NTSC` (IMX/D10)
 
 | Incorrrectly Centered | Properly Centered                                                                                       |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -522,7 +549,7 @@ Example of a blank and correctly flagged progressive exports for NTSC & PAL usin
  
 | Blank: | PAL:  | NTSC: |
 |--------|-------|-------|
-| <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Blank.png"  width="600" height=""> | <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png"  width="600" height=""> | <img src="assets/images/Post-Processing/AMCDXVideoPatcher_NTSC_SD_Flags.png"  width="600" height=""> |
+| <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Blank.png"  width="600" height=""> | <img src="assets/images/Post-Processing/AMCDXVideoPatcher_Digital_Tape_Guide.png" width="600" height=""> | <img src="assets/images/Post-Processing/AMCDXVideoPatcher_NTSC_SD_Flags.png"  width="600" height=""> |
 
 
 ## YouTube Upload 

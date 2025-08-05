@@ -6,7 +6,7 @@ Timecode typically looks like this:
 
 01:03:03:12
 
-Hours:Minutes:Seconds:Frames
+HH:MM:SS:FF or Hours:Minutes:Seconds:Frames
 
 1 Hours : 3 Minutes : 3 Seconds : 12 Frames
 
@@ -16,13 +16,13 @@ Commonly it will be referred to as just "**TC**"
 ## What is SMPTE **V**ertical **I**nterval **T**ime**C**ode?
 
 
-SMPTE = Society of Motion Picture and Television Engineers, the standardisation body that created the standard.
+SMPTE = Society of Motion Picture and Television Engineers, the standardisation body that affixed the standard.
 
-VITC timecode is in simple terms a method of visually embedding timecode data into a video signal, using 2 redundant rows of white lines that make square data blocks when extracted this example below is from QCTools via FFMPEGs filter, however we now this data with `ld-process-vbi`.
+VITC timecode is in simple terms a method of visually embedding timecode data into a video signal, using 2 redundant rows of white lines that make square data blocks when extracted this example below is from QCTools via FFMPEGs filter, however we now extract this data with `ld-process-vbi`, but also if you have good pattern memory it is human-readable. 
 
 ![QCTools_VITC](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/QCTools_VITC.gif)
 
-It will typically be time of day or running time of that tape segment typically in ''free running'' mode in consumer usage.
+It will typically be `time of day` or `running time` of that tape segment, also known as TOD & Free Run in modern camera systems. 
 
 There are 2 versions non-drop frame & drop frame this can tell you if there is frame loss or not.
 
@@ -68,7 +68,7 @@ And hardware generators are still available on sites like eBay which can use VIT
 
 Formats like S-VHS, Betacam, 1 Inch Type C all use VITC when recorded on a higher-end device or in production or broadcast environments it will normally have SMPTE VITC in every single frame it looks like this notice the lines at the top above the video frame.
 
-This is what normal digital PAL 720x608 / NTSC 720x508 SD archive feeds will look like where just the top VBI data is exposed.
+This is what normal digital PAL 720x608 / NTSC 720x512 SD IMX archive feeds will look like where just the top VBI data is exposed.
 
 ![](assets/images/VITC/CSI-VITC-Example.png)
 
@@ -104,68 +104,28 @@ This object represents Vertical Interval Timecode data for a field.
 Each of the values in `vitcData` represents 8 bits of the raw VITC data, without the framing bits or CRC. The LSB of `vitcData[0]` is VITC bit 2 (the LSB of the frame number), and the MSB of `vitcData[7]` is VITC bit 79.
 
 
-# Exporting VITC to file (Manually)
+# Exporting Media
+
+The decode workflow has now condensed many manual commands into simple arguments 
 
 
-### Note!
+> [!CAUTION]  
+> Before making an export, the centring of the active area and respective VBI space data should be adjusted on ld-analyse with video parameter's page so nothing on the left/right side.
 
-To use commands in Windows use ffmpeg.exe at the beginning of the command with FFMPEG inside the video files directory.
-
-Thanks to FFMPEG we have a useful filter to read this data in software, although it is technically human readable.
-
-Simply edit the below commands and replace "input.tbc" / "input.mkv" and "output.mkv" / "vitc.txt" with your input files and desired output name.
-
-
-## ld-chroma-decoder direct luma export:
+| Incorrrectly Centered                                                                                     | Properly Centered                                                                                       |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| <img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI-Uncentered.png" width="400" height=""> | <img src="assets/images/Post-Processing/Judgement-Day-Test-IMX-VBI-Centered.png" width="400" height=""> |
 
 
-PAL Extract .TBC to Luma only
+Create a IMX standard archive:
 
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 input.tbc
+    tbc-video-export --vbi input.tbc
 
-NTSC Extract .TBC to Luma only
+This creates a 720x512 resolution file for 525-line media and a 720x608 file for 625-line media to the IMX standard which provides an extra 35 pixels of vertical frame area including the entire VBI space that's used.
 
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 input.tbc
+Create a Full-Vertical export:
 
-
-## Gen Chroma Script Export Video with full top VBI Area.
-
-
-Linux/MacOS
-
-    python3 tbc-video-export.py --vbi Input.tbc
-
-Windows
-    tbc-video-export.exe --vbi Input.tbc
-
-
-## Extract VITC from video file with a VBI area.
-
-    ffmpeg -i datainput.mkv -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
-
-
-##  Extract VITC from .TBC (Luma) to .TXT
-
-
-PAL:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
-
-NTSC:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "readvitc=scan_max=-1,metadata=print:file=vitc.txt" -f null -
-
-
-## FFMPEG Quick Export Luma B/W FFV1 .MKV
-
-
-PAL:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 1135x626 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 939:626 -r 50 "output.mkv"
-
-NTSC:
-
-    ffmpeg -hide_banner -y -async 1 -f rawvideo -pix_fmt gray16 -video_size 910x526 -i "input.tbc" -vf "il=l='i':c='i',bwdif" -c ffv1 -pix_fmt gray16le -aspect 760:526 -r 60000/1001 "output.mkv"
+    tbc-video-export --full-vertical input.tbc
 
 
 ## Video8 & Hi8
@@ -189,7 +149,9 @@ Runtime - hours:minutes:seconds  Time Of Date - hours:minutes:seconds MMM D YYYY
 
 Digital8 & DV/DVCam firewire transfers will give you ATC or Absolute Time Code called in metadata "Subcode Time Code" which is easily transferable to normal SMTPE or QuickTime TC via transcoding/remuxing if Final Cut Pro is used for import this will be done automatically, if not the data is still embedded into the .DV or .AVI file.
 
-**Note!** HDV has SMPTE timecode with full 24-hour support as all HDV cameras had full TC generators in the prosumer/broadcast market.
+> [!NOTE]  
+> HDV has SMPTE timecode with full 24-hour support as all HDV cameras had full TC generators in the prosumer/broadcast market.
+
 
 ## [SMTPE LTC **L**inear **T**ime**C**ode](https://en.wikipedia.org/wiki/Linear_timecode)
 
@@ -202,6 +164,7 @@ https://x42.github.io/libltc/
 https://github.com/x42/ltc-tools
 
 https://github.com/x42/libltc
+
 
 # Page End 
 
