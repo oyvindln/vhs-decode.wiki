@@ -127,9 +127,9 @@ Build and install vhs-decode via pipx, using **one** of the below scripts.
 
 ### With hifi-decode gui
 
-   pipx install .[hifi_gui_qt6]
+    pipx install .[hifi_gui_qt6]
 
-### With Intel specific cpu optimizations
+### With Intel specific cpu optimisations
 
     pipx install .[intel]
 
