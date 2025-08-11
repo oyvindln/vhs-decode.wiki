@@ -17,7 +17,7 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 # Index
 
 
-[Software Install](#) / [Buy Hardware Kits]() / [Build your own Hardware](#building-the-clockgen)
+[Software Install](#setup-your-clockgen) / [Buy Hardware Kits/Parts](https://ko-fi.com/harrypm/shop) / [Build your own Hardware](#building-the-clockgen)
 
 
 ## What is this doc?
