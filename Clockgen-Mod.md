@@ -13,13 +13,17 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 > 2x CX Cards (RF Capture) // H/W Left & Right audio on a secondary bracket for baseband capture. 
 
+
 # Index
+
+
+[Software Install](#) / [Buy Hardware Kits]() / [Build your own Hardware](#building-the-clockgen)
 
 
 ## What is this doc?
 
 
-This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin-off of this just using wires and a Pi Pico on its own, but only the mainboard based version is the offical "Clockgen Mod" workflow.
+This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin-off of this just using wires and a Pi Pico on its own, but only the mainboard based version is the official "Clockgen Mod" workflow.
 
 - [Rene Wolfs original GitLab](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
 - [Namazso's simplified version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
@@ -37,10 +41,10 @@ This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 > [!IMPORTANT]  
 >This Guide Assumes you have [CXADC](https://github.com/happycube/cxadc-linux3#readme) Installed and have tested your cards before starting modification of them and know the basics of capture with a CX Card, and have at least overview info about its mods.
 >
-> The clockgen mod setup typically assumes [external amplifiers](Amplifier-Setup-Guide) are employed, allowing for optimal signal-to-noise ratio of the raw signal's intended to be captured without need for the CX Cards gain levels to ever be modified. 
+> The clockgen mod setup typically assumes [external amplifiers](Amplifier-Setup-Guide) are employed, allowing for optimal signal-to-noise ratio of the raw Video/HiFi FM signals intended to be captured without need for the CX Cards gain levels to ever be modified. 
 
 > [!IMPORTANT]  
-C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
+> C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 
 
 ## Preset your CX Card settings 
@@ -62,12 +66,19 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 
 ## Method 1: Namazso's Web Server 
 
+
 - [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
+- [Current "local" capture server script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/local-capture.sh)
 
 > [!TIP]  
 > For 8mm users and people with mixed setups, this method allows you to pick and choose what hardware is capturing.
 
-This web server capture workflow can be done locally on a single computer. This also allows for captures to networked storage pools, but has more reliable buffering than the direct script for lower end systems.
+This web server capture workflow can be done locally on a single computer. 
+
+However being a "server" also allows for captures to networked storage pools, but has more reliable buffering than the direct script for lower end systems.
+
+> [!NOTE]
+> Baseband audio capture is called "`linear`" due to the hardcoded capture server naming, however it should be renamed to `baseband` unless you 100% know the output is Linear naming of source capture should always be correct context as it could be baseband audio derived from HiFi audio unless using a deck with forced Linear only mode on the audio connections.
 
     ./local-capture.sh --add-date --video=0 --hifi=1 --convert-linear Your-Tape-Name
 
@@ -224,7 +235,11 @@ With a standard configuration you just need to alter the following:
 ## Software Setup
 
 
-Install asmixer 
+Ensure [CXADC](https://github.com/happycube/cxadc-linux3/) is installed and working with your 1-2 CX Cards
+
+    cxvalues
+
+Install alsamixer 
 
     sudo apt install asmixer 
 
@@ -240,7 +255,8 @@ To open the terminal control window use:
 
     alsamixer 
 
-Press `F6`
+
+Press `F6` to change devices.
 
 <img src="assets/cxadc-clockgen-mod/alsamixer-main.png"  width="400" height="">
 
@@ -303,11 +319,15 @@ Normally PC's and Servers have internal USB 2.0 headers for basic devices.
 ## Shielded Case & Bracket
 
 
+> [!TIP]
+> You can buy pre-made cases [here!]()
+
 As the audio ADC is unbalanced, and the clock gen board is sensitive to EMI due to high frequency clock signals being generated it's recommended to shield the setup.
 
 You can print a PCI bracket, or you can drill out metal brackets.
 
 Copper Tape + [3D Printed Case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads)
+
 
 
 # Debugging
@@ -438,6 +458,10 @@ AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver]
 Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://www.amazon.co.uk/Tuloka-Heatsink-heat-conducting-40-pack/dp/B07JD2NQFC/)
 
 
+> [!TIP]  
+> Conformal coating can also protect the surface from dust, oils and debris, also allowing for safe mounting of conductive heatsyncs.
+
+
 ## Jig Board 
 
 
@@ -550,8 +574,10 @@ Parts
 - PCM1802 Board
 - 8Pin 2.54mm Headder
 
+Setup (as pictured)
 
 MODE0 with 3.3v Bridge Mod
+MODE1 bridged pads
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.35.jpg" width="300" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.26.jpg" width="294" height="">
 
