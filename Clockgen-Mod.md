@@ -70,7 +70,28 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 - [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
 - [Current "local" capture server script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/local-capture.sh)
 
-> [!TIP]  
+
+## Install dependencys
+
+    sudo apt install jq
+
+## Download and build FLAC 1.5.0
+
+    sudo apt update && sudo apt install -y build-essential cmake libogg-dev
+
+Install FLAC
+
+    wget https://github.com/xiph/flac/releases/download/1.5.0/flac-1.5.0.tar.xz
+    tar -xf flac-1.5.0.tar.xz
+    cd flac-1.5.0
+    mkdir build && cd build
+    cmake .. -DCMAKE_BUILD_TYPE=Release
+    make -j$(nproc)
+    sudo make install
+    sudo ldconfig
+
+
+> [!TIP]
 > For 8mm users and people with mixed setups, this method allows you to pick and choose what hardware is capturing.
 
 This web server capture workflow can be done locally on a single computer. 
@@ -100,7 +121,7 @@ With FLAC v1.5.0 you should be able to use level 11 compression on most modern s
 - Direct capture creates 2 40msps files 
 - Resampling uses SoX on the HiFi RF to make a 10msps 8-bit file
 
-If your system is slow and or very low-end direct capture is the safest option if you're noticing time differences between decoded HiFi and baseband captures of HiFi for example.
+If your system is slow and or very low-end direct capture is the safest option, if you're noticing time differences between decoded HiFi and baseband captures of HiFi for example.
 
 
 - [Direct Capture Script (Without HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-direct.sh)
