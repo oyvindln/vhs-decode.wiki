@@ -73,7 +73,7 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 
 ## Install dependencys
 
-    sudo apt install jq
+    sudo apt install jq curl
 
 ## Download and build FLAC 1.5.0
 
