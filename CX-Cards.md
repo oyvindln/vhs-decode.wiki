@@ -28,7 +28,7 @@ This page has overview information, for more in-depth information on the driver 
 
 
 > [!NOTE]
-> It appears, venders that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get such!
+> It appears, vendors that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get such!
 
 Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.com/e/_DBXJ7Cl) / [Link 2](https://s.click.aliexpress.com/e/_DBBRKPR) / [Link 3](https://s.click.aliexpress.com/e/_Dkhwebf) (16~30 USD)
 
@@ -98,7 +98,7 @@ On the white card without physical modification, it's recommended to use the **S
 </a>
 
 
-# External Amplification
+## External Amplification
 
 
 The CX chips have an internal digital gain amplifier, which if used, can generate unwanted self noise. To mitigate this, you may use an external amplifier to increase the amplitude before it gets to the card, this can also compensate for longer cabling if unavoidable.
@@ -171,6 +171,9 @@ Requirements:
 # C31 Removal 
 
 
+> [!WARNING]  
+> Move C31 to pad C16 if using a cards 3rd connector pads, some cards may now have 3rd hole openings on the brackets and are suitable for this.
+
 Features:
 
 - Improved signal-to-noise ratio (SNR)
@@ -187,6 +190,9 @@ It's best to always remove either with a iron tap both sides then lightly pressu
 ## RCA to BNC Replacement
 
 
+> [!WARNING]  
+> Move C31 to pad C16 if using a cards 3rd connector pads, some cards may now have 3rd hole openings on the brackets and are suitable for this.
+
 Features:
 
 - Improved physical connection (Secure locking BNC)
@@ -201,40 +207,7 @@ Can I just use the un-populated pad? Yes! Just get a drill bit and make a new ho
 [AliExpress 1](https://s.click.aliexpress.com/e/_DESK6C7) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU) / [OEM DOSIN-801-0073](https://www.lcsc.com/product-detail/RF-Connectors-Coaxial-Connectors_dosinconn-DOSIN-801-0073_C5155164.html)
 
 > [!TIP]  
-> Use some low-melt solder such as ChipQuick or casting solder, can be used to flow onto the RCA connector pads to remove it in one peice easily with pliers. 
-
-
-# Crystal Mod - (5-25USD)
-
-
-[Generic 40mhz Fundamental](https://s.click.aliexpress.com/e/_DCCvw4L)
-
-`ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sourced from most vendors)
-
-Features:
-
-- Increased Sampling Speed
-- Increased Signal to Noise
-
-> [!NOTE]  
-> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as it's the most optimal SNR (Signal to Noise) wise for the ADC. 
-
-
-
-<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
-
-
-
-This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips.
-
-This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc capture on a budget.
-
-
-> [!CAUTION]  
->  Adding a 40mm heat sync & an direct fan or pointed at fan for extra airlfow is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
-
-> [!NOTE]  
-> Not all crystals are perfect and some can be defective and dramatically out of spec, so It's recommended to order a few. 
+> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads to remove it in one peice easily with pliers. 
 
 
 # Clockgen Mod
@@ -242,10 +215,10 @@ This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc 
 
 Features:
 
-- Improved capture workflow
+- Improved capture workflow (capture server)
 - Software Defined Crystal Rate 20/28/40/50mhz modes (40mhz is optimal)
 - Hardware Synchronised Multi-Card Capture (shared clock source)
-- Additional ADC for Synchronized Baseband (Linear or Decoded HiFi from the deck) Audio Capture
+- Audio ADC for Synchronized Baseband (Linear or Decoded HiFi from device) Audio Capture
 
 - [Dedicated Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 
@@ -284,6 +257,40 @@ Clock Speed rate (20/28/40/50 modes) is controlled by a CLI application per card
 For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and amplifier modding to optimise for LaserDisc only use. 
 
 - [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
+
+
+# Crystal Mod - (5-25USD)
+
+
+> [!CAUTION]  
+> Now considered legacy due to the clockgen mod providing a more flexible workflow, for all but LaserDisc, video8/Hi8 tapes which are all "HiFi" only being true single RF channel capture formats.
+
+[Generic 40mhz Fundamental](https://s.click.aliexpress.com/e/_DCCvw4L)
+
+`ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sourced from most vendors)
+
+Features:
+
+- Increased Sampling Speed
+- Increased Signal to Noise
+
+> [!NOTE]  
+> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as it's the most optimal SNR (Signal to Noise) wise for the ADC. 
+
+
+<img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
+
+
+This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips.
+
+This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc capture on a budget.
+
+
+> [!CAUTION]  
+>  Adding a 40mm heat sync & an direct fan or pointed at fan for extra airlfow is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
+
+> [!NOTE]  
+> Not all crystals are perfect and some can be defective and dramatically out of spec, so It's recommended to order a few. 
 
 
 # Page End
