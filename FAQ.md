@@ -22,7 +22,7 @@ If you know what you are looking for on the right-hand side, the dropdown tab of
 > [!TIP]  
 > [The Tap List](https://github.com/oyvindln/vhs-decode/wiki/004-The-Tap-List) & [VCR Reports](https://github.com/oyvindln/vhs-decode/wiki/VCR-reports) has a range of notes and high-resolution photos of Consumer/Prosumer/Professional VCR's of different tape formats that have been modified or "RF Tapped" for daily RF capture usage.
 
-FM RF capture is universal in terms of supported hardware!
+FM RF capture is universal in terms of supported hardware, and VCR/VTR units, if it plays tapes, it can be used to get RF Captures!
 
 VHS/SVHS/Video8/Hi8/Beta/ED-Beta/Umatic/EIAJ/SMPTE-C/SMPTE-B/LaserDisc etc 
 
@@ -130,6 +130,8 @@ Overall very simple operation of just change the input/output names on each capt
 
 While SP will always have a better signal, decode supports LP & EP just as well as SP in VHS & SVHS.
 
+A keynote here is lower end consumer VCRs or the originating VCR for LP/ELP tapes may be best for tracking/alignment.
+
 
 ## Q: Can I capture NTSC & SECAM on a PAL deck?
 
@@ -139,7 +141,7 @@ Q: Yes, most 1990-2000's era PAL VCRs from the Europe lineups support PAL & NTSC
 [TV Systems](TV-Systems) is a highly useful read for knowing what media your dealing with in what region.
 
 > [!WARNING]  
-> This is not a "vise-versa" situation NTSC land decks do not support 625-line or PAL/SECAM speeds only muli-system and a few pro-level decks ever did support both standards in that market, this excludes Video8/Hi8 on Digital8 era camcorders as all models are belived to support both speed rates, but not native coluor systems. 
+> This is not a "vise-versa" situation NTSC land decks do not support 625-line or PAL/SECAM speeds only muli-system and a few pro-level decks ever did support both standards in that market, this excludes Video8/Hi8 on Digital8 era camcorders as all models are believed to support both speed rates, but not native colour systems. 
 
 
 ## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
@@ -211,13 +213,16 @@ A: It costs 60-300USD* depending on the level of setup you wish to invest in and
 > [!WARNING]  
 > Always have a look at the [Workflow Guide](https://github.com/oyvindln/vhs-decode/wiki/Workflow-Guide) for new and workflow standardised hardware options!
 
+> [!NOTE]  
+> Most options can be sourced via direct fab or via the [KoFi Store](https://ko-fi.com/harrypm/shop)
+
 The [white PCIe 1x CX Cards](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards) are 16-35USD per card.
 
 Basic tools/cabling and [amplifiers](https://github.com/oyvindln/vhs-decode/wiki/Amplifier-Setup-Guide) is 25-100USD depending on how budget restrictive you need to be or if you prefer to get tooling and make cables from the ground up etc 
 
-A [Clockgen Mod](Clockgen-Mod) setup should be no more if directly built than 120USD total from AliExpress or in 2023, or less with bare and built PCBs and kits now available on the [KoFi](https://ko-fi.com/harrypm/shop) store. 
+A [Clockgen Mod](Clockgen-Mod) setup should be no more if directly built than 120USD total from AliExpress or in 2023, or less with bare and built PCBs and pre-made kits now available on the [KoFi](https://ko-fi.com/harrypm/shop) store. 
 
-The [MISRC](https://github.com/Stefan-Olt/MISRC) is 250-300USD but also offers CVBS/S-Video capture support (but lacks the filtering for LaserDisc) 
+The [MISRC](https://github.com/Stefan-Olt/MISRC) is 250-300USD but also offers CVBS/S-Video capture support (but lacks the filtering for LaserDisc).
 
 The [DomesDayDuplicator (DdD)](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) can cost 280-350USD, this is dependent on the inflation of its 2 dedicated development boards, the DdD PCB is only 70-90USD + shipping. (but is only a single channel capture device not ideal for VHS etc a multi-channel format)
 
@@ -293,11 +298,11 @@ However, some decks are better than others, though this is a limit of current so
 ## Q: Do I need a separate device for HiFi? 
 
 
-You will need 2 ADC channels for VHS/Betamax PAL 2 decks [Hardware Device Options List](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Hardware).
+You will need 2 RF ADC channels + 2 Audio ADC channels for VHS/Betamax, depending on how the tapes were recorded. 
 
-You have 6 setup options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card`, `2x CX Card + Clockgen Mod`, `MIRSC + Audio ADC` & `MISRC with intergrated Audio`
+You have 6 setup options, `DdD + RTLSDR`, `CX Card + RTLSDR`, `CX Card + CX Card`, `2x CX Card + Clockgen Mod`, `MIRSC v1.5` & `MISRC v2.5 (or newer) with intergrated Audio`
 
-We now recommend for people starting or just want to tinker at a low cost [2x CX Card + Clockgen Mod](CX-Cards) as it makes post syncing much easier, but an RTLSDR is a very useful tool for testing & adjusting HiFi tracking so its worth getting if possible.
+We now recommend for people starting or just want to have a production ready workflow at a low cost [CX Card](CX-Cards) based [Clockgen Mod](clockgen-mod) as it makes post syncing much easier, but an RTLSDR is a very useful tool for testing & adjusting HiFi tracking so its worth getting if possible.
 
 
 ## Q: Does VHS-Decode output a better picture than a high end SVHS deck?
@@ -318,7 +323,7 @@ The best example of this is the `--recheck_phase` & `--chroma_trap` commands tha
 | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-ADV-BlackMagic-NV-HS-950B-PAL.jpg" width="800" height=""> | <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/example-media/Wedding-1999/Wedding-VHS-DdD-Decode-NV-HS-950B-PAL.jpg" width="840" height=""> |
 > 2021 VHS PAL Example
 > - S-Video to Blackmagic Analogue to SDI (*ADV7842 Based Unit*) V210 10-bit (720x576)
-> - VHS-Decode --> Chroma-Decoder using transform 2D --> FFV1 10-bit (928x576)
+> - VHS-Decode --> Chroma-Decoder using Transform 2D --> FFV1 10-bit (928x576)
 
 As it's not baked-in like a video file you're not stuck with a fixed quality level or fixed processing just the potential of the media format itself, saving valuable head & tape life and your time.
 
@@ -448,7 +453,7 @@ The decoded TBC files can be deleted after decoding, but **always note the comma
 
 - `.tbc` NTSC being `1.7GB/min CVBS` & `3.4GB/min S-Video` (102GB/hour & 204GB/hour)
 
-The `JSON` file should always be preserved manually, but can be automatically embedded into video files when exported via `tbc-video-export` and don't forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [Any VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) as unless you make an IMX style or full hight export that VBI space will be lost on the final video output.
+The `JSON` file should always be preserved manually, but can be automatically embedded into video files when exported via `tbc-video-export` and don't forget to run `ld-process-vbi` and or `vhs-teletext` on your TBC files if there is [any VBI data](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data) as unless you make an IMX style or full hight export that VBI space will be lost on the final video output.
 
 
 ## Q: What's the Storage Costs & Compression rates?
@@ -466,11 +471,11 @@ You are better off focusing on archiving the compressed FM RF captures to archiv
 ### Compressed Captures Sizes & Quality
 
 
-FLAC Compression alongside resampling has been employed for space saving.
+FLAC Compression alongside resampling has been employed for drastic space-saving.
 
 54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC VHS) for example has a negligible visible difference unperceivable in motion only distinguishable on a modern display imperceivably level of difference on a CRT display for example.
 
-Important: This is for VHS, 16msps won't be enough bandwidth for most other formats, with 20msps 8-bit being the safe capture rate for standard VHS.
+Important: This is for VHS, 16msps won't be enough bandwidth for higher bandwidth formats, with 20msps 8-bit being the safe capture rate for standard VHS.
 
 [Imgsli Slider Comparison](https://imgsli.com/MTQ5ODI1)
 
@@ -493,7 +498,7 @@ Important: This is for VHS, 16msps won't be enough bandwidth for most other form
 | 6-hour  |  116.64GB | 128GB Sony Quad Layer BDXL Max / VHS LP Max |
 
 
-A standard BD-R 25GB M-Disk for example costs around 5USD cost (25USD per 5 pack) 25-30USD for a 100GB single disc and 80-100USD for a 5 pack of 100GB discs.
+A standard BD-R 25GB M-Disk/DataLifePlus for example costs around 3~5USD cost (25USD or less per 5 pack) 25-30USD for a 100GB single disc and 80-100USD for a 5 pack of 100GB discs, these pricing varies depending on region, Japan having the best deals still.
 
 8TB 3.5inch drives costing only 90-130USD a unit for server-grade or NAS-grade drives. (SAS drives can be had even cheaper at the cost of SAS controllers prices are based off SATA drives)
 
@@ -503,10 +508,20 @@ BD/BDXL burners are only 45-80USD (all made after 2014 practically support M-Dis
 ## Why do most videos of VHS and other analogue footage look terrible on YouTube?
 
 
-`Black Bias Macroblock Encoding`, as you will notice darker colours will be more blocky and "crunched" by compression artefacts.
+`Black Bias Macroblock Encoding`, as you will notice darker colours will be more blocky and "crunched" by compression artefacts, this is due to lack of optimising codec and its bitrate.HEVC 120mbps 8-bit 4:2:0 CBR mode, using the 
 
-But in the 4k (2160p) to 8k (4320p) brackets the bitrate is higher and macroblocks are much harder to see outside of pure black images, so videos are best upscaled to 2160p or "4k" bracket i.g `2880x2160` after being QTGMC de-interlaced or IVTC if 24p media and here is some example settings with `spline16` upscaling and QTGMC configured to `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`.
- 
+"SD Just looks bad" YouTube does not scale up media properly so when viewing SD media on a modern HD/UHD display your seeing a poor quality upscale rather than a clean one done beforehand or via a TVs internal scaler. 
+
+So the 4k (2160p) to 8k (4320p) brackets are the only practical ones to use for virtually all publishing on YouTube now, or moving to plafroms like Odysee which will direct stream an 8-25mbps SD file that's uploaded, and will scale properly. 
+
+QTGMC de-interlacing, its the standard for 25/29.97i to 50/59.94p for most tapes this is the "gold standard" with a lossy codec input and output such as FFV1.
+
+Config: `SourceMatch=3, Lossless=2, Sharpness=0.3, TR2=2`
+
+IVTC if 24p media and here is some example settings with `spline16` upscaling to 2880x2160p. 
+
+HEVC 120mbps 8-bit 4:2:0 CBR mode, using the above notes is the best results currently known for YT uploads.
+
 
 ## How can I contribute to the projects?
 
