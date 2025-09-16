@@ -1,13 +1,15 @@
 This document contains advanced modify-able options inside ld-decode, vhs-decode, hifi-decode.
 
-These are called "advanced parameters" but are more accurately, just tinkering with core components of the decoders.
+These are called "advanced parameters" but are more accurately, just tinkering with core components of the decoders filtering stages which is what has a drastic visual effect on the analogue picture signals. 
 
 > [!NOTE]  
 >  Tweaks are on a per recording and per VCR basis and results can vary drastically from different recordings & formats.
 
 
-# VHS-Decode (Tape Decoding)
+# Tape Decoding
 
+
+For VHS-Decode
 
 `--params_file <filename>` Changes the decoder settings to use an external `.json` file with the correct formatting
 
@@ -28,14 +30,14 @@ Note these values vary by tape format & TV System.
 }
 ````````
 
-# VHS Tune Tool
+# Filter Tune Tool
 
 
-`vhstune.py` is a filter adjustment tool used with tbc files that have been raw exported.
+`filter_tune.py` is a filter adjustment tool used with tbc files that have been raw exported, it is the `filter_tune` option in the self-contained binary packages.
 
-Use `--export_raw_tbc` when decoding export a raw TBC without deemphasis applied for filter tuning.
+Use `--export_raw_tbc` when decoding an FM RF Capture, this decodes a raw TBC without de-emphasis applied for filter tuning.
 
-This can be used to derive a `custom-params` set of values to load into vhs-decode for a full decode.
+This can be used to derive a `custom-params` set of values to load into vhs-decode via `.JSON` file for a better quality decode, this process can be used for visual adjustment on a per file or per tape segment or per batch of tapes from the same source that may have some off-spec element. However this can be also used in aiding the development of newly or just implemented tape media formats as SP/LP/ELP etc for example all have different filter configs. 
 
 <img src="assets/images/vhs-decode-gui/vhstune-Filter-Tune_2024-04-10_12-41-48.png" width="" height="">
 
