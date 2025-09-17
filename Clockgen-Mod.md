@@ -324,7 +324,7 @@ Fix Capture Script Permissions
 > If the unit blinks then its all good to reset and proceed.
 
 > [!NOTE]  
-> To reset an Pi Pico Hold the button on it while unplugged then plug into usb, and use the  flash_nuke.uf2 file to reset it to clean.
+> To reset an Pi Pico Hold the button on it while unplugged then plug into usb, and use the `flash_nuke.uf2` file to reset it to clean.
 
 After a successful flashing, the Pi Pico will show up as a microphone 3ch 48khz device to any systems sound manager application.
 
@@ -628,6 +628,8 @@ MODE1 bridged pads
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="1000" height="">
 
+
+> RCA Left/Right & Optinal Headswitch Input BNC / Clockgen Mainboard
 
 # PC Installation
 
