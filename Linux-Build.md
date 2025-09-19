@@ -54,7 +54,7 @@ The vhs-decode repository also has [hifi-decode](hifi-decode), [cvbs-decode](cvb
 
 Install all dependencies required by LD-Decode and VHS-Decode:
 
-    sudo apt install git qtbase5-dev libqwt-qt5-dev libfftw3-dev libavformat-dev libavcodec-dev libavutil-dev ffmpeg pv pkg-config make cmake sox pipx g++ python3-dev python3-pip
+    sudo apt install curl git qtbase5-dev libqwt-qt5-dev libfftw3-dev libavformat-dev libavcodec-dev libavutil-dev ffmpeg pv pkg-config make cmake sox pipx g++ python3-dev python3-pip
 
 
 Install vhs-decode repository:
