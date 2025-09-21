@@ -1,1 +1,0 @@
-Go to [Amplifier-Setup-Guide](https://github.com/oyvindln/vhs-decode/wiki/Amplifier-Setup-Guide)

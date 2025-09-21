@@ -145,6 +145,8 @@ The pin push method is simply just wedging an capacitor leg into the FPC or flex
 
 - [Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
 
+- [Comphensive Micro Soldering Guide](https://www.youtube.com/watch?v=zgAKy6vBiv4)
+
 How to use a Digital Multi Meter (DMM):
 
 - [Voltage Measurement & Basic Usage](https://www.youtube.com/watch?v=ZBbgiBU96mM)
@@ -169,15 +171,17 @@ You will need the following items
 
 - [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
 
-- Soldering Iron like the modern [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [TS101](https://s.click.aliexpress.com/e/_DlY2NEb) (With digital temp control & easy hot swapping tips) 
+- Soldering Iron (portable DC/USB PD powered) like the modern, such as [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [Square S99](https://s.click.aliexpress.com/e/_c2JAMir5) / [FNIRSI HS-02](https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) (Portable irons are using C245/C210 tips now much quicker heating then TS100 style)
 
-There is also alternatives that are bulkyer like the [HS-02](https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) and stations like the [FNIRSI DWS-200](https://s.click.aliexpress.com/e/_okZpma5) which are excellent quality.
+- Soldering Iron (station) such as the JBC tip taking [GMV H3](https://s.click.aliexpress.com/e/_c4qXSM75) or [GEEBOON TC22](https://www.aliexpress.com/item/1005006397758007.html) (C245 for standard use, C210 and C115 for micro soldering)
 
-- USB Type-C PD 65~140w [Power Hubs](https://s.click.aliexpress.com/e/_onoVj45) (with 3 pin earthing for ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh)
+- USB Type-C PD 65~140w [Power Hubs](https://s.click.aliexpress.com/e/_onoVj45) (with 3 pin earthing to ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh).
 
-- [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant](https://www.amazon.co.uk/gp/product/B0036GEK9W/) (For insulating cables and connections)
+- [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant (Clear/Translucent)](https://s.click.aliexpress.com/e/_c4qywq91) (For insulating cables and connections)
 
-- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM) (or look at teh OWON ossiliscope combi units mentioned below)
+- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM) (or look at the OWON combi units mentioned below as they are very good DMM units)
+
+- [Proper Probes for any multi-meater](https://s.click.aliexpress.com/e/_c30JF4mb) (Sharp and replaceble tip probes are a go to for fine compoent use, also wire stab probing)
 
 
 ## Advanced Tools
@@ -185,7 +189,7 @@ There is also alternatives that are bulkyer like the [HS-02](https://s.click.ali
 
 Worth it for anything related to electronic's work, and can make life a lot easier for servicing and fine-tuning.
 
-- Soldering Tweezers [SEQURE HT140 (DC/PD)](https://s.click.aliexpress.com/e/_opR28fP) & [YIHUA 938D (AC Only)](https://s.click.aliexpress.com/e/_oog0ech) - These make life much less painful when removing or populating SMD parts such as capasitors on the ADA4857 amplifyer.
+- Soldering Tweezers [SEQURE HT140 (DC/PD)](https://s.click.aliexpress.com/e/_opR28fP) & [YIHUA 938D (AC Only)](https://s.click.aliexpress.com/e/_oog0ech) - These make life much less painful when removing or populating SMD parts such as on the [ADA4857 amplifier](Amplifier-Setup-Guide).
 
 - LCR readers [Dedicated](https://s.click.aliexpress.com/e/_DEeW5Zb) / [Tweezer](https://s.click.aliexpress.com/e/_oliewJx)
 
@@ -205,9 +209,9 @@ The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_
 
 - Sn 63/37 Pb Leaded Solder [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_oozJx6h) (Good quality and better melting point then 60/40)
 
-- [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf) / [Antech Tacky Clones](https://s.click.aliexpress.com/e/_oDrv56v) / 
+- [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf) / [Amaoe M50/M53](https://s.click.aliexpress.com/e/_c3rGNJmJ)
 
-- [Brass Wire ball cleaner](https://s.click.aliexpress.com/e/_DDkeQXt)
+- [Brass Wire ball cleaner](https://s.click.aliexpress.com/e/_DDkeQXt) / [Brass Wire Puck](https://s.click.aliexpress.com/e/_c2ucRwYn)
 
 - [Hakko-FH300 Iron Holder](https://www.google.com/search?q=hakko+FH+300)
 
@@ -257,7 +261,7 @@ A fancy but immense lifespan saving item is a de-soldering vacuum station if you
 
 - [More T12 Type Tips](https://s.click.aliexpress.com/e/_DBYpW59) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
 
-- [More C210/C245/C470 Type Tips](https://s.click.aliexpress.com/e/_oET6PcN) - For YIHUA 928D-IV / FNIRSI DWS-200 / FNIRSI HS-02 - Also the [SEQURE HT140](https://s.click.aliexpress.com/e/_opR28fP) tweezers
+- [More C210/C245/C470 Type Tips](https://s.click.aliexpress.com/e/_oET6PcN) - For JBC/Generic Modern USB/Station irons (C245/C210 is now becoming mainstream)
 
 
 ## Basic Parts for making an RF Tap
