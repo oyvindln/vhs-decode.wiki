@@ -332,16 +332,18 @@ After a successful flashing, the Pi Pico will show up as a microphone 3ch 48khz 
 ## USB Connection
 
 
-Internal USB headers can be used for the data connection to the Pi Pico
+As the clockgen mod is powered and driven by the Pi Pico, it requires both power and data from a Micro-B or USB-C cable (depending on Pico board used)
 
-Normally PC's and Servers have internal USB 2.0 headers for basic devices.
+- [Internal USB 2.0 to Micro-B or USB-C](https://s.click.aliexpress.com/e/_ExUPcH0)
+
+Normally PC's and Servers have always a single or 2-3 internal USB 2.0 headers for basic devices.
 
 
 ## Shielded Case & Bracket
 
 
 > [!TIP]
-> You can buy pre-made cases [here!]()
+> You can buy pre-made cases [here!](https://ko-fi.com/s/85a7d798cd)
 
 As the audio ADC is unbalanced, and the clock gen board is sensitive to EMI due to high frequency clock signals being generated it's recommended to shield the setup.
 
