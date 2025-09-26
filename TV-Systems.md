@@ -95,7 +95,7 @@ This all ended when PAL-M decks arrived before the mid-80's, even though some we
 
 `PAL60` uses PAL at 4.43MHz (called `Playback on PAL TV` on most devices).
 
-Both with 29.97i (59.97i) frame and 525 line rates
+Both with 29.97i (59.94i "60i") frame and 525 line rates
 
 PAL has `4.43Mhz` colour sub-carrier native.
 
