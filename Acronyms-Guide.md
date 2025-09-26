@@ -17,7 +17,7 @@ This guide is something most projects forget, technical detail while needed to u
 
 Electrolytic Cap - Fluid Wrap Based Capacitor (no longer recommended)
 
-Ceramic Cap - Solid State Capacitor (de facto for FM RF taps today)
+Ceramic Cap - Solid State Capacitor (standard for direct RF Taps)
 
 "DC" - Direct Current i.e battery/internal transformer
 
@@ -40,7 +40,7 @@ Adding a bulkhead to a VCR allows reliable easy and permanent access to the sign
 This can also allow you to add a Composite output on for example SCART-only PAL players.
 
 > [!NOTE]
-> Most current setups have a 3.3uf to 10uf decoupling capacitor on the Video RF test points this allows real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses.
+> Most current setups have a 3.3uf to 10uf decoupling capacitor on the Video RF test points this allows on most VCRs a stable signal draw allowing for real-time normal playback alongside FM RF capture, so you can get standard audio and video playback as a reference if needed, and can avoid the white snow or streak effect which is hard signal losses, this has been further improved with the [ADA4857](amplifier-setup-guide))
 
 
 # TV Systems 
@@ -161,7 +161,7 @@ Time Base Corrector, Abbreviated as "TBC" is an analog signal correction method 
 
 Analogue video is stored in magnetic strips or burned pits of information (Tape/LaserDisc) each of which contains parts of the video picture signal. 
 
-Due to the mechanical nature of reading these mediums the signals can drift within a fairly large range of tolerances and is never 100% the same between recordings and playback devices, very much so for tape this is why signal auto tracking, physical guide adjustment posts and time base correctors exist to compensate.
+Due to the mechanical nature of reading these mediums the signals in terms of the timing of each line and field of information being read can drift within a fairly large range of tolerances and is never 100% the same between recordings and playback devices, very much so for tape this is why signal auto tracking, physical guide adjustment posts and time base correctors exist to compensate, and consumer VCRs typically have a much wider range of tracking for LP and ELP VHS tapes for example whereas professional decks are expecting very tightly recorded LP or by default SP only which will have the highest signals stability.
 
 The core process of time base correction, is simply re-timing the lines of a video picture signal to be even to the previous lines. This is alongside other signal correction as images can be off-colour (phase) or skewed or affected by copy protection methods like macrovision affecting black or white levels.
 
