@@ -3,7 +3,7 @@
 
 Today all refined FM RF Archival setups are based around the [vhs-rf-amp-ada4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) designed by Rene Wolf and is commonly called "ADA Amp" or just "ADA4857" amplifier in the community. 
 
-This amplifier unlike off-shelf boards from AliExpress based around 3-5v, is instead using internal 12v to 36v power from your VCR or VTR videotape decks thus allowing for direct in-unit installation.
+This amplifier unlike off-shelf boards from AliExpress based around 3-5v, is instead using internal 12v to 36v power (5~18v range is fine as long as it's playback/standby stable output) from your VCR or VTR videotape decks thus allowing for direct in-unit installation, with a simple multimeter to find suitable voltage and using any common grounding point.
 
 This is a fixed gain amplifier witch is ideal for FM RF applications and turn-key deployments.
 
@@ -24,6 +24,7 @@ As you will be dealing with an amplifier possibly mounted inside a VCR, solderin
 - [0805 1% Resistor Parts Book](https://s.click.aliexpress.com/e/_omMnJkJ)
 - [SEQURE HT140 Portable (PD/DC) Tweezers](https://s.click.aliexpress.com/e/_opR28fP) / [Extra C210 Tips "TS" Type](https://s.click.aliexpress.com/e/_EjIlikQ)
 - [YIHUA 938D Benchtop (AC Only) Tweezers](https://s.click.aliexpress.com/e/_olmYYMx) / [Extra Tips](https://s.click.aliexpress.com/e/_okZ1A9B)
+[M35 Clear Flux (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf)
 
 1. Pre-tin the pads with a light amount of fresh solder.
 2. Apply a large amount of tacky style flux on each set of pads.
@@ -40,12 +41,11 @@ As you will be dealing with an amplifier possibly mounted inside a VCR, solderin
 > The Input impedance resistors are 2 for each path with each path using 2 resistors of the same value. 
 
 
-There are two parts to this process:
+There are three parts to this process:
 
+- `find DC 5~18v power`
 - `finding your input termination`
 - `finding your gain level`
-
-This is done via 4 SMD 0805 resistors on each channel, 2x the same value for input resistance, and 2x for gain control level. 
 
 
 ## Find Power
@@ -53,13 +53,17 @@ This is done via 4 SMD 0805 resistors on each channel, 2x the same value for inp
 
 Almost all VCR/VRT systems will have a 3/5/12/36v DC power rail, normally these are all exposed on test points for easy checking and are clearly marked on the solder mask with lables, either around the power supply area or easy access points. 
 
-If you have a linear power supply it will be fairly clean power, if you are worried about the power from a modern (90s onwards) switch mode power supply then use a hobbyist 12v 6ah lead acid battery with a switch, it will last days of capture with the mA power draw of the amplifiers. 
+If you have a linear power supply it will be fairly clean power, if you are worried about the power from a modern (90s onwards) switch mode power supply then use a hobbyist 12v 6ah lead acid battery with a switch, it will last days of capture with the mA power draw of the amplifiers.
 
 
 ## Setting Input Resistors
 
 
-Use the same value on the input path set of pads.  
+This is done via soldering 2x 0805 Size Resistors, can start with a value such as 30kOhm or 50KOhm on the high side or a value such as 10kOhm / 15kOhm depending on your devices initial resistor used on its RF output path, or based off tap list examples, however each VCR/VTR/Camcorder will have a expected sightly different variation of initial output level and final ideal imdpedence 5~10% relative to identical or similar models with common hardware internally.
+
+Measuring output impedance with a variable resistor pot or potentiometer with an DSO oscilloscope is the most technically clinical way to do this, otherwise it's test look at the waveform of your test capture, adjust up adjust down values wise until the waveform stops changing and a few seconds of decoding no longer changes the pictures noise profile significantly to notice visually in Y channel mode on ld-analyse.
+
+Use two of the same value on the input path set of pads, there is two channels one for video RF and one for HiFi RF, you only use one for 8mm formats, and both channels are used for video for formats like BetaCam with independent Y & C RF tracks/test points.
 
 R11 / R12 - Input Path 1
 
@@ -69,6 +73,7 @@ R21 / R22 - Input Path 2
 ## Setting Gain Resistors
 
 
+This is done via soldering 2x 0805 resistors. Although R14/R24 in most common configurations we'll just be using the standard 560Ohm resistor, and then the following different resistor that changes the amplitude level according to the table below you will want to adjust one step up or one step down after verifying your waveform and/or VPP oscilloscope level, generally start with a middle value while adjusting your input impedance as the amplifier will not function without these pads populated.
 
 R14 / R13 - Gain Setting 1 
 
