@@ -320,7 +320,7 @@ The Example image here contains the following
 ## Decode Projects Hardware 
 
 
-- [ADA4857 Amplifyer](https://ko-fi.com/s/757bc4adbd)
+- [ADA4857 Amplifier](https://ko-fi.com/s/757bc4adbd)
 - [CX Card Jigs for Clockgen Mod](https://ko-fi.com/s/a96ce9c656)
 
 
@@ -855,7 +855,7 @@ You can do this with:
 
 
 > [!CAUTION]
-> If you are using or planning to use the ADA4857 amplifyer (step 6) you can skip installing a cap on your test points, there will be one intergrated into the amplifyer input. 
+> If you are using or planning to use the [ADA4857 amplifier](Amplifier-Setup-Guide) (step 6) you can skip installing a cap on your test points, there is one intergrated into both the input's of the amplifier already.
 
 
 ## Bar Style 
@@ -1013,32 +1013,35 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 <img src="assets/images/vhs/Panasonic-AG-7150/Panasonic-AG-7150-RF-Tapped-Cable-Routing-Sony-ILCE-7RM3-2022.10.13-00.59.02.JPG" width="400" height="">
 
 
-# Step 06: Amplifyer Setup 
+# Step 06: Amplifier Setup 
 
 
 > [!WARNING]
-> - This section is in its own dedicated wiki page, as amplifyers are ment to be deployed after inital setup and testing phase of deplying a deck for FM RF capture use.
+> - This section is in its own [dedicated wiki page](Amplifier-Setup-Guide), as amplifiers are ment to be deployed after inital setup and testing phase of deplying a deck for FM RF capture use so you have a baseline of does this deck work, is a cap in-line an bare min requirement etc
 > 
-> - Amplifyers can be deployed direcly if you plan and prepare ahead of time.
+> - Amplifiers can be deployed direcly if you plan and prepare ahead of time, they also have a 10uf cap on the input ends, so you no longer need one on the test point and can do direcrt wire runs.
 > 
-> - DdD & MISRC both have internal-amplifyers of high quality, so while an in-deck amplifier may not be 100% needed, it will provide a crtical perpouse of proper impedence setting to limit signal draw and potential artifacts from said signal draw on your VCR/VTR's heads pre-amplifier.
+> - DdD & MISRC both have internal-amplifiers of high quality, so while an in-deck amplifier may not be 100% needed for just amplifing, it will provide a crtical perpouse of proper impedence setting to limit signal draw and potential artifacts from said signal draw on your VCR/VTR's heads pre-amplifier, such as cross-hatching.
 
 
-## [The AD4857 Amplifier Install Guide](Amplifyer-Setup-Guide)
+## [The AD4857 Amplifier Install Guide](Amplifier-Setup-Guide)
 
 
-<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="600" height="">
+<img src="assets/images/Hardware/AD8367-Amplifier-Breakdown-v1.png" width="600" height="">
 
 > [!NOTE]
 > The Input impedance resistors are 2 for each path with each path using 2 resistors of the same value. 
 
 
-There are two parts to this process:
+There are three parts to this process:
 
 - `finding your output resistance` (this sets your input termination)
 - `finding your gain level` (this is what you base your gain setting off)
+- `find a stable 5~18v power source from internal test points or use external PSU/Battery`
 
-This is physically configured via 4 SMD 0805 resistors on each of the two channels, so 2x the same value for input resistance, and 2x for gain control level. 
+This is physically configured via 4 SMD 0805 resistors on each of the two channels.
+
+You use 2x the same value for input resistance, and 2x for gain control level according to the values table.
 
 
 # RF Tap Setup Examples
@@ -1097,7 +1100,7 @@ Video RF + HiFi RF routed to the amplifier then to BNC bulkheads.
 ## DdD
 
 
-Use 50Ohm BNC cables or a [direct coupler](https://s.click.aliexpress.com/e/_DBSsTZv) for the [DomesDay Duplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator).
+Use 50Ohm BNC cables or a [direct coupler](https://s.click.aliexpress.com/e/_DBSsTZv) for the [Domesday Duplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator).
 
 <img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
 
@@ -1116,7 +1119,7 @@ For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/h
 ## Clockgen Mod
 
 
-[Clockgen mod](Clockgen-Mod) has 2x CX Card with BNC Mod, C31 Mod, one for Video RF + HiFi + Linear in sync.
+[Clockgen mod](Clockgen-Mod) has 2x CX Card with BNC Mod, C31 Mod, the 2 cards do Video RF + HiFi with an PCM1802 for Linear (or deck decoded HiFi audio) in sync capture.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
 
