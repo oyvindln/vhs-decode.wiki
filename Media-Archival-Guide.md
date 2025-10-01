@@ -72,17 +72,23 @@ DVDisaster - ECC & Verification
 
 7Zip/p7zip GUI/WinRAR - Compression / Splitting
 
-K3B/ImgBurn/Nero - ISO File Creation / ISO File Burning
+- K3B (Linux)
+- ImgBurn/Nero (Windows)
+- Burn (MacOS)
+
+ISO File Creation / ISO File Burning
 
 File System: UDF (Universal Disk Filesystem)
 
-*NOTE* You can also add metadata to the ISO file format such as who prepared, owns and or media name data.
+> [!NOTE]  
+> You can also add metadata to the ISO file format such as who prepared, owns and or media name data.
 
 
 ## The LTO Tape Workflow
 
 
-*NOTE* Always engage the lock tab after filling a tape, to prevent software from accidental overwrites.
+> [!WARNING]  
+>  Always engage the lock tab after filling a tape, to prevent software from accidental overwrites.
 
 STFS/RAW
 
@@ -105,6 +111,7 @@ IBM - Use single drive edition / IDIT
 
 
 Today there is two long term file system formats, alongside `exFat`, `NTFS`, `ext4` used for recording media, windows, and Linux respectively.
+
 
 ## UDF - Universal Disc Format
 
@@ -135,11 +142,13 @@ Portable (USB Type-C):
 
 [The Pioneer DBR-XD08UMB-S](https://pioneer-blurayodd.eu/products/bdr-xd08emb-s/index.php) If you want a portable reader/burner for laptop/OTG mobile use then these current Type-C units are ideal that also have external power support.
 
-*NOTE* Laptop burners can be salvaged for external use with USB 3.0 to Slimline SATA
+> [!NOTE]  
+> Laptop burners can be salvaged for external use with USB 3.0 to Slimline SATA
 
-*NOTE* LightON/LG burners have support for FAT32 translation layer mode i.e USB Flash Drive presentation mode required for iPhones and such.
+> [!NOTE]  
+> LightON/LG burners have support for FAT32 translation layer mode i.e USB Flash Drive presentation mode required for iPhones and such.
 
-<img src="assets/images/hardware- baha sata cable"  width="400" height="">
+<img src="assets/images/hardware/Simline-SATA-to-USB-3.0.jpg"  width="400" height="">
 
 
 ## One simple reason is the cost of Bit-Rot
@@ -155,7 +164,7 @@ Optical just needs a crush proof box, and a 405nm laser to read it in 100+ years
 ## What are archival grade optical discs?
 
 
-Optical Discs are 2 things polycarbonate and some form of manipulatable material to store pits of information.
+Optical Discs are 2 things polycarbonate and some form of manipulable material to store pits of information.
 
 In simple terms, its just an in-organic substrate with proper moulding around the writable material.
 
@@ -171,6 +180,8 @@ Unlike Laserdisc's today proper air/water tight moulding and forever adhesives w
 - DM Archive
 - Standard BDXL (DataLifePlus or better grade)
 - Glass Master Discs (Extreme Cost)
+
+(There is 2 types HTL or LTH, all known archival grade discs use HTL)
 
 
 ## Mobile Phone / Network Terminal Use 
@@ -190,25 +201,25 @@ BD = Blu-Ray Disc
 
 BDXL = Blu-Ray Disc Extra Large 
 
-DVD = Digital Video Disc or Digital Versatile Disc.
+DVD  = Digital Video Disc or Digital Versatile Disc.
 
-BD   is 1-2 layer discs only.
+BD   = is 1-2 layer discs Blu-Ray only.
 
-BDXL is 3-4 layer discs only.
+BDXL = is 3-4 layer discs only.
 
-Sony BDXL 128GB is the largest consumer format disc you can buy.
+Sony BDXL 128GB is the largest consumer format disc you can buy, however ArchiveDisc (duel sided 4 layer) 259GB/side 500GB/disc is the largest 120mm 405nm standard based optical format, from the Sony ODS system. 
 
 Size is: 120 mm
-
+| BD-R       | Single  | 1      | 25GB    | 23.3GiB  | Yes    | Yes        | Yes             |
+| BD-R-DL    | Single  | 2      | 50GB    | 46.6GiB  | Yes    | N/A        | Yes             |
+| BDXL-TL    | Single  | 3      | 66GB    | 61.4GiB  | No     | N/A        | No              |
+| BDXL-TL    | Single  |
 
 | Format     | Sides   | Layers | Size GB | Size GiB | M-Disc | DM Archive | GlassMasterDisc |
 |------------|---------|--------|---------|----------|--------|------------|-----------------|
 | DVD-R      | Single  | 1      | 4.7GB   | 4.37GiB  | Yes    | No         | No              |
 | DVD-R-DL   | Single  | 2      | 8.5GB   | 7.96GiB  | No     | No         | No              |
-| BD-R       | Single  | 1      | 25GB    | 23.3GiB  | Yes    | Yes        | Yes             |
-| BD-R-DL    | Single  | 2      | 50GB    | 46.6GiB  | Yes    | N/A        | Yes             |
-| BDXL-TL    | Single  | 3      | 66GB    | 61.4GiB  | No     | N/A        | No              |
-| BDXL-TL    | Single  | 3      | 100GB   | 93.1GiB  | Yes    | N/A        | No              |
+ 3      | 100GB   | 93.1GiB  | Yes    | N/A        | No              |
 | BDXL-QL    | Single  | 4      | 128GB   | 119.2GiB | No     | N/A        | No              |
 
 | Format       | Sides   | Layers | Size GB | Size GiB  | Sony ODA Cartridge |
@@ -265,6 +276,9 @@ Cost of adoption is 50GBP / 70USD for top-end BDXL reader/writers M-Disk wins in
 ## DM Archive 
 
 
+* As of May 2025, Pioneer Digital Design and Manufacturing (PDDM) subsidiary was sold to China's Shanxi Lightchain Technology Industrial Development Co. Drives & Media production on the market state is unknown with no new re-branded units on the market yet as of October 2025. 
+
+
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/DM-Archive-Disc-Reader.png"  width="300" height="">
 
 
@@ -280,6 +294,7 @@ This is the newest Blu-Ray disc based system standardised by Japan with the "DM 
 
 
 These solutions are at the 30~100TB of data point in terms of raw practical cost effectiveness.
+
 
 ## [Sony Optical Archive & PetaSite](https://pro.sony/en_GB/products/optical-disc) 
 
@@ -371,7 +386,8 @@ The point of checksums today is to verify a clean file upload or download and ba
 
 Key value in doing this is confirming data moved from HDD/SSD system to system and or burned to M-Disks for example is an exact copy without system or user errors in the process.
 
-[RapidCRC](https://ov2.eu/programs/rapidcrc-unicode) / [TeraCopy](https://www.codesector.com/teracopy) - Windows GUI Tools
+[RapidCRC](https://ov2.eu/programs/rapidcrc-unicode) / [TeraCopy](https://www.codesector.com/teracopy) - the the much loved for LTO LTFS use [FastCopy](https://fastcopy.jp/) Windows GUI Tools
+
 
 [GTKHash](https://github.com/tristanheaven/gtkhash) - Linux & Windows GUI Tool
 
@@ -406,6 +422,7 @@ FFV1 has checksums on the frame level for example.
 
 ## Packing Tapes 
 
+
 <img src="assets/images/meterials-handling-guide/Betamax-VAC-Packed-Sony-ILCE-6000-2023.03.09-22.07.11.jpg"  width="500" height="">
 
 The Vacuum Sealer
@@ -414,7 +431,7 @@ Suck Air Out, Melt Tight, Store Cold.
 
 Vacuum Sealer's are amazing generic hardware with an air pump and a hot strip element to melt the plastic, though these are also very handy for food prep/pantry storage the generic units can be found globally for 10-15USD in local markets and like wise for small to large sized bags.
 
-[AliExpress - Decent Unit](https://www.aliexpress.com/item/1005005113978062.html?) / [AliExpress - Generic Unit](https://www.aliexpress.com/item/1005004984259063.html?)
+[AliExpress - Decent Unit](https://s.click.aliexpress.com/e/_c2wWakJN) / [AliExpress - Generic Unit](https://s.click.aliexpress.com/e/_c4PRXDyF)
 
 Ensure the plastic bag is long enough for the given tape format. 
 
@@ -435,7 +452,7 @@ Humidity: 40% or less (Vac Packed = None) (Humidity = air water content level)
 
 Temperature should be 10°C to 15°C (40~50°F)
 
-If you cant vac pack your media its recommended to get de-humifying CaCl2 boxes or Silica bags.
+If you cant vac pack your media its recommended to get de-humidifying CaCl2 boxes or Silica bags.
 
 <img src="assets/images/archival-hardware/500ml-Desiccant-Moisture-Absorber-Box.jpg"  width="300" height="">
 
@@ -495,3 +512,6 @@ https://academic-accelerator.com/encyclopedia/optical-jukebox
 https://www.ntl.co.jp/wp-content/uploads/2016/04/2b10a4c4abd493aeb64f0aac92fbf340.pdf
 
 https://www.ubergizmo.com/2015/11/mnemosbox/
+
+
+# Page End
