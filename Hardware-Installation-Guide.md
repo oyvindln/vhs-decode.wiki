@@ -118,7 +118,7 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 - [BNC Probe](https://s.click.aliexpress.com/e/_DCKVOqf)
 - [BNC Banana](https://s.click.aliexpress.com/e/_DmMXh1D) + [Banana Pin Probes](https://s.click.aliexpress.com/e/_DmwjU0L)
 
-<img src="assets/images/vhs/Panasonic-AG5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="500" height="">
+<img src="assets/images/vhs/Panasonic-AG-5620/Panasonic-AG5620-Sony-NEX-3N-2022.09.16-07.30.12.JPG" width="500" height="">
 
 -------------------
 
@@ -1027,7 +1027,7 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 ## [The AD4857 Amplifier Install Guide](Amplifier-Setup-Guide)
 
 
-<img src="assets/images/Hardware/AD8367-Amplifier-Breakdown-v1.png" width="600" height="">
+<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="600" height="">
 
 > [!NOTE]
 > The Input impedance resistors are 2 for each path with each path using 2 resistors of the same value. 
