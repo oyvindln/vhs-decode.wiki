@@ -36,7 +36,7 @@ Previous Page [The Tap List](004-The-Tap-List)
 # [First please look at The Tap list Example VCR's](004-The-Tap-List)
 
 
-Firstly see if your VCR or similar has been added to the list or just want real-world visual examples of tapped decks, below is the methods we use, but the guide overall focuses on basic soldering which has the most use from both a RF Tapping but also a basic repair skill perspective.
+Firstly see if your VCR or similar has been added to [the tap list](004-The-Tap-List) or just want real-world visual examples of tapped decks, below is the methods we use, but the guide overall focuses on basic soldering which has the most use from both a RF Tapping but also a basic repair skill perspective.
 
 
 ## Soldering-Free Setups
@@ -60,6 +60,9 @@ This involves simple non-complex surface soldering of a signal and ground wire f
 > This example is a direct tap, with only a 10uf cap added in-line. 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
+
+> [!NOTE]
+> Direct --> Capacitor --> Bulkhead has been superseeded by the Direct --> [ADA4857](amplifier-setup-guide) --> Bulkhead.
 
 <img src="assets/images/Hardware-Guide/RF-Tap-Short-Unshielded-Sony_ILCE-6000_2024.03.29_22.51.23.jpg" width="500" height="">
 
@@ -189,7 +192,9 @@ You will need the following items
 
 Worth it for anything related to electronic's work, and can make life a lot easier for servicing and fine-tuning.
 
-- Soldering Tweezers [SEQURE HT140 (DC/PD)](https://s.click.aliexpress.com/e/_opR28fP) & [YIHUA 938D (AC Only)](https://s.click.aliexpress.com/e/_oog0ech) - These make life much less painful when removing or populating SMD parts such as on the [ADA4857 amplifier](Amplifier-Setup-Guide).
+- Soldering Tweezers [SEQURE HT140 (DC/PD)](https://s.click.aliexpress.com/e/_opR28fP) & [YIHUA 938D (AC Only)](https://s.click.aliexpress.com/e/_oog0ech)
+
+(These make life much less painful when removing or populating SMD parts such as on the [ADA4857 amplifier](Amplifier-Setup-Guide))
 
 - LCR readers [Dedicated](https://s.click.aliexpress.com/e/_DEeW5Zb) / [Tweezer](https://s.click.aliexpress.com/e/_oliewJx)
 
@@ -537,13 +542,13 @@ These are the relative names, you may also want to look for `chroma amp` and `au
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic_NV_HD_630_Service_Manual_RF_Tap_Path_Page_66.png" width="500" height="">
 
 
-In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 but be TW1 on the boards label or silkscreen.
+In modern manuals the servicing book will directly correspond to labels physically on the boards in older manuals, they will look like TW1000 but be TW1 on the boards label or silkscreen for example.
 
-For example, HiFi on the AG-7150 is TP4707 in the manual but just 707 on the label it's sometimes confusing if you're not used to reading them or probing every test point, even then some test points for HiFi may be filtered like they are on AG decks requiring you to tap from the head amplifier board directly.
+For good example, HiFi on the AG-7150 is TP4707 in the manual it just says 707 on the label, it's sometimes confusing if you're not used to reading them or probing every test point, even then some test points for HiFi may be filtered like they are on AG decks requiring you to tap from the head amplifier board directly.
 
 There is always contrasting arrows showing the signal path on service manual diagrams, trace the line to find test points along the signal path.
 
-`Heads --> Amplfication --> Test Points --> Video Processing --> Video Playback`
+`Heads --> Pre-Amplfication --> Test Points --> Video Processing --> Baseband Video Playback`
 
 > [!NOTE]
 > Sometimes both test points can be called ENV.
@@ -599,7 +604,7 @@ Some Video8 & Hi8 devices have service jig points via universal flex cables.
 <img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_2.png" width="300" height=""><img src="assets/images/Hardware-Guide/Dupont-Header-Pin_Test_Point_1.png" width="281" height="">
 
 
-### Jig 0.5mm Flex Point
+### Jig Port or 0.5mm FPC Flex Cable Connector
 
 
 <img src="assets/images/Sony-8mm/Sony-Hi8-TRV318/Sony-Hi8-TRV318-Cover-Removed_2023.03.17_15.38.51.jpg" width="300" height="">
@@ -1017,7 +1022,7 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 
 
 > [!WARNING]
-> - This section is in its own [dedicated wiki page](Amplifier-Setup-Guide), as amplifiers are ment to be deployed after inital setup and testing phase of deplying a deck for FM RF capture use so you have a baseline of does this deck work, is a cap in-line an bare min requirement etc
+> - This section is in its own [dedicated wiki page](Amplifier-Setup-Guide), as amplifiers are ment to be deployed after inital setup and testing phase of tapping a device for FM RF capture use, so you have a baseline of does this deck work, is a cap in-line an bare min requirement etc
 > 
 > - Amplifiers can be deployed direcly if you plan and prepare ahead of time, they also have a 10uf cap on the input ends, so you no longer need one on the test point and can do direcrt wire runs.
 > 
