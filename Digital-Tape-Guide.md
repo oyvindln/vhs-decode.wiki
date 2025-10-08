@@ -264,7 +264,11 @@ Apple MacBooks
 > [!NOTE]  
 > ThinkPads, AlienWare and outhers pre-2014 era mainly had FireWire 4pin mini and some had 6-pin late 2000s and early 2010 pre-build desktops also may have firewire built-into the motherboard.  
 
-
+> [!CAUTION]  
+> - macOS 12 Monterey and earlier: These versions have the last supported FireWire CoreAudio driver and should work with FireWire devices.
+>- macOS 13 Ventura: Apple discontinued the FireWire CoreAudio driver, so FireWire devices no longer function.
+>- macOS 26 Tahoe (and later): This version completely removes FireWire support, with devices no longer being recognized by the operating system, even when connected via Thunderbolt-to-FireWire adapters.
+>- Apple M1 Lineup being the last safe "modern" macOS 12 Montere devices.
 ------------------
 
 
@@ -280,6 +284,9 @@ Older Units have FireWire 400 & 800 newer units will need to adapt from ThunderB
 <img src="assets/images/Hardware/FireWire-800-to-400-pin.jpg"  width="200" height="">
 
 These also work on some Windows PCs with ThunderBolt 3 today.
+
+> [!NOTE]  
+> These are now discontinued so may be scalped for much over there original 20~35USD MSRP. 
 
 
 ### Windows, Linux & Hackintosh: 
