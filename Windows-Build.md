@@ -243,18 +243,18 @@ Navigate to a folder to use as a working folder using the ```cd``` command (e.g 
 
 Run ```py -m venv decode``` to create a virtual python environment to use, then run ```decode\Scripts\activate``` to activate it.
 
-Now, navigate to the source folder you checked out earlier with ```cd```. Once there, run ```pip install .[hifi_gui]```. This should build and install vhs-decode into the virtual environment. 
+Now, navigate to the source folder you checked out earlier with ```cd```. Once there, run ```py -m pip install .[hifi_gui]```. This should build and install vhs-decode into the virtual environment. 
 
 You only have to use the MSVC tools command prompt when building the package, otherwise you can simply open a normal powershell session and activate the python virtual environment with ```path\to\virtual\environment\Scripts\activate``` to be able to run vhs-decode/ld-decode etc as the MSVC tools promt is only needed for the C compiler for compiling the cython modules.
 
 
-#### Building cython modules in-place
+#### Building rust and cython modules in-place
 
 
 - For running the tools from the source directory and/or making pyinstaller packages
 
 From the MSVC tools command prompt, with the virtual environment activated either go through the normal install, or run cd to the source directory and run ```pip install -r /requirements.txt``` and ```pip install setuptools cython``` to install the needed dependencies. Optionally also run ```pip install pyqt5``` if you want to be able to use the gui part of hifi-decode. Then run
-```python setup.py build_ext --inplace``` in the source directory.
+```$env:SETUPTOOLS_RUST_CARGO_PROFILE= = 'Release'; py setup.py develop``` in the source directory.
 
 
 ### Building Tools
