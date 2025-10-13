@@ -214,11 +214,14 @@ https://github.com/oyvindln/vhs-decode/assets/56382624/f9a90f5b-7a32-48bb-b79c-0
 Install Git:
 https://gitforwindows.org/
 
+Install rust:
+https://rust-lang.org/
+
 Install Python for windows :
 https://www.python.org/downloads/windows/
-(Note that due to the numba dependency which takes some time to support new major python releases you can not always use the latest major release, though currently the latest released is supported.)
+(Note that due to the numba dependency which takes some time to support new major python releases you can not always use the latest major release, check the numba [issue tracker](https://github.com/numba/numba/issues) for whether the latest release is supported by numba yet.)
 
-Install the version of Microsoft Visual Studio that corresponds to the version of python (using the wrong version will cause linker failures when building cython modules.) For Python 3.11 and 3.12 that is Visual Studio 17.x meaning the latest release will work.
+Install the version of Microsoft Visual Studio that corresponds to the version of python (using the wrong version will cause linker failures when building cython modules.) For Python 3.13 and 14 that is Visual Studio 22.x meaning the latest release will work.
 
 > [!NOTE]  
 >Not needed now but noted here as they can be installed as part of MSVC
@@ -231,7 +234,6 @@ https://vcpkg.io/en/
 
 
 #### Downloading source and building
-
 
 Launch the git gui, chose ```https://github.com/oyvindln/vhs-decode.git``` as source and your preferred location to store the source code on your system as destination (note the source will be stored in the root of this folder) and click clone.
 
