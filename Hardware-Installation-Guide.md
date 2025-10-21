@@ -44,7 +44,9 @@ Firstly see if your VCR or similar has been added to [the tap list](004-The-Tap-
 
 While soldering is **encouraged and quite easy in practice** as the vast majority of VCRs without 2.54mm headers have easy to get at standard bar/floating bar test points, so the soldering method allows for 99% of decks to be tapped for RF capture, but the need to directly solder onto a VCR is not always required however it can make a clean and practical upgrade with safe locking BNC ports at the back.
 
-It can be scary to some and to get started, we understand some people might not want to take an iron to their VCR, especially a higher-end one and practising basic soldering beforehand and reading this doc fully is highly recommended, however either way you go a clean setup requires proper cables and a proper electrical connection and soldering and melting/drilling a hole and adding a bulkhead protects the internal test points from snagged cables and the like.
+It can be scary to some and to get started, we understand some people might not want to take an iron to their VCR, especially a higher-end one without practising basic soldering beforehand. 
+
+So reading this doc fully is highly recommended, however either way you go a clean setup requires proper cables and a proper electrical connection and soldering and melting/drilling a hole and adding a bulkhead protects the internal test points from snagged cables and the like.
 
 Either way you go however this **does not mean** you can neglect the basics of cleaning VCR heads, drums, guides and checking it over, as it's a electromechanical system, just like a car or any other tool it requires some level of care, such as re-lubrication and regular cleaning please read the [Cleaning & Servicing Guide](Cleaning-&-Servicing-Guide) regardless if you're deploying FM RF capture workflows or not. 
 
@@ -55,14 +57,24 @@ Either way you go however this **does not mean** you can neglect the basics of c
 ### Soldered Method
 
 
-This involves simple non-complex surface soldering of a signal and ground wire from test points or head amplifiers, with a 3.3uf to 10uf capacitor in-line to limit signal draw to allow normal playback for real-time reference capture during RF capture.
+This involves simple non-complex surface soldering of a signal and a ground wire (or center wire and outer braid for Coax type used here) from test points or head pre-amplifier pins/legs.
 
-> This example is a direct tap, with only a 10uf cap added in-line. 
+This can be Direct --> Capacitor --> BNC Bulkhead.
+
+Direct --> [ADA4857](amplifier-setup-guide) --> BNC Bulkhead.
+
+The orignal 2020s typical setup was a 3.3~10uf range capacitor in-line to limit signal draw to allow normal stable playback for real-time reference capture during RF capture, now 10uf caps are standard on the [ADA4857](amplifier-setup-guide) amplifyer it's now a non-crtical thing, of note the amlifyer uses intenral deck power but can also take seprate DC battery power.
+
+> [!NOTE]
+> This example is a test point tap, with only a 10uf cap added in-line. 
 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-HD630B-Sony-ILCE-6000-2023.03.25-03.00.46.jpg" width="500" height="">
 
+
 > [!NOTE]
-> Direct --> Capacitor --> Bulkhead has been superseeded by the Direct --> [ADA4857](amplifier-setup-guide) --> Bulkhead.
+> This example is a test point tap going to a [ADA4857](amplifier-setup-guide) amplifyer. 
+> 
+<img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg"  width="600" height="">
 
 <img src="assets/images/Hardware-Guide/RF-Tap-Short-Unshielded-Sony_ILCE-6000_2024.03.29_22.51.23.jpg" width="500" height="">
 
@@ -168,11 +180,11 @@ You will need the following items
 ## Essentials
 
 
-- [JSI & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard Screwdrivers (JIS are more ideal over Phlips due to head stripping issues)
+- [JIS & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard Screwdrivers (JIS are more ideal over Phlips due to head stripping issues)
 
 - [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_DejFcZd) (Camcorders/Anything Japanese OEM)
 
-- [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
+- [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) or [Flush Cutters](https://s.click.aliexpress.com/e/_c3luutOb) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
 
 - Soldering Iron (portable DC/USB PD powered) like the modern, such as [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [Square S99](https://s.click.aliexpress.com/e/_c2JAMir5) / [FNIRSI HS-02](https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) (Portable irons are using C245/C210 tips now much quicker heating then TS100 style)
 
@@ -184,7 +196,7 @@ You will need the following items
 
 - [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM) (or look at the OWON combi units mentioned below as they are very good DMM units)
 
-- [Proper Probes for any multi-meater](https://s.click.aliexpress.com/e/_c30JF4mb) (Sharp and replaceble tip probes are a go to for fine compoent use, also wire stab probing)
+- [Proper Probes for any multi-meater](https://s.click.aliexpress.com/e/_c30JF4mb) (Sharp and replaceble tip probes are a go to for fine compoent use, also wire insulation stab probing)
 
 
 ## Advanced Tools
