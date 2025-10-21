@@ -3,7 +3,7 @@
 
 Next Page [The RF Capture Guide](RF-Capture-Guide)
 
-Sub-Page [RF Capture Hardware](RF-Capture-Hardware)
+Sub-Page [Selecting Capture Hardware](Workflow-Guide)
 
 Sub-Page [Troubleshooting Guide](Troubleshooting-Guide)
 
