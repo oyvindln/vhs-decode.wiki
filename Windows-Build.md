@@ -214,11 +214,14 @@ https://github.com/oyvindln/vhs-decode/assets/56382624/f9a90f5b-7a32-48bb-b79c-0
 Install Git:
 https://gitforwindows.org/
 
+Install rust:
+https://rust-lang.org/
+
 Install Python for windows :
 https://www.python.org/downloads/windows/
-(Note that due to the numba dependency which takes some time to support new major python releases you can not always use the latest major release, though currently the latest released is supported.)
+(Note that due to the numba dependency which takes some time to support new major python releases you can not always use the latest major release, check the numba [issue tracker](https://github.com/numba/numba/issues) for whether the latest release is supported by numba yet.)
 
-Install the version of Microsoft Visual Studio that corresponds to the version of python (using the wrong version will cause linker failures when building cython modules.) For Python 3.11 and 3.12 that is Visual Studio 17.x meaning the latest release will work.
+Install the version of Microsoft Visual Studio that corresponds to the version of python (using the wrong version will cause linker failures when building cython modules.) For Python 3.13 and 14 that is Visual Studio 22.x meaning the latest release will work.
 
 > [!NOTE]  
 >Not needed now but noted here as they can be installed as part of MSVC
@@ -232,7 +235,6 @@ https://vcpkg.io/en/
 
 #### Downloading source and building
 
-
 Launch the git gui, chose ```https://github.com/oyvindln/vhs-decode.git``` as source and your preferred location to store the source code on your system as destination (note the source will be stored in the root of this folder) and click clone.
 
 From the start menu, launch "x64 Native Tools Command prompt for VS 2022" (If you have multiple versions of Visual studio installed make sure you are launching the one from the tools you just installed) This will launch a command prompt.
@@ -241,18 +243,18 @@ Navigate to a folder to use as a working folder using the ```cd``` command (e.g 
 
 Run ```py -m venv decode``` to create a virtual python environment to use, then run ```decode\Scripts\activate``` to activate it.
 
-Now, navigate to the source folder you checked out earlier with ```cd```. Once there, run ```pip install .[hifi_gui]```. This should build and install vhs-decode into the virtual environment. 
+Now, navigate to the source folder you checked out earlier with ```cd```. Once there, run ```py -m pip install .[hifi_gui]```. This should build and install vhs-decode into the virtual environment. 
 
 You only have to use the MSVC tools command prompt when building the package, otherwise you can simply open a normal powershell session and activate the python virtual environment with ```path\to\virtual\environment\Scripts\activate``` to be able to run vhs-decode/ld-decode etc as the MSVC tools promt is only needed for the C compiler for compiling the cython modules.
 
 
-#### Building cython modules in-place
+#### Building rust and cython modules in-place
 
 
 - For running the tools from the source directory and/or making pyinstaller packages
 
 From the MSVC tools command prompt, with the virtual environment activated either go through the normal install, or run cd to the source directory and run ```pip install -r /requirements.txt``` and ```pip install setuptools cython``` to install the needed dependencies. Optionally also run ```pip install pyqt5``` if you want to be able to use the gui part of hifi-decode. Then run
-```python setup.py build_ext --inplace``` in the source directory.
+```$env:SETUPTOOLS_RUST_CARGO_PROFILE= = 'Release'; py setup.py develop``` in the source directory.
 
 
 ### Building Tools
