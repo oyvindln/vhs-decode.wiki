@@ -7,7 +7,7 @@ This gives you a single source reference guide to know what device to pick for w
 
 Now to be noted here at the start, post-production and the decode side of things, is pretty unified across formats however formats like LaserDisc can have extra information like digital EFM audio streams. 
 
-Please read the [Acronyms Guide](Acronyms-Guide) & [Hardware Installation Guide](Hardware-Installation-Guide) to get a grasp of terminology and physical setup install on your format of device. 
+Please read the [Acronyms Guide](Acronyms-Guide) & [Hardware Installation Guide](Hardware-Installation-Guide) to get a grasp of terminology and see visual breakdowns of setting up RF taps and amplifiers for getting your signals ready for RF capturing. 
 
 
 # Single Channel
