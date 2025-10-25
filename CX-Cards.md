@@ -28,9 +28,9 @@ This page has overview information, for more in-depth information on the driver 
 
 
 > [!NOTE]
-> It appears, vendors that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get such!
+> It appears, vendors that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get either or. 
 
-Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.com/e/_DBXJ7Cl) / [Link 2](https://s.click.aliexpress.com/e/_DBBRKPR) / [Link 3](https://s.click.aliexpress.com/e/_Dkhwebf) (16~30 USD)
+Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.com/e/_c4KEeAvz) / [Link 2](https://s.click.aliexpress.com/e/_DBBRKPR) / [Link 3](https://s.click.aliexpress.com/e/_Dkhwebf) (16~30 USD)
 
 
 **Why PCIe 1x Cards and not any old PCI card?**
@@ -52,7 +52,7 @@ If you have a multichannel format **yes** upto 3 cards, if you have a signal cha
 
 1 physically single path for Video RF & HiFi RF capture.
 
-You will only need one card for Video/HiFi FM RF capture, but will benefit from a 40mhz crystal mod if you don't go got the clockgen mod. 
+You will only need one card for Video/HiFi FM RF capture, but will benefit from a 40MHz crystal mod if you don't go got the clockgen mod. 
 
 ---------
 
@@ -69,7 +69,8 @@ You only need one card for Video RF, but you will need a [clockgen mod](Clockgen
 2 physically separate paths for Video RF & HiFi RF audio capture, ideal to setup with a [clockgen mod](Clockgen-Mod) setup. 
 
 - VHS/SVHS & (Betamax PAL) - Video & HiFi.
-- Betacam/Betacam SP/MI/MII/W-VHS - These have dual video channel track capture + HiFi Audio & possibliy Linear Audio. 
+- Betacam - These have dual video channel track capture & Linear Audio. 
+- Betacam SP/MI/MII/W-VHS - These have dual video channel track capture ++ HiFi Audio & also Linear Audio. 
 
 ------------
 
@@ -101,22 +102,19 @@ On the white card without physical modification, it's recommended to use the **S
 ## External Amplification
 
 
-The CX chips have an internal digital gain amplifier, which if used, can generate unwanted self noise. To mitigate this, you may use an external amplifier to increase the amplitude before it gets to the card, this can also compensate for longer cabling if unavoidable.
+The CX chips have an internal digital gain amplifier, which if used, can generate unwanted self noise. 
 
-An amplifier is an affordable way to negate the issue and is a soft mod (via SMA cables soldered internally or soldered directly to bulkheads mounted on your VCR) to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5V or 12V connections.
+To mitigate this, you may use an external amplifier to increase the amplitude before it gets to the card, this can also compensate for longer cabling if unavoidable.
 
-The ADA4857 board also provides a way to better match the impedance of the test point and put less load on it. The cx card by default is designed around capturing composite video signals with stronger signal levels which is not optimal and the extra load on the vcr amplifier caused by this can also potentially lead to some distortion on the output or other issues. (Analog video transmission is designed around 75 ohm impedance load).
+An amplifier is an affordable way to negate the issue and is a soft mod (via SMA cables soldered internally or soldered directly to bulkheads mounted on your VCR) to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5~18V DC power connections.
 
-| (Current) [ADA4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) Dual Channel Amplifier   | (Old) [AD8367](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8367.pdf) AGC Amplifier               |
-| -------------------------------------------------------------------------------------------| ---------------------------------------------------------------------------------------------------------------------------|
-| <img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height=""> | <img src="assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height=""> |
+| The [ADA4857](Amplifier-Setup-Guide) Dual Channel Amplifier                                |
+| ------------------------------------------------------------------------------------------ |
+| <img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height=""> |
 
+The ADA4857 board provides a way to better match the impedance of the test point and put less load on it, instead of the 100~200Ohm input on some off-shelf boards (which were used in some early capture setups with varied results) you can set a much more ideal range of 10~40 kOhm for the input impedance with cheap 0805 SMD resistor parts, is just a day of adjust up and adjust down test captures untill the picture's SNR stops changing. 
 
-## ADA4857
-
-
-The dual channel ADA4857 IC based amplifier, board has been designed to work well with the high impedance output from a wide range of VCR head amplifiers, ideal for CX Card based setups with stock 75ohm termination providing fixed gain amplification.
-
+The CX Card by default is designed around capturing composite video, so is intended for use with signals with stronger 1~2vpp range with a 75 Ohm load which is not optimal and the extra load on the vcr amplifier caused by this can also potentially lead to some distortion on the output, so an amplifier limiting the signal on input then sending out a 75 Ohm 1.5vpp one is very comfortable for the CX Cards or even newer cards like the [MISRC]().
 
 > [!TIP]
 > Do not use PCBway for less than 5 unit orders, you will pay 3 times more than KoFi for a single built amplifier. 
@@ -125,20 +123,6 @@ Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) & [ADA4857 PCBway](h
 
 > [!TIP]
 > If being used externally with a Sony 8mm Camcorder for example, you may want to use a small 12v 9ah standard lead-acid battery these are fairly common & cheap but also produce pure DC power and will last over a day of capturing before requiring a recharge or swap out. 
-
-
-## AD8367
-
-
-> [!NOTE]
-> The AD8367 is no longer recommended as the input termination is internal to the IC, making it hard to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, if having issues please use the ADA4857 instead.
-
-
-> [!CAUTION]  
-> The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required.
-> Jumper configuration in automatic gain mode "AGC" is both pairs with jumpers as shown in image.
-
-Order Links: [AD8367 with Pot AliExpress Link](https://s.click.aliexpress.com/e/_DkNkmkT) / [4.5v AA Battery Holder](https://s.click.aliexpress.com/e/_DdvAVK3)
 
 
 # Cooling Mod 
@@ -190,6 +174,9 @@ It's best to always remove either with a iron tap both sides then lightly pressu
 ## RCA to BNC Replacement
 
 
+> [!TIP]  
+> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads & crystal pads to remove it in one peice easily with pliers/twezers. 
+
 > [!WARNING]  
 > Move C31 to pad C16 if using a cards 3rd connector pads, some cards may now have 3rd hole openings on the brackets and are suitable for this.
 
@@ -206,17 +193,17 @@ Can I just use the un-populated pad? Yes! Just get a drill bit and make a new ho
 
 [AliExpress 1](https://s.click.aliexpress.com/e/_DESK6C7) / [Amazon US](https://www.amazon.com/dp/B07F9WN3CJ) / [Amazon UK](https://www.amazon.co.uk/dp/B07F9WN3CJ/) / [Walmart Canada](https://www.walmart.ca/en/ip/PRD5NERLGP00LEU) / [OEM DOSIN-801-0073](https://www.lcsc.com/product-detail/RF-Connectors-Coaxial-Connectors_dosinconn-DOSIN-801-0073_C5155164.html)
 
-> [!TIP]  
-> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads to remove it in one peice easily with pliers. 
-
 
 # Clockgen Mod
 
 
+> [!TIP]  
+> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads & crystal pads to remove it in one peice easily with pliers/twezers. 
+
 Features:
 
 - Improved capture workflow (capture server)
-- Software Defined Crystal Rate 20/28/40/50mhz modes (40mhz is optimal)
+- Software Defined Crystal Rate 20/28/40/50MHz modes (40MHz is optimal)
 - Hardware Synchronised Multi-Card Capture (shared clock source)
 - Audio ADC for Synchronized Baseband (Linear or Decoded HiFi from device) Audio Capture
 
@@ -244,7 +231,7 @@ Audio inputs and head switch input is on a dedicated bracket you can 3D print or
 
 <img src="assets/images/Hardware/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="400" height="">
 
-Clock Speed rate (20/28/40/50 modes) is controlled by a CLI application per card. 
+Clock Speed rate (20/28.6/40/50 MHz modes) is controlled by alsamixer like an normal audio device would be, allowing to set each card to a range of fixed rates. (40MHz being standard, 28.6MHz being stock)
 
 <img src="assets/images/Hardware/device-cxclock-alsamixer-debugmute.png" width="600" height="">
 
@@ -263,11 +250,11 @@ For Laserdisc capture you may want to use the LPF mod (low pass filter) and more
 
 
 > [!CAUTION]  
-> Now considered legacy due to the clockgen mod providing a more flexible workflow, for all but LaserDisc, video8/Hi8 tapes which are all "HiFi" only being true single RF channel capture formats.
+> Now considered legacy due to the clockgen mod providing a more flexible workflow, for all but LaserDisc, Video8/Hi8 tapes which are all "HiFi" only being true single RF channel capture formats.
 
-[Generic 40mhz Fundamental](https://s.click.aliexpress.com/e/_DCCvw4L)
+[Generic 40MHz Fundamental](https://s.click.aliexpress.com/e/_DCCvw4L)
 
-`ABRACON ABLS2-40.000MHZ-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHZ-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000mhz-d4yf-t/crystal-40mhz-18pf-smd/dp/1885232) (can be sourced from most vendors)
+`ABRACON ABLS2-40.000MHz-D4YF-T` [Digikey](https://www.digikey.co.uk/en/products/detail/abracon-llc/ABLS2-40-000MHz-D4YF-T/2001514) / [Farnell](https://uk.farnell.com/abracon/abls2-40-000MHz-d4yf-t/crystal-40MHz-18pf-smd/dp/1885232) (can be sourced from most vendors)
 
 Features:
 
@@ -275,13 +262,13 @@ Features:
 - Increased Signal to Noise
 
 > [!NOTE]  
-> CX Cards can go up-to 57Mhz on some cards, with 48Mhz being possible on most white card variants with 40Mhz being the standard choice as it's the most optimal SNR (Signal to Noise) wise for the ADC. 
+> CX Cards can go up-to 57MHz on some cards, with 48MHz being possible on most white card variants with 40MHz being the standard choice as it's the most optimal SNR (Signal to Noise) wise for the ADC. 
 
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
 
 
-This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54mhz crystal support in testing 40mhz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips.
+This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54MHz crystal support in testing 40MHz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips.
 
 This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc capture on a budget.
 
