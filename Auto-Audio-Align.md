@@ -1,19 +1,22 @@
 # Auto Audio Alignment
 
 
-There is a few ways to do this, as it is only a simple process of reading the post decoded .JSON file for total duration and offsets from dropped fields/frames of information, but the standard workflow currently uses Rene Wolfs implementation for Windows, Linux and MacOS, however this may change to a more [universal python replacement](https://github.com/Stefan-Olt/audio-align-tool) later as Mono is considered an extra depedency. 
+After decoding your Video RF and or HiFi FM audio you will want to sync your decoded audio data with your video file or Linear captures made by audio ADC's running off the same clock source like the Clockgen Mod or MISRC.
+
+There is a few ways to do this, as it is only a simple process of reading the post decoded .JSON file for total duration and offsets from dropped fields/frames of information, but the standard workflow currently uses Rene Wolfs implementation for Windows, Linux and MacOS, however this may change to a more [universal python replacement](https://github.com/Stefan-Olt/audio-align-tool) later as Mono is considered an extra dependency. 
 
 
 - [Download The Latest Binary (Windows Native)](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
 
 - [Install Mono (For Linux / MacOS usage)](https://www.mono-project.com/download/stable/#download-lin)
 
-- [Simplyed Usage Script](https://github.com/harrypm/RF-Scripts)
+- [Simple Usage Automation Script](https://github.com/harrypm/RF-Scripts)
 
-After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file.
+
+# Using Auto Audio Align
+
 
 With a standard configuration you just need to alter the following:
-
 
 - `-i baseband.wav`
 

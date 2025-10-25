@@ -17,7 +17,7 @@ Software Decoding --> Baseband Composite (combined) or S-Video (Y/C separated) o
 
 <img src="assets/images/Signal-Examples/Analog-to-Digital-Converters-Sample-Rate.png"  width="800" height="">
 
-Digital sampling is a simple concept, your taking wave of voltage information and giving it a high/low value so a 1 or 0 to map the signal into a waveform, higher the sampling more accurate the wave is to a point of 1:1 digital replica. 
+Digital PCM or pulse code modulated sampling is a simple concept, your taking wave of voltage information and giving it a high/low value so a 1 or 0 to map the signal into a waveform, higher the sampling more accurate the wave is to a point of 1:1 digital replica. 
 
 Detail level per each simple is defined by bit depth so 8-bit means 256 values of information per each sample thinkable in terms of steps of detail and 10-bit means 1024 values. 
 

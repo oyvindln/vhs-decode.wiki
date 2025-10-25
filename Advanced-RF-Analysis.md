@@ -22,9 +22,11 @@ Byte Order -> Little Eiden
 
 Sample Rate -> 
 
-4000000 DdD  40MHz/16-bit (10-bits padded to 16)
+4000000 DdD/MISRC 40MHz/16-bit (10-bits padded to 16-bits)
 
-2860000 CXADC 28.6 MHz/8-bit
+4000000 Clockgen  40MHz/8-bit
+
+2860000 CXADC     28.6 MHz/8-bit
 
 
 ### Legacy CXADC Modes:
@@ -98,6 +100,7 @@ Black SNR (Signal To Noise Ratio) is your basic quality indicator.
 `30-40 dB` - Good Signal
 
 `20-30 dB` - Weak Signal
+
 
 `10-20 dB` - Poor Signal 
 

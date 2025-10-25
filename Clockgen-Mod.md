@@ -41,7 +41,7 @@ This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clo
 > [!IMPORTANT]  
 >This Guide Assumes you have [CXADC](https://github.com/happycube/cxadc-linux3#readme) Installed and have tested your cards before starting modification of them and know the basics of capture with a CX Card, and have at least overview info about its mods.
 >
-> The clockgen mod setup typically assumes [external amplifiers](Amplifier-Setup-Guide) are employed, allowing for optimal signal-to-noise ratio of the raw Video/HiFi FM signals intended to be captured without need for the CX Cards gain levels to ever be modified. 
+> The clockgen mod setup typically assumes [external amplifiers](Amplifier-Setup-Guide) are employed, allowing for optimal signal-to-noise ratio of the raw Video/HiFi FM signals intended to be captured without need for the CX Cards gain levels to ever be modified so they are running in a "fixed config" for 99% of situations.
 
 > [!IMPORTANT]  
 > C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
@@ -185,23 +185,47 @@ FFmpeg:
     ffmpeg -i input1.wav -i input2.wav -i input3.wav -i input4.wav -filter_complex '[0:0][1:0][2:0][3:0] concat=n=4:v=0:a=1[out]' -map '[out]' output.wav
 
 
-## Auto Audio Align
+# Auto Audio Align
 
 
-- [Download The Latest Binary](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
+After decoding your Video RF and or HiFi FM audio you will want to sync your decoded audio data with your video file or Linear captures made by audio ADC's running off the same clock source like the Clockgen Mod or MISRC.
 
-- [Install Mono (Linux / MacOS)](https://www.mono-project.com/download/stable/#download-lin)
+There is a few ways to do this, as it is only a simple process of reading the post decoded .JSON file for total duration and offsets from dropped fields/frames of information, but the standard workflow currently uses Rene Wolfs implementation for Windows, Linux and MacOS, however this may change to a more [universal python replacement](https://github.com/Stefan-Olt/audio-align-tool) later as Mono is considered an extra dependency. 
 
-After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file.
+
+- [Download The Latest Binary (Windows Native)](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
+
+- [Install Mono (For Linux / MacOS usage)](https://www.mono-project.com/download/stable/#download-lin)
+
+- [Simple Usage Automation Script](https://github.com/harrypm/RF-Scripts)
+
+
+## Using Auto Audio Align
+
 
 With a standard configuration you just need to alter the following:
 
+- `-i baseband.wav`
 
-- `-i baseband.wave` - Input PCM Audio File
-- `--json capture.tbc.json` - Input TBC JSON from decoding
-- `baseband_aligned.flac` - Output name at the end (also s16 will do 16-bit if s24 is replaced)
-- `--stream-sample-rate-hz` - Input rate of your audio file i.e `46875 for clockgen baseband` or `48000 for hifi-decode` or `44100 for ld-decode`.
-- `--rf-video-sample-rate-hz` capture rate of your base file this normally will always be 40000000 or 40msps
+Input PCM or FLAC audio file.
+
+- `--json capture.tbc.json`
+
+Input TBC JSON from decoded video RF. 
+
+- `baseband_aligned.flac`
+
+Output name at the end (also s16 will do 16-bit if s24 is replaced)
+
+- `--stream-sample-rate-hz` - 
+
+Input rate of your audio file in Hz i.e `46875 for clockgen baseband` or `48000 for hifi-decode` or `44100 for ld-decode`.
+
+- `--rf-video-sample-rate-hz`
+
+Capture rate of your base file this normally will be `40000000` (40Msps) or `20000000` (20Msps) & `16000000` (16Msps) for down-sampled captures.
+
+
 
 > [!TIP]  
 > Below is premade commands for usage:
@@ -256,9 +280,11 @@ With a standard configuration you just need to alter the following:
 ## Software Setup
 
 
-Ensure [CXADC](https://github.com/happycube/cxadc-linux3/) is installed and working with your 1-2 CX Cards
+Ensure [CXADC](https://github.com/happycube/cxadc-linux3/) is installed and working with your 1-2 CX Cards.
 
     cxvalues
+
+If 2 sets of cards values show up, then both cards are good and ready to go for modification, likewise after modifying cards use this to check on every re-boot that both show up. 
 
 Install alsamixer 
 
@@ -288,6 +314,8 @@ Navigate with `↑` & `↓` keys.
 Hit `Enter` with `CXADC+ADC+ClockGen` selected.
 
 <img src="assets/cxadc-clockgen-mod/alsamixer-clock-control.png"  width="400" height="">
+
+Set both cards to `40MHz mode`.
 
 Press `Space` to enable audio control.
 
@@ -403,13 +431,15 @@ Reflow parts, if fail use another board, or replace all SMD components on PCB Ji
 ## Hardware Fabrication & Setup
 
 
+Pre-made PCB boards off the [Kofi Store](https://ko-fi.com/harrypm/shop).
+
 Direct PCB Fab - [Here's the Gerber's](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/releases) 
 
 I like [PCBway](https://www.pcbway.com/) but you can use [JLCPCB](https://jlcpcb.com/) or any domestic fab house or make them at home even have fun!
 
 Is it worth using a PCB fab to populate parts? 
 
-No not really doing it yourself is very easy and the price of having 2 boards populated, you can buy the tools and learn a invaluable skill, or if would like to support the work and save some time then you can order the pre-made boards off Harry's [Kofi-Store](https://ko-fi.com/harrypm/shop).
+No not really doing it yourself is very easy and the price of having 2 boards populated, you can buy the tools and learn a invaluable skill of basic 0805 SMD soldering which is the most common value or size of SMD parts used today, or if would like to support the work and save some time then you can order full kits pre-made. 
 
 Cables: 
 
@@ -422,13 +452,13 @@ Tools:
 
 It's worth reading the [Hardware Installation Guide](Hardware-Installation-Guide) as this fully covers what tools are recommneded to build boards and do RF Tappping! 
 
-- 3rd Arm Clip Holder or Vice Clamp
+- [3rd Arm Clip Holder or Vice Clamp](https://s.click.aliexpress.com/e/_c3k6RnCf)
 - Soldering Iron / Bevel Type Tip
-- 60/40 Leaded Solder (i.g Silverline or equivalent)
+- 63/37 0.8mm - [Mechanic HX-T100](https://s.click.aliexpress.com/e/_c363VeXp) or better (i.g Siliverline or Kestral 60/40)
 - Side Cutters
 - 99.9% IPA
-- Desoldering Gun or ENGINEER SS-02 Solder Sucker
-- Desoldering braid
+- [Desoldering Gun](https://s.click.aliexpress.com/e/_c3uIZUWX) or [ENGINEER SS-02 Solder Sucker](https://s.click.aliexpress.com/e/_c3NF9Y6n)
+- [Desoldering braid](https://s.click.aliexpress.com/e/_c42ykHZ1)
 
 Parts:
 
@@ -637,10 +667,9 @@ MODE1 bridged pads
 
 1. Turn off system
 2. Find two available PCIe slots with 1x gen 2 or better bandwith.
-3. Find one USB 2.0 motherboard header
+3. Find one USB 2.0 motherboard header use a [adapter cable](https://s.click.aliexpress.com/e/_ExUPcH0) to Connect your clockgen mainboard
 4. Connect your cards to the slots and connect your SMA clock lines
-5. Connect your clockgen mainboard to the USB Header via cable or adatper.
-6. Turn the power on and follow the software guide portion of this page for configuration. 
+5. Turn the power on and follow the software guide portion of this page for configuration. 
 
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="1000" height="">

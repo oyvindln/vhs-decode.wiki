@@ -126,27 +126,42 @@ Arguments:
 # Manual Commands 
 
 
-
-
 CVBS-Decode is the same workflow as Laserdisc's in with LD-Decode (without audio etc) using the suite of ld-tools.
 
 `ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
 
-The chroma-decoder can use over 20~35GB of ram if available and can run faster then real-time on fairly modern systems.
+The chroma-decoder can use over 20~35GB of ram if available and can run faster than real-time on fairly modern systems.
  
-The decoder has lots of options that can be tweaked but the list of pre-made commands below will get you started with a good basic export with proper interlaced flagging.
+The decoder has lots of options that can be tweaked, but the list of pre-made commands below will get you started with a good basic export with proper interlaced flagging.
 
 Use `ld-chroma-decoder -h` to list all the options available to the decoder.
 
 Replace `INPUT.tbc` and `OUTPUT.mkv` with your desired names.
 
+
 ## Note 
+
 
 For standard output this list of export commands is provided you only need to change `setdar=4/3` to `setdar=16/9` for widescreen content.
 
+
 ## Pre-Made Command List
 
+
+## FFV1 (4:2:2) (Lossless Compressed)
+
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+
 ## Full Vertical Export (VBI Area)
+
 
 Y4M Only* you can use these 2 commands. (Will be resolved with tbc-video-export later)
 
@@ -161,6 +176,74 @@ PAL
 
 
 ![Example To Update Later](https://github.com/oyvindln/vhs-decode/wiki/assets/images/VITC/Ebay-NV-S7-VHS-SP-Full-Frame-Interlaced-25i-VITC-centered-crop.jpg)
+
+
+# Chroma Decoders 
+
+
+Commonly Called "Comb" filters these filter the chroma signal during combining for display or conversion to YUV or RGB video streams.
+
+## Mono
+
+This is luma black and white image only decoding for 405-line 525-line 625-line 655-line 819-line etc
+
+
+## NTSC
+
+- 1D 
+- 2D
+- 3D
+- 3D Tranforum (WIP)
+
+  --ntsc-phase-comp                           NTSC: Adjust phase per-line using burst phase
+
+## PAL
+
+- 1D (--simple-pal 1D UV filter)
+- 2D Transform
+- 3D Transform
+
+--transform-threshold <number>              Transform: Uniform similarity
+                                              threshold (default 0.4)
+## SECAM 
+
+
+Not yet implimented
+
+
+
+
+
+-f, --decoder <decoder>                     Decoder to use (pal2d,
+                                              transform2d, transform3d, ntsc1d,
+                                              ntsc2d, ntsc3d, ntsc3dnoadapt,
+                                              mono; default automatic)
+  -t, --threads <number>                      Specify the number of concurrent
+                                              threads (default number of logical
+                                              CPUs)
+  --ffll, --first_active_field_line <number>  The first visible line of a
+                                              field. Range 1-259 for NTSC
+                                              (default: 20), 2-308 for PAL
+                                              (default: 22)
+  --lfll, --last_active_field_line <number>   The last visible line of a field.
+                                              Range 1-259 for NTSC (default:
+                                              259), 2-308 for PAL (default: 308)
+  --ffrl, --first_active_frame_line <number>  The first visible line of a
+                                              frame. Range 1-525 for NTSC
+                                              (default: 40), 1-620 for PAL
+                                              (default: 44)
+  --lfrl, --last_active_frame_line <number>   The last visible line of a frame.
+                                              Range 1-525 for NTSC (default:
+                                              525), 1-620 for PAL (default: 620)
+  -o, --oftest                                NTSC: Overlay the adaptive filter
+                                              map (only used for testing)
+  --chroma-nr <number>                        NTSC: Chroma noise reduction
+                                              level in dB (default 0.0)
+  --luma-nr <number>                          Luma noise reduction level in dB
+                                              (default 1.0)
+
+
+# Direct to FFmpeg Export 
 
 
 ## FFV1 (4:2:2) (Lossless Compressed)

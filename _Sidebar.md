@@ -62,6 +62,7 @@
 
 ## Tools & Scripts
 
+- [Auto Audio Align](Auto-Audio-Align)
 - [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 - [Ruxpin-Decode & TV Teddy Tapes](Ruxpin-Decode-TV-Teddy)
 - [Tony's GNU Radio For Dummies Guide](https://github.com/tandersn/GNRC-Flowgraphs/wiki)

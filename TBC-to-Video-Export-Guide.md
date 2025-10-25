@@ -14,15 +14,15 @@ Sub-Page [Jitterbugs TBC-Video-Export Releases Page](https://github.com/JuniorIs
 ## Breakdown
 
 
-This is the part ware you take your luma & chroma data to the `ld-chroma-decoder` which combines it and then decodes it to a RGB or YUV stream with `FFmpeg` using the merge planes function, resulting in a final colour video stream that is encoded to FFV1 or to any other FFmpeg supported codec and container output format you wish to use.
+This is the part when you take your luma & chroma data to the `ld-chroma-decoder` which combines it and then decodes it to a RGB or YUV stream with `FFmpeg` using the merge planes function, resulting in a final colour video stream that is encoded to FFV1 or to any other FFmpeg supported codec and container output format you wish to use.
 
 You can add your own encoding profiles in the `tbc-video-export.json` file, which when present will be the profile options available to the export tool.
 
+This process is handled in mostly an "hands off" way with [tbc-video-export](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases) a simple to use, cross platform CLI tool with a graphical prompt for showing the processing.
 
-## **Notes!** 
+<img src="https://github.com/JuniorIsAJitterbug/tbc-video-export/wiki/assets/gifs/Windows_Terminal_tbc-video-export_v0.1.0b2_S-Video.gif" width="600" height="">
 
-
-Key Secondary Guide [Read Pre-Export LD-Analyse Guide Here](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide#adjusting-your-tbc-in-ld-analyse)
+-----------
 
 Colour-Under formats `VHS, Umatic, BetaMax, Video8, Hi8` etc are a `.tbc`/`_chroma.tbc` file (Y+C) set.
 
@@ -33,6 +33,9 @@ Always backup & keep your `.log` & `.json` files even if you delete your TBC fil
 
 # Basic Use
 
+
+> [!WARNING]  
+> Adjust your framing to have 4 pixels of black on each side of the active image area to center it properly inside the [ld-analyse video parameters tab](ld-analyse-User-Guide#active-video-start--width).
 
 > [!TIP]  
 > The output name and directory will be the same as the input unless manually defined by the user.
@@ -99,9 +102,11 @@ Windows
 
 On tape Audio can be `Mono`, `Stereo`, `Linear Timecode`
 
-You have upto 4 channels, `2 Linear` & `2 HiFi FM` on VHS/Betamax HiFi tapes, this is format and tape to tape dependent as Sony 8mm can have PCM digital for example but will mostly have Stereo MPX. 
+You have upto 4 channels, `2 Linear` & `2 HiFi FM` on VHS/Betamax HiFi tapes, this is format and tape to tape dependent as Sony 8mm can have PCM digital for example but will mostly have Stereo MPX on its HiFi FM tracks. 
 
 LaserDisc has 2 Analog channels which one can be populated with `AC-3` or `DTS` digital this can be 4.0 or 5.1 surround.
+
+------------------
 
 Your options are quite simple:
 
@@ -115,25 +120,46 @@ Your options are quite simple:
 <summary>Auto Audio Align</summary>
 <br>
 
-> [!WARNING]
-> This works only for clock synchronised data this means Video8/Hi8/Betamax NTSC/LaserDisc captures can work with AAA directly, but VHS/Betamax PAL etc will require a clockgen setup.
- 
 
-- [Download The Latest Binary](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
+After decoding your Video RF and or HiFi FM audio you will want to sync your decoded audio data with your video file or Linear captures made by audio ADC's running off the same clock source like the Clockgen Mod or MISRC.
 
-- [Install Mono (Linux / MacOS)](https://www.mono-project.com/download/stable/#download-lin)
+There is a few ways to do this, as it is only a simple process of reading the post decoded .JSON file for total duration and offsets from dropped fields/frames of information, but the standard workflow currently uses Rene Wolfs implementation for Windows, Linux and MacOS, however this may change to a more [universal python replacement](https://github.com/Stefan-Olt/audio-align-tool) later as Mono is considered an extra dependency. 
 
 
-After decoding your Video RF and or HiFi FM audio you will want to sync your PCM audio data with your video file  
+- [Download The Latest Binary (Windows Native)](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
+
+- [Install Mono (For Linux / MacOS usage)](https://www.mono-project.com/download/stable/#download-lin)
+
+- [Simple Usage Automation Script](https://github.com/harrypm/RF-Scripts)
+
+
+# Using Auto Audio Align
+
 
 With a standard configuration you just need to alter the following:
 
+- `-i baseband.wav`
 
-- `-i baseband.wave` - Input PCM Audio File
-- `--json capture.tbc.json` - Input TBC JSON from decoding
-- `baseband_aligned.flac` - Output name at the end (also s16 will do 16-bit if s24 is replaced)
-- `--stream-sample-rate-hz` - Input rate of your audio file i.e 46875 for clockgen or 48000 for hifi-decode or 44100 for ld-decode.
-- `--rf-video-sample-rate-hz` capture rate of your base file this normally will always be 40000000 or 40msps
+Input PCM or FLAC audio file.
+
+- `--json capture.tbc.json`
+
+Input TBC JSON from decoded video RF. 
+
+- `baseband_aligned.flac`
+
+Output name at the end (also s16 will do 16-bit if s24 is replaced)
+
+- `--stream-sample-rate-hz` - 
+
+Input rate of your audio file in Hz i.e `46875 for clockgen baseband` or `48000 for hifi-decode` or `44100 for ld-decode`.
+
+- `--rf-video-sample-rate-hz`
+
+Capture rate of your base file this normally will be `40000000` (40Msps) or `20000000` (20Msps) & `16000000` (16Msps) for down-sampled captures.
+
+
+
 
 > [!TIP]  
 > Below is premade commands for usage:
@@ -446,7 +472,7 @@ Scaled `720x608 PAL` & `720x512 NTSC` (IMX/D10)
 ## `--full-vertical`
 
 
-Unscaled `928x608 PAL` & `760x508 NTSC` includes top and bottom sync, useful for cropping and conforming in post rather than in initial export. 
+Unscaled `928x608 PAL` & `760x512 NTSC` includes top and bottom sync, useful for cropping and conforming in post rather than in initial export. 
 
 
 ## `--full-frame` 
@@ -585,7 +611,7 @@ For use on Odysee or anything that supports direct streaming:
 
 You can pick either `x264_web` or `x265_web` depending on how much system/client support of streaming you want.
 
-    tbc-video-export --profile x264_web example_decoded_media
+    tbc-video-export --profile x264_web input.tbc
 
 
 > [!NOTE]
@@ -595,10 +621,11 @@ You can pick either `x264_web` or `x265_web` depending on how much system/client
 ## Export Tool Features 
 
 
+- Hands off ld-tools interactions
 - .tbc and extension-less file input
 - S-Video & CVBS TBC file set input support
 - Automatic PCM Muxing for LD-Decode
-- Automatic Timecode from VITC
+- Automatic Timecode setting from VITC metadata
 - Audio Language & Track Name setting Support
 - PCM Audio profiles for editing support
 - Lossless compressed FFV1 Profiles

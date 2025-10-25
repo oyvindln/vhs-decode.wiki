@@ -51,6 +51,26 @@ The Pitch is the space of the flex ribbon cables contacts, Sony use a 0.5mm pitc
 On most Sony Digital8 camcorders that support backwards playback, at the battery area, there is a rubber grommet or screw down plate once removed this exposes the Jig connection point for testing this is normally 16/18/20 pin ribbon connectors with a 0.5mm pitch, readily available and generic breakout boards exist making this is the go-to method for capturing Video8/Hi8 tape formats, decks however have 2.54mm header pins or DuPont connectors.
 
 
+## Running Decode
+
+
+Video8 / Hi8 Both have very well defined profiles now for vhs-decode video decoding, an for hifi-decode HiFi FM audio decoding.
+
+Just change the tape/speed/tv system and or input frequency commands as needed. 
+
+For Linux/MacOS direct installations: 
+
+`vhs-decode --tape_format video8 --tape_speed sp --tv_system ntsc --frequency 40 --threads 4 --recheck_phase --ire0_adjust input_rf_file.flac output_decode_name`
+
+or for binary usage for example: 
+
+`decode.exe vhs --tape_format video8 --tape_speed sp --tv_system ntsc --frequency 40 --threads 4 --recheck_phase --ire0_adjust input_rf_file.flac output_decode_name`
+
+For `hifi-decode` make sure `--8mm`, `--pal` or `--ntsc` and `--audio_mode mpx` is used on the GUI. 
+ 
+Before running [tbc-video-export](TBC-to-Video-Export-Guide) on your decoded `.tbc` video data & `.flac` audio files, you need to use [auto audio align](auto-audio-align) to correct for any offset drift, but as 8mm is single channel there is unlikely to be drift from the capture itself, but field drops like those from damage or from one recording clip to another can create offset issues this ensures an exact duration alignment throughout the entire tapes duration. 
+
+
 ## RF Capture via Jig
 
 
@@ -106,9 +126,6 @@ Thanks to [Novgorod's Arduino LANC to USB](https://github.com/Novgorod/LANC-USB-
 | ----------- | ---------- | ---------- | --------- | ------------------ | ---------------------- | --------------------------- |
 | Sony Hi8    | 415 Lines  | SP/LP      | 625 PAL   | Yes                | Yes*                   | Yes*                        |
 | Sony Hi8    | 415 Lines  | SP/LP      | 525 NTSC  | Yes                | Yes*                   | Yes                         |
-
-> *HiFi Audio decoding needs refinement.
-> *Video8 decoding is near native, Hi8 decoding is still being refined.
 
 
 # Digital8
