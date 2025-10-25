@@ -32,6 +32,9 @@ As you will be dealing with an amplifier possibly mounted inside a VCR, solderin
 4. Clean off with 99.9% IPA once finished, you can be optionally conformal coat the pads once you are 100% happy with the setup of the amplifier. 
 
 
+<video src="assets/videos/SMD-Soldering-ADA4857.mp4" width="720" height="480" controls></video>
+
+
 # Setting up the AD4857 amplifier 
 
 
