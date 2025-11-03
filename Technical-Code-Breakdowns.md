@@ -18,7 +18,7 @@ The vhs-decode pipeline consists of two main stages:
 2. **Chroma Decode Stage** (`ld-chroma-decoder`): TBC files → RGB/YUV video
 
 ```
-RF Samples (.lds/.ldf/raw) 
+RF PCM Samples (.u8/.s16/.flac/.lds/.ldf)
     ↓
 [RF Input & Resampling]
     ↓
@@ -32,9 +32,13 @@ RF Samples (.lds/.ldf/raw)
     ↓
 Luma TBC (.tbc) + Chroma TBC (_chroma.tbc) + Metadata (.tbc.json)
     ↓
+[Dropout Correction]
+    ↓
 [ld-chroma-decoder]
     ↓
-RGB/YUV Video Output
+[tbc-video-export]
+    ↓
+YUV Video File Output
 ```
 
 
@@ -89,9 +93,10 @@ def main():
 **Files**: `lddecode/utils.py`, `vhsdecode/main.py`
 
 Supported input formats:
-- `.lds` - LD-Decode packed format (10-bit)
-- `.ldf` - Raw 16-bit signed samples  
-- `.r8`/`.r16`/`.r30` - Raw unsigned 8/16/30-bit samples
+- `.lds` - Domesday Duplicator packed format (10-bit)
+- `.ldf` - Domesday Duplicator flac format (16-bit) via ld-compress workflow
+- `.u8`/`.u16` - Raw unsigned & signed  8~16-bit samples (decode is bit-depth agnostic)
+- .flac - Standard FLAC compressed 6~16-bit files
 - FFmpeg-compatible formats via `LoadFFmpeg`
 
 The loader:
@@ -296,7 +301,7 @@ def hz_to_output(self, input_hz):
 
 **Files**: `vhsdecode/chroma.py`, `vhsdecode/field.py`
 
-For color-under formats (VHS, Betamax, Video8):
+For color-under formats (VHS, Betamax, Sony 8mm, U-Matic):
 
 
 ### Phase Detection (VHS/Video8)
@@ -386,7 +391,9 @@ def detect_dropouts_rf(field, dod_options):
 
 **Files**: `vhsdecode/main.py`, `lddecode/core.py`
 
+
 ### Binary TBC Files
+
 
 Two binary files are written:
 
@@ -408,7 +415,9 @@ def writeout(dataset):
     self.fieldinfo.append(fi)
 ```
 
+
 ### JSON Metadata
+
 
 **File**: `output.tbc.json`
 
@@ -453,7 +462,7 @@ Contains per-field metadata:
 
 ## Overview
 
-The chroma decoder (`ld-chroma-decoder`) is a multi-threaded C++/Qt application that separates luminance (Y) and chrominance (C) from composite video signals stored in TBC files, then produces RGB or YUV output.
+The chroma decoder (`ld-chroma-decoder`) is a multi-threaded (real-time on modern CPUs) C++/Qt application that separates luminance (Y) and chrominance (C) from composite video signals stored in TBC files, then produces RGB or YUV output.
 
 **Key Features**:
 - Multiple decoder algorithms (1D, 2D, 3D comb filters, Transform PAL)
@@ -623,6 +632,7 @@ void split1D() {
 
 ### 2D Comb Filter (Line Combing)
 
+
 Uses spatial information from adjacent lines:
 
 ```cpp
@@ -653,7 +663,9 @@ void Ntsc2DDecoder::decodeFrame(const SourceField& firstField,
 }
 ```
 
+
 ### 3D Comb Filter (Temporal + Spatial)
+
 
 **File**: `tools/ld-chroma-decoder/comb.cpp`
 
@@ -713,7 +725,9 @@ void FrameBuffer::split3D(const FrameBuffer& prevFrame,
 - Higher computational cost
 - Slight lag (1 frame delay)
 
+
 ### Chroma Demodulation (NTSC)
+
 
 **File**: `tools/ld-chroma-decoder/comb.cpp` - `splitIQ()` and `splitIQlocked()`
 
@@ -782,9 +796,12 @@ void FrameBuffer::splitIQlocked() {
 
 ## 5. PAL Chroma Decoding Theory
 
+
 **Files**: `tools/ld-chroma-decoder/paldecoder.cpp`, `tools/ld-chroma-decoder/palcolour.cpp`
 
+
 ### PAL Color Encoding Principles
+
 
 PAL (Phase Alternating Line) uses a clever trick to cancel phase errors:
 
@@ -807,11 +824,14 @@ Line N+1: Burst = -U+V,  Signal = U - V
 
 ### PAL 2D Decoder (PALcolour)
 
+
 **File**: `tools/ld-chroma-decoder/palcolour.cpp`
 
 PALcolour is a line-locked decoder using 2D FIR (Finite Impulse Response) filters.
 
+
 #### 2D Filter Design
+
 
 ```cpp
 void PalColour::buildLookUpTables() {
@@ -843,7 +863,9 @@ void PalColour::buildLookUpTables() {
 }
 ```
 
+
 #### Burst Detection and Phase Compensation
+
 
 ```cpp
 void PalColour::detectBurst(LineInfo& line, const quint16* compPtr) {
@@ -892,7 +914,9 @@ void PalColour::detectBurst(LineInfo& line, const quint16* compPtr) {
 }
 ```
 
+
 #### 2D Filtering and Demodulation
+
 
 ```cpp
 void PalColour::decodeField(const SourceField& field,
@@ -945,7 +969,9 @@ void PalColour::decodeField(const SourceField& field,
 - Automatic V-switch detection
 - Minimal dot-crawl and cross-color artifacts
 
+
 ### Transform PAL Decoders (2D/3D)
+
 
 **Files**: `tools/ld-chroma-decoder/transformpal2d.cpp`, `tools/ld-chroma-decoder/transformpal3d.cpp`
 
@@ -953,6 +979,7 @@ Transform PAL is an advanced frequency-domain decoder based on work by Jim Easte
 
 
 #### Theory: PAL Spectral Distribution
+
 
 In the frequency domain, PAL signals have distinct Y and C energy distribution:
 
@@ -972,7 +999,9 @@ Frequency Domain (vertical axis = line frequency):
 
 By analyzing these patterns, Transform PAL can separate Y and C more effectively than spatial filtering alone.
 
+
 #### 2D Transform PAL
+
 
 ```cpp
 void TransformPal2D::filterFields(const QVector<SourceField>& inputFields,
@@ -1015,7 +1044,9 @@ void TransformPal2D::filterFields(const QVector<SourceField>& inputFields,
 }
 ```
 
+
 #### 3D Transform PAL
+
 
 Extends to temporal dimension for even better separation:
 
@@ -1063,7 +1094,9 @@ void TransformPal3D::filterFields(const QVector<SourceField>& inputFields,
 }
 ```
 
+
 #### Adaptive Thresholding
+
 
 Transform PAL uses adaptive thresholds based on signal characteristics:
 
@@ -1111,16 +1144,18 @@ double TransformPal::adaptiveThreshold(int fx, int fy, int fz) {
 
 ## 6. Decoder Algorithm Comparison
 
-| Decoder | Dimensions | Quality | Speed | Best For |
-|---------|-----------|---------|-------|----------|
-| **NTSC 1D** | Frequency only | Basic | Very Fast | Preview, low-quality sources |
-| **NTSC 2D** | Spatial (lines) | Good | Fast | General use, good balance |
-| **NTSC 3D** | Spatial + Temporal | Excellent | Medium | High-quality sources, archival |
-| **NTSC 3D Adaptive** | Adaptive 3D | Best | Slower | Best possible quality |
-| **PAL 2D (PALcolour)** | Spatial (2D FIR) | Very Good | Fast | General PAL decoding |
-| **Transform PAL 2D** | Frequency (2D FFT) | Excellent | Medium | Clean PAL sources |
-| **Transform PAL 3D** | Frequency (3D FFT) | Best | Slow | Archival PAL, best quality |
-| **Mono** | N/A | N/A | Very Fast | Black & white sources |
+
+| Decoder            | Dimensions         | Quality   | Speed     | Best For                       |
+| ------------------ | ------------------ | --------- | --------- | ------------------------------ |
+| NTSC 1D            | Frequency only     | Basic     | Very Fast | Preview, low-quality sources   |
+| NTSC 2D            | Spatial (lines)    | Good      | Fast      | General use, good balance      |
+| NTSC 3D            | Spatial + Temporal | Excellent | Medium    | High-quality sources, archival |
+| NTSC 3D Adaptive   | Adaptive 3D        | Best      | Slower    | Best possible quality          |
+| PAL 2D (PALcolour) | Spatial (2D FIR)   | Very Good | Fast      | General PAL decoding           |
+| Transform PAL 2D   | Frequency (2D FFT) | Excellent | Medium    | Clean PAL sources              |
+| Transform PAL 3D   | Frequency (3D FFT) | Best      | Slow      | Archival PAL, best quality     |
+| Mono               | N/A                | N/A       | Very Fast | Black & white sources          |
+
 
 ### Choosing a Decoder
 
@@ -1143,6 +1178,7 @@ double TransformPal::adaptiveThreshold(int fx, int fy, int fz) {
 
 ## 7. Output Conversion & Video Export Pipeline
 
+
 ### Standard Workflow: tbc-video-export
 
 **Tool**: `tbc-video-export` (Python script by JuniorIsAJitterbug)
@@ -1150,7 +1186,7 @@ double TransformPal::adaptiveThreshold(int fx, int fy, int fz) {
 The standard export pipeline uses `tbc-video-export` which automates:
 1. Running `ld-chroma-decoder` with appropriate settings
 2. Piping decoded YUV to FFmpeg
-3. Encoding to production-ready formats
+3. Encoding to production-ready formats (FFV1/ProRes HQ etc.)
 
 **Standard Output Format**: **YUV 4:2:2** (10-bit)
 
@@ -1158,24 +1194,24 @@ This is the industry standard for professional video work:
 - Preserves luma resolution (full quality)
 - Chroma subsampled horizontally (sufficient for broadcast)
 - Compatible with all major NLEs (DaVinci Resolve, Premiere, etc.)
-- Optimal file size vs quality trade-off
 
 
 ### tbc-video-export Profiles
 
+
 **Files**: `README_tbc_video_export.md`, `tbc-video-export.json`
 
-| Profile | Codec | Bit-Depth | Chroma | Audio | Use Case | Bitrate |
-|---------|-------|-----------|--------|-------|----------|----------|
-| **ffv1** (default) | FFV1 | 10-bit | 4:2:2 | FLAC | Archival, lossless | 70-100 Mbps |
-| ffv1_8bit | FFV1 | 8-bit | 4:2:2 | FLAC | Smaller archival | 40-60 Mbps |
-| ffv1_pcm | FFV1 | 10-bit | 4:2:2 | PCM | Editing, NLE | 70-100 Mbps |
-| prores_hq | ProRes HQ | 10-bit | 4:2:2 | PCM | Professional editing | 55-70 Mbps |
-| prores_4444xq | ProRes 4444XQ | 10-bit | 4:4:4 | PCM | High-end post | 80-110 Mbps |
-| v210 | V210 | 10-bit | 4:2:2 | PCM | Uncompressed editing | 200 Mbps |
-| v410 | V410 | 10-bit | 4:4:4 | PCM | Uncompressed 4:4:4 | 400 Mbps |
-| x264_web | H.264 | 8-bit | 4:2:0 | AAC | Web/streaming | 8 Mbps |
-| x265_web | H.265 | 8-bit | 4:2:0 | AAC | Web/streaming | 8 Mbps |
+| Profile        | Codec         | Bit-Depth | Chroma | Audio | Use Case             | Bitrate     |
+| -------------- | ------------- | --------- | ------ | ----- | -------------------- | ----------- |
+| ffv1 (default) | FFV1          | 10-bit    | 4:2:2  | FLAC  | Archival, lossless   | 70-100 Mbps |
+| ffv1_8bit      | FFV1          | 8-bit     | 4:2:2  | FLAC  | Smaller archival     | 40-60 Mbps  |
+| ffv1_pcm       | FFV1          | 10-bit    | 4:2:2  | PCM   | Editing, NLE         | 70-100 Mbps |
+| prores_hq      | ProRes HQ     | 10-bit    | 4:2:2  | PCM   | Professional editing | 55-70 Mbps  |
+| prores_4444xq  | ProRes 4444XQ | 10-bit    | 4:4:4  | PCM   | High-end post        | 80-110 Mbps |
+| v210           | V210          | 10-bit    | 4:2:2  | PCM   | Uncompressed editing | 200 Mbps    |
+| v410           | V410          | 10-bit    | 4:4:4  | PCM   | Uncompressed 4:4:4   | 400 Mbps    |
+| x264_web       | H.264         | 8-bit     | 4:2:0  | AAC   | Web/streaming        | 8 Mbps      |
+| x265_web       | H.265         | 8-bit     | 4:2:0  | AAC   | Web/streaming        | 8 Mbps      |
 
 
 ### Internal Decoder Output
@@ -1216,7 +1252,7 @@ void OutputWriter::writeFrame(const OutputFrame& frame) {
 - **Y4M**: YUV4MPEG2 container with frame headers
 - **GRAY16**: Luma-only (for black & white sources)
 
-**Note**: Most users should use `tbc-video-export` rather than calling `ld-chroma-decoder` directly
+**Note**: Most users should use `tbc-video-export` rather than calling `ld-chroma-decoder` directly as it automates handling and the most accurate starting configs.
 
 
 ## 8. Field Order Handling & Time Base Corrections
@@ -1238,13 +1274,133 @@ Interlaced video requires strict alternation of first/second fields (top/bottom)
 
 
 #### Normal Operation
+
 ```
-Frame 1234/5000: File Frame 1234: VHS
-Frame 1235/5000: File Frame 1235: VHS
+File Frame 1234: VHS
+File Frame 1235: VHS
 ```
 No issues - fields decoded normally.
 
+
+---
+
+
+### Critical VSync Detection Messages
+
+
+#### "Unexpected vsync arbitrage"
+
+> [!NOTE]
+> **Source**: `vhsdecode/addons/vsyncserration.py` line 363
+
+The vertical sync serration detection system failed to locate valid VBI equalizing pulses. The "arbitrage" algorithm that validates vsync candidates by correlating envelope minima with harmonic peaks returned no valid results.
+
+**Technical Process**:
+
+The `VsyncSerration` class uses a three-stage detection:
+
+1. **Envelope Detection**: Low-pass filters detect amplitude dips during vsync
+2. **Harmonic Analysis**: Bandpass filtering measures EQ pulse harmonics near line frequency
+3. **Arbitrage**: Correlates envelope minima positions with harmonic peaks to validate
+
+```python
+# From vsyncserration.py _vsync_arbitrage()
+if len(where_min) > 0:
+    # Valid vsync candidates found
+    for w_min in where_min:
+        self.executor.submit(self._search_eq_pulses, data, w_min)
+else:
+    ldd.logger.warning("Unexpected vsync arbitrage")  # FAILED
+    return None
+```
+
+**Causes**:
+
+- Severe RF dropout in VBI region
+- Head clogs causing unstable envelope
+- Non-standard sync from special recording modes
+- Sample rate mismatch
+- VCR servo timing issues
+
+**Impact**:
+
+- Decoder falls back to cached sync/blanking levels from moving average buffer
+- Reduced sync detection accuracy
+- Potential field order errors
+- Does NOT cause field drops (field still processed)
+
+**Mitigation**:
+
+- Clean VCR heads thoroughly
+- Set Tracking manually, or adjust guide posts
+- Verify correct `-f` sample rate setting
+
+
+---
+
+
+#### "Unable to determine start of field - dropping field"
+
+> [!NOTE]
+> **Sources**: 
+> - `lddecode/core.py` line 2214
+> - `vhsdecode/field.py` line 1327
+
+After detecting vsync, the decoder could not locate the first horizontal sync pulse (`first_hsync_loc`). Without this anchor point, line locations cannot be calculated, forcing the field to be dropped entirely.
+
+**Field Assembly Sequence**:
+
+```python
+1. getpulses()        → Detect sync pulses
+2. refinepulses()     → Classify HSYNC/VSYNC/EQPL
+3. computeLineLen()   → Calculate mean line length  
+4. getLine0()         → Find field start reference
+5. get_first_hsync_loc() → Locate first HSYNC ★ CRITICAL ★
+6. valid_pulses_to_linelocs() → Generate line array
+
+# If step 5 fails:
+if first_hsync_loc is None:
+    logger.error("Unable to determine start of field - dropping field")
+    return None, None, self.inlinelen * 100  # Skip ahead, retry
+```
+
+**Common Causes**:
+
+| Cause      | Technical Detail                                               | Typical Scenario                                                                  |
+| ---------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| RF Dropout | Complete signal loss >20 lines                                 | Oxide shedding, tape fold                                                         |
+| Deadspace  | No recorded signal in the samples at the current file location | Player Paused, Deadspace at start, Deadspace between tapes, End of signal on tape |
+
+
+**Immediate Impact**:
+
+- One field (half-frame) missing: ~16.7ms NTSC or ~20ms PAL gap
+- Visible judder/stutter in playback
+- Field order state corrupted (top/bottom alternation broken)
+
+**JSON Detection**:
+
+```json
+{
+  "fields": [
+    {"seqNo": 100, "syncConf": 95, "isFirstField": true},
+    {"seqNo": 101, "syncConf": 0, "dropOuts": {...}},  // ← Dropped
+    {"seqNo": 102, "diskLoc": 102.2, "isDuplicateField": true}  // ← Gap
+  ]
+}
+```
+
+Indicators:
+- `syncConf: 0`
+- Full-field dropouts
+- Non-sequential `diskLoc` values
+- `isDuplicateField: true` flags
+
+
+---
+
 #### Field Order Discontinuity Detected
+
 ```
 ERROR - Possibly skipped field (Two fields with same isFirstField in a row), 
         duplicating the last field to compensate...
@@ -1257,6 +1413,7 @@ ERROR - Possibly skipped field (Two fields with same isFirstField in a row),
 **Action taken**: Duplicate previous field to maintain field count
 
 #### Field Drop Compensation
+
 ```
 ERROR - Possibly skipped field (Two fields with same isFirstField in a row), 
         dropping the last field to compensate...
@@ -1267,6 +1424,7 @@ ERROR - Possibly skipped field (Two fields with same isFirstField in a row),
 **Action taken**: Drop the field to restore proper field order
 
 #### Progressive Content Detection
+
 ```
 ERROR - Detected progressive video content..., manually flipping the field 
         order to compensate
@@ -1313,12 +1471,12 @@ def buildmetadata(self, f):
 
 **Command line option**: `--field_order_action`
 
-| Mode | Behavior | Use Case |
-|------|----------|----------|
-| **detect** (default) | Analyze field distance, choose duplicate or drop | General use, adapts to situation |
-| **duplicate** | Always duplicate previous field | Prefer smooth motion, accept judder |
-| **drop** | Always drop the duplicate field | Prefer temporal accuracy, accept stutter |
-| **none** | Just flip field order, don't compensate | Debug only, will cause sync issues |
+| Mode             | Behavior                                         | Use Case                                 |
+| ---------------- | ------------------------------------------------ | ---------------------------------------- |
+| detect (default) | Analyze field distance, choose duplicate or drop | General use, adapts to situation         |
+| duplicate        | Always duplicate previous field                  | Prefer smooth motion, accept judder      |
+| drop             | Always drop the duplicate field                  | Prefer temporal accuracy, accept stutter |
+| none             | Just flip field order, don't compensate          | Debug only, will cause sync issues       |
 
 **Field Order Confidence**: `--field_order_confidence` (0-100)
 - **100** (default): Very strict, requires all pulses to match before changing cadence
@@ -1359,17 +1517,17 @@ Each field records its position in the RF data:
 ```
 
 
-## 9. Critical Implication: Audio Synchronization
+## 9. Audio Synchronization & Field Timing
 
-### Why Field Handling Matters for Audio
+### Why Field Drops Cause Audio Sync Issues
 
-**The Problem**: Video field timing irregularities cause audio sync drift.
+**The Problem**: Video fields can be dropped or duplicated, but audio captures continuously.
 
-When vhs-decode detects and compensates for field issues:
-1. **Field duplication**: Adds ~16.7ms (NTSC) or ~20ms (PAL) of video
-2. **Field drop**: Removes ~16.7ms (NTSC) or ~20ms (PAL) of video
-3. **Audio continues linearly**: Audio samples are not affected by field compensations
-4. **Result**: Video/audio drift accumulates
+When the decoder handles field issues:
+1. **Field duplication**: Adds ~16.7ms (NTSC) or ~20ms (PAL) of video time
+2. **Field drop**: Video timeline advances but no actual video data added
+3. **Audio is continuous**: Audio capture runs independently, unaffected by field handling
+4. **Result**: Cumulative A/V drift throughout the recording
 
 ### Example Scenario
 
@@ -1409,49 +1567,62 @@ By analyzing `diskLoc` and `isDuplicateField`, tools can:
 
 ### Audio Alignment Solutions
 
-#### Manual Approach
-
+#### Method 1: Manual Offset Calculation
 
 ```bash
-# Count duplicate fields in JSON
-duplicates=$(jq '[.fields[] | select(.isDuplicateField == true)] | length' output.tbc.json)
+# Count field drops from decode log
+grep -c "dropping field" decode.log
+# Output: 25
 
-# Calculate offset (NTSC example)
-offset=$(echo "$duplicates * 0.01667" | bc)
+# Calculate offset (NTSC)
+offset_ms=$(echo "25 * 16.68" | bc)
+# Result: 417 ms
 
-# Stretch audio to compensate
-ffmpeg -i audio.flac -af "atempo=1.00055" audio_corrected.flac
-```
-
-#### Automated Tools
-
-**ld-process-vbi** and similar tools can:
-- Read VITC (Vertical Interval Timecode) from video
-- Compare with field sequence numbers
-- Generate frame-accurate audio sync maps
-
-**tbc-video-export** with audio offset:
-```bash
-# Specify starting audio offset
+# Apply with tbc-video-export
 tbc-video-export --ffmpeg-audio-file audio.flac \
-                 --ffmpeg-audio-offset 00:00:00.083 \
+                 --ffmpeg-audio-offset 00:00:00.417 \
                  output.tbc
 ```
 
-#### Advanced: Dynamic Audio Sync
+#### Method 2: Automated with `auto-audio-align`
 
-For tapes with many field issues, static offset isn't enough:
+**Primary Tool**: `auto-audio-align` (located in `tools/auto-audio-align/`)
 
-1. **Analyze diskLoc progression**: Detect non-linear sections
-2. **Generate sync map**: Frame-by-frame audio offset values
-3. **Apply dynamic stretch**: Use FFmpeg complex filters
+This tool automatically analyzes `.tbc.json` field timing and applies dynamic audio correction:
 
 ```bash
-# Generate variable-rate audio stretch (conceptual)
-ffmpeg -i audio.flac \
-       -filter_complex "asetrate=48000*($sync_curve),aresample=48000" \
-       audio_synced.flac
+# Automatic audio alignment based on JSON field data
+auto-audio-align input.tbc.json input_audio.flac output_audio_synced.flac
 ```
+
+**What it does**:
+- Reads `diskLoc` field positions from JSON
+- Detects field drops, duplications, and timing gaps
+- Applies dynamic audio stretching/compression
+- Handles non-linear drift throughout recording
+- Outputs corrected audio file ready for muxing
+
+**Use Cases**:
+- Tapes with many field drops (>10 per minute)
+- Non-uniform drift throughout recording
+- Clockgen-synchronized captures (RF + Audio + HiFi on separate cards)
+
+#### Method 3: VBI Timecode Extraction
+
+**Tool**: `ld-process-vbi`
+
+For professional recordings with embedded VITC/LTC timecode:
+
+```bash
+# Extract VBI data and update JSON
+ld-process-vbi input.tbc
+
+# Timecode is written back to JSON metadata
+# Use as reference for verification or with auto-audio-align
+```
+
+> [!NOTE]  
+> `ld-process-vbi` extracts timecode but does not perform audio sync directly. Use extracted timecode data for manual verification or as input to `auto-audio-align`.
 
 
 ### Best Practices
@@ -1523,7 +1694,7 @@ The decoder uses a producer-consumer pattern:
       ↓
    [vhs-decode: RF Decode]
       ↓
-   ├─ Resample to 40 MSPS
+   ├─ Resample to 40 MSPS (or use native input rate)
    ├─ RF bandpass filter (isolate FM video)
    ├─ FM demodulate (Hilbert transform)
    ├─ De-emphasis filtering
@@ -1562,6 +1733,7 @@ The decoder uses a producer-consumer pattern:
 
 ## Key Concepts Review
 
+
 ### RF Decode Stage
 
 - **FM Demodulation**: Converts frequency-modulated RF to baseband video
@@ -1580,9 +1752,10 @@ The decoder uses a producer-consumer pattern:
 ## Typical Decode Command Examples
 
 ### VHS NTSC Decode (Standard)
+
 ```bash
 # Step 1: RF decode to TBC
-vhs-decode --tf VHS --system NTSC input.lds output
+vhs-decode --tf VHS --system NTSC input.flac output
 
 # Step 2: Video export (default: FFV1 10-bit 4:2:2 MKV)
 tbc-video-export output.tbc
@@ -1591,6 +1764,7 @@ tbc-video-export output.tbc
 ```
 
 ### VHS NTSC with Custom Profile
+
 ```bash
 # Export to ProRes HQ for editing
 tbc-video-export --ffmpeg-profile prores_hq output.tbc
@@ -1600,6 +1774,7 @@ tbc-video-export --chroma-decoder ntsc3d --ffmpeg-profile ffv1_pcm output.tbc
 ```
 
 ### PAL LaserDisc (High Quality)
+
 ```bash
 # Step 1: RF decode
 ld-decode --system PAL input.lds output
@@ -1611,9 +1786,10 @@ tbc-video-export --chroma-decoder transform3d output.tbc
 ```
 
 ### Betamax NTSC to ProRes
+
 ```bash
 # Step 1: RF decode
-vhs-decode --tf BETAMAX --system NTSC input.r16 output
+vhs-decode --tf BETAMAX -f 40 --system NTSC input.flac output
 
 # Step 2: Export to ProRes 4444 XQ with 3D comb
 tbc-video-export --chroma-decoder ntsc3d \
@@ -1623,26 +1799,40 @@ tbc-video-export --chroma-decoder ntsc3d \
 ```
 
 ### Web/Streaming Output
+
 ```bash
-# Create deinterlaced H.265 for web use
+# Create deinterlaced HEVC/H.265 for web use
 tbc-video-export --ffmpeg-profile x265_web output.tbc
 
 # Result: output.mov (H.265 8-bit 4:2:0, deinterlaced, AAC audio)
 ```
 
 ### Advanced: Direct ld-chroma-decoder Use
-```bash
-# For custom workflows, call ld-chroma-decoder directly
-ld-chroma-decoder -f ntsc2d -p yuv output.tbc output.yuv
 
-# Then encode with FFmpeg manually
-ffmpeg -f rawvideo -pix_fmt yuv422p16le -s 760x488 -r 29.97 \
-       -i output.yuv -c:v ffv1 -level 3 -coder 1 -context 1 \
-       -g 1 -slices 24 -slicecrc 1 output.mkv
+
+####  For custom workflows, call ld-chroma-decoder directly & FFmpeg via piping.
+
+FFV1 (4:2:2) (Lossless Compressed)
+
+```bash
+
+NTSC
+
+    ld-chroma-decoder --decoder ntsc3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+```
+
+```bash
+
+PAL
+
+    ld-chroma-decoder --decoder transform3d -p y4m -q INPUT.tbc| ffmpeg -i - -c:v ffv1 -level 3 -coder 1 -context 1 -g 60 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
 ```
 
 
 ## Tools & Workflows
+
 
 **Primary Tools**:
 - **vhs-decode**: RF decode for VHS, Betamax, Video8, U-matic, etc.
@@ -1660,6 +1850,7 @@ ffmpeg -f rawvideo -pix_fmt yuv422p16le -s 760x488 -r 29.97 \
 
 
 ## References & Further Reading
+
 
 **Technical Standards**:
 - ITU-R BT.470: Conventional Television Systems
@@ -1838,6 +2029,7 @@ class Resync:
 - Horizontal sync detection
 - Vertical interval analysis
 - Field identification
+
 ```python
 def process_sync(signal):
     """
@@ -1877,14 +2069,14 @@ def process_sync(signal):
 | Betamax    | 3.5        | 688/689      | Full - NTSC/PAL       |
 | SuperBeta  | 4.4        | 688/689      | Partial               |
 | Video8     | 4.2        | 732/743      | Full - NTSC/PAL       |
-| Hi8        | 5.4        | 732/743      | Partial               |
-| U-matic    | 3.8        | 688/689      | Partial               |
+| Hi8        | 5.4        | 732/743      | Full - NTSC/PAL       |
+| U-matic    | 3.8        | 688/689      | Full - NTSC/PAL       |
 | U-matic SP | 5.6        | 688/689      | Partial               |
 
 
 #### Support Level Definitions
 
-- **Full**: Format fully implemented and tested
+- **Full**: Format implemented and tested at or better then hardware quality.
 - **Partial**: Basic implementation, may need additional testing
 - **Experimental**: May require custom parameters
 - **Limited**: Basic support only
