@@ -61,7 +61,7 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 [This example config](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/cxadc.rules) should be ample for most users current setups.
 
 
-# Capture Workflow 
+# Capture Workflow
 
 
 ## Method 1: Namazso's Web Server 
@@ -76,6 +76,10 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
     sudo apt install jq curl
 
 ## Download and build FLAC 1.5.0
+
+
+> [!WARNING]
+> FLAC v1.4.x is normally the default package used by Linux dependency repository's so manual installation is still required. 
 
     sudo apt update && sudo apt install -y build-essential cmake libogg-dev
 
@@ -188,7 +192,7 @@ FFmpeg:
 # Auto Audio Align
 
 
-After decoding your Video RF and or HiFi FM audio you will want to sync your decoded audio data with your video file or Linear captures made by audio ADC's running off the same clock source like the Clockgen Mod or MISRC.
+After decoding your Video RF and or HiFi FM audio you will want to sync your decoded audio data with your video file or Baseband (normally Linear audio) captures made by audio ADC's running off the same clock source like the Clockgen Mod or MISRC.
 
 There is a few ways to do this, as it is only a simple process of reading the post decoded .JSON file for total duration and offsets from dropped fields/frames of information, but the standard workflow currently uses Rene Wolfs implementation for Windows, Linux and MacOS, however this may change to a more [universal python replacement](https://github.com/Stefan-Olt/audio-align-tool) later as Mono is considered an extra dependency. 
 
@@ -217,7 +221,7 @@ Input TBC JSON from decoded video RF.
 
 Output name at the end (also s16 will do 16-bit if s24 is replaced)
 
-- `--stream-sample-rate-hz` - 
+- `--stream-sample-rate-hz`
 
 Input rate of your audio file in Hz i.e `46875 for clockgen baseband` or `48000 for hifi-decode` or `44100 for ld-decode`.
 
@@ -226,8 +230,7 @@ Input rate of your audio file in Hz i.e `46875 for clockgen baseband` or `48000 
 Capture rate of your base file this normally will be `40000000` (40Msps) or `20000000` (20Msps) & `16000000` (16Msps) for down-sampled captures.
 
 
-
-> [!TIP]  
+> [!TIP]
 > Below is premade commands for usage:
 
 
@@ -539,6 +542,9 @@ Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://ww
 - 26AGW wire in 4 colours [Link](https://s.click.aliexpress.com/e/_DC356AP)
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Jig_Mounted_Sony_ILCE-6000_2025.01.19_23.59.01.jpg" width="500" height="">
+
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.12.01_02.24.34.jpg" width="500" height="">
+
 
 > [!CAUTION]  
 > This PCB when connected to a CX Card will be under tension, ensure strong adhesive tape is used or use glue/epoxy and ensure both surfaces are cleaned with 99.9% IPA and dry before adhering.
