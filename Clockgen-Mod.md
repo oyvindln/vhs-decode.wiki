@@ -491,9 +491,6 @@ Part Sizes
 > You can order pre-assmbled jigs or bare PCBs [here!](https://ko-fi.com/s/a96ce9c656)
 
 
-> [!IMPORTANT]  
-> **Ensure** that the 3 parts C22, R12, C19 below the crystal package are removed.
-
 Front & Back
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.01.27_10.52.53.jpg" width="372" height=""><img src="assets/cxadc-clockgen-mod/Clockgen_Card_Back_Sony_ILCE-6000_2024.12.01_02.25.52.jpg" width="550" height="">
@@ -541,13 +538,25 @@ Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://ww
 - 2mm thick 25mm wide double-sided foam tape. 
 - 26AGW wire in 4 colours [Link](https://s.click.aliexpress.com/e/_DC356AP)
 
+
+> [!CAUTION]  
+> - This PCB when connected to a CX Card will be under tension, ensure strong adhesive tape is used, silicone or epoxy glues and ensure both surfaces are cleaned with 99.9% IPA and dry before adhering.
+> - Do not use a permenent mounting method on the jig before testing the mod is fully working on the card.
+
 <img src="assets/cxadc-clockgen-mod/Clockgen_Jig_Mounted_Sony_ILCE-6000_2025.01.19_23.59.01.jpg" width="500" height="">
+
+
+> [!IMPORTANT]  
+> - **Ensure** that the 3 parts C22, R12, C19 & Y1 the crystal are removed.
+> - Be careful to not touch or overflow low melt solder onto C80, C78, C78.
+> - You may want to cover them with some Kapton tape or remove C80 with soldering tweezers before removing the crystal.
+
+To solder wires to C85 add some flux and add extra solder to the pads before hand and ensure the wires are tinned but long enough to pinch and pull into the side of the capacitor, doing top/bottom separately as not to make a cold joint or knock the capacitor off.
+
+Cut any exsess wire off with a pair of flush or flat cutters, but do not press them into the PCB as you can scratch it and damage traces.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.12.01_02.24.34.jpg" width="500" height="">
 
-
-> [!CAUTION]  
-> This PCB when connected to a CX Card will be under tension, ensure strong adhesive tape is used or use glue/epoxy and ensure both surfaces are cleaned with 99.9% IPA and dry before adhering.
 
 
 ## Mainboard 
@@ -578,7 +587,7 @@ AliExpress is most likely the cheapest place to source these but are very availa
 
 Parts:
 
-- SMA Edge Mount (On Headswitch/Ground Pads)
+- SMA Edge Mount or Vertical (On Headswitch/Ground Pads)
 - C1: 10 µF
 - R1: 1K Ohm
 - D1: 3.3V zener diode
@@ -594,7 +603,7 @@ Header Socket Pin Size: 2.54mm
 
 Board Parts:
 
-- 1x Audio Cable (A 1m XLR cable is ideal as its shielded)
+- 1x 1m XLR Audio Cable (Left/Right & Ground via shielding)
 - 1x Pair of RCA or TRS audio connectors.
 - 1x Small Zip-Tie or Cable-Tie (to secure audio line)
 
@@ -635,14 +644,17 @@ Parts
 
 Setup (as pictured)
 
-MODE0 with 3.3v Bridge Mod
-MODE1 bridged pads
+- MODE0 with 3.3v Bridge Mod
+- MODE1 bridged pads
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.35.jpg" width="300" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.26.jpg" width="294" height="">
 
 
-### Grounding The PCM to shield
+### Grounding The PCM1802 to XLR cable shield
 
+- Tin & strip back XLR cable end
+- Ensure cable is past the configuration pad's as not to bridge anything.
+- Secure XLR cable with cable tie on the same hole used for 3.3v boge wire.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.22.45.jpg" width="300" height="">
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.22.22.jpg" width="300" height="">
@@ -667,7 +679,10 @@ MODE1 bridged pads
 <img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="1000" height="">
 
 
-> RCA Left/Right & Optinal Headswitch Input BNC / Clockgen Mainboard
+> RCA Left/Right & Headswitch Input BNC / Clockgen Mainboard
+
+> [!TIP]  
+> BNC to SMA cable is for the Aux "headswitch" or sync input, this is Optional as its not used by the decoders.
 
 # PC Installation
 
