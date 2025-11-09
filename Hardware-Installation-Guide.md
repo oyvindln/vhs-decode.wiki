@@ -184,6 +184,8 @@ You will need the following items
 
 - [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_DejFcZd) (Camcorders/Anything Japanese OEM)
 
+- [U-Bit Set](https://s.click.aliexpress.com/e/_c4mWUQ2F) for VHS/Beta etc Head Posts.
+
 - [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) or [Flush Cutters](https://s.click.aliexpress.com/e/_c3luutOb) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
 
 - Soldering Iron (portable DC/USB PD powered) like the modern, such as [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [Square S99](https://s.click.aliexpress.com/e/_c2JAMir5) / [FNIRSI HS-02](https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) (Portable irons are using C245/C210 tips now much quicker heating then TS100 style)
@@ -214,11 +216,11 @@ Worth it for anything related to electronic's work, and can make life a lot easi
 
 - Digital Store Oscilloscope (40-200mhz)
 
-The [Rigol DHO804](https://s.click.aliexpress.com/e/_DcYubW9) is recommended as the best value modern benchtop DSO type oscilloscope, as not only is it compact, but can be [Firmware/Hardware upgraded](https://docs.google.com/document/d/1m4uu2SbBgG5H5snbT8Sr1aPApiKY-61r_LGc-mkIq_A/edit?usp=sharing) to the 925S model for 1/5th the cost. With the base DHO804 comming in at under 300USD globally during sales. 
+The [Rigol DHO804](https://s.click.aliexpress.com/e/_c3DLRROB) is recommended as the best value modern benchtop DSO type oscilloscope, as not only is it compact, but can be [Firmware/Hardware upgraded](https://docs.google.com/document/d/1m4uu2SbBgG5H5snbT8Sr1aPApiKY-61r_LGc-mkIq_A/edit?usp=sharing) to the 925S model for 1/5th the cost. With the base DHO804 comming in at under 300USD globally during sales. 
 
 Modern Combo DMMs (True RMS Digital Mulimeater + Oscilloscope + Signal Genarator) save a lot of space and have great multi-use value, but are a "jack of all traits" device.
 
-The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_DBXVYJt) / [Screen Protector](https://www.ebay.com/itm/363616997950) / [8000mAh Battery Upgrade](https://s.click.aliexpress.com/e/_olgOldN) is an all-in-one unit recommendation as the entire line-up has almost eveything feature wise needed at a reasonable price point but has one key feature over most outhers in the market, a bright a daylight useable display, of course the lower end models are also cheeper but the 100/200mhz versions are the most useful. 
+The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_c3Uac1BZ) / [Screen Protector](https://www.ebay.com/itm/363616997950) / [8000mAh Battery Upgrade](https://s.click.aliexpress.com/e/_olgOldN) is an all-in-one unit recommendation as the entire line-up has almost eveything feature wise needed at a reasonable price point but has one key feature over most outhers in the market, a bright a daylight useable display, of course the lower end models are also cheeper but the 100/200mhz versions are the most useful. 
 
 
 ## Building a Soldering Kit
