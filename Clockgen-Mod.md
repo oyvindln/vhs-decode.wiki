@@ -17,17 +17,16 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 # Index
 
 
-[Software Install](#setup-your-clockgen) / [Buy Hardware Kits/Parts](https://ko-fi.com/harrypm/shop) / [Build your own Hardware](#building-the-clockgen)
+[Software Install](#setup-your-clockgen) / [Buy Hardware Kits & Parts](https://ko-fi.com/harrypm/shop) / [Build your own Hardware](#building-the-clockgen)
 
 
 ## What is this doc?
 
 
-This doc is a 1-page version of Rene Wolfs "cxadc-clock-generator-audio-adc" clockgen mod setup wiki which is flushed out with more theory, this doc focuses on the basics of what goes ware and how to actually make captures, and also features the sane use of the SMA connector, there is also a spin-off of this just using wires and a Pi Pico on its own, but only the mainboard based version is the official "Clockgen Mod" workflow.
+This doc is the official vhs-decode standardised workflow implementation of Rene Wolfs "cxadc-clock-generator-audio-adc" or just "clockgen mod" setup wiki which is flushed out with more theory.
 
-- [Rene Wolfs original GitLab](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
-- [Namazso's simplified version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
-- [Pre-built kits order](https://ko-fi.com/s/ef0ed6126c)
+This doc focuses on the basics of what goes whare and getting setup to make captures, and use them with the decode workflow.
+
 
 > [!TIP]  
 > Open images in a new tab for full resolution viewing of images on this page.
@@ -64,7 +63,10 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 # Capture Workflow
 
 
-## Method 1: Namazso's Web Server 
+`Clockgen Capture --> FM RF & Audio Files --> HiFi-Decode (if present) --> Auto Audio Align (Linear & or HiFi) --> vhs-decode`
+
+
+## Method 1: Namazso's Web Server (Recommended)
 
 
 - [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
@@ -79,11 +81,11 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 
 
 > [!WARNING]
-> FLAC v1.4.x is normally the default package used by Linux dependency repository's so manual installation is still required. 
+> FLAC v1.4.x is normally the default package used by Linux dependency repository's so manual installation is still required to get v1.5.0 and reliable Video/HiFi real-time compression.
 
     sudo apt update && sudo apt install -y build-essential cmake libogg-dev
 
-Install FLAC
+Install FLAC 1.5.0
 
     wget https://github.com/xiph/flac/releases/download/1.5.0/flac-1.5.0.tar.xz
     tar -xf flac-1.5.0.tar.xz
@@ -103,14 +105,17 @@ This web server capture workflow can be done locally on a single computer.
 However being a "server" also allows for captures to networked storage pools, but has more reliable buffering than the direct script for lower end systems.
 
 > [!NOTE]
-> Baseband audio capture is called "`linear`" due to the hardcoded capture server naming, however it should be renamed to `baseband` unless you 100% know the output is Linear naming of source capture should always be correct context as it could be baseband audio derived from HiFi audio unless using a deck with forced Linear only mode on the audio connections.
+> - Baseband audio capture is called "`linear`" due to the hardcoded capture server naming, however it should be renamed to `baseband`.
+> - Unless you 100% know the output is Linear naming of source capture should always be correct context as it could be baseband audio derived from HiFi audio unless using a deck with forced Linear only mode on the audio connections.
 
-    ./local-capture.sh --add-date --video=0 --hifi=1 --convert-linear Your-Tape-Name
+    ./local-capture.sh --add-date --video=0 --hifi=1 --compress-video --compress-hifi --resample-hifi --convert-linear tape_capture_name
 
-With FLAC v1.5.0 you should be able to use level 11 compression on most modern systems.
+This will output a 4 file set ready for use with the decode workflow.
 
-    ./local-capture.sh --add-date --video=0 --hifi=1 --compress-video --compress-hifi --resample-hifi --convert-linear
-
+- filename-2025-11-21_12_09_49_00_00-headswitch.u8
+- filename-2025-11-21_12_09_49_00_00-video.flac
+- filename-2025-11-21_12_09_49_00_00-hifi.flac
+- filename-2025-11-21_12_09_49_00_00-linear.flac
 
 > [!IMPORTANT]  
 > Ensure both the script & the capture server itself has read and write permissions for the video group. 
@@ -126,6 +131,7 @@ With FLAC v1.5.0 you should be able to use level 11 compression on most modern s
 - Resampling uses SoX on the HiFi RF to make a 10msps 8-bit file
 
 If your system is slow and or very low-end direct capture is the safest option, if you're noticing time differences between decoded HiFi and baseband captures of HiFi for example.
+
 
 
 - [Direct Capture Script (Without HiFi Down-sampling)](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/capture-direct.sh)
@@ -553,9 +559,13 @@ Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://ww
 
 To solder wires to C85 add some flux and add extra solder to the pads before hand and ensure the wires are tinned but long enough to pinch and pull into the side of the capacitor, doing top/bottom separately as not to make a cold joint or knock the capacitor off.
 
+
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2025.11.16_23.44.30.jpg" width="500" height="">
+
 Cut any exsess wire off with a pair of flush or flat cutters, but do not press them into the PCB as you can scratch it and damage traces.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.12.01_02.24.34.jpg" width="500" height="">
+
 
 
 
@@ -668,7 +678,11 @@ Setup (as pictured)
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.40.36.jpg" width="500" height="">
 
+- Insulate the signal lines with tape or ideally a few mm thick of silicone. 
+
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.45.52.jpg" width="500" height="">
+
+- Wrap entire back end of connectors with metal foil tape to shield it to ground.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.04.25_21.47.05.jpg" width="500" height="">
 
@@ -700,6 +714,16 @@ Setup (as pictured)
 
 
 <img src="assets/cxadc-clockgen-mod/Clockgen-with-80mm-fan-Sony_ILCE-7RM3_2024.05.15_21.51.35.jpg" width="1000" height="">
+
+
+## Notes
+
+
+There is also a spin-off of the clockgen mod just using wires and a Pi Pico on its own, but only the mainboard based version is the official "Clockgen Mod" workflow that is standardised for production.
+
+- [Rene Wolfs original GitLab](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc)
+
+- [Namazso's simplified version](https://github.com/namazso/cxadc-clockgen-mod?tab=readme-ov-file)
 
 
 # Page End 
