@@ -32,47 +32,73 @@ Simply cut a paper strip printer paper works fine, fold once, wet with alcohol, 
 
 Its recommended to first clean around the drum the whole cylinder, including its track then tape guides or rollers you can use swabs, don't ever use a cotton swab or Q-Tip on the video heads directly as the fibres will tare them off. They are fine however for linear audio heads and the drum rim to rollers but brush and airblow off after your done, that's it really clean heads and ensure lubricated mechanical tracks is all a happy VCR needs to ensure the best results, but be sure to clean before and after use to remove any contaminant.
 
-VHS drums are quite robust, but for Beta it is best to only use paper, Sony 8mm camcorders chamois swabs are the way to go.
+- VHS drums are quite robust.
+
+- Betamax it is best to only use paper.
+
+- Sony 8mm camcorders chamois swabs are the way to go.
 
 
 # Capture Device Support
 
 
-Hardware:
+> [!IMPORTANT]  
+> Please read the [Workflow Guide](Workflow-Guide) before picking a device for capture. 
 
-| Device                                                                    | Image                                                                                                                       | Interface |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------- |
-| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png"  width="300" height="">                                         | USB 3.0   |
-| [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png"  width="300" height=""> | PCIe 1x   |
-| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg"  width="400" height="">           | USB 2.0   |
-
-
-| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
-| ----------------- | ----------- | --------------- | -------------- | ------------- |
-| Microsoft Windows | Yes*        | No              | Yes            | Yes           |
-| Apple MacOS       | Yes         | No              | Yes            | Yes           |
-| Apple MacOS ARM   | Yes         | No              | Yes            | Yes           |
-| Linux             | Yes         | Yes             | Yes            | Yes           |
-| Linux Arm         | ?*          | Yes*            | Yes            | Yes           |
-
-*DdD has sample drop issues on Windows at times & has not been tested or have a app build for Linux arm. 
-
-*CX Cards driver may be implemented for windows in the future.
-
-Media:
-
-| Media RF Type | DdD Support | CX Card Support | RTLSDR Support | MISRC Support |
-| ------------- | ----------- | --------------- | -------------- | ------------- |
-| Video FM RF   | Yes         | Yes             | No             | Yes           |
-| HiFi FM RF    | Yes         | Yes             | Yes            | Yes           |
-| CVBS RF       | No          | Yes*            | No             | Yes           |
+| Device                                                                    | Image                                                                                                                          | Interface    | Impedance | Type of Capture Ability            |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------ | --------- | ---------------------------------- |
+| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0      | 50Ohm     | Single Channel - LaserDisc Focused |
+| [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png" width="300" height="">     | PCIe 1x      | 75Ohm     | Single Channel - Tape Focused      |
+| [CX Card + Clockgen Mod](Clockgen-Mod)                                    | <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="400" height="">                             | 1~2x PCIe 1x | 75Ohm     | Multi Channel + Audio & Headswitch |
+| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0      | 50Ohm     | Single Channel - HiFi FM Only      |
+| [MISRC V1.5/V1.5a](https://github.com/Stefan-Olt/MISRC)                   | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel                       |
+| [MISRC V2.5](https://github.com/Stefan-Olt/MISRC)                         | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel with 4ch Audio        |
+    
+    
+> [!NOTE]
+> The termination or impedance values are for note of use with [ADA4867 amplifiers](Amplifier-Setup-Guide).
+> The MISRC has selective 50/75Ohm via DIP switches.
 
 
-*CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with a external amplifier also.
+## System Support
 
-The RTLSDR does not have enough bandwidth for FM video, and is only for HiFi RF.
 
-The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
+| Operating System  | DdD Support | CX Card Support | RTLSDR Support | MISRC Support (Hasdoh) |
+| ----------------- | ----------- | --------------- | -------------- | ---------------------- |
+| Microsoft Windows | Yes (10/11) | Yes (10/11)     | Yes (10/11)    | Yes (10/11)            |
+| Apple MacOS       | Yes         | No              | Yes            | Yes                    |
+| Apple MacOS ARM   | Yes         | No              | Yes            | Yes                    |
+| Linux             | Yes         | Yes             | Yes            | Yes                    |
+| Linux Arm         | ?*          | Yes*            | Yes            | Yes                    |
+
+> [!NOTE]
+> *MISRC Requires testing on Linux Arm platforms.
+> *CX Cards are only properly tested on the Pi5 for ARM 
+> *DdD application has not been build tested for Linux Arm.
+
+> [!NOTE]
+> 16.02.2025 - CX Cards Clockgen mod is "out of box" ready for the FLAC 1.5.0 multi-threading update. 
+
+
+## Capture Type Support:
+
+
+| Media RF Type | DdD Support | CX Card Support | RTLSDR Support | MISRC Support | Hasdoh Support |
+| ------------- | ----------- | --------------- | -------------- | ------------- | -------------- |
+| Video FM RF   | Yes         | Yes             | No             | Yes           | Yes            |
+| HiFi FM RF    | Yes         | Yes             | Yes            | Yes           | Yes            |
+| CVBS RF       | No          | Yes*            | No             | Yes           | Yes            |
+| S-Video RF    | No          | Yes* (clockgen) | No             | Yes           | Yes            |
+
+
+> [!NOTE]
+> *CX Cards support CVBS capture with `sixdb` off and `level` set to 0, this is ideal for standard capture with an external amplifier also.
+
+> [!CAUTION]
+> The RTLSDR does not have enough bandwidth for FM video, and is only useful for HiFi RF.
+
+> [!CAUTION]
+> The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS. 
 
 
 # Example Setup & Workflow
@@ -94,12 +120,12 @@ The DomesDayDuplicator Rev 3, does not have the correct filtering for CVBS.
 # Cabling
 
 
-If possible direct coupling is the best method with the DdD, but 1m of 50Ohm cable is normally fine but less cable = more signal.
+The max recomended cabling from your device or deck with RF taps is 50-100cm or 1m with 75Ohm or 50Ohm cabling, with the DdD on 8mm for example you can go as short as 15cm, really its upto you but shorter = better when handling FM RF signals from direct taps.
 
-If amplifiers are employed internally/externally directly after or before the RF Tap then 2-3m cabling can be used without issues.
+If amplifiers are employed internally/externally with your RF tap setup then 2-3m cabling can be used without issues.
 
 > [!NOTE]  
-> RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times this is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however, a shielded DdD case and ideally an all metal PC case is meant to be providing shielding for the CX Cards.
+> RFI or Radio Interference is a **real world thing**, keep AC power cables away from RF gear, cables etc, keep phones and radio based equipment out of direct line of sight to equipment at all times. This is common sense that most people don't think about in the digital era less of an issue with full metal chassis decks however, a shielded DdD case and ideally an all metal PC case is meant to be providing shielding for the CX Cards, this is the same logic of not putting your phone ontop an audio interface on a desktop setup the GSM uplink will be picked up and amplifyed by most DACs.
 
 
 ## File Handling & Indexing
@@ -138,12 +164,13 @@ MSPS is the rate at which we sample high bandwidth analogue signals like video.
 | EIAJ              | 18msps                        | 28msps                |
 | Philips VCR       | 18msps                        | 28msps                |
 | Philips V2000     | 18msps                        | 28msps                |
-| 1’’ Type C        | -                             | 40msps                |
+| 2"  Quaduplex     | -                             | 40msps                |
+| 1"  Type A/B/C    | -                             | 40msps                |
 | Beta 1            | 24msps                        | 28msps                |
 | Beta 2/3          | 18msps                        | 28msps                |
 | Super Beta        | 24msps                        | 40msps                |
-| Betacam           | -                             | 40msps                |
-| Betacam SP        | -                             | 40msps                |
+| Betacam           | 2x 28msps                     | 40msps                |
+| Betacam SP        | 2x 28msps + 1x 10msps (HiFI)  | 40msps                |
 | ED Beta           | 28msps                        | 40msps                |
 | LaserDisc         | 40msps                        | 40msps                |
 | DigiBeta          | SDI - V210 Digital YUV        |                       |
