@@ -112,9 +112,9 @@ An amplifier is an affordable way to negate the issue and is a soft mod (via SMA
 | ------------------------------------------------------------------------------------------ |
 | <img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height=""> |
 
-The ADA4857 board provides a way to better match the impedance of the test point and put less load on it, instead of the 100~200Ohm input on some off-shelf boards (which were used in some early capture setups with varied results) you can set a much more ideal range of 10~40 kOhm for the input impedance with cheap 0805 SMD resistor parts, is just a day of adjust up and adjust down test captures untill the picture's SNR stops changing. 
+The ADA4857 board provides a way to better match the impedance of the test point and put less load on it, instead of the `100~200Ohm` input on some off-shelf boards (which were used in some early capture setups with varied results) you can set a much more ideal range of `10~40 kOhm` for the input impedance with cheap 0805 SMD resistor parts, is just a day of adjust up and adjust down test captures until the picture's SNR stops changing. 
 
-The CX Card by default is designed around capturing composite video, so is intended for use with signals with stronger 1~2vpp range with a 75 Ohm load which is not optimal and the extra load on the vcr amplifier caused by this can also potentially lead to some distortion on the output, so an amplifier limiting the signal on input then sending out a 75 Ohm 1.5vpp one is very comfortable for the CX Cards or even newer cards like the [MISRC]().
+The CX Card by default is designed around capturing composite video, so is intended for use with signals with stronger 1~2vpp range with a 75 Ohm load which is not optimal and the extra load on the vcr amplifier caused by this can also potentially lead to some distortion on the output, so an amplifier limiting the signal on input then sending out a 75 Ohm 1.5vpp one is very comfortable for the CX Cards or even newer cards like the [MISRC](https://github.com/Stefan-Olt/MISRC).
 
 > [!TIP]
 > Do not use PCBway for less than 5 unit orders, you will pay 3 times more than KoFi for a single built amplifier. 
