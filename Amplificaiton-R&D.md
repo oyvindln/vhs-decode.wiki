@@ -27,11 +27,17 @@ Full name `vhs-rf-amp-ada4857` [ADA4857 GitLab Repo](https://gitlab.com/wolfre/v
 ## Analogue Devices AD8367 
 
 
-The most commonly deployed off-shelf RMS amplifier considered the go-to for HiFi/Video FM from tape and laserdisc formats, using 0603 parts it can be user modified if required.
-
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/Analog-Devices-ADV8367-RMS-Sony-ILCE-6000-2023.03.08-21.19.49.JPG" width="400" height="">
 
+The AD8367 is no longer recommended as the input termination is internal to the IC at 200Ohm, and using 0603 parts making it harder to modify to suit and match impedance for a VCR and the default 200ohm is often not optimal on all decks, the ADA4857 is recommended instead, but this can work for some decks not all.
+
+The AD8367 boards are 3-5v range only if voltage is 6-12v+ a buck boost converter or regulator to lower the voltage will be required. Jumper configuration in automatic gain mode "AGC" is both pairs with jumpers as shown in image.
+
+The most commonly deployed off-shelf RMS amplifier considered the go-to for HiFi/Video FM from tape and laserdisc formats, using 0603 parts it can be user modified if required.
+
+
 [AliExpress](https://www.aliexpress.com/item/32860308324.html)
+
 
 ## vhs-rf-amp-sgm8302
 
