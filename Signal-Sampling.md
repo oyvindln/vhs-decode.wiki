@@ -5,11 +5,13 @@
 
 > VHS FM RF / Baseband Composite PAL / 4fsc YUV Decoded Picture 
 
-FM RF Archival is a simple basic preservation scheme to interface, capture and preserve analogue media formats on celluloid (magnetic tape) or optical (pitted) substrate recording mediums 
+FM RF Archival is a simple preservation scheme to interface with & capture from various analogue media formats on celluloid (magnetic tape) or optical (pitted) substrate recording mediums and preserve them in the digital PCM sampled domain just like standard audio file archives.
 
 Source Media Reading --> FM Waveform/Signals on test points --> PCM Sampling (computer) --> FLAC Lossless compression (40-70%)
 
-Software Decoding --> Baseband Composite (combined) or S-Video (Y/C separated) on file --> Chroma-Decoding (comb-filtering) --> YUV Sampling (digital video files).
+Software Decoding --> Baseband Composite (combined) or S-Video (Y/C separated) on file --> Chroma-Decoding (comb-filtering) --> YUV Sampling (digital video files)
+
+Unlike leagcy sampling of baseband video at 4fsc (14.3Mhz NTSC & 17.9Mhz PAL) FM RF Archival is normally sampling at 20/40msps or 10~20MHz bandwidth, but unlike the 28.6MSPS & 38.5MSPS rates of 4fsc, sampled signals can be filtered down to as low as 16MSPS for VHS/Betamax/EIAJ/Video8 at 6~8-bits allowing for vastly smaller source signal archives.
 
 
 # Analog To Digital
@@ -19,12 +21,13 @@ Software Decoding --> Baseband Composite (combined) or S-Video (Y/C separated) o
 
 Digital PCM or pulse code modulated sampling is a simple concept, your taking wave of voltage information and giving it a high/low value so a 1 or 0 to map the signal into a waveform, higher the sampling more accurate the wave is to a point of 1:1 digital replica. 
 
-Detail level per each simple is defined by bit depth so 8-bit means 256 values of information per each sample thinkable in terms of steps of detail and 10-bit means 1024 values. 
+Detail level per each simple is defined by bit depth so 8-bit means 256 values of information per each sample thinkable in terms of steps of detail and 10-bit means 1024 values and 12-bits is 4096 values.
 
 Bandwidth or sampling speed the amount of information an ADC can accept and convert to useful information is defined by sample rate in SPS or MSPS normally `samples per second` and `million samples per second` respectively, 28/54msps are popular due to the 4fsc sampling standard in video world for example, these are typically using 10-bit chips or 12-bit chips despite the signals rarely going over the 8-bit threshold.
 
 
 ## Lines, Fields & Frames
+
 
 Below is the Munday Demo Tape [Google Drive](https://drive.google.com/open?id=1Y5xS2M14CKKi2ryjYQXBi9uGVKJ9C52b&usp=drive_fs) / [Internet Archive](https://archive.org/details/vhs-decode-munday-demo-tape-2022) loaded into an audio DAW [OcentAudio](https://www.ocenaudio.com/).
 
@@ -174,8 +177,9 @@ In simple terms the same system used for D2/D3 tape.
 ## YUV 4:2:2 10-bit - The Industry Standard
 
 
-A question asked a lot in the digital user meets analog world is why 4:4:4 10-bit is not used for analog video sampling, this section aims to clear this up in practical and conceptual terms.
+Stephen_Neal — 09/05/2025
 
+A question asked a lot in the digital user meets analog world is why 4:4:4 10-bit is not used for analog video sampling, this section aims to clear this up in practical and conceptual terms.
 
 Nyquist is Nyquist - pixel peeping on a PC will always be in the RGB domain pretty much - so you are always doing a 4:2:2/4:4:4 to RGB conversion to pixel peep on a PC.  
 
@@ -197,7 +201,7 @@ I did some testing and could clearly see loss over generations.  It' s particula
 
  https://digital-archivist.com/index.php/2024/02/20/understanding-whether-you-should-use-a-444-or-422-chroma-subsampling-ratio-for-archiving-low-resolution-analog-sources/
 
-Stephen_Neal — 09/05/2025 04:46 AM
+ 04:46 AM
 
 Nyquist is Nyquist though - with 4:2:2 sampling of VHS chroma you are capturing a 0.3MHz bandwidth signal in a channel designed for 2.75MHz bandwidth signal. That's already massive overkill of the order of 10x more than you need.  You are oversampling to a ridiculous degree with 4:2:2 capture of VHS.  With 4:4:4 it's just pointless. You're just more accurately capturing noise. 
 
