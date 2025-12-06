@@ -83,7 +83,7 @@ Once you have organised your files locally and all your assets are in order you 
 Web Upload is drag & drop via there site, ensure you have a account so you can go back and edit or fix uploads later on.
 
 > [!TIP]  
-> This can be slow and quite unreliable at times, so doing larger archives in batches of 20-100GB if possible is recommended.
+> This can be slow and quite unreliable at times, so doing larger archives in batches of 20-100GB if possible is recommended, or simply use the CLI tool.
 
 <img src="assets/images/Internet-Archive/IA-Web-Upload-2024.png" width="600" hight="">
 
@@ -93,7 +93,7 @@ Web Upload is drag & drop via there site, ensure you have a account so you can g
 ## CLI
 
 
-CLI Upload is using there command line tool. (will make a expanded writeup on it later)
+CLI Upload is using there command line tool, which is human usable with the [IA-Interact wrapper](https://github.com/harrypm/IA-Interact) script. 
 
 
 ## Torrent
@@ -111,3 +111,6 @@ bt2.archive.org
 http://bt1.archive.org:6969/announce
 http://bt2.archive.org:6969/announce
 ``````````````
+
+
+# Page End
