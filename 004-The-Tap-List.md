@@ -868,6 +868,16 @@ TP1  - V-Out (CVBS)
 <img src="assets/images/vhs/Samsung-VR375/IMG_8349.jpg" width="600" height="">
 
 
+### Linear Audio Tap Mod
+
+ 
+blue wire is C349 which is after pre-amp
+
+red wire is before that stage
+
+<img src="assets/images/vhs/Samsung-VR375/Linear-Tap-IMG_8799.jpg" width="600" height="">
+
+
 ## Mitsubishi HS-HD2000U
 
 
@@ -1192,15 +1202,39 @@ The downside one is Video FM tap (marked as ENV.)
 https://discord.com/channels/665557267189334046/687532251868823553/1355669557901263060
 
 
+## Thomson-VPH5950-R7000
+
+
+<img src="assets/images/vhs/Thomson-VPH5950-R7000/Thomson-VPH5950-R7000_Tap_0.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Thomson-VPH5950-R7000/Thomson-VPH5950-R7000_Tap_1.jpg" width="400" height="">
+
+[Manual](https://archive.org/details/manual_VPH6950_SM_THOMSON_EN_DE_ES_FR_IT)
+
+
+## Hitachi_VT-FX621A_VT-FX623A_VT-FX621AW_VT-MX223AW_VT-MX425AW
+
+
+<img src="assets/images/vhs/Hitachi_VT-FX621A_VT-FX623A_VT-FX621AW_VT-MX223AW_VT-MX425AW/Hitachi VT-FX621A VT-FX623A VT-FX621AW VT-MX223AW VT-MX425AW_20250217_162736.jpg" width="400" height="">
+
+<img src="assets/images/vhs/Hitachi_VT-FX621A_VT-FX623A_VT-FX621AW_VT-MX223AW_VT-MX425AW/Hitachi VT-FX621A VT-FX623A VT-FX621AW VT-MX223AW VT-MX425AW_20250227_163634.jpg" width="400" height="">
+
+Hitachi VT-FX621A VT-FX623A VT-FX621AW VT-MX223AW VT-MX425AW 
+Pin 1: PB FM 10uf
+Pin 6: GND 
+
+[DD86 Discord Note](https://discord.com/channels/665557267189334046/782578245408653313/1344840863989239828)
+
+
+## Panasonic-NV-HD6060
 
 
 
+<img src="assets/images/vhs/Panasonic-NV-HD6060/Panasonic-NV-HD6060-Front.png" width="400" height="">
 
+<img src="assets/images/vhs/Panasonic-NV-HD6060/Panasonic-NV-HD6060-Service-Manual-Head-Amplifyer.png" width="400" height="">
 
-
-
-
-
+<img src="assets/images/vhs/Panasonic-NV-HD6060/Panasonic-NV-HD6060_Head_Amp_ICs.jpeg" width="400" height="">
 
 
 
