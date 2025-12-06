@@ -1303,6 +1303,47 @@ Various captures attached for reference with variable info in file names
 <img src="assets/images/Beta/Sony-SL-HF85D-SL-HF860/IMG_5159.jpeg"  width="400" height="">
 
 
+## Pioneer-DVR-RT602H
+
+
+<img src="assets/images/VHS/Pioneer/Pioneer-DVR-RT602H/Pioneer-DVR-RT602H_video_RF_out.png" width="400" height="">
+
+<img src="assets/images/VHS/Pioneer/Pioneer-DVR-RT602H/Pioneer-DVR-RT602H_video_RF_tap.png" width="400" height="">
+
+<img src="assets/images/VHS/Pioneer/Pioneer-DVR-RT602H/Pioneer-DVR-RT602H_video_RF_tap_soldered.JPG" width="400" height="">
+
+
+
+
+# VHS & 8mm Combi Decks
+
+
+## Sony-WV-TV1-Hi8-VHS
+
+VHS Video RF
+
+Hi8 tap point found under this sheided box (not needed for operation)
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-WV-TV1-Hi8-VHS/20241019_160119.jpg"  width="400" height="">
+
+However you will need to move up left to right (the back io facing towards you) due to a metal tab on the right side of the vcr.
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-WV-TV1-Hi8-VHS/20241109_234910.jpg"  width="400" height="">
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-WV-TV1-Hi8-VHS/20241109_234924.jpg"  width="400" height="">
+
+left: vhs tap point, pins going right to left (4,3,2,1) (use pb rf)
+
+right: hi8 tap point (use pb rf, pin 3)
+
+Both work with standard 2.54mm DuPont connectors.
+
+<img src="assets/images/RF-Tapped-Decks/Combo-Decks/Sony-WV-TV1-Hi8-VHS/20241019_152427.jpg"  width="400" height="">
+
+
+
+
+
 
 
 
