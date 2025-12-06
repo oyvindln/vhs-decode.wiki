@@ -1,0 +1,20 @@
+vhs rf
+metal tab holding the silver box that covers the hi8 tap point
+hi8 tap point
+vcr whole view
+vcr whole view (silver box removed)
+
+hi8 mount point found under this silver box (not needed for operation)
+however you will need to move up left to right (the back io facing towards you) due to a metal tab on the right side of the vcr 
+
+
+ sony wv tv1 hi8/vhs vcr 
+left: vhs tap point, pins going right to left (4,3,2,1) (use pb rf)
+right: hi8 tap point (use pb rf, pin 3)
+both should work with standard du pont
+
+
+https://discord.com/channels/665557267189334046/782578245408653313/1303939175552253952
+
+
+https://discord.com/channels/665557267189334046/782578245408653313/1304820340681347182
