@@ -31,11 +31,56 @@ CVBS formats `Composite, LaserDisc, SMPTE 1" Type C` are 1 single `.tbc` file.
 Always backup & keep your `.log` & `.json` files even if you delete your TBC files after you are happy with your export these still contain key metadata.
 
 
-# Basic Use
+# Adjusting for Export 
 
 
-> [!WARNING]  
-> Adjust your framing to have 4 pixels of black on each side of the active image area to center it properly inside the [ld-analyse video parameters tab](ld-analyse-User-Guide#active-video-start--width).
+## Step 1 - Offset Corrections
+
+Ensure you have centered your image area with ld-analyse `Active Video Start` & `Active Video Width`
+
+https://github.com/user-attachments/assets/0d858753-68c7-42e5-bc39-31bdd1efd1b4
+
+This adjusts the JSON or SQLite metadata for setting the active image area framing, adjusting to the left and right respectively, this allows for centring of the active image area with corect margis, this is cretical if VBI data is present, but it can also be used to force full frame with exporting NTSC.
+
+You want 4 samples "pixels" of black on the left and right sides to allow for slight picture shifting, but make sure to go though the entire file to check if one segment is drastically diffrent, as you can adjust for that or make a targeted export later by noting the start frame and end frame numbers. 
+xx  
+
+## Step 2 - Video Levels
+
+Ensure black/white levels are corrected, the image area around your active picture should be 100% black and the contrast should look correct across the frame, if you have colour-bars your can visually check also that nothing is clipping and all the details are still retrained in the whites. 
+
+`--ire0_adjust` for NTSC/PAL normally provides you a correct baseline starting point for black/white levels. 
+
+<img src="assets/ld-analyse-rev8/ld-analyse_video_parameters.png" width="" height="">
+
+The `Reset` buttons return the black or white level to their standard values. For NTSC video, there are two black level reset buttons, one for standard NTSC and one for the Japanese NTSC-J standard; if you selected the wrong NTSC variant when decoding the video, you can use this to switch between NTSC and NTSC-J.
+
+> [!NOTE]  
+> The difference between the white and black levels is used to adjust the scaling of colour information, so you should set the black/white levels correctly before adjusting the chroma gain.
+
+
+## Step 3 - Save
+
+
+Ensure you acutally save your updated information via `File --> Save JSON` or changes will not be carryed to the chroma-decoder
+
+
+## Step 4 - Colour Control 
+
+
+The `chroma-decoder` / `chroma gain` / `chroma phase` / `luma noise reduction` adjustmetns are currently not tied to the metadata workflow, so when you make adjustments in ld-anlyse visually, you then must manually copy these config options over to your export command it to take any affect outhwewise it will use the deafults for the format type.
+
+
+## Step 5 - Audio
+
+
+Due to audio being seprated from the video decoding process, there is corrently no off-set metadata intergrated, so assuming the audio capture comes from single source RF captures (video8/hi8/ntsc betamax) or from a misrc/clockgen workflow.
+
+You normally will have hifi and or linear audio tracks, this will be processed via [auto audio align](Auto-Audio-Align) and outher tools that read the standard video JSON metadata for off-sets and thus adjusting the audio files and keeping your audio in sync and ready to mux with your video file rather then correcting in an NLE (non-linear editor i.g DaVinchi Resolve for example) which takes much more time. 
+
+
+# Using tbc-video-export
+
 
 > [!TIP]  
 > The output name and directory will be the same as the input unless manually defined by the user.
@@ -48,7 +93,7 @@ Windows
 
     tbc-video-export.exe Input-Media.tbc
 
-The export tool takes `filename.tbc` / `filename_chroma.tbc` and metadata from the `.json` and create video files automatically for PAL or NTSC it can also timecode based off VITC data if present.
+The export tool takes `filename.tbc` / `filename_chroma.tbc` and metadata from the `.json` and create video files automatically for PAL or NTSC it can also set inital timecode based off VITC data if it was read by `ld-process-vbi` beforehand.
 
 
 The default output format is:
@@ -56,7 +101,7 @@ The default output format is:
 - `Aspect Ratio 4:3` 
 - `760x488 NTSC` or `928x576 PAL`
 - `Interlaced Top Field First`
-- `Video Codec: FFV1 10-bit 4:2:2` (70-100 Mb/s)
+- `Video Codec: FFV1 10-bit 4:2:2` (60-100 Mb/s)
 - `Audio Codec: FLAC`
   
 
@@ -157,8 +202,6 @@ Input rate of your audio file in Hz i.e `46875 for clockgen baseband` or `48000 
 - `--rf-video-sample-rate-hz`
 
 Capture rate of your base file this normally will be `40000000` (40Msps) or `20000000` (20Msps) & `16000000` (16Msps) for down-sampled captures.
-
-
 
 
 > [!TIP]  
@@ -278,9 +321,9 @@ Standard Profiles:
 
 | Profile Name  | Codec         | Compression Type     | Bit-Depth | Chroma Sub-Sampling | Audio Format | Container | File Extension | Bitrate    |
 |---------------|---------------|----------------------|-----------|---------------------|--------------|-----------|----------------|------------|
-| ffv1          | FFV1          | Lossless Compressed  | 10-bit    | 4:2:2               | FLAC Audio   | Matroska  | .mkv           | 70-100mbps |
+| ffv1          | FFV1          | Lossless Compressed  | 10-bit    | 4:2:2               | FLAC Audio   | Matroska  | .mkv           | 60-100mbps |
 | ffv1_8bit     | FFV1          | Lossless Compressed  | 8-bit     | 4:2:2               | FLAC Audio   | Matroska  | .mkv           | 40-60mbps  |
-| ffv1_pcm      | FFV1          | Lossless Compressed  | 10-bit    | 4:2:2               | PCM Audio    | Matroska  | .mkv           | 70-100mbps |
+| ffv1_pcm      | FFV1          | Lossless Compressed  | 10-bit    | 4:2:2               | PCM Audio    | Matroska  | .mkv           | 60-100mbps |
 | ffv1_8bit_pcm | FFV1          | Lossless Compressed  | 8-bit     | 4:2:2               | PCM Audio    | Matroska  | .mkv           | 40-60mbps  |
 
 Editing Profiles:
@@ -322,11 +365,12 @@ Broadcast Profiles:
 
 Adjust values in ld-analyse to have your rough numbers
 
-`--chroma-gain`    Chroma Level (Gain) factor applied to chroma components. `0 to 2` (Default `1`)
 
-`--chroma-phase`   Phase rotation applied to chroma components (degrees) `-180 to 180` (Default `0`)
-
-`--luma-nr`        Luma noise reduction level in dB. (decimal range) `0 to 10`  (Default `0`)
+`--chroma-gain`         Chroma Level (Gain) factor applied to chroma components. `0 to 2` (Default `1`)
+     
+`--chroma-phase`        Phase rotation applied to chroma components (degrees) `-180 to 180` (Default `0`)
+     
+`--luma-nr`             Luma noise reduction level in dB. (decimal range) `0 to 10`  (Default `0`)
 
 `--transform-threshold` Transform PAL chroma sensitivity (decimal range) `0 to 1` (Default `0.4`) 
 
@@ -362,6 +406,7 @@ NTSC: `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
 
 
 ### Set Metadata
+
 
 `--metadata key value`  
 
