@@ -20,7 +20,7 @@ RF Capture solutions should be selected based off the tape formats or format you
 Desktop/Laptop/Server Platform
 
 - CPU: Ryzen 5000/7000 | Apple Arm M series | Intel i7 6th gen or newer
-- Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding & CUDA accelerated FLAC compression)
+- Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding)
 - Operating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage Capture: 2-8TB   SSD or RAID Recommended
 - Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc)
@@ -34,7 +34,7 @@ Desktop/Laptop/Server Platform
 - Operating System: Linux (Mint/Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage 500GB-2TB 7200 RPM HDD
 
-Office PC with an Intel i7 or i5 quad-core CPU from 2008-Current day is more then enough powerful enough to capture, and will in most 2012 and newer chips will also be able to do real-time FLAC compression during capture thanks to multi-threading support.
+Office PC with an Intel i7 or i5 quad-core CPU from 2008-Current day is more then enough powerful enough to capture, and will in most 2012 and newer chips will also be able to do real-time FLAC compression during capture thanks to multi-threading support as long as you have FLAC v1.5.0 or newer installed.
 
 But decoding should not be expected to be faster than 2-3fps on very old hardware, 5fps and faster on higher end 2017 and newer hardware.
 
@@ -57,7 +57,7 @@ MacOS is limited to the DdD/MISRC platform for capturing, Windows has its own dr
 ## Decode Software Suite
 
 
-There is 2 ways to use the decode software suite, self-contained or built locally.
+There is 2 ways to use the decode software suite, self-contained or built locally from source, each operating systems has its own steps and notes.
 
 
 - [Linux Install Docs](https://github.com/oyvindln/vhs-decode/wiki/Linux-Build)
@@ -65,7 +65,7 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 - [MacOS Install Docs](https://github.com/oyvindln/vhs-decode/wiki/MacOS-Build)
 
 > [!TIP]  
-> If making cold store archives you will want to bundle the source code and self-contained binary's together.
+> If making cold store archives you will want to bundle the source code and or self-contained binary's together with said archive.
 
 - [Demo Media to Test](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data)
 
@@ -73,23 +73,21 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 # Pick your capture hardware
 
 
-[Workflow Guide](Workflow-Guide)
+Full format & device breakdown is on the [Workflow Guide](Workflow-Guide)!
 
-## PCie 1x (1-2 1x slots)
+### PCie 1x (1-2x slots) - Most Affordable
 
-- CX Card 1x - Ideal for single channel formats Video8/Hi8 &  Betamax (HiFi only) NTSC.
+- [CX Card](CX-Cards) 1x - Ideal for single channel formats Video8/Hi8 &  Betamax (HiFi only) NTSC.
 
-- Clockgen Mod 2x CX Cards + 1x Audio ADC - shared clock source - Adjustable for wide range of formats ideal for VHS, Betamax, U-matic etc 
-
-(Combines a clock generator with a standard audio ADC allowing for synchronised multichannel capture on the cheap of Video RF / HiFi RF + Deck audio) 
+- [Clockgen Mod](Clockgen-Mod) - Ideal for VHS, Betamax, U-matic as it combines two CX Cards and a Audio ADC all 3 devices use shared clock source allowing for practical Video & HiFi or Linear audio synchronised capture as there is no hardware "drift". 
 
 
-## USB 3.0 but more expensive is 2 options
+### USB 3.0 - More Expensive
 
 
-- DdD - DomesDay Duplicator (ideal for LaserDisc and Video8/Hi8 normal HiFi tapes)
+- [DdD](https://github.com/simoninns/DomesdayDuplicator/) - DomesDay Duplicator (ideal for LaserDisc and Video8/Hi8 normal HiFi tapes)
 
-- MISRC - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel V1.5 & V2.5 has intergrated 4ch of audio capture. 
+- [MISRC]() - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel V1.5 & V2.5 has intergrated 4ch of audio capture. 
 
 
 ## Basic Command Line Interface "CLI" Guide
@@ -109,7 +107,7 @@ A "directory" is simply a folder in the system, avoid spaces on files and folder
 
 `sudo su` Admin permissions access or run/delete anything.
 
-This is universal for Windows / MacOS / Liunx - The tools are CLI easyer to maintain then a GUI, easy to use remotely and very little changes to worry about once learned please read the builds doc for your respective OS your going to operate decode on. 
+This is universal for Windows / MacOS / Liunx - The tools are CLI easyer to maintain then a GUI, easy to use remotely and very little changes to worry about once learned, please read the builds doc for your respective OS your going to operate decode on as formatting can slightly differ.
 
 > [!TIP]  
 > You can write out and or modify example commands and note them down in a txt or md file then simply copy, edit, paste when needed. 
