@@ -9,6 +9,11 @@ Sub-Page [FAQ - Frequently Asked Questions](FAQ)
 # System Hardware Requirements 
 
 
+RF Capture solutions should be selected based off the tape formats or format you wish to capture
+
+- [The Hardware Selection / Workflow Guide](Workflow-Guide).
+
+
 ## Recommended:
 
 
@@ -24,23 +29,29 @@ Desktop/Laptop/Server Platform
 ## Minimum:
 
 
-- CPU: Intel 3rd gen / Ryzen 1000 Series
-- Graphics Card: Integrated Graphics
-- Operating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
+- CPU: Intel 3rd gen (2010s era) / Ryzen 1000 Series (2016+ era)
+- Graphics Card: Integrated Graphics (only teletext decoding uses GPU processing)
+- Operating System: Linux (Mint/Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage 500GB-2TB 7200 RPM HDD
 
-Office PC with a Intel i7 or i5 from 2008-Current day should be powerful enough to capture, but decoding should not be expected to be faster then 2-3fps.
+Office PC with an Intel i7 or i5 quad-core CPU from 2008-Current day is more then enough powerful enough to capture, and will in most 2012 and newer chips will also be able to do real-time FLAC compression during capture thanks to multi-threading support.
+
+But decoding should not be expected to be faster than 2-3fps on very old hardware, 5fps and faster on higher end 2017 and newer hardware.
+
+Higher Sample Rate = More Data = Slower Decoding
+
+A 40msps file will take longer then a 20msps file or a 10msps HiFi file will do 1-3x real-time as it's much less range of data for decoders to look at and handle. 
 
 
 > [!TIP]  
-> Used high end hardware from a couple years ago is always better then very old low end or modern low to middle end hardware.
+> Used high-end hardware from 2017 or 2-4 years of current new generation of chips (CPUs) is always better than very old low end, modern low to middle end hardware or "low power" hardware options. 
 
 
 For non-Linux and just people who are new to CLI or Command Line Interfaces users we recommend [Linux Mint Cinnamon](https://www.linuxmint.com/download.php) over Ubuntu if your entirely unfamiliar with Linux with a [simple setup guide](https://www.wikihow.com/Install-Linux-Mint).
 
-The most flexible and cost effective capture and decode setup will be with Linux, but initial capture can always be done though a in-expensive USB boot using the Linux Live Boot workflow with CX Cards. 
+The most flexible and cost-effective capture and decode setup will be with Linux on desktop hardware but initial capture can always be done though a in-expensive USB boot using the Linux Live Boot workflow with CX Cards. 
 
-MacOS/Windows are entirely workflow supported for decoding and exporting to video files.
+MacOS is limited to the DdD/MISRC platform for capturing, Windows has its own driver/clockgen mod implementation. 
 
 
 ## Decode Software Suite
@@ -62,13 +73,23 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 # Pick your capture hardware
 
 
-- CX Card (Ideal for Video8/Hi8, but best to go for clockgen mod for VHS etc)
-- Clockgen Mod (Combines a clock genarator with an standard audio ADC allowing for synchronised multichannel capture on the cheap) 
+[Workflow Guide](Workflow-Guide)
 
-For USB 3.0 but more expensive is 2 options
+## PCie 1x (1-2 1x slots)
 
-- DdD - DomesDay Duplicator 
-- MISRC - Multi Input Simultaneous Raw RF Capture
+- CX Card 1x - Ideal for single channel formats Video8/Hi8 &  Betamax (HiFi only) NTSC.
+
+- Clockgen Mod 2x CX Cards + 1x Audio ADC - shared clock source - Adjustable for wide range of formats ideal for VHS, Betamax, U-matic etc 
+
+(Combines a clock generator with a standard audio ADC allowing for synchronised multichannel capture on the cheap of Video RF / HiFi RF + Deck audio) 
+
+
+## USB 3.0 but more expensive is 2 options
+
+
+- DdD - DomesDay Duplicator (ideal for LaserDisc and Video8/Hi8 normal HiFi tapes)
+
+- MISRC - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel V1.5 & V2.5 has intergrated 4ch of audio capture. 
 
 
 ## Basic Command Line Interface "CLI" Guide
@@ -76,15 +97,17 @@ For USB 3.0 but more expensive is 2 options
 
 [Universal Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
 
-A "directory" is simply a folder in the system, avoid spaces on files and folders otherwise you will have to `"wrap/the/folder/path"` like so for the applications to find the files this is done automatically on drag and drop for most Command Prompts or Terminals. 
+A "directory" is simply a folder in the system, avoid spaces on files and folders otherwise you will have to `"wrap/the/folder/path"` like so with `"` for the applications to find the files this is done automatically on drag and drop for most Command Prompts or Terminals. 
 
 `cd`  To enter into an directory.
 
 `cd ..` To go back an directory.
 
-`./` Runs a script or application in a local directory. (Linux/Unix)
+`./` Runs a script or application in a local directory. (Linux/Unix/Powershell)
 
 `CTRL + C` Kills the current process in a terminal.
+
+`sudo su` Admin permissions access or run/delete anything.
 
 This is universal for Windows / MacOS / Liunx - The tools are CLI easyer to maintain then a GUI, easy to use remotely and very little changes to worry about once learned please read the builds doc for your respective OS your going to operate decode on. 
 
@@ -247,7 +270,7 @@ There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+
 
 [Media Archive Guide](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide) & [LTO Tape Guide](https://github.com/oyvindln/vhs-decode/wiki/LTO-Linear-Open-Tape-Guide)
 
-Currently, we only have M-Disk & DataLifePlus, DM Archive as a solid archive format widely alliable using the standard Blu-Ray format
+Currently, we only have M-Disk & DataLifePlus as a solid archive format widely on the market using the standard Blu-Ray format
 
 `25GB SL`, `50GB DL`, `100GB TL` & `128GB Sony` 
 
