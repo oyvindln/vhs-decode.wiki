@@ -29,9 +29,14 @@ The order of explaining and demonstrating the projects one should keep in mind.
 
 The 3 part process is as follows:
 
-`Hardware FM RF Capture` --> `Decoding FM Audio to PCM Digital` & `Decoding FM Video to CVBS or S-Video digital .tbc files` 
+`FM RF Archival` + `Software Decoding`
 
-`Decoding colour from CVBS or S-Video .tbc files` --> `Encoding digital YUV video files`.
+`Hardware FM RF Capture` --> `Decoding FM Audio to PCM Digital` & `Decoding FM Video to 4fsc CVBS or S-Video digital .tbc files` 
+
+`Decoding chroma & luma from CVBS or S-Video .tbc files` --> `Encoding digital YUV 10-bit 4:2:2 video files`.
+
+
+<img src="assets/images/Signal-Examples/Signals-Path-Of-Decode-2.png"  width="1000" height="">
 
 
 ## Capture
@@ -39,9 +44,9 @@ The 3 part process is as follows:
 
 - `FM RF Capture` 
 
-This should be referred to as the `FM RF Archival Method` as it's the most direct and clear definition, as capture should not be conflated or limited by association with any particular hardware product or software processing chain, its just the ingest method for the decode projects, but an archival method in of its self using any [analogue to digital converters](https://github.com/oyvindln/vhs-decode/wiki/Technical-Breakdowns) with enough sampling rate and suitable frequency input range per format.
+This should be referred to as the `FM RF Archival Method` as it's the most direct and clear definition, as capture should not be conflated or limited by association with any particular hardware product or software processing chain, its just the ingest method for the decode projects in generic PCM samples, but an archival method in of its self using any viable [analogue to digital converters](https://github.com/oyvindln/vhs-decode/wiki/workflow-guide) with enough sampling rate and suitable frequency input range per format.
 
-It's the equivalent of just capturing PCM lossless audio from microphones or baseband (linear/non-modulated) tape directly in concept and data formatting it is a standard waveform just like audio, you can literally open a FLAC compressed archive and cut individual fields/frames out of a signal and decode it via any standard audio editing DAW.
+It's the equivalent of just capturing PCM lossless audio from microphones or baseband (linear/non-modulated) tape directly in concept and data formatting it is a standard waveform just like audio, you can literally open a FLAC compressed archive and cut individual fields/frames out of a signal and decode it via any standard audio editing DAW the diffrance is just a few zeros from `KHz` to `MHz` of bandwith.
 
 
 <img src="assets/images/Signal-Examples/ocenaudio_vhs_rf_whole_frame_2_fields_split_view.png" width="600" height="">
@@ -96,7 +101,7 @@ The projects are all under the DomesDay86 discord community umbrella with member
 
 To see more expanded diagram examples see the [The Visual Diagrams Page](https://github.com/oyvindln/vhs-decode/wiki/Diagram-Visuals).
 
-<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-16-by-9.png" width="800" height="">
+<img src="assets/images/graphics/VHS-Decode-Continuous-New-2023-Consumer-Workflow-Clockgen-Current.png" width="800" height="">
 
 After FM RF capture analogue media can then be decoded to the Time Base Corrected format this uses [4fsc sampling](Signal-Sampling) in non-square pixels, this provides the full signal area, covering all possible information in the visible and non-visible areas, it also allows backwards support for playback to analogue systems as media see [Analogue Playback](TBC-To-Analouge) for more information.
 
@@ -114,7 +119,12 @@ These TBC files can be played and inspected with `ld-analyse` (GNU radio too!), 
 
 - Full-Frame (4fsc) Composite & S-Video in a file format (full baseband processing in software)
 
-- Software Time Base Correction
+- Full VBI space and information preservation
+
+- Software Time Base Correction (alongside levels controls in the baseband domain)
+
+- [PAL Tranform 3D](https://www.jim-easterbrook.me.uk/pal/) (Only way for use on 1" Type-C and 2" Quad outside of the BBC archives) 
+
 
 
 ## Software extraction of Vertical Blanking Interval (VBI) data such as:
@@ -155,7 +165,7 @@ This is a "plug & play" USB 3.0 capture device that works on Windows/Linux/MacOS
 The first capture hardware of the projects, a PCIe 1x based computer add-in card, PCIe version was standardised due to noise performance and ease of modification.
 
 ------------
-
+ 
 [MISRC](https://github.com/Stefan-Olt/MISRC)
 
 The MISRC is an expanded platform based on the DdD, but with duel ADC channels and provisions for 4 channels of audio (and can be expanded more for sync/headswitch capture) it's aimed as a USB 3.0 equivalent of the clockgen mod workflow, but easily re-fit with new chips later down the line.
