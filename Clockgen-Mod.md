@@ -140,7 +140,7 @@ If your system is slow and or very low-end direct capture is the safest option, 
 - [SoX Benchmark Script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/sox-benchmark.sh)
 
 
-## Capture Script With Resampling 
+### Capture Script With Resampling 
 
 
 Synchronised capture is all scripted into a single `.sh` file to run it simply download it and define the output path
@@ -482,12 +482,21 @@ Part Sizes
 - 0805 SMD - Resistor & Capacitor
 
 
-# Deployed Clockgen
+# Installed Clockgen
 
 
-(With 3D printed bracket & metal drilled bracket)
+Top Card is card 0 and bottom is card 1 for video and hifi respecitvely, with the modded bracket providing secure bulkheads for standard RCA cables and a BNC to SMA bulkhead for head-switching & sync.
 
-<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height="">
+> [!NOTE]  
+>Although the headswiching is not used by decoding tools currently it can be used for absolute ref for field dropout information. 
+
+<img src="assets/images/Hardware/External-Clock-CX-Card/cxadc-clock-generator-audio-adc-pc-connections.png" width="260" height="">
+
+> [!TIP]  
+> You can order pre-drilled metal brackets [here!](https://ko-fi.com/s/fda0b0569f)
+> 
+<img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height="">
+
 
 
 ## Jig Modified CX Card
@@ -568,7 +577,6 @@ Cut any exsess wire off with a pair of flush or flat cutters, but do not press t
 
 
 
-
 ## Mainboard 
 
 
@@ -576,11 +584,11 @@ Cut any exsess wire off with a pair of flush or flat cutters, but do not press t
 > You can order pre-assembled mainboards or bare PCBs [here!](https://ko-fi.com/s/ef0ed6126c)
 
 > [!WARNING]  
-> Always check via line indicator on SMD ports the polarity of diodes are in-line with indicator on PCB
+> Always check via line indicator on SMD ports the polarity of diodes are in-line with indicator on PCB!
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.09.27_20.42.39.jpg" width="400" height="">
 
-> Gen 2 PCB using SMA for Headswitch/Sync input and 2 clock lines, compatible with the original [3D printed case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
+> Gen 2 PCB using SMA for Headswitch/Sync input and the 2 clock output pads for CX Card 1 & 2, compatible with the original [3D printed case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Mainboard_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.40.33.jpg" width="400" height="">
 
@@ -693,10 +701,11 @@ Setup (as pictured)
 <img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="1000" height="">
 
 
-> RCA Left/Right & Headswitch Input BNC / Clockgen Mainboard
+> RCA Left/Right Audio & Headswitch Input BNC connected to the Clockgen Mainboard.
 
 > [!TIP]  
 > BNC to SMA cable is for the Aux "headswitch" or sync input, this is Optional as its not used by the decoders.
+
 
 # PC Installation
 
