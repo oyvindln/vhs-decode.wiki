@@ -5,6 +5,8 @@ Previous Page [Audio](003-Audio)
 
 Next Page [Video Export Guide](TBC-to-Video-Export-Guide)
 
+<img src="assets/images/Icons/HiFi-Decode_Logo_Bigger_2023_Harry_Munday.png"  width="200" height="">
+
 
 ## Capture 
 
@@ -86,11 +88,16 @@ Windows
 
     decode.exe hifi --threads 8 --system pal --audio_rate 48000 --frequency 40 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
-With GUI
+
+## HiFi-Decode GUI
 
 `--gui` added to any command config. 
 
-<img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height=""><img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-main-menu-dropdown.png"  width="389" height="">
+<img src="assets/images/vhs-decode-gui/hifi-decode-2025-main-window.png"  width="400" height="">
+
+Fully Expanded
+
+<img src="assets/images/vhs-decode-gui/hifi-decode-2025-fully-expanded.png"  width="400" height="">
 
 
 ## TV System
@@ -114,19 +121,7 @@ With GUI
 
 `-f 8`  - RTLSDR
 
-`-f 10` - CX Card Clock Gen Setup
-
-
-### For CX Card Captures:
-
-
-`--cxadc`    28.6 MHz/8-bit  (8fsc)
-
-`--cxadc3`   35.8 MHz/8-bit  (10fsc) 
-
-`--10cxadc`  14.3 MHz/16-bit (4fsc) (Technically 4fsc NTSC)
-
-`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Technically 4fsc PAL)
+`-f 10` - CX Card Clockgen / MISRC v2.5 Setup
 
 
 ## Input via Pipe 
