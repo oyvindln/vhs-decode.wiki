@@ -24,7 +24,7 @@
 - [MISRC](https://github.com/Stefan-Olt/MISRC)
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
 - [CX Cards - Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
-- [DdD - Domesday Duplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator) 
+- [DdD - Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator/wiki/Getting-Started) 
 - [RTL-SDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
 
 ## Hardware Installation
