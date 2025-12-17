@@ -72,6 +72,7 @@ To pull down the GitHub wiki assets/docs if you pull it down via a local clone, 
 
 [Wikipedia Style Write-Up of the TBC Format](https://en.wikipedia.org/wiki/Draft:.TBC_Time_Base_Corrected_Format)
 
+[Justin Arthur - Geometry Sandbox](https://justinarthur.com/av/tools/geometry_sandbox.html)
 
 # Page End
 
