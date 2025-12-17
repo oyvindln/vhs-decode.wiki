@@ -20,17 +20,17 @@
 
 ## Capture Hardware
 
-- [Selecting a Capture Setup - Workflow Guide](Workflow-Guide)
+- [Capture Setup Guide](Workflow-Guide)
 - [MISRC](https://github.com/Stefan-Olt/MISRC)
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
 - [CX Cards - Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
 - [DdD - Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator/wiki/Getting-Started) 
-- [RTL-SDR](https://github.com/oyvindln/vhs-decode/wiki/RTLSDR)
+- [RTL-SDR](RTLSDR)
 
 ## Hardware Installation
 
 - [Hardware Installation Guide](Hardware-Installation-Guide)
-- [Finding RF Locations](Hardware-Installation-Guide#test-point-names)
+- [Finding RF Tap Locations](Hardware-Installation-Guide#test-point-names)
 - [Amplifier Setup Guide](Amplifier-Setup-Guide)
 - [The Tap List Example VCR's](004-The-Tap-List)
 
@@ -39,10 +39,10 @@
 - [Full Command List](Command-List)
 
 - [RF Capture Guide](RF-Capture-Guide)
-   - [Capture Naming Guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide)
+   - [Capture Naming Guide](Capture-Naming-Guide)
    - [RF Compression Guide](RF-Compression-&-Decompression-Guide)
    - [RF Analysis Guide](Advanced-RF-Analysis)
-- [RF Decoding Guide](https://github.com/oyvindln/vhs-decode/wiki/RF-Capture-Decoding-Guide)
+- [RF Decoding Guide](RF-Capture-Decoding-Guide)
    - [ld-analyse Guide](ld-analyse-User-Guide)
    - [ld-tools Suite](ld-decode-tools)
    - [Audio & HiFi Decoding](003-Audio)
@@ -51,12 +51,12 @@
 
 ## VBI Data Extraction & Decoding
 
-- [Visual VBI Data Guide](https://github.com/oyvindln/vhs-decode/wiki/Identifying-vbi-data)
+- [Visual VBI Data Guide](Identifying-vbi-data)
 - [Closed Captioning](Closed-Captioning)
 - [Teletext](Teletext)
 - [WSS Wide - Screen Signalling](Wide-Screen-Signalling)
 - [VITC Timecode](VITC-SMPTE-Timecode)
-- [VITS Signals](https://github.com/oyvindln/vhs-decode/wiki/VITS-Vertical-Interval-Test-Signals) 
+- [VITS Signals](VITS-Vertical-Interval-Test-Signals) 
 - [XDS Data (PBS)](XDS-VBI-Data)
 - [Video ID IEC 61880](VIDEO-ID-VBI-IEC-61880)
 
@@ -89,8 +89,8 @@
 
 ## Other Decoders
 
-- [Composite (CVBS) Decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
-- [HiFi Decode](https://github.com/oyvindln/vhs-decode/wiki/hifi-decode)
+- [Composite (CVBS) Decode](CVBS-Composite-Decode)
+- [HiFi Decode](hifi-decode)
 - [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 - [MUSE Decode](https://bitbucket.org/staffanulfberg/ldaudio/src/master/musecpp/)
