@@ -48,13 +48,17 @@ LaserDisc HDVS, Hi-Vision are MUSE system that we need more samples of baseband 
 
 [Technical Doc](Technical-Breakdowns)
 
-`vhs-decode` (tape decoding) creates a 4fsc sampled Composite `.tbc` or S-Video `.tbc` & `_chroma.tbc` file pair Y/C or S-Video style allows inspection or dedicated selection of what channels are used in video export if the Luma or Y channel has something usable but the colour is so bad as to destroy the image you can just export the luma data for example before its combined with colour information. 
+`vhs-decode` (tape decoding) creates a 4fsc sampled Composite `.tbc` or S-Video `.tbc` & `_chroma.tbc` file pair Y/C or S-Video style.
+
+This 4fsc file allows inspection or dedicated selection of what channels are used in video export if the Luma or Y channel has something usable but the colour is so bad as to destroy the image you can just export the luma data for example before its combined with colour information to make a standard colourised video frame.
 
 `ld-decode` (LaserDisc Decoding) produces only a Composite `.tbc` and `.pcm` for stereo/mono analogue audio.
 
-`.efm` Produced by ld-decode for digital data, audio data is decoded to `.dts` or `.ac3` with `ld-efm-decoder`, but there can also be outher data such as in the case of the Domesday 86 discs.
+`.efm` Produced by ld-decode for digital data.
 
-`cvbs-decode` (RAW Composite decoding) produces only a Composite `.tbc`.
+Audio data is decoded to `.dts` or `.ac3` with `ld-efm-decoder`, but there can also be outher data such as in the case of the Domesday 86 discs.
+
+`cvbs-decode` (RAW Composite decoding) produces only a Composite `.tbc` it basically just re-samples and TBC's the input file as its not actually "decoding" the signal to anything just cleaning and reformatting it to decode standard `.tbc` for use with the toolchain.
 
 > [!NOTE]
 > All 3 decoders produce a critical `.log` & `.json` metadata file that contains format, SNR, Timecode, TV System and more it should always be saved.
@@ -62,15 +66,32 @@ LaserDisc HDVS, Hi-Vision are MUSE system that we need more samples of baseband 
 > [!TIP]
 > During decoding, ld-analyse can be used to view the state of progress visually and to see the current statistics data of your decode such as bSNR (black signal to noise ratio) values.
 
-After decoding, black and white video levels & chroma decoder settings can be adjusted inside of [ld-analyse](ld-analyse-User-Guide), alongside the horizontal output area position (i.g whare the left and right start/end of the render is of the 4fsc signal frame allowing you to correct left/right bias offsets), then via [tbc-video-export](TBC-to-Video-Export-Guide) can said adjusted values be applyed to the `.tbc` --> Video files conversion phase for your final working video file.
 
-------------------------------
+### Post Decode - Video
 
-For FM Audio (HiFi-Decode & RTLSDR)
+After inital decoding, the black & white video levels & chroma decoder settings can be adjusted inside of [ld-analyse](ld-analyse-User-Guide).
 
-HiFi-Decode Produces a PCM sampled audio stream it can be direct PCM `.wav` files or 2:1 compressed with FLAC so a `.flac` audio file ready for playback or muxing into your final video files (44.1/48/92/192khz selectable output modes) depending on your NLE (non-linear editor i.g Resolve) you may wish to keep to all PCM for all but final archival files.
+> [!CAUTION]
+> chroma-decoder settings are not saved into the metadata, these values will have to be manually set on tbc-video-export or ld-chroma-decoder.
 
-RTLSDR-Decode is a real-time GNURadio based decoder/encode script that creates a 8msps `.u8` RF file, a 48khz `.flac` audio file and decodes the signal live with a 1-3sec delay, this is more useful as a probe testing tool to find and test HiFi signal test points then it is a standard capture method as it does not share a clock source thus will have a drift and offset from any captured or decoded video information. 
+The main thing users needs to check and adjust is the horizontal output adjustment i.g where the left and right start/end of the active image area from the decoded .tbc files begins allowing you to correct left/right bias offsets which is very common on tape or some CVBS sources.
+
+So your final chroma-decoded and encoded video file is nice and properly centred, this "centering" metadata is then passed to the export end of things.
+
+### Post Export - Audio
+
+Linear audio in `FLAC` or `WAV` PCM format assumed captured from a [clockgen](clockgen-mod) or [MISRC]() setup should only require passing to [auto audio align](auto-audio-align) after the video decoding has finished so it can be re-timed to the decoded picture frames and not have any synchronisation issues.
+
+`HiFi-Decode` decodes your FM RF HiFi audio captures to a PCM sampled audio stream it can be direct PCM `.wav` files or 2:1 compressed with FLAC so a `.flac` with  48khz 24-bit default for the sampling.
+
+
+`RTLSDR-Decode` is a real-time GNURadio based decoder/encode script that creates a 8msps `.u8` RF file, a 48khz `.flac` audio file and decodes the signal live with a 1-3sec delay, this is more useful as a probe testing tool to find and test HiFi signal test points then it is as a capture method. this is due to the issue of not using a shared clock source with the video capture, it will not have a common time base to use for off-set calculations. 
+
+
+## Export to Video
+
+
+The final export is mainly automated with [tbc-video-export](TBC-to-Video-Export-Guide) it will use said adjusted values applyed to the metadata with ld-analyse associated with the input `.tbc` when generating your final video file.
 
 
 ## Resource Usage 
@@ -97,6 +118,8 @@ There are 4 decoders & 1 tool are bundled inside vhs-decode repository and binar
 - Input file & Out file Name.
 
 - Tape Format i.g  `--tape_format VHS` or `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR`.
+
+- Tape Speed i.g `--tape_speed LP` or `SP` or `ELP` this can make a large difference on some tapes so it is always good to note and use the correct speed config or `SP` will be assumed. 
 
 > [!NOTE]
 > HiFi-Decode only has NTSC/PAL speed rates (VHS & 8mm), and only a single 8mm mode for Video8/Hi8.
