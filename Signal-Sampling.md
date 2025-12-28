@@ -73,7 +73,7 @@ Four times the frequency of SC (sub-carrier)
 
 The digital sampling rate of a composite baseband video signal with respect to the sub-carrier frequency of an NTSC or PAL analogue video signal.
 
-If you have ever wondered why there is 14.3/28.6 & 17.7/35.4 rates on equipment like CX Cards it's due to this data acquisition and signal handling standard.
+If you have ever wondered why there is 14.3Mhz/28.6MSPS & 17.7MHz/35.4MSPS rates on equipment like CX Cards it's due to this data acquisition and signal handling standard.
 
 
 ### NTSC (SMPTE 244M)
@@ -106,6 +106,43 @@ Full Signal Frame: 1135x625
 Active Picture Area: 720x576
 
 IMX Resolution: 720x608 (VBI space preserved, in frame)
+
+
+## 4fsc in application of decode
+
+
+`NTSC: 4/times line period ≈ 14.31818 MHz × 63.556 µs ≈ 910 samples/line.`
+
+`PAL: 17.734476 MHz × 64 µs ≈ 1135 samples/line (1135 + fraction "half line", handled in practice).`
+
+Active lines (visible picture):
+
+NTSC: ~480–486 (from 525 total lines, minus vertical blanking).
+
+PAL: 576 (from 625 total lines).
+
+This yields full-frame sampled resolutions like:
+
+NTSC: 910 × 525 (or 910 × 486 active).
+
+PAL: 1135 × 625 (or ~1135 × 576 active).
+
+Decode outputs: 760x488 and 928x576 effectively a power of 2/16 padding, as you can't have fractional pixels for the half-lines of sampling into the pixel domain square or non-square. 
+
+Example for NTSC active horizontal scan time / total horizontal scan time * total TBC horizontal width = 52.8(5) / 63.(5) * 910 = 756.79(54), or 757 since you can't have fractional pixels. Add a pixel to make it a multiple of two and avoid those potential issues, add two more to have a single-pixel buffer on each end, and voila: 760. Similarly, for vertical resolution, take the 486 visual scanlines and add two to get the same one-pixel buffer: 488. 
+
+928x576 avoids re-scaling the almost-4fsc sample rate that decode uses internally for PAL .tbc storage where each line is 1135 samples long (and 52us out of 64us is active - which would be 922 samples wide - 928 is a convenient, slightly wider than 4:3/16:9 line length)
+
+It's not 4fsc precisely in PAL because decode uses orthogonal sampling with a whole number of samples per line, whereas 4fsc sampling in PAL is 1135 + (4/625) samples per line. (The EBU PAL 4fsc format has 623 lines of 1135 samples per frame plus two lines of 1137 samples per line, one in each field)
+
+NTSC has a whole number of 4fsc cycles per line, so NTSC decode .tbcs are precisely sampled at 4fsc (though I don't think they are phase locked to burst as per the 4fsc digital specs used in broadcast)
+
+928x576 avoids re-scaling the almost-4fsc sample rate that decode uses internally for PAL .tbc storage where each line is 1135 samples long (and 52us out of 64us is active - which would be 922 samples wide - 928 is a convenient, slightly wider than 4:3/16:9 line length)
+
+It's not 4fsc precisely in PAL because decode uses orthogonal sampling with a whole number of samples per line, whereas 4fsc sampling in PAL is 1135 + (4/625) samples per line. (The EBU PAL 4fsc format has 623 lines of 1135 samples per frame plus two lines of 1137 samples per line, one in each field)  NTSC has a whole number of 4fsc cycles per line, so NTSC `.tbcs` are precisely sampled at 4fsc (though I don't think they are phase locked to burst as per the 4fsc digital specs used in broadcast)
+
+Decode's implementation of 4fsc PAL is non-orthogonal, ld-decode was built around keeping things things orthogonal so all the samples align vertically, so went for not-quite-4fsc, without the 4/625 25Hz PAL offset.
+
 
 
 # Sub-Carrier
