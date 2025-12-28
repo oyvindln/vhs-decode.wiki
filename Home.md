@@ -15,6 +15,7 @@ VHS-Decode is part of a family of software sharing the same tools & developers!
 ## Start Here!
 
 
+- [Workflow Guide](Workflow-Guide)
 - [The Frequently Asked Questions](FAQ)
 - [Discord Community](https://discord.gg/pVVrrxd)
 
