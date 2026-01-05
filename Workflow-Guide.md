@@ -50,10 +50,11 @@ This also apply's to direct CVBS or Composite RAW captures from camaras, you wil
 
 # Multi-Channel 
 
+
 - VHS (HiFi)
 - Betamax (HiFi)
 
-These are formats such as VHS & Beta HiFi which have 2 physically separate paths for Audio HiFi FM and Video FM signals, alongside the potential for 1-2 channels of Linear audio.
+These are formats such as VHS & Beta HiFi which have 2 physically separate paths (thus 2x RF Tap points) for Audio HiFi FM and Video FM signals, alongside the potential for 1-2 channels of Linear audio.
 
 This requires multiple channels with the same capture clock source and timing trigger for start and stop to have accurate post synchronisation.
 
@@ -80,7 +81,7 @@ In the case of BetaCam SP with AFM or FM stereo audio tapes, a 3rd ADC is requir
 | [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0      | 50Ohm     | Single Channel - HiFi FM Only      |
 | [MISRC V1.5/V1.5a](https://github.com/Stefan-Olt/MISRC)                   | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel                       |
 | [MISRC V2.5](https://github.com/Stefan-Olt/MISRC)                         | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel with 4ch Audio        |
-    
+
     
 > [!NOTE]
 > The termination or impedance values are for note of use with [ADA4867 amplifiers](Amplifier-Setup-Guide).
