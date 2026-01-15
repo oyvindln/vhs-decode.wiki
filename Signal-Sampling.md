@@ -59,11 +59,18 @@ The best layman's example of this is HiFi 20hz to 20khz (Witch is around the ave
 * mHz is a million Hz
 * MSPS is a million samples per second
 
-Oversampling is just the practice of capturing far more information than the potential of the source information, this just wastes space in simple terms and is always preferable.
 
-Undersamping where signal information is lost due to lack of range of signals being captured, this can degrade quality or entirely break the source of what's being captured.
+### Oversampling 
 
-Downsampling is where redundant signal information is reduced, typically with an low or high pass filter so signals below or above the range of what's wanted is removed, thus decreasing the space yet also the compression efficiency.
+This is just the practice of capturing far more information than the potential of the source information, this just wastes space in simple terms and is always preferable.
+
+### Undersamping 
+
+This is where signal information is lost due to lack of range of signals being captured, this can degrade quality or entirely break the source of what's being captured.
+
+### Downsampling 
+
+This is where redundant signal information is reduced, typically with an low or high pass filter so signals below or above the range of what's wanted is removed, thus decreasing the space yet also the compression efficiency.
 
 
 # 4fsc
@@ -73,13 +80,17 @@ Four times the frequency of SC (sub-carrier)
 
 The digital sampling rate of a composite baseband video signal with respect to the sub-carrier frequency of an NTSC or PAL analogue video signal.
 
-If you have ever wondered why there is 14.3Mhz/28.6MSPS & 17.7MHz/35.4MSPS rates on equipment like CX Cards it's due to this data acquisition and signal handling standard.
+The acquisition sampling rate (initial ADC stage) however varies normally 28.6MSPS to 54MSPS in range, so if you have ever wondered why there is 14.3Mhz/28.6MSPS & 17.7MHz/35.4MSPS rates on for key example the CX Cards, but it's due to this acquisition rate of the initial analog to digital side. 
+
+
+> [Note EBU Rec. 601](https://tech.ebu.ch/docs/techreview/trev_304-rec601_wood.pdf)
 
 
 ### NTSC (SMPTE 244M)
 
 
 <img src="assets/images/example-media/Full-Frame-Exports/VHS-AC3-Full-Frame-4fsc-NTSC.png"  width="500" height="">
+
 
 FPS: 29.97
 
@@ -96,6 +107,7 @@ IMX Style Resolution: 720x512 (VBI space preserved, in frame)
 
 
 <img src="assets/images/example-media/Full-Frame-Exports/SVHS-Colourbars-Full-Frame-4fsc-PAL.png"  width="500" height="">
+
 
 FPS: 25
 
