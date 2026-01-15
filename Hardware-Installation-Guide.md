@@ -226,7 +226,7 @@ The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_
 ## Building a Soldering Kit
 
 
-- Sn 63/37 Pb Leaded Solder [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_oozJx6h) (Good quality and better melting point then 60/40)
+- Sn 63/37 Pb Leaded (0.8mm) - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c4lfQenz) or [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_oozJx6h) (Good quality and better melting point then 60/40)
 
 - [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf) / [Amaoe M50/M53](https://s.click.aliexpress.com/e/_c3rGNJmJ)
 
@@ -1116,17 +1116,6 @@ Video RF + HiFi RF routed to the amplifier then to BNC bulkheads.
 > There is a [Cables & Adaptors List/Guide](https://github.com/happycube/cxadc-linux3/wiki/What-Cables-To-Use)!
 
 
-## DdD
-
-
-Use 50Ohm BNC cables or a [direct coupler](https://s.click.aliexpress.com/e/_DBSsTZv) for the [Domesday Duplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator).
-
-<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
-
-> [!CAUTION]
-> The DdD should always have a shielded case and or be isolated from contact with the metal lids of VCRs.
-
-
 ## CX Cards
 
 
@@ -1141,6 +1130,17 @@ For [CX Cards](CX-Cards) use the Luma Pin with an [S-Video](https://github.com/h
 [Clockgen mod](Clockgen-Mod) has 2x CX Card with BNC Mod, C31 Mod, the 2 cards do Video RF + HiFi with an PCM1802 for Linear (or deck decoded HiFi audio) in sync capture.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.15_21.49.25.jpg" width="267" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="600" height="">
+
+
+## DdD
+
+
+Use 50Ohm BNC cables or a [direct coupler](https://s.click.aliexpress.com/e/_DBSsTZv) for the [Domesday Duplicator](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator).
+
+<img src="assets/images/Hardware/DdD-Sony-ILCE-7RM3-2023.02.02-10.26.22.PNG" width="500" height="">
+
+> [!CAUTION]
+> The DdD should always have a shielded case and or be isolated from contact with the metal lids of VCRs.
 
 
 # Page End

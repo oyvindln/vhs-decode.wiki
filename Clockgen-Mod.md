@@ -355,7 +355,7 @@ Fix Capture Script Permissions
 
 3. The Pi Pico displays as a USB storage device if working.
 
-4. Simply drag and drop the test firmware onto the filesystem, and it will automatically flash
+4. Simply drag and drop the test firmware onto the file system, and it will automatically flash
 
 > [!NOTE]  
 > If the unit blinks then its all good to reset and proceed.
@@ -459,11 +459,11 @@ Cables:
 
 Tools:
 
-It's worth reading the [Hardware Installation Guide](Hardware-Installation-Guide) as this fully covers what tools are recommneded to build boards and do RF Tappping! 
+It's worth reading the [Hardware Installation Guide](Hardware-Installation-Guide) as this fully covers what tools are recommended to build boards and do RF Tappping! 
 
 - [3rd Arm Clip Holder or Vice Clamp](https://s.click.aliexpress.com/e/_c3k6RnCf)
 - Soldering Iron / Bevel Type Tip
-- 63/37 0.8mm - [Mechanic HX-T100](https://s.click.aliexpress.com/e/_c363VeXp) or better (i.g Siliverline or Kestral 60/40)
+- 63/37 0.8mm - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c4lfQenz) or better (i.g Siliverline or Kestral 60/40)
 - Side Cutters
 - 99.9% IPA
 - [Desoldering Gun](https://s.click.aliexpress.com/e/_c3uIZUWX) or [ENGINEER SS-02 Solder Sucker](https://s.click.aliexpress.com/e/_c3NF9Y6n)
@@ -485,7 +485,7 @@ Part Sizes
 # Installed Clockgen
 
 
-Top Card is card 0 and bottom is card 1 for video and hifi respecitvely, with the modded bracket providing secure bulkheads for standard RCA cables and a BNC to SMA bulkhead for head-switching & sync.
+The top PCIe card is card 0 and bottom is card 1 for video and hifi respectively shortest distance to CPU will always define card 0, with the modded bracket providing secure bulkheads for standard RCA cables and a BNC to SMA bulkhead for head-switching & sync.
 
 > [!NOTE]  
 >Although the headswiching is not used by decoding tools currently it can be used for absolute ref for field dropout information. 
@@ -727,7 +727,7 @@ You will need to run a wire to bridge the two together from the bottom right pin
 > RCA Left/Right Audio & Headswitch Input BNC connected to the Clockgen Mainboard.
 
 > [!TIP]  
-> BNC to SMA cable is for the Aux "headswitch" or sync input, this is Optional as its not used by the decoders.
+> BNC to SMA cable is for the Aux "headswitch" or sync input, this is *optional* as its not used by the decoders today, but could be useful later.
 
 
 # PC Installation
