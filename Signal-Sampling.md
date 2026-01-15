@@ -11,7 +11,7 @@ Source Media Reading --> FM Waveform/Signals on test points --> PCM Sampling (co
 
 Software Decoding --> Baseband Composite (combined) or S-Video (Y/C separated) on file --> Chroma-Decoding (comb-filtering) --> YUV Sampling (digital video files)
 
-Unlike leagcy sampling of baseband video at 4fsc (14.3Mhz NTSC & 17.9Mhz PAL) FM RF Archival is normally sampling at 20/40msps or 10~20MHz bandwidth, but unlike the 28.6MSPS & 38.5MSPS rates of 4fsc, sampled signals can be filtered down to as low as 16MSPS for VHS/Betamax/EIAJ/Video8 at 6~8-bits allowing for vastly smaller source signal archives.
+Unlike legacy sampling of baseband video at 4fsc (14.3Mhz NTSC & 17.9Mhz PAL) FM RF Archival is normally sampling at 20/40msps or `10~20MHz` bandwidth, but unlike the 28.6MSPS & 38.5MSPS rates of 4fsc, sampled signals can be filtered down to as low as 16MSPS for VHS/Betamax/EIAJ/Video8 at `6~8-bits` allowing for vastly smaller source signal archives.
 
 
 # Analog To Digital
@@ -89,7 +89,7 @@ Full Signal Frame: 910x525
 
 Active Picture Area: 720x486 & 720x480
 
-IMX Resolution: 720x512 (VBI space preserved, in frame)
+IMX Style Resolution: 720x512 (VBI space preserved, in frame)
 
 
 ### PAL (EBU 3280)
@@ -105,10 +105,10 @@ Full Signal Frame: 1135x625
 
 Active Picture Area: 720x576
 
-IMX Resolution: 720x608 (VBI space preserved, in frame)
+IMX Style Resolution: 720x608 (VBI space preserved, in frame)
 
 
-## 4fsc in application of decode
+## 4fsc in the decode toolchain
 
 
 `NTSC: 4/times line period ≈ 14.31818 MHz × 63.556 µs ≈ 910 samples/line.`
@@ -187,7 +187,7 @@ Pages 162 to 180
 The following pages give a clear explanation of what 4fsc, S-Video, and Chroma Sampling are, witch are the core surface concepts to understand the processing chain of software tape decoding and how analogue is presented in the digital domain.
 
 
-## 4fsc
+## 4fsc - Poynton
 
 
 Four times the frequency of subcarrier, this is normally based off the composite signal standard for PAL/NTSC.
