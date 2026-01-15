@@ -652,13 +652,27 @@ Secondary:
 > Ensure all parts are populated on the PCB as shown in the top-down photo below if parts are missing you will have issues!
 
 > [!NOTE]  
-> The PCM1802 Board requires a bodge wire bypass mod in most cases if 3.3v lines are not connected, its always good to test with a multi-meter if possible.
+> There are multiple variants of the PCM1802 board floating around. Check for continuity with your multimeter before you start to work out what board you have.
+
+To check what board you have, check for continuity between the following points (as pictured):
+
+- 3.3v and Mode0 Bridge + Pad
+- 5v and Mode0 Bridge + Pad
+- Right Leg of the voltage regulator and 3.3v
+
+<img src="assets/cxadc-clockgen-mod/PCM1802-PadsCheck.jpg" width="400" height=""><img src="assets/cxadc-clockgen-mod/PCM1802-3.3vCheck.jpg" width="311" height="">
+
+If you've got 3.3v (or 5v) to the pads on the back, and the right leg of the voltage regulator goes to the 3.3v pin, then you've got a fully good PCM1802!
+If you've got no connection between 3.3v (or 5v) to the pads on the back and the right leg of the voltage regulator goes to the 3.3v pin - you've got Board Type 1.
+If you've got 5v (or 3.3v) to the pads on the back, and the right leg of the voltage regulator does NOT go to the 3.3v pin - then you've got Board Type 2.
+
+For all board types, you'll need to bridge the MODE0 Pads as well as the MODE1 pads as well as solder on the 8pin 2.54mm header.
 
 
-Parts
+#### Board Type 1 - No 3.3v or 5v to Pads
 
-- PCM1802 Board
-- 8Pin 2.54mm Headder
+
+This variant of the PCM1802 Board requires a bodge wire bypass mod as the 3.3v line needs to be connected to the pads on the back.
 
 Setup (as pictured)
 
@@ -666,6 +680,14 @@ Setup (as pictured)
 - MODE1 bridged pads
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.35.jpg" width="300" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.26.jpg" width="294" height="">
+
+#### Board Type 2 - No 3.3v from voltage regulator to 3.3v Pin
+
+
+This board is missing a trace from the 3.3v regulator to the 3.3v pin.
+You will need to run a wire to bridge the two together from the bottom right pin on the regulator to the 3.3v pin as pictured.
+
+<img src="assets/cxadc-clockgen-mod/PCM1802-3.3vRegulator.jpg" width="300" height="">
 
 
 ### Grounding The PCM1802 to XLR cable shield
