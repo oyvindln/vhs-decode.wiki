@@ -660,7 +660,7 @@ To check what board you have, check for continuity between the following points 
 - 5v and Mode0 Bridge + Pad
 - Right Leg of the voltage regulator and 3.3v
 
-<img src="assets/cxadc-clockgen-mod/PCM1802-PadsCheck.jpg" width="400" height=""><img src="assets/cxadc-clockgen-mod/PCM1802-3.3vCheck.jpg" width="311" height="">
+<img src="assets/cxadc-clockgen-mod/PCM1802_Pads_Check.jpg" width="400" height=""><img src="assets/cxadc-clockgen-mod/PCM1802_3.3v_Check.jpg" width="311" height="">
 
 If you've got 3.3v (or 5v) to the pads on the back, and the right leg of the voltage regulator goes to the 3.3v pin, then you've got a fully good PCM1802!
 If you've got no connection between 3.3v (or 5v) to the pads on the back and the right leg of the voltage regulator goes to the 3.3v pin - you've got Board Type 1.
@@ -681,13 +681,14 @@ Setup (as pictured)
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.35.jpg" width="300" height=""><img src="assets/cxadc-clockgen-mod/Sony_ILCE-6000_2024.01.24_08.10.26.jpg" width="294" height="">
 
+
 #### Board Type 2 - No 3.3v from voltage regulator to 3.3v Pin
 
 
 This board is missing a trace from the 3.3v regulator to the 3.3v pin.
 You will need to run a wire to bridge the two together from the bottom right pin on the regulator to the 3.3v pin as pictured.
 
-<img src="assets/cxadc-clockgen-mod/PCM1802-3.3vRegulator.jpg" width="300" height="">
+<img src="assets/cxadc-clockgen-mod/PCM1802_3.3v_Regulator.jpg" width="300" height="">
 
 
 ### Grounding The PCM1802 to XLR cable shield
