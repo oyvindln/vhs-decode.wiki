@@ -23,7 +23,7 @@ Previous Page [The Tap List](004-The-Tap-List)
 - [Step 01: Find FM RF Test Points](#step-01-find-fm-rf-test-points)
 - [Step 02: Cabling \& Planning](#step-02-cabling--planning)
 - [Step 03: Mounting \& Routing](#step-03-mounting--routing)
-- [Step 04: Striping \& Soldering Cables](#step-04-striping--soldering-cables)
+- [Step 04: Stripping \& Soldering Cables](#step-04-stripping--soldering-cables)
 - [Step 05: Installing a capacitor on your RF tap](#step-05-installing-a-capacitor-on-your-rf-tap)
 - [Step 06: Amplifier Setup](#step-06-amplifier-setup)
 - [RF Tap Setup Examples](#rf-tap-setup-examples)
@@ -57,13 +57,13 @@ Either way you go however this **does not mean** you can neglect the basics of c
 ### Soldered Method
 
 
-This involves simple non-complex surface soldering of a signal and a ground wire (or center wire and outer braid for Coax type used here) from test points or head pre-amplifier pins/legs.
+This involves simple non-complex surface soldering of a signal and a ground wire (or centre wire and outer braid for the coax type used here) from test points or head pre-amplifier pins/legs.
 
 This can be Direct --> Capacitor --> BNC Bulkhead.
 
 Direct --> [ADA4857](amplifier-setup-guide) --> BNC Bulkhead.
 
-The orignal 2020s typical setup was a 3.3~10uf range capacitor in-line to limit signal draw to allow normal stable playback for real-time reference capture during RF capture, now 10uf caps are standard on the [ADA4857](amplifier-setup-guide) amplifyer it's now a non-crtical thing, of note the amlifyer uses intenral deck power but can also take seprate DC battery power.
+The original 2020s typical setup was a 3.3~10uf range capacitor in-line to limit signal draw to allow normal stable playback for real-time reference capture during RF capture. Now 10uf caps are standard on the [ADA4857](amplifier-setup-guide) amplifier; it's now a non-critical thing. Of note, the amplifier uses internal deck power but can also take separate DC battery power.
 
 > [!NOTE]
 > This example is a test point tap, with only a 10uf cap added in-line. 
@@ -72,7 +72,7 @@ The orignal 2020s typical setup was a 3.3~10uf range capacitor in-line to limit 
 
 
 > [!NOTE]
-> This example is a test point tap going to a [ADA4857](amplifier-setup-guide) amplifyer. 
+> This example is a test point tap going to an [ADA4857](amplifier-setup-guide) amplifier. 
 > 
 <img src="assets/images/vhs/Panasonic-HD630/Panasonic-NV-HD630B_ADA4857_Sony_ILCE-7RM3_2024.05.06_09.34.37.jpg"  width="600" height="">
 
@@ -89,7 +89,7 @@ The orignal 2020s typical setup was a 3.3~10uf range capacitor in-line to limit 
 
 Sony decks normally have 2.54mm pin-header test points
 
-(These cables can be made at home with RG316 & 26AGW copper wire via soldering iron, crimper & heat shrink)
+(These cables can be made at home with RG316 & 26 AWG copper wire via soldering iron, crimper & heat shrink)
 
 
 [DuPont Female to BNC](https://s.click.aliexpress.com/e/_DBXtcM3) / [DuPont Male to BNC](https://s.click.aliexpress.com/e/_DldgSHV) / [SMA to DuPont Female](https://s.click.aliexpress.com/e/_DdLP7v1) adapters.
@@ -140,10 +140,10 @@ BNC probes can be used for a solderless hook-up, but may not have as reliable si
 ### Pushpin Method 
 
 
-The pin push method is simply just wedging an capacitor leg into the FPC or flex connector pins, a middle-man approach allows you to just solder to the grounding shield exterior and not touch any components of value with the iron for decks with external head amplifier modules.
+The pin push method is simply just wedging a capacitor leg into the FPC or flex connector pins. This middle-man approach allows you to solder to the exterior grounding shield and not touch any valuable components with the iron on decks with external head amplifier modules.
 
 > [!WARNING]
-> This can easily damage FPC pins if not aligned properly and is recommeneded to just solder (or use test points) as its easyer to shield the taps within a head amplifier module. 
+> This can easily damage FPC pins if not aligned properly and is recommended to just solder (or use test points), as it's easier to shield the taps within a head amplifier module. 
 
 <img src="assets/images/Hardware-Guide/Panasonic-NV-HS1000_head-amp-mod_1.jpg" width="500" height="">
 
@@ -160,7 +160,7 @@ The pin push method is simply just wedging an capacitor leg into the FPC or flex
 
 - [Electrical Components Guide](https://www.youtube.com/watch?v=6Maq5IyHSuc)
 
-- [Comphensive Micro Soldering Guide](https://www.youtube.com/watch?v=zgAKy6vBiv4)
+- [Comprehensive Micro Soldering Guide](https://www.youtube.com/watch?v=zgAKy6vBiv4)
 
 How to use a Digital Multi Meter (DMM):
 
@@ -180,7 +180,7 @@ You will need the following items
 ## Essentials
 
 
-- [JIS & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard Screwdrivers (JIS are more ideal over Phlips due to head stripping issues)
+- [JIS & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard screwdrivers (JIS are more ideal than Phillips due to head-stripping issues)
 
 - [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_DejFcZd) (Camcorders/Anything Japanese OEM)
 
@@ -198,7 +198,7 @@ You will need the following items
 
 - [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM) (or look at the OWON combi units mentioned below as they are very good DMM units)
 
-- [Proper Probes for any multi-meater](https://s.click.aliexpress.com/e/_c30JF4mb) (Sharp and replaceble tip probes are a go to for fine compoent use, also wire insulation stab probing)
+- [Proper probes for any multimeter](https://s.click.aliexpress.com/e/_c30JF4mb) (Sharp and replaceable tip probes are a go-to for fine component work, also wire-insulation stab probing)
 
 
 ## Advanced Tools
@@ -214,19 +214,19 @@ Worth it for anything related to electronic's work, and can make life a lot easi
 
 - Analog Benchtop Oscilloscope (20-40mhz)
 
-- Digital Store Oscilloscope (40-200mhz)
+- Digital storage oscilloscope (40–200 MHz)
 
-The [Rigol DHO804](https://s.click.aliexpress.com/e/_c3DLRROB) is recommended as the best value modern benchtop DSO type oscilloscope, as not only is it compact, but can be [Firmware/Hardware upgraded](https://docs.google.com/document/d/1m4uu2SbBgG5H5snbT8Sr1aPApiKY-61r_LGc-mkIq_A/edit?usp=sharing) to the 925S model for 1/5th the cost. With the base DHO804 comming in at under 300USD globally during sales. 
+The [Rigol DHO804](https://s.click.aliexpress.com/e/_c3DLRROB) is recommended as the best value modern benchtop DSO type oscilloscope, as not only is it compact, but can be [Firmware/Hardware upgraded](https://docs.google.com/document/d/1m4uu2SbBgG5H5snbT8Sr1aPApiKY-61r_LGc-mkIq_A/edit?usp=sharing) to the 925S model for 1/5th the cost. With the base DHO804 coming in at under 300USD globally during sales. 
 
-Modern Combo DMMs (True RMS Digital Mulimeater + Oscilloscope + Signal Genarator) save a lot of space and have great multi-use value, but are a "jack of all traits" device.
+Modern Combo DMMs (True RMS Digital Multimeter + Oscilloscope + Signal Generator) save a lot of space and have great multi-use value, but are a "jack of all trades" device.
 
-The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_c3Uac1BZ) / [Screen Protector](https://www.ebay.com/itm/363616997950) / [8000mAh Battery Upgrade](https://s.click.aliexpress.com/e/_olgOldN) is an all-in-one unit recommendation as the entire line-up has almost eveything feature wise needed at a reasonable price point but has one key feature over most outhers in the market, a bright a daylight useable display, of course the lower end models are also cheeper but the 100/200mhz versions are the most useful. 
+The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_c3Uac1BZ) / [Screen Protector](https://www.ebay.com/itm/363616997950) / [8000mAh Battery Upgrade](https://s.click.aliexpress.com/e/_olgOldN) is an all-in-one unit recommendation as the entire line-up has almost everything feature-wise needed at a reasonable price point but has one key feature over most others in the market, a bright and daylight usable display. Of course, the lower end models are also cheaper, but the 100/200mhz versions are the most useful. 
 
 
 ## Building a Soldering Kit
 
 
-- Sn 63/37 Pb Leaded (0.8mm) - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c4lfQenz) or [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_oozJx6h) (Good quality and better melting point then 60/40)
+- Sn 63/37 Pb leaded (0.8 mm) - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c4lfQenz) or [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_oozJx6h) (Good quality and better melting point than 60/40)
 
 - [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf) / [Amaoe M50/M53](https://s.click.aliexpress.com/e/_c3rGNJmJ)
 
@@ -248,7 +248,7 @@ Here's the PINECIL with a built-up kit.
 
 
 > [!WARNING]
-> You will want to consider an extractor or respirator for soldering, flux fumes (not lead) is much more harmful than alchol vapours and or second-hand smoke.
+> You will want to consider an extractor or respirator for soldering. Flux fumes (not lead) are much more harmful than alcohol vapours and/or second-hand smoke.
 
 [Basic Carbon / P3 air scrubber](https://s.click.aliexpress.com/e/_oFDxMSN) (block all sides but one facing your workspace for maximum static pressure)
  
@@ -260,7 +260,7 @@ Here's the PINECIL with a built-up kit.
 - [Extractor](https://s.click.aliexpress.com/e/_Depbvlv) / [Extra Filters](https://s.click.aliexpress.com/e/_De2KoDN)
 - [Hot Air Station](https://s.click.aliexpress.com/e/_DEwgSIR)
 
-A fancy but immense lifespan saving item is a de-soldering vacuum station if you ever plan to remove THT/Though Hole components this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring-loaded solder sucker which are only practical with low melt/temperature solder being added to a joint first. 
+A fancy but immensely lifespan-saving item is a desoldering vacuum station. If you ever plan to remove THT/through-hole components, this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring-loaded solder sucker (which is only practical if low-melt/low-temperature solder is added to the joint first). 
 
 
 - [KATSU / ProsKit Desoldering Station](https://s.click.aliexpress.com/e/_De48dcf) / [Video Demo](https://www.youtube.com/watch?app=desktop&v=tfuXHNDy3zU)
@@ -348,11 +348,11 @@ The Example image here contains the following
 
 - Having a 3rd arm holder with at least 2 metal clips is very helpful to hold connectors and the cable steady while soldering.
 
-- The PINCEL/TS101 etc. can run off USB-C PD or DC (5v-24v) power and tips can be hot swapped on the fly.
+- The PINCEL/TS101 etc. can run off USB-C PD or DC (5 V–24 V) power and tips can be hot-swapped on the fly.
 
-- Basic solderin iron kits generally comes in a kit with basic tacky flux, cleaning spouge, 2 ESD tweezers and a roll of 240c melting point lead free solder.
+- Basic soldering iron kits generally come with basic tacky flux, a cleaning sponge, 2 ESD tweezers and a roll of 240 °C melting-point lead-free solder.
 
-- The In-line capacitor method is generally a coverall at the 10uf mark, 3.3uf-100uf range work fine but 10uf was standardised as its widely available and has worked perfectly with many VHS/SVHS/Betamax/Video8/Hi8/Digital8 units.
+- The in-line capacitor method is generally a catch-all at the 10 uf mark. The 3.3 uf–100 uf range works fine, but 10 uf was standardised as it's widely available and has worked perfectly with many VHS/SVHS/Betamax/Video8/Hi8/Digital8 units.
 
 
 ## Cleaning Supplies
@@ -382,23 +382,23 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 - [Super Lube® Multi-Purpose Synthetic Grease](https://uk.rs-online.com/web/p/greases/1847967) (PTFE) (Tape Guides, Cogs) (Loctite 399420)
 
-- Sewing Machine Oil (Metal Barings)
+- Sewing machine oil (Metal bearings)
 
 
 # Step 00: Inspect & Clean Your Device
 
 
 > [!TIP]
-> For Betamax/EIAJ players using only alcohol-wetted paper is recommended for head cleaning as floating heads will catch easily on anything else, but chamois or lint-free microfiber works on VHS heads just fine. 
+> For Betamax/EIAJ players, using only alcohol-wetted paper is recommended for head cleaning as floating heads will catch easily on anything else, but chamois or lint-free microfibre works on VHS heads just fine. 
 
 
-- Always Inspect & clean a VCR before running a tape though, this is the best first action, not only so you don't contaminant or break your tapes but your its self deck, if its in good working order and already been serviced just clean the heads.
+- Always inspect & clean a VCR before running a tape. This is the best first action: not only so you don't contaminate or break your tapes, but also to protect the deck itself. If it's in good working order and has already been serviced, just clean the heads.
 
 - Always remove the little head cleaner off the side of the drum if there is one, as they are just dirt spreaders and can cause contamination.
 
 - Check that tape guide tracks are well lubricated if it looks shiny/bare then there's probably not enough. 
 
-- Pinch rollers baring's can be lubricated with a drop of oil, and guides can be cleaned with wipes then use 99.9% Isopropanol.
+- Pinch-roller bearings can be lubricated with a drop of oil, and guides can be cleaned with wipes; then use 99.9% isopropanol.
 
 - Once cleaning has finished double check, if there are signal issues always good to check if there is cracked solder joints on the head drum from transport.
 
@@ -409,13 +409,13 @@ For initial board cleaning and removal of dust and other surface contaminants al
 ### Plastic back units
 
 
-These can be marked and then poked through and slowly rimmed into a round hole via soldering iron at 340°C be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector this is the easiest mod and looks very clean if you mark it properly.
+These can be marked and then poked through and slowly reamed into a round hole via a soldering iron at 340 °C. Be careful not to overdo it, and cut the excess off with cutters for a flush mounting of your connector; this is the easiest mod and looks very clean if you mark it properly.
 
 
 ### Metal Units 
 
 
-These may require a 1/2-inch, or [steping drill-bit](https://s.click.aliexpress.com/e/_oDYg5Lt) ideal for bigger premade bulkhead cables this is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
+These may require a 1/2-inch, or [stepping drill bit](https://s.click.aliexpress.com/e/_oDYg5Lt) ideal for bigger premade bulkhead cables. This is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
 
 
 ## Camcorders
@@ -425,7 +425,7 @@ Video8/Hi8/Digital8 Camcorders
 
 - Find Test jig port at the back by the battery. (Should be a single JIS screw.)
 
-- The tape loading door should be easily removed with 2 screws allowing you to get inside to clean the head drum with chamois sticks nad the overall area and tape path with brushes.
+- The tape loading door should be easily removed with 2 screws, allowing you to get inside to clean the head drum with chamois sticks and the overall area and tape path with brushes.
   
 
 ## Full Size Decks
@@ -440,7 +440,7 @@ Video8/Hi8/Digital8 Camcorders
 - Lifting upwards at an angle remove the lid/top panel and be careful around the edges.
 
 > [!CAUTION]
-> On metal ones as stamped metal sheets can cut though skin if you run a finger across the edge carelessly but should slide off upwards from the back of most standard VCR units.
+> On metal ones, stamped metal sheets can cut through skin if you run a finger across the edge carelessly, but the lid should slide off upwards from the back of most standard VCR units.
 
 
 ----------
@@ -457,7 +457,7 @@ Video8/Hi8/Digital8 Camcorders
 <br>
 
 
-This varies based off year and market of the VCR modern later decks use more multirole IC's, ware as prosumer to rackmount units will have core parts for each processing task on dedicated boards and be majority though hole parts.
+This varies based on the year and market of the VCR. Modern later decks use more multi-role ICs, whereas prosumer to rackmount units will have core parts for each processing task on dedicated boards and be mostly through-hole parts.
 
 Panasonic NV-HD630 For Example
 
@@ -562,7 +562,7 @@ For good example, HiFi on the AG-7150 is TP4707 in the manual it just says 707 o
 
 There is always contrasting arrows showing the signal path on service manual diagrams, trace the line to find test points along the signal path.
 
-`Heads --> Pre-Amplfication --> Test Points --> Video Processing --> Baseband Video Playback`
+`Heads --> Pre-amplification --> Test Points --> Video Processing --> Baseband Video Playback`
 
 > [!NOTE]
 > Sometimes both test points can be called ENV.
@@ -654,7 +654,7 @@ Bulkhead Heavy Crimp (Standard for pre-crimped bulkhead cables)
 Is a flat external-sided, threaded locking connector found on almost all common consumer RF devices such as 4G/5G, Wi-Fi Dongles, Handset radio units a small and versatile connector for internal use 
 
 > [!NOTE]
-> SMA is not the most physically strong for external use, unlike BNC/TNC you will see on Yaggi antennas and other such RF equipment.
+> SMA is not the most physically strong for external use, unlike BNC/TNC you will see on Yagi antennas and other such RF equipment.
 
 
 > [!TIP]
@@ -682,7 +682,7 @@ Also called DIN 1.0/2.3 Is the smallest locking knock-safe connector seen on por
 ## DuPont Connector "Header Pins"
 
 
-These are the most widely known connector technically called a 2.54mm Header Pin these are used for kid's kits to diagnostic test points or low-power/data connectors for computer hardware such as fans or Molex power, these normally use 26AGW wire.
+These are the most widely known connector, technically called a 2.54 mm header pin. These are used for kids' kits, diagnostic test points or low-power/data connectors for computer hardware such as fans or Molex power; these normally use 26 AWG wire.
 
 <img src="assets/images/Cables-&-Connectors/DuPont-Connectors-Set.jpg" width="700" height="">
 
@@ -772,7 +772,7 @@ After finding the best places for the BNC bulkheads and test fitting them you ca
 <img src="assets/images/Hardware-Guide/Cabling-Sony-ILCE-6000-2023.03.23-04.09.12.jpg" width="600" height="">
 
 
-# Step 04: Striping & Soldering Cables
+# Step 04: Stripping & Soldering Cables
 
 
 Keep these 3 things handy at this stage
@@ -788,7 +788,7 @@ Measure with 5-10cm of slack your cable run from your test point to where you wo
 
 2.  Measure about 3cm of cable length and mark it with a pen or your iron.
 
-3.  Stripping your wire, use a pair of automatic wire strippers
+3.  Strip your cable, using a pair of automatic wire strippers.
 
 4.  Pull back the outside strained wires and twist it together and tin the end with a little fresh solder.
 
@@ -874,7 +874,7 @@ You can do this with:
 
 
 > [!CAUTION]
-> If you are using or planning to use the [ADA4857 amplifier](Amplifier-Setup-Guide) (step 6) you can skip installing a cap on your test points, there is one intergrated into both the input's of the amplifier already.
+> If you are using or planning to use the [ADA4857 amplifier](Amplifier-Setup-Guide) (Step 6) you can skip installing a cap on your test points; there is one integrated into both inputs of the amplifier already.
 
 
 ## Bar Style 
@@ -952,7 +952,7 @@ Instead of tapping the ICs directly, we simply hijack the PCB connectors going t
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-Audio-Sony_ILCE-6000_2024.04.04_09.02.40.jpg" width="400" height=""><img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-Video-Sony_ILCE-6000_2024.04.04_09.03.10-2.jpg" width="400" height="">
 
-Tapping into the pins of the IC's directly is more ideal in some cases, if you feel comfortable with that but must ensure mechanical strain relief to never damage or rip legs off the PCB pads or ICs themselfs. 
+Tapping into the pins of the ICs directly is more ideal in some cases. If you feel comfortable with that, you must ensure mechanical strain relief so you never damage or rip legs off the PCB pads or ICs themselves. 
 
 <img src="assets/images/vhs/Panasonic-AG-7150/Rene_Wolf/Cropped_IMG_20240414_110141.jpg" width="500" height="">
 
@@ -960,7 +960,7 @@ Then secure cables with hot glue ensuring no stress on the tap points.
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Internals-Apple_iPhone_X_2024.04.05_06.28.12.jpg" width="500" height="">
 
-The SMA connectons can then go directly to BNCs on a 3D printed backplate module or have an amplifier in-line. 
+The SMA connections can then go directly to BNCs on a 3D printed backplate module or have an amplifier in-line. 
 
 <img src="assets/images/Hardware-Guide/AG7150-Head-Amp-Tap-SMA-Hooked-Up-Apple_iPhone_X_2024.04.05_06.28.20.jpg" width="400" height="">
 
@@ -1012,7 +1012,7 @@ Once your test points have been located, depending on your available space, you 
 
 *Using an easy example here, as the rackmount decks have removable Audio/Video cards.*
 
-Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
+Example Used: `Panasonic AG7150` & `Panasonic NV-HS950B`
 
 - Line up your capacitor to the test point, make a 90 degree U bend then cut the excess off.
 
@@ -1036,11 +1036,11 @@ Example Used: `Pannasonic AG7150` & `Pannasonic NV-HS950B`
 
 
 > [!WARNING]
-> - This section is in its own [dedicated wiki page](Amplifier-Setup-Guide), as amplifiers are ment to be deployed after inital setup and testing phase of tapping a device for FM RF capture use, so you have a baseline of does this deck work, is a cap in-line an bare min requirement etc
+> - This section is in its own [dedicated wiki page](Amplifier-Setup-Guide), as amplifiers are meant to be deployed after the initial setup and testing phase of tapping a device for FM RF capture use, so you have a baseline (does this deck work, is a cap in-line a bare-minimum requirement, etc.).
 > 
-> - Amplifiers can be deployed direcly if you plan and prepare ahead of time, they also have a 10uf cap on the input ends, so you no longer need one on the test point and can do direcrt wire runs.
+> - Amplifiers can be deployed directly if you plan and prepare ahead of time. They also have a 10 uf cap on the input ends, so you no longer need one on the test point and can do direct wire runs.
 > 
-> - DdD & MISRC both have internal-amplifiers of high quality, so while an in-deck amplifier may not be 100% needed for just amplifing, it will provide a crtical perpouse of proper impedence setting to limit signal draw and potential artifacts from said signal draw on your VCR/VTR's heads pre-amplifier, such as cross-hatching.
+> - DdD & MISRC both have internal amplifiers of high quality, so while an in-deck amplifier may not be 100% needed just for amplifying, it will provide the critical purpose of proper impedance setting to limit signal draw and potential artefacts from said signal draw on your VCR/VTR's head pre-amplifier, such as cross-hatching.
 
 
 ## [The AD4857 Amplifier Install Guide](Amplifier-Setup-Guide)
@@ -1080,7 +1080,7 @@ Sony-Digital8-DCR-TRV238E
 
 ## VHS Decks
 
-Panasonic NV-HS950B TBC Card Video ENV Tap routed though the frame. 
+Panasonic NV-HS950B TBC Card Video ENV Tap routed through the frame. 
 
 <img src="assets/images/vhs/Pansonic-NV-HS950/Pansonic-NV-HS950-Sony-ILCE-6000-2022.10.11-23.16.52.JPG" width="500" height="">
 
