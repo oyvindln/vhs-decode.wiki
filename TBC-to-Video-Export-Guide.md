@@ -68,7 +68,20 @@ Ensure you acutally save your updated information via `File --> Save JSON` or ch
 ## Step 4 - Colour Control 
 
 
-The `chroma-decoder` / `chroma gain` / `chroma phase` / `luma noise reduction` adjustmetns are currently not tied to the metadata workflow, so when you make adjustments in ld-anlyse visually, you then must manually copy these config options over to your export command it to take any affect outhwewise it will use the deafults for the format type.
+The `chroma-decoder`, `chroma gain`, `chroma phase`, and `luma noise reduction` adjustments are currently not tied to the metadata workflow. This means that when you make adjustments in ld-analyse visually, you must manually copy these config options over to your export command for them to take effect; otherwise, the defaults for the format type will be used.
+
+**How to manually copy config options:**
+
+1. In ld-analyse, note the values you set for chroma gain, chroma phase, luma noise reduction, and chroma decoder.
+2. When running the export command, add these options as command-line arguments. 
+
+Example:
+
+`tbc-video-export input.tbc --chroma-gain 1.2 --chroma-phase 15 --luma-nr 3 --chroma-decoder pal2d`
+
+3. Replace the example values above with the actual values you used in ld-analyse.
+
+This ensures your export uses the same visual adjustments you made during analysis.
 
 
 ## Step 5 - Audio
