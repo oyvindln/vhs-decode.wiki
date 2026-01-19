@@ -20,9 +20,9 @@ Please read the [Acronyms Guide](Acronyms-Guide) & [Hardware Installation Guide]
 
 Formats such as Betamax (HiFi NTSC models) / Video8 / Hi8 / LaserDisc are true single channel formats everything is on a single FM signal with different carriers. 
 
-This means 1 single ADC channel of capture is required for all audio and video signals, but you may also want to capture audio with a reference capture or in-sync to ensure your not dependent on just the output of hifi-decode for tapes for example. 
+This means 1 single ADC channel of capture is required for all FM HiFi audio and video signals, but you may also want to capture audio with a reference capture (via legacy hardware) or in-sync to ensure your not dependent on just the output of hifi-decode for tapes with linear tracks as a fallback (duplicate of hifi track content) for example. 
 
-Some Hi8 tapes can have PCM audio, this is only directly extractable with Digital8 (DV25 Stream) FireWire transfers currently. 
+Some Hi8 tapes can have PCM audio, this like it's RCTC data is only directly extractable with Digital8 (DV25 Stream) FireWire transfers currently see the [Sony 8mm Formats page](Sony-8mm-Formats) for more information..
 
 
 # Single Channel + Baseband 
@@ -30,8 +30,8 @@ Some Hi8 tapes can have PCM audio, this is only directly extractable with Digita
 
 These have a single modulated FM channel which is video, but they only have Linear (baseband) audio, which is captured from the VCR as baseband or better known as line-level, unbalenced RCA output for consumer/prosumer and balanced XLR for broadcast grade decks. 
 
-- VHS (Linear Only)
-- Betamax (Linear Only)
+- VHS (Linear Audio Only - Mostly Pre 1990s)
+- Betamax (Linear Audio Only)
 - N1500
 - N1700
 - Video2000 
@@ -41,9 +41,9 @@ These have a single modulated FM channel which is video, but they only have Line
 - U-Matic
 
 
-Formats such as older EIAJ, Betamax/VHS (70s to 90s non-hifi camcorders and decks) 
+Formats such as older EIAJ, Betamax/VHS, 1970s to 1990s non-hifi camcorders and decks will only have Linear mono or Linear stereo if higher end. 
 
-Pro formats U-Matic / Betacam and 2" Quad to SMPTE 1" Type A/B/C only had Linear audio tracks for sound and timecode, however later formats like BetaCam SP implemented HiFi FM channels but was rarely used due to editing with Linear audio being more practical.
+Pro formats U-Matic / Betacam and 2" Quad to SMPTE 1" Type A/B/C only had Linear stereo/mono audio tracks for sound and timecode, however later formats like BetaCam SP implemented HiFi FM channels but was rarely used due to editing with Linear audio being more practical but upto 4ch recording was possible. 
 
 This also apply's to direct CVBS or Composite RAW captures from camaras, you will normally have a Mono or Stereo channels for microphone feeds. 
 
