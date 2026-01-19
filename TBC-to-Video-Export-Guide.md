@@ -634,7 +634,7 @@ It's always best to separate current software generated video files, from the ha
 
 RF captures are just the archive, not the decoded results as they can always be improved so never be considered a "final" so if possible It's recommended to always share source FLAC compressed RF on [The Internet Archive](The-Internet-Archive) if publishing any sort of decode related content. 
 
-To upload anything on YouTube in as close to orignal visual quality as possible you will **need** to upscale to the 2160p or "4k" bracket which is why we use `2880x2176` with `4:3` aspect ratio, encoded with `HEVC 8-bit 4:2:0` at `CBR 120mbps` for example. 
+To upload anything on YouTube in as close to orignal visual quality as possible you will **need** to upscale to the 2160p or "4k" bracket which is why we use `2880x2160` with `4:3` aspect ratio, encoded with `HEVC 8-bit 4:2:0` at `CBR 120mbps` for example. 
 
 Using the "4K" bracket of YouTube avoids horrible black/dark colour bias compression macro block artifacts, this is due to forced re-compression, so it's best to start with lossless FFV1 10-bit export and then do your upscaling and deinterlacing via StaxRip or Hybrid or Vapoursynth directly.
 
