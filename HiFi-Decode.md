@@ -159,11 +159,23 @@ Fully Expanded
 
 `--audio_mode` Audio mode (Stereo Default)
 
-- `s`   stereo 
-- `mpx` stereo with mpx (for 8mm format) (also known as M+S)
-- `l`   left channel
-- `r`   right channel
-- `sum` mono sum
+- `s` 	 Stereo (L, R) [VHS default]
+- `ms` 	 Stereo (L+R, L-R) [8mm default]
+- `d` 	 Dual Mono (L) (R) 
+- `dms`  Dual Mono (L+R) (L-R) 
+- `l` 	 Mono (L) 
+- `r` 	 Mono (R) 
+- `sum`  Mono Sum (L+R)
+
+----------
+
+Dropout compensation
+
+`--doc` Dropout compensation method (what happens when there is no hifi carrier) 
+
+- `full` 	copies audio from the otherchannel, or mutes if both channelshave a dropout [default]
+- `mute` 	always mute dropouts
+- `off` 	disabled
 
 --------
 
@@ -190,6 +202,7 @@ Fully Expanded
 `--gnuradio` Opens ZMQ REP pipe to GNURadio at port 5555, the sample rate for GNURadio is 8388608 Hz
 
 `--overwrite` Overwrites local file if named file already exists.
+
 
 -----------
 
