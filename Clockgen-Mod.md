@@ -73,6 +73,18 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 - [Current "local" capture server script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/local-capture.sh)
 
 
+### Standard Capture Server FLAC Example:
+
+
+`./local-capture.sh --add-date --video=0 --hifi=1 --compress-video --convert-linear --resample-hifi --compress-hifi VHS_PAL_SP_Tape_001`
+
+
+<img src="assets/cxadc-clockgen-mod/clockgen_mod_capture_server.gif" width="600" height="">
+
+
+<img src="assets/cxadc-clockgen-mod/Capture_Server_Set.PNG" width="600" height="">
+
+
 ## Install dependencys
 
     sudo apt install jq curl
@@ -81,7 +93,7 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 
 
 > [!WARNING]
-> FLAC v1.4.x is normally the default package used by Linux dependency repository's so manual installation is still required to get v1.5.0 and reliable Video/HiFi real-time compression.
+> FLAC v1.4.x is normally the default package used by Linux dependency repository's, so manual installation is still required to get v1.5.0 and reliable Video/HiFi real-time compression.
 
     sudo apt update && sudo apt install -y build-essential cmake libogg-dev
 
