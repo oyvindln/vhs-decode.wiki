@@ -86,9 +86,9 @@ Each guide will have sub-pages or docs that expand on subjects relating to that 
 
 <img src="assets/images/Hardware/vhs-decode-usage-windows-2023.PNG"  width="400" height="">
 
-Not much for the actual FM RF processing, and is running on Windows 10 any standard midrange desktop or laptop hardware from the last 10 years and processes at around 2~5fps using less then 1GB of RAM normally.
+Not much for the actual FM RF processing. It works with Windows 10/11 on any standard midrange desktop or laptop hardware from the last 10-15 years and processes at around 2~5fps using less then 1GB of RAM normally.
 
-On current Ryzen 9 7950x that's `14.9fps`, and `38fps` M4 Apple Macs using FLAC compressed & down-sampled 16msps 8-bit archives.
+On current Ryzen 9 7950x that's `14.9fps`, and `38fps` M4 Apple Macs (*if using FLAC compressed & down-sampled 16msps 8-bit files).
 
 The Chroma-Decoder can run faster than real-time and use up to 35GB of ram if available, this is the heaviest processing task but it will be limited by system resources in terms of speed, this also limits scrubbing speed inside `ld-analyse`
 
@@ -141,7 +141,7 @@ Q: Yes, most 1990-2000's era PAL VCRs from the Europe lineups support PAL & NTSC
 [TV Systems](TV-Systems) is a highly useful read for knowing what media your dealing with in what region.
 
 > [!WARNING]  
-> This is not a "vise-versa" situation NTSC land decks do not support 625-line or PAL/SECAM speeds only muli-system and a few pro-level decks ever did support both standards in that market, this excludes Video8/Hi8 on Digital8 era camcorders as all models are believed to support both speed rates, but not native colour systems. 
+> This is not a "vise-versa" situation NTSC or north america market decks, they do not support 625-line or PAL/SECAM speeds, only muli-system and a few pro-level decks ever did support both standards in that market. This excludes Video8/Hi8 on Digital8 era camcorders as all models are believed to support both speed rates, but not native colour systems as PAL has NTSC 4.43 and PAL60 modes.
 
 
 ## Q: Can I capture Super VHS (SVHS) tapes on a normal standard VHS deck?
@@ -401,7 +401,7 @@ Yes, today we have full capture, decoding & media export support for current ver
 
 [Windows Builds](Windows-Build) / [MacOS Builds](MacOS-Build) / [Linux Builds](Linux-Build)
 
-Capture on MacOS is the most limited cost-effective wise due to no support of the CX Card based Clockgen mod, but Windows and Linux have the DdD for single channel and the MISRC for multi-channel RF capture alongside the Clockgen Mod, but like the MISRC, various hsdaoh implimentations are also cross plafrom viable.
+Capture on MacOS is the most limited cost-effective wise due to no support of the CX Card based Clockgen mod, but Windows and Linux have the DdD for single channel and the MISRC for multi-channel RF capture alongside the Clockgen Mod, but like the MISRC, various hsdaoh implementations are also cross platform viable.
 
 
 ## Q: Can I playback my tbc files a TV or CRT?
@@ -409,7 +409,7 @@ Capture on MacOS is the most limited cost-effective wise due to no support of th
 
 A: Yes using an Analogue to Digital converter (DAC) just like audio files to headphones/speakers.
 
-Using the FL2K VGA adapters (10USD+-) and breakout cables we have achieved this for more information read [TBC-Analogue page](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue).
+Using the FL2K VGA adaptors (10USD+-) and breakout cables we have achieved this for more information read [TBC-Analogue page](https://github.com/oyvindln/vhs-decode/wiki/TBC-To-Analogue).
 
 You can also create TBC files with the [chroma-encoder](https://github.com/happycube/ld-decode/wiki/ld-chroma-encoder) from the ld-tools suite which will take raw RGB or YCbCr encoded video files and make a single Composite or S-Video separated file.
 
@@ -473,7 +473,7 @@ You are better off focusing on archiving the compressed FM RF captures to archiv
 
 FLAC Compression alongside resampling has been employed for drastic space-saving.
 
-54msps 8-bit Compared to Resampled 16msps 8-bit (NTSC VHS) for example has a negligible visible difference unperceivable in motion only distinguishable on a modern display imperceivably level of difference on a CRT display for example.
+54msps 8-bit Compared to resampled 16msps 8-bit (NTSC VHS) for example has a negligible visible difference perceivable in motion, only distinguishable on a modern display imperceptibly level of difference on a CRT display for example.
 
 Important: This is for VHS, 16msps won't be enough bandwidth for higher bandwidth formats, with 20msps 8-bit being the safe capture rate for standard VHS.
 
@@ -536,7 +536,7 @@ A: There are many ways.
 If its code related, join the discord and or ask about what changes you wish to make or implement as not to re-invent the wheel with outer users current works otherwise make a PR or pull-request via the GitHub system.
 
 If you would like to help, write a new or expand on existing wiki pages please reach out to `harry@opcomedia.com` or via discord `therealharrypm`, and your changes can be discussed and possibly integrated into the wiki and workflow options. 
-
+ 
 
 ## Page End
 
