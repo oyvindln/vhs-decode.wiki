@@ -15,7 +15,7 @@ RF Capture in practice is very simple.
 
 You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server chassis.
 
-You have decided on a hardware option for your capture workflow. 
+You have decided on a hardware option for your capture workflow, and have read up on it's direct pages. 
 
 
 # Cleaning
@@ -56,8 +56,8 @@ Its recommended to first clean around the drum the whole cylinder, including its
     
     
 > [!NOTE]
-> The termination or impedance values are for note of use with [ADA4867 amplifiers](Amplifier-Setup-Guide).
-> The MISRC has selective 50/75Ohm via DIP switches.
+> - The termination or impedance values are for note of use with [ADA4867 amplifiers](Amplifier-Setup-Guide).
+> - The MISRC has selective 50/75Ohm via DIP switches.
 
 
 ## System Support
@@ -188,16 +188,17 @@ DigiBeta = Digital Betacam
 ## CX Cards & CXADC
 
 
-[Standard Driver Setup Docs](https://github.com/happycube/cxadc-linux3#readme)
+- [Linux Driver Setup](https://github.com/happycube/cxadc-linux3#readme)
 
-[Synchronised Multi-Card Setup Docs](Clockgen-Mod)
+- [Windows Driver Setup](github.com/JuniorIsAJitterbug/cxadc-win)
 
+- [Multi-Card "clockgen mod" Setup](Clockgen-Mod)
 
-Currently there are no modified Windows drivers so this is limited to a [Linux live install](https://www.youtube.com/watch?v=pwWfJwlZLWg) on a USB drive or a full install on a local drive in your system If you want to stick to windows and WSL2 for most stuff then the live USB option is your best bet with a internal drive formatted in exFat for captures allowing you to hop back and forth between systems without issues,
+There is 2 main ways to use CX Cards via the orignal CXADC driver or via the Windows 10/11 driver (requires driver signing off).
 
-**Note you will want to disconnect your windows boot drive either way you go to avoid issues.**
+The usage workflow is quite simmler with both platforms, and both are streamlined if using a clockgen mod workflow which is the go to for VHS, Betamax or any format with Linear only audio, but if capturing Video8/Hi8 etc you may wish to only use 1 card.
 
-These cards have a digital gain control of 0-31 range with a 6db "digital boost" option you want your digitally controlled gain around level 0-10 and 6dB set to off almost always to have a clean as possible capture as higher gain introduces internal noise from the CX Chips, though this varies based off signal strength of what your capturing.
+These cards have a digital gain (an pre-amplifyer) control of 0-31 range with a 6db "digital boost" option you want your digitally controlled gain around level 0-10 and 6dB set to off almost always to have a clean as possible capture. The higher the gain the more it introduces internal noise from the CX Chips, though this varies based off signal strength of what your capturing.
 
 > [!NOTE]  
 > If gain is set above level 0 & sixdb is used you cant capture raw composite or CVBS on the cards though on modulated signals from VHS/BetaMax etc this does not matter as much.
@@ -244,20 +245,19 @@ To validate there is a signal going to the correct input on a CX Card (VMUX) you
 ## CX Cards & Clockgen 
 
 
-Example:
+Standard Capture Server FLAC Example:
 
-`./cxadc-vhs-sync-capture.sh /home/harry/Desktop`
-
-
-<img src="assets/cxadc-clockgen-mod/cxadc-sync-capture.gif"  width="500" height="">
-
-The Resulting Output:
-
-<img src="assets/cxadc-clockgen-mod/cxadc-sync-capture-output.PNG"  width="600" height="">
+`./local-capture.sh --add-date --video=0 --hifi=1 --compress-video --convert-linear --resample-hifi --compress-hifi VHS_PAL_SP_Tape_001`
 
 
-## FLAC Compress Captures
+<img src="assets/cxadc-clockgen-mod/clockgen_mod_capture_server.gif" width="600" height="">
 
+
+<img src="assets/cxadc-clockgen-mod/Capture_Server_Set.PNG" width="600" height="">
+
+
+### Post FLAC Compression
+ 
 
 > [!NOTE]  
 >FLAC Compression can reduce file sizes by 40-60% and are still decode supported! 
@@ -330,8 +330,6 @@ If an RMS amplifier is employed set your gain level manually between `0~10` for 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="300" height="">
 
 
-
-
 ## Fix Ownership
 
 
@@ -346,9 +344,10 @@ Use chmod command on your installation directory's and or the driver files under
 
 ## DomesDayDuplicator
 
+
 - [Linux Install](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
-The domes day duplicator or DdD is limited to just 1 RF device per system but is entirely USB 3.0 based allowing for universal support with modern systems of all formats and sizes.
+The Domesday Duplicator or DdD is limited to just 1 RF device per system but is entirely USB 3.0 based allowing for universal support with modern systems of all formats and sizes.
 
 Today the GUI application has 1024 sample amplitude readout this tells you if an input signal is too strong or too weak.
 
@@ -409,7 +408,7 @@ Straight Forward GUI capture
 ## FLAC Compression of RF Captures - DomesDayDuplicator
 
 
-To compress your 10-bit packed captures on Linux use this command
+To compress your 10-bit packed captures on Linux & MacOS use this command
 
 `ld-compress input.lds`
 
@@ -457,16 +456,13 @@ Install SoX
     choco install sox.portable
 
 
-## MacOS Usage?
+## MacOS Usage
 
 
-Currently DdD is the only directly usable device on MacOS systems unless you have a desktop based mac with duel boot with Linux or thunderbolt 3/4 to PCIe Docks for laptops and AIO desktop units running Linux natively.
+- DdD has partical but not heavily maintained support.
+- MISRC has native & active maintained support.
 
-Some people have already built the decoders and tools on MacOS X86/M1 and we have done tests inside Ubuntu Virtual Machines its negligible in terms of performance slowdown with current speed optimised commands this can be as fast as 16fps.
-
-There has yet to be full docs for current Intel hardware.
-
-*Unless someone wants to donate a few units to the dev/hardware team :)*
+The main diff between Linux and MacOS is permissions are a bit more annoying.
 
 
 ## Issues 
@@ -476,7 +472,7 @@ There has yet to be full docs for current Intel hardware.
 >The CX Cards can drop samples if they over heat, with active fans and or heatsinks this is a easy physical fix.
 
 > [!WARNING]  
->The DomesDayDuplicator can have issues with ground loops if put on top of metal VCR lids directly best to insulate them,
+>The DomesDayDuplicator can have issues with ground loops if put on top of metal VCR lids directly best to house inside of a shielded case.
 
 > [!WARNING]  
 >EMI interference from microwaves and radios can affect any RF capture same for noise on the power line interfering with hardware normally, a shielded case for the DomesDayDuplicator is recommended.
