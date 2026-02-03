@@ -30,47 +30,161 @@ Input TBC JSON from decoded video RF.
 
 Output name at the end (also s16 will do 16-bit if s24 is replaced)
 
-- `--stream-sample-rate-hz` - 
+- `--stream-sample-rate-hz` & `-ar`
 
-Input rate of your audio file in Hz i.e `46875 for clockgen baseband` or `48000 for hifi-decode` or `44100 for ld-decode`.
+Input rate of your audio file in Hz i.e `46875 for clockgen baseband`, `78125 Hz for MISRC baseband` and `48000 for hifi-decode` or `44100 for ld-decode analog`.
 
 - `--rf-video-sample-rate-hz`
 
 Capture rate of your base file this normally will be `40000000` (40Msps) or `20000000` (20Msps) & `16000000` (16Msps) for down-sampled captures.
 
 
-> [!TIP]  
-> Below is premade commands for usage:
+# Align Script 
 
 
-## Linux & MacOS
+Alignment has been made mostly automated with [the align script's today](https://github.com/harrypm/RF-Scripts).
+
+`Input.JSON input.wav` (or flac) and you get an `input_aligned.flac` output.
 
 
-### Stereo
+## Copy-Paste Command Examples
 
 
-`"ffmpeg" -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
+<details>
+<summary><strong> HiFi-Decode Workflow (48kHz → 48kHz)</strong></summary>
+
+### Input Requirements
+
+- **Audio Input**: HiFi-decoded audio at 48kHz (from `hifi-decode`)
+- **JSON Input**: TBC JSON from video RF decode
+- **Output**: Final aligned audio at 48kHz
+
+#### Linux & MacOS
+
+##### Stereo HiFi (48kHz)
 
 
-### Mono
+```bash
+"ffmpeg" -i hifi_audio.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 48000 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 48000 -ac 2 -i - -sample_fmt s32 hifi_aligned.flac
+```
+
+##### Mono HiFi (48kHz)
 
 
-`"ffmpeg" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
+```bash
+"ffmpeg" -i hifi_audio.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 48000 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 48000 -ac 1 -i - -sample_fmt s32 hifi_aligned.flac
+```
 
+#### Windows
 
-## Windows
+##### Stereo HiFi (48kHz)
 
+```cmd
+ffmpeg.exe -i hifi_audio.wav -filter_complex "channelmap=map=FL-FL|FR-FR" -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 48000 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 48000 -ac 2 -i - -sample_fmt s32 hifi_aligned.flac
+```
 
-### Stereo
+##### Mono HiFi (48kHz)
 
+```cmd
+ffmpeg.exe -i hifi_audio.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 48000 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 48000 -ac 1 -i - -sample_fmt s32 hifi_aligned.flac
+```
 
-`ffmpeg.exe -i baseband.wav -filter_complex "channelmap=map=FL-FL|FR-FR" -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
+</details>
 
+<details>
+<summary><strong> MISRC Workflow (78125Hz → 48kHz)</strong></summary>
 
-### Mono
+### Input Requirements
 
+- **Audio Input**: MISRC baseband audio at 78125Hz
+- **JSON Input**: TBC JSON from video RF decode
+- **Output**: Final aligned audio resampled to 48kHz
 
-`ffmpeg.exe -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac`
+#### Linux & MacOS
+
+##### Stereo MISRC (78125Hz → 48kHz)
+
+```bash
+"ffmpeg" -i misrc_baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 78125 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 78125 -ac 2 -i - -af aresample=48000 -sample_fmt s32 misrc_aligned_48k.flac
+```
+
+##### Mono MISRC (78125Hz → 48kHz)
+
+```bash
+"ffmpeg" -i misrc_baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 78125 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 78125 -ac 1 -i - -af aresample=48000 -sample_fmt s32 misrc_aligned_48k.flac
+```
+
+#### Windows
+
+##### Stereo MISRC (78125Hz → 48kHz)
+
+```cmd
+ffmpeg.exe -i misrc_baseband.wav -filter_complex "channelmap=map=FL-FL|FR-FR" -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 78125 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 78125 -ac 2 -i - -af aresample=48000 -sample_fmt s32 misrc_aligned_48k.flac
+```
+
+##### Mono MISRC (78125Hz → 48kHz)
+
+```cmd
+ffmpeg.exe -i misrc_baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 78125 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 78125 -ac 1 -i - -af aresample=48000 -sample_fmt s32 misrc_aligned_48k.flac
+```
+
+</details>
+
+<details>
+<summary><strong> Clockgen Mod Workflow (46875Hz → 48kHz)</strong></summary>
+
+### Input Requirements
+
+- **Audio Input**: Clockgen baseband audio at 46875Hz
+- **JSON Input**: TBC JSON from video RF decode
+- **Output**: Final aligned audio resampled to 48kHz
+
+#### Linux & MacOS
+
+##### Stereo Clockgen (46875Hz → 48kHz)
+
+```bash
+"ffmpeg" -i baseband.wav -filter 'channelmap=map=FL-FL|FR-FR' -f s24le -ac 2 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac
+```
+
+##### Mono Clockgen (46875Hz → 48kHz)
+
+```bash
+"ffmpeg" -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | mono VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac
+```
+
+#### Windows
+
+##### Stereo Clockgen (46875Hz → 48kHz)
+
+```cmd
+ffmpeg.exe -i baseband.wav -filter_complex "channelmap=map=FL-FL|FR-FR" -f s24le -ac 2 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 6 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 46875 -ac 2 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac
+```
+
+##### Mono Clockgen (46875Hz → 48kHz)
+
+```cmd
+ffmpeg.exe -i baseband.wav -filter_complex "[0:a]channelsplit=channel_layout=2.1:channels=FL[FL]" -map "[FL]" -f s24le -ac 1 - | VhsDecodeAutoAudioAlign.exe stream-align --sample-size-bytes 3 --stream-sample-rate-hz 46875 --json capture.tbc.json --rf-video-sample-rate-hz 40000000 | ffmpeg.exe -f s24le -ar 46875 -ac 1 -i - -af aresample=48000 -sample_fmt s32 baseband_aligned.flac
+```
+
+</details>
+
+---
+
+## Key Sample Rates Reference
+
+| Audio Source       | Input Rate | Output Rate |
+|--------------------|------------|-------------|
+| **HiFi-Decode**    | 48000 Hz   | 48000 Hz    |
+| **MISRC**          | 78125 Hz   | 48000 Hz    |
+| **Clockgen Mod**   | 46875 Hz   | 48000 Hz    |
+
+> [!IMPORTANT]
+> **Remember to update these values in your commands:**
+> - Replace `capture.tbc.json` with your actual JSON file name
+> - Replace input audio filename (e.g., `hifi_audio.wav`, `misrc_baseband.wav`)
+> - Replace output filename as desired
+> - Adjust `--rf-video-sample-rate-hz` if using different capture rates (40Msps/20Msps/16Msps)
 
 
 # Page End
