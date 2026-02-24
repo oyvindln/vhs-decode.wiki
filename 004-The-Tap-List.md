@@ -212,7 +212,7 @@ Test points on connector with shielding around it behind head drum (CN262)
 
 Separate 2-pin connector for FM audio right of mechanism (CN341 on SLV-SE60 and similar, C362 on SLV-SE800 and related, may be different on others)
 
-<img src="assets/images/vhs/Sony-SLV-SE60/Sony-SLV-SE60_IMG_2991.jpg width="500" height="">
+<img src="assets/images/vhs/Sony-SLV-SE60/Sony-SLV-SE60_IMG_2991.jpg" width="500" height="">
 
 01. GND
 02. HF ADJ - Audio FM (Needs test)
