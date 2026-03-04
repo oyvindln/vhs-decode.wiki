@@ -196,7 +196,7 @@ You will need the following items
 
 - [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant (Clear/Translucent)](https://s.click.aliexpress.com/e/_c4qywq91) (For insulating cables and connections)
 
-- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_om9vfcn) (DMM) (or look at the OWON combi units mentioned below as they are very good DMM units)
+- [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_c429fNqf) (DMM) (or look at the OWON combi units mentioned below as they are very good DMM units)
 
 - [Proper probes for any multimeter](https://s.click.aliexpress.com/e/_c30JF4mb) (Sharp and replaceable tip probes are a go-to for fine component work, also wire-insulation stab probing)
 

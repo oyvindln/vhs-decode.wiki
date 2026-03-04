@@ -5,8 +5,6 @@ Sub-Page [Material Handling Guide](Material-Handlin-Guide)
 Next Page [Media Archival Guide](Media-Archival-Guide)
 
 
-
-
 # Why a Naming Guide?
 
 
@@ -74,7 +72,7 @@ Both `-` and `_` are legal separator, spaces in file names is a hassle with Linu
 
 For sample sharing just add an username tag (typically discord etc) to the beginning of the name this way its easy to reference who added the sample.
 
-**MediaName - MediaType - TV System - VCR_Name - Capture_Device - Gain - BitDepth - SampleRate**
+**Media_Name - Media_Type - Media_Speed - TV_System - VCR_Name - Capture_Device - Gain - Bit_Depth - Samplerate**
 
 
 Tape format should always be stated in the file name with `.ldf`/`.flac`/`.s16`/`.u16`/`.u8` standard extensions being used.
@@ -82,43 +80,23 @@ Tape format should always be stated in the file name with `.ldf`/`.flac`/`.s16`/
 
 #### Example 1: User Submission   
 
-Harrypm-Dialog_2001-vhs-pal-DdD-gain-2.02-Panasonic_AG7150-2022-12-11_04-37-13.ldf
+
+Harrypm_Dialog_2001-vhs-pal_sp_DdD_gain_2.02_Panasonic_AG7150_2022.12.11_04.37.13.ldf
+
 
 #### Example 2:
 
-Spiderman-vhs-ntsc-Panasonic_AG1980P-CX_Blue_Stock-gain22-cxadc-2022-12-11.flac
+Spiderman_vhs-ntsc_sp_Panasonic_AG1980P-CX_Blue_Stock_Gain22_28.6mssp_8-bit-2022-12-11.flac
+
 
 #### Example 3:
 
-vhs-test-pal-CX_White_Modified-Gain5-8-bit-20msps-2022-12-11.flac
+
+vhs_test_pal_sp_CX_White_Modified_Gain5-8-bit_20msps_2022.12.11.flac
 
 #### Example 4:
 
-EBU_Colourbars-vhs-pal-Panasonic_950B-16msps-8bit-2022-12-11.flac
-
-
-## CXADC Designators:
-
-
-Stock CX Card captures can use the CXADC Designators.
-
-These captures are in the `.u8` & `.u16` under standard use as they are in `unsinged` formatting.
-
-`--cxadc`    28.6msps 8-bit  (8fsc) 
-
-`--cxadc3`   35.8msps 8-bit  (10fsc) (Not recommended, as this just up-samples data)
-
-`--10cxadc`  14.3msps 16-bit (4fsc) (Technically 4fsc NTSC*)
-
-`--10cxadc3` 17.9msps 16-bit (5fsc) (Technically 4fsc PAL*)
-
-For modifyed cystal cards and clockgen cards this can also be 20/40/50msps or even upto 57msps in some cases bare in mind.
-
-> [!IMPORTANT]  
-> 28msps & 40msps modes are the recommended for CX Cards sub 20msps is never recommended for initial signal capture.
-
-> [!CAUTION]
-> --10cxadc & --10cxadc3 does not meet current standards for VHS or higher grade format and can not be considered an archival grade capture if used to sample formats.
+EBU_Colourbars_vhs_pal_lp_Panasonic_950B-16msps-8bit-2022.12.11.flac
 
 
 ## DomesDay Duplicator (DdD) Designators
@@ -131,6 +109,9 @@ For modifyed cystal cards and clockgen cards this can also be 20/40/50msps or ev
 
 ## FLAC Compressed Naming Designator's
 
+
+> [!TIP]
+> These are generally not used anymore as .flac is the core simple standard with format noted in file name.
 
 VHS    -  .vhs
 
@@ -147,6 +128,24 @@ Hi8  -  .hi8
 βetaCam - .betacam
 
 Video2000 - .v2000
+
+
+## CXADC Bit depth/Sample rate Designators:
+
+
+> [!WARNING]
+> These are now depricated.
+
+| Decoding Command | Sample Rate             | Notes                                                  |
+| ---------------- | ----------------------- | ------------------------------------------------------ |
+| `--cxadc`        | 28.6 MHz/8-bit  (8fsc)  | Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode |
+| `--cxadc3`       | 35.8 MHz/8-bit  (10fsc) | Stock Crystal Native 4xFsc 16bit                       |
+| `--10cxadc`      | 14.3 MHz/16-bit (4fsc)  | Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode  |
+| `--10cxadc3`     | 17.9 MHz/16-bit (5fsc)  | Stock Crystal 1.25x 4xFsc 16bit                        |
+
+> [!CAUTION]
+> 35.8 MHz/8-bit is not recommended due to up-sampling, no benefits just wasted space.
+
 
 
 ## Information Calculation

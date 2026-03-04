@@ -23,13 +23,15 @@ There are 3 Types of FM RF encoded analogue media.
 ### `Single Channel`
 
 
-These are a path/test point of tapping. Audio & Video alongside outher signals such as timecode is all in one modulated track but separate carriers, such as LaserDisc, Video8, Hi8 and BetaMax NTSC, making these easy to capture. 
+These are a single path/test point of tapping. Audio & Video alongside outher signals such as timecode is all in one modulated track but separate carriers, such as LaserDisc, Video8, Hi8 and BetaMax NTSC, making these easy to capture via a single ADC. 
 
 
-### `Duel Channel`
+### `Duel/Multi Channel`
 
 
 Such as VHS, BetaMax PAL, and others ware the Video RF and HiFi RF are 2 separate RF paths or test points after the head amplifier and tracking stage.
+
+This becomes a multi-channel situation when audio or linear/baseband audio output is required to be captured.
 
 
 ### `Duel Video Channel`
@@ -223,13 +225,14 @@ Hardware:
 ### Visual History
 
 
-| Revision        | Image                                                                                                                | Notes                                                                                                |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 1.0 or 0.0.6    | <img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height="">                  | Base development version. - (Nov 2023)                                                               |
-| 1.5             | <img src="assets/images/Hardware/MISRC_v1.5_Tansparnt_Sony_ILCE-7RM3_2024.06.07_14.30.14.png" width="500" height=""> | Updated BOM and BNC/SMA pads for RF inputs.                                                          |
-| 2.0             | <img src="assets/images/Hardware/MISRC_v2.0_Frontside_27.04.2024.jpeg" width="500" height="">                        | Added 1x PCM1802 and 2x RCA for L/R audio inputs DIPs modifyed.                                      |
-| 2.1             | <img src="assets/images/Hardware/MISRC_v2.1_Topside_2024_07_09_at_22.23.07.png" width="500" height="">               | Added 2x PCM1802 and 4x RCA for duel L/R audio inputs, DIPS restored to orignal to confrom PCB size. |
-| 1.5 + Tang Nano | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="500" height="">                | FX3 Now replaced for the Tang Nano 20k + MS2130 workflow. - (Oct 2024)      |
+| Revision         | Image                                                                                                                | Notes                                                                                                |
+| ---------------  | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1.0 or 0.0.6     | <img src="assets/images/Hardware/MISRC-v0.0.5-Transparent-Hand-Soldered.png" width="500" height="">                  | Base development version. - (Nov 2023)                                                               |
+| 1.5              | <img src="assets/images/Hardware/MISRC_v1.5_Tansparnt_Sony_ILCE-7RM3_2024.06.07_14.30.14.png" width="500" height=""> | Updated BOM and BNC/SMA pads for RF inputs.                                                          |
+| 2.0              | <img src="assets/images/Hardware/MISRC_v2.0_Frontside_27.04.2024.jpeg" width="500" height="">                        | Added 1x PCM1802 and 2x RCA for L/R audio inputs DIPs modifyed.                                      |
+| 2.1              | <img src="assets/images/Hardware/MISRC_v2.1_Topside_2024_07_09_at_22.23.07.png" width="500" height="">               | Added 2x PCM1802 and 4x RCA for duel L/R audio inputs, DIPS restored to orignal to confrom PCB size. |
+| 1.5a + Tang Nano | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="500" height="">                | FX3 Now replaced for the Tang Nano 20k + MS2130 workflow. - (Oct 2024)     |
+
 
 > Image Credit, 1.0 Stefan O, 1.5 Harry Munday, 2.0 Peppi001, 2.1 dhw
 

@@ -76,11 +76,11 @@ After inital decoding, the black & white video levels & chroma decoder settings 
 
 The main thing users needs to check and adjust is the horizontal output adjustment i.g where the left and right start/end of the active image area from the decoded .tbc files begins allowing you to correct left/right bias offsets which is very common on tape or some CVBS sources.
 
-So your final chroma-decoded and encoded video file is nice and properly centred, this "centering" metadata is then passed to the export end of things.
+So your final chroma-decoded and encoded video file is nice and properly centred, thhttps://www.ebay.co.uk/itm/267575287350?is "centering" metadata is then passed to the export end of things.
 
 ### Post Export - Audio
 
-Linear audio in `FLAC` or `WAV` PCM format assumed captured from a [clockgen](clockgen-mod) or [MISRC]() setup should only require passing to [auto audio align](auto-audio-align) after the video decoding has finished so it can be re-timed to the decoded picture frames and not have any synchronisation issues.
+Linear/HiFi (anything captured from the deck's native audio output is referred to as Baseband) audio in `FLAC` or `WAV` PCM format assumed captured from a [clockgen](clockgen-mod) or [MISRC]() setup should only require passing to [auto audio align](auto-audio-align) after the video decoding has finished so it can be re-timed to the decoded picture frames and not have any synchronisation issues.
 
 `HiFi-Decode` decodes your FM RF HiFi audio captures to a PCM sampled audio stream it can be direct PCM `.wav` files or 2:1 compressed with FLAC so a `.flac` with  48khz 24-bit default for the sampling.
 
@@ -100,6 +100,8 @@ The final export is mainly automated with [tbc-video-export](TBC-to-Video-Export
 Chroma-Decoder can use around 20GB+ of system memory (RAM) with FFmpeg if a high thread queue size is used.
 
 The decoders are CPU bound and will use normally less then 500MB of ram, and up to 4~6 threads, the bias is for single core & cache speed.
+
+hifi-decode can use multi-threading effectively so higher core count systems processing time will linearly scale the decoding speed alongside being smaller 10~4msps files. s  
 
 
 # Running the decoders 
@@ -153,19 +155,32 @@ Example Long:  `vhs-decode --debug --tape_format vhs --frequency 40 --system pal
 Example Short: `decode.exe vhs --debug -p -t 4 --tf vhs -f 40 --ire0_adjust --recheck_phase --recheck_phase my-tape.u8 my-tape-decoded`
 
 
+### Decoding to Export is quite simplified with current workflows for basic use.
+
+Video RF --> VHS-Decode --> ld-analyse (adjust framing and colour)
+
+HiFi-RF --> HiFi Decode --> FLAC or PCM .flac/.wav file.
+
+JSON from VHS-Decode + HiFi-Decode Decoded Audio --> Auto Audio Align
+
+Aligned Audio File + Video .tbc with tbc-video-export --> Video File! 
+
+
 ## LD-Decode:
 
 
+Laserdisc decoding like tape decoding has 2 segments to it, base video FM track decoding then EFM digital track decoding liken to Video8/Hi8 being a single channel format for capture.
+
 > [!IMPORTANT]
 > NTSC AC3 Audio discs need `--AC3` enabled to decode that data to a `.efm`.
-
-`ld-process-efm` also needs a dedicated flag but for `DTS audio`, but AC3 is automatic as its flagged on the initial decode.
 
 Example Long:  `ld-decode --system pal --threads 4 DdD_8.5_Gain.ldf First_Decoded_LD`
 
 Example Short: `decode.exe ld -p -t 4 DdD_8.5_Gain.ldf First_Decoded_LD`
 
-EFM Decoder `ld-process-efm First_Decoded_LD.efm
+[ld-process-efm](ld-process-efm) also needs a dedicated flag but for `DTS audio`, but AC3 is automatic as its flagged on the initial decode.
+
+EFM Decoder `ld-process-efm First_Decoded_LD.efm` --> `First_Decoded_LD.pcm`
 
 
 ## CVBS-Decode:
@@ -337,7 +352,7 @@ The Test Signals VBI Processor
 
 This data is decoded and stored in the updated `.json` file.
 
-TBC-Video-Export automatically runs vbi processing and embeds the `.json` into mkv files for safety.
+TBC-Video-Export automatically runs vbi processing and embeds the `.json` into mkv files for safety of metadata preservation.
 
 
 # ld-analyse - Viewing & Adjusting 
@@ -474,14 +489,13 @@ For media with test bar signals you can select 75% or 100% bars you can adjust y
 ## HiFi-Decode Notes
 
 
-
 FM Audio decoding has been normal for decades if you ever have used a car you know it has a radio and it picks up and decodes FM audio signals from local stations.
 
 HiFi decode allows you to have full control over the de-modulation and noise filtering process this can remove and improve on sound quality drastically in some cases and or save you money if you don't have the best amplifiers or a decent audio interface capture solution, if you have good hearing you will notice the difference quickly with even 15USD Behringer ''studio'' headphones. 
 
 You can use an cheep RTLSDR or the DdD & CX Cards for HiFi capture, it does not require very high bandwidth.
 
-Linear Audio will have to be captured via standard ADC solutions, such as [the clockgen mod](Clockgen-Mod).
+Linear Audio will have to be captured via standard ADC solutions, such as [the clockgen mod](Clockgen-Mod) & [MISRC](https://github.com/Stefan-Olt/MISRC)
 
 As decent quality conventional capture workflow hardware is mandatory on the linear audio front, this can range from an GV2-USB to an Blackmagic Analog to SDI setup or Zoom F3 field recorders for example, but modern 24-bit ADCs in basic recorders are very affordable and higher SNR then linear tape audio in most cases.
 

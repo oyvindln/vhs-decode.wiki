@@ -81,7 +81,10 @@ Example Command
 ## Data Input & Processing Speed
 
 
-`-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc (or [CXADC Designators](Command-List#cxadc-sample-rates-stock)) the default is 40msps 16-bit the rate the DomesDayDuplicator uses (decoder is 8-bit/16-bit agnostic & 10-bit packed is unpacked automatically) 
+`-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc the default is 40msps 16-bit the rate orignally set by ld-decode for DdD users. 
+
+> [!NOTE]
+> The decoders are 8-bit/12-bit/16-bit agnostic & 10-bit packed .lds is also directly supported.
 
 `--tf`, `--tape_format` Sets tape format to decode `VHS`, `SVHS`, `UMATIC`, `UMATIC_HI`, `Hi8`, `Video8`, `BETAMAX`, `BETAMAX_HIFI`, `EIAJ`, `TYPEC`, `VCR` (default is VHS) [Tape Formats List](Tape-Format-Support-List) 
 
@@ -257,17 +260,6 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--MESECAM` = MESECAM Support Added.
 
-
-## CXADC Sample Rates (Stock)
-
-
-`--cxadc`    28.6 MHz/8-bit  (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned
-
-`--cxadc3`   35.8 MHz/8-bit  (10fsc) Stock Crystal Native 4xFsc 16bit Unsigned
-
-`--10cxadc`  14.3 MHz/16-bit (4fsc)	Stock Crystal 1.25x  8xFsc 8bit Unsigned
-
-`--10cxadc3` 17.9 MHz/16-bit (5fsc)	Stock Crystal 1.25x  4xFsc 16bit Unsigned
 
 
 # TBC Video Export Tool
@@ -575,7 +567,7 @@ Currently, this decoder will work just fine with <u>stable signals and live medi
 
 Example Usage Command:
 
-    cvbs-decode --debug --pal -A --cxadc composite-test.u8 composite-test
+    cvbs-decode --debug --pal -A -f 28.6 composite-test.u8 composite-test
 
 To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
@@ -597,14 +589,9 @@ Captures can be FLAC compressed (.cvbs) or Uncompressed `.u8`/`u16` etc
 
 `-f` Frequency Adjust in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc
 
-`--cxadc` 28.6 MHz/8-bit (8fsc) Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode
+Example:
 
-`--cxadc3` 35.8 MHz/8-bit (10fsc) Stock Crystal Native 4xFsc 16bit
-
-`--10cxadc` 14.3 MHz/16-bit (4fsc) Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode
-
-`--10cxadc3` 17.9 MHz/16-bit (5fsc) Stock Crystal 1.25x 4xFsc 16bit
-
+`-f 40` or `--frequency 28.6`
 
 ## TV Colour System Setting
 
@@ -664,11 +651,11 @@ Example:
 
 Linux/MacOS
 
-    hifi-decode -p --cxadc HiFI-Audio-PAL-28.6msps-8-bit.u8 hifi-decode-output.flac
+    hifi-decode -p -f 28.6 HiFI-Audio-PAL-28.6msps-8-bit.u8 hifi-decode-output.flac
 
 Windows 
 
-    decode.exe hifi --pal --cxadc HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
+    decode.exe hifi --pal ---f 28.6 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
 
 ## GUI
@@ -697,13 +684,7 @@ Windows
 
 `-f 10` - CX Card Clock Gen Setup
 
-`--cxadc`    28.6 MHz/8-bit  (8fsc)
-
-`--cxadc3`   35.8 MHz/8-bit  (10fsc)
-
-`--10cxadc`  14.3 MHz/16-bit (4fsc) (Technically 4fsc NTSC)
-
-`--10cxadc3` 17.9 MHz/16-bit (5fsc) (Technically 4fsc PAL)
+`-f 28.6` - CX Card Stock Setup 
 
 
 ## HiFi Decode Control Options
