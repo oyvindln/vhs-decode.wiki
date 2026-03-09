@@ -38,6 +38,9 @@ Input rate of your audio file in Hz i.e `46875 for clockgen baseband`, `78125 Hz
 
 Capture rate of your base file this normally will be `40000000` (40Msps) or `20000000` (20Msps) & `16000000` (16Msps) for down-sampled captures.
 
+> [!WARNING]  
+> If decoding is running at native capture rate i.g `--no-resample` is used on a 20msps file, otherwise assume 40msps as this is what the decoder will internally re-sample to and this will affect the time base of 28.6msps CX Card captures for example.
+
 
 # Align Script 
 
