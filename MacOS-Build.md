@@ -6,34 +6,50 @@ Previous Page [Home](home)
 Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 
-<img src="assets/ld-analyse-rev7/ld-analyse_MacOS_Apple_M2.png" width="" height="">
+<img src="assets/images/vhs-decode-gui/Decode_Launcher_MacOS_2026-03-08_4.05.45_am.png" width="600" height="">
 
+> Decode Launcher Universal GUI - 2026
 
 # Download & Usage
 
 
-Self-Contained builds are published on the releases page: [MacOS (Intel & Arm)](https://github.com/oyvindln/vhs-decode/releases)
-
-> [!CAUTION]
-> Due to developers not physically owning a range of Apple x86 and Arm systems, this is entirely tested by community members, and virtual environments, binaries may be broken, but we will try to maintain manual building until this situation changes.
+Self-Contained `.app` builds are published on the releases page: [MacOS (Intel & Arm)](https://github.com/oyvindln/vhs-decode/releases)
 
 
-We have support for Apple Silicone (ARM) and Apple Intel (x86) systems.
- 
+## Allow MacOS to install non-signed apps 
+
+
+Open a Terminal or use [Warp Terminal](https://app.warp.dev/referral/WDW45K).
+
+1. Open System Settings: Click on the Apple menu in the top-left corner of your screen and select “System Settings.”
+
+2. Navigate to Privacy & Security: In the sidebar, click on “Privacy & Security.”
+
+3. Keep System Settings Open: Ensure this window remains open throughout the process.
+
+Open Terminal: Go to Applications > Utilities > Terminal.
+
+Disable Gatekeeper: In the Terminal window, paste the following command and press Enter:
+
+     sudo spctl --master-disable 
+
+You will be prompted for a password, to run the command, this unlocks the "allow any" option for apps. 
+
+1. Then open System Settings --> Privacy & Security
+2. At the bottom under "security" there will be a prompt to allow application from Anyware to run.
+3. Click allow when prompted after the first launch of the new `tbc-tools.app` or `vhs-decode.app`
+
+<img src="assets/images/vhs-decode-gui/Decode_MacOS_Persmisisons.png" width="300" height="">
+
+
+## Use Decode & Tools via CLI
+
+
 Open a terminal after moving the apps to your applications directory.
 
-Run `decode.app` with `vhs`, `ld`, `cvbs`, `hifi` at the start i.g `decode.app vhs` calls the decoder you desire, commands are universal.
+Run `vhs-decode.app` with `vhs`, `ld`, `cvbs`, `hifi` at the start i.g `decode.app vhs` calls the decoder you desire, commands are universal.
 
-Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call tools via `tbc-tools.app ld-chroma-decoder`.
-
-
-## DomesDay Duplicator (DdD)
-
-
-<img src="assets/images/Hardware/DdD_MacOS_2023-07-15_at_9.09.46_PM.png" width="400" height="">
-
-
-Builds for MacOS (Arm) can be found [here](https://github.com/harrypm/DomesdayDuplicator/wiki/Software-Setup-User-Guide#installing-the-software).
+Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call tools via `tbc-tools.app ld-chroma-decoder` for example.
 
 
 # Manually Building
@@ -85,10 +101,21 @@ Then build ld-tools suite:
 
 This should install the binaries in your bin folder, otherwise you can run them from the vhs-decode folder.
 
+
+
 ## Notes  
 
 
 [DD86 Discord](https://discord.com/channels/665557267189334046/676084498097766451/1126341637962997892)
+
+### DomesDay Duplicator (DdD)
+
+
+<img src="assets/images/Hardware/DdD_MacOS_2023-07-15_at_9.09.46_PM.png" width="400" height="">
+
+
+Builds for MacOS (Arm) can be found [here](https://github.com/harrypm/DomesdayDuplicator/wiki/Software-Setup-User-Guide#installing-the-software).
+
 
 
 # Page End 
