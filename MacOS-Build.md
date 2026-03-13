@@ -3,12 +3,12 @@
 
 Previous Page [Home](home)
 
-Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
+Next Page [Workflow Guide](Workflow-Guide)
 
-
-<img src="assets/images/vhs-decode-gui/Decode_Launcher_MacOS_2026-03-08_4.05.45_am.png" width="600" height="">
+<img src="assets/images/vhs-decode-gui/Decode_Launcher_MacOS_2026_03_13.png" width="600" height="">
 
 > Decode Launcher Universal GUI - 2026
+
 
 # Download & Usage
 

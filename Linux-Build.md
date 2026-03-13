@@ -1,15 +1,19 @@
 # Linux Installation 
 
 
-The [README](https://github.com/oyvindln/vhs-decode#readme) in the main GitHub repository will always be kept up-to-date for current builds and basic user guide help.
+Previous Page [Home](home)
 
-[Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
+Next Page [Workflow Guide](Workflow-Guide)
 
+
+<img src="assets/images/vhs-decode-gui/Decode_Launcher_Linux_2026-03-13.png" width="600" height="">
+
+> Decode Launcher Universal GUI - 2026
 
 ## Downloads
 
 
-Self Contained Binary's: [Linux x86](https://github.com/oyvindln/vhs-decode/releases/)
+Self Contained `.AppImage` binarys [Linux x86 & ARM64 ](https://github.com/oyvindln/vhs-decode/releases/)
 
 > [!NOTE]
 > AppImage files need read/write and self execution permissions.
@@ -20,6 +24,8 @@ To give the AppImage permissions open terminal in the directory and use:
 
 > [!TIP]
 > If the files are not named the above just rename them before running the command, all 3 binary packages should be in the same decode folder. 
+
+[Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
 
 ## Binary Usage 

@@ -1,6 +1,9 @@
 # Windows Native Builds 
 
 
+<img src="assets/images/vhs-decode-gui/Decode_Launcher_Windows_2026_03_13.png" width="600" height="">
+
+
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs-decode-gui/VHS-Decode-Windows-Overview-2023.png" width="800" height="">
 
 
@@ -23,7 +26,7 @@ Basic rundown of how to use the workflow in 6 minutes:
 ## Downloads
 
 
-The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use portable binary release.
+The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use portable binary release `vhs-decode` & `tbc-tools`.
 
 [Download Binary Bundle Here](https://github.com/oyvindln/vhs-decode/releases/)
 
@@ -39,7 +42,7 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use port
 - [GNU Radio Companion](https://wiki.gnuradio.org/index.php/InstallingGR)
 
 
-# Setup 
+# Setup & CLI Use
 
 
 1. Download the `decode_suite_full` `.zip` package for your OS, extract all files to a folder called `decode`. 
