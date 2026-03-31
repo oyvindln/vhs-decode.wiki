@@ -16,7 +16,7 @@ Next Page [Workflow Guide](Workflow-Guide)
 Self Contained `.AppImage` binaries
 
 - [Decode Linux x86 & ARM64](https://github.com/oyvindln/vhs-decode/releases/)
-- [TBC-Tools Linux x86 & ARM64](https://github.com/harrypm/tbc-tools/releases/tag/v2.0.0)
+- [TBC-Tools Linux x86 & ARM64](https://github.com/harrypm/tbc-tools/releases/)
 
 > [!NOTE]
 > AppImage files need read/write and self execution permissions.
