@@ -13,19 +13,22 @@ Next Page [Workflow Guide](Workflow-Guide)
 ## Downloads
 
 
-Self Contained `.AppImage` binarys [Linux x86 & ARM64 ](https://github.com/oyvindln/vhs-decode/releases/)
+Self Contained `.AppImage` binaries
+
+- [Decode Linux x86 & ARM64](https://github.com/oyvindln/vhs-decode/releases/)
+- [TBC-Tools Linux x86 & ARM64](https://github.com/harrypm/tbc-tools/releases/tag/v2.0.0)
 
 > [!NOTE]
 > AppImage files need read/write and self execution permissions.
 
-To give the AppImage permissions open terminal in the directory and use:
+To give the AppImage's permissions open terminal in the directory and use:
 
     chmod +x decode.AppImage tbc-tools.AppImage 
 
-> [!TIP]
+
 > If the files are not named the above just rename them before running the command, all 3 binary packages should be in the same decode folder. 
 
-[Linux Compatibility Doc](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
+[Linux Compatibility Doc - May be outdated](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
 
 
 ## Binary Usage 
@@ -50,6 +53,8 @@ Run `./tbc-video-export.AppImage --tbc-tools-appimage tbc-tools.AppImage` for 10
 This is the workflow to manually build the decoders and toolchain.
 
 The vhs-decode repository also has [hifi-decode](hifi-decode), [cvbs-decode](cvbs-decode) & [ld-decode](https://github.com/happycube/ld-decode) included.
+
+As of 2026 this is more aimed at users who which to develop and tinker with decode vs use in a fixed production way as that should be based around the bianry releases.
 
 
 ## Install all dependencies
@@ -89,6 +94,7 @@ For Arch Linux
 
     pacman -S base-devel git qt5-base qwt fftw ffmpeg pv cmake sox python python-pipx
 
+
 > [!NOTE]
 > NixOS Linux has pre-made [nur-packages](https://github.com/JuniorIsAJitterbug/nur-packages) for vhs-decode, cxadc and outer tools within the projects.
 
@@ -116,7 +122,7 @@ Also Requires FlaLDF [Download & Install via .deb for Linux](https://github.com/
 > HiFi-Decode preview function - the python library sounddevice requires portaudio (libportaudio2 on ubuntu) this is not included in the self-contained binaries and has to be installed locally if not already installed. (included with most desktop environments)
 
 
-## Build VHS-Decode & LD-Tools Suite
+## Build VHS-Decode & Legacy LD-Tools Suite
 
 
 The vhs-decode repository also has hifi-decode, cvbs-decode, ld-decode included.
@@ -140,7 +146,15 @@ Build and install vhs-decode via pipx, using **one** of the below scripts.
     pipx install .[intel,hifi_gui_qt6] --force
 
 
-Compile and Install ld-tools suite: (Required)
+
+## Tools
+
+You may wish to use the updated [tbc-tools](https://github.com/harrypm/tbc-tools/releases) over the legacy ld-tools which have ceased upstream dev work in favor for [decode-orc](https://github.com/simoninns/decode-orc).
+
+There are binaries which is the preferred way going forward for post-decode tooling however [they can be manually built too](https://github.com/harrypm/tbc-tools?tab=readme-ov-file#linux-dependencies-and-installation-multi-distro).
+
+
+### Compile and Install legacy ld-tools suite: (Required)
 
     mkdir build2
     cd build2
@@ -148,9 +162,15 @@ Compile and Install ld-tools suite: (Required)
     make -j4
     sudo make install
 
+
 Go back to the main directory with 
 
     cd .. 
+
+
+> [!NOTE]
+> Arch requires CXXFLAGS="-march=native" CFLAGS="-march=native" cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=6
+
 
 ## How to Update
 
