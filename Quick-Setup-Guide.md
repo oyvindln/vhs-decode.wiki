@@ -21,7 +21,7 @@ Desktop/Laptop/Server Platform
 
 - CPU: Ryzen 5000/7000 | Apple Arm M series | Intel i7 6th gen or newer
 - Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding)
-- Operating System: Linux (Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
+- Operating System: Linux (Ubuntu 24.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage Capture: 2-8TB   SSD or RAID Recommended
 - Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc)
 
