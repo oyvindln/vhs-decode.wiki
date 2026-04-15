@@ -26,12 +26,10 @@ Basic rundown of how to use the workflow in 6 minutes:
 ## Downloads
 
 
-The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use portable binary release `vhs-decode` & `tbc-tools`.
+The RF Decoders & TBC-Tools suite use self-contained portable binary releases.
 
-[Download Binary Bundle Here](https://github.com/oyvindln/vhs-decode/releases/)
-
-> [!CAUTION]
-> Excluding ld-analyse all tools are CLI - Command Line Interface, not a installer.
+- [VHS-Decode Releases](https://github.com/oyvindln/vhs-decode/releases/)
+- [TBC-Tools Releases](https://github.com/harrypm/tbc-tools/releases)
 
 
 ## Dependencies
@@ -49,19 +47,19 @@ The RF Decoders, Tools Suite & Export Tool are bundled into one easy to use port
 
 2. Place this on your desktop or a drive that your working with your FM RF files on as all the tools and scripts inside are self contained so they can be placed in and run from any location as long as they are all together in one folder.
 
-3. You can use `CMD` (Commandline) or `PowerShell` but if your a Windows 10 or 11 users then you can use [Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) which is much nicer.
+3. You can use `CMD` (Command line) or `PowerShell` but if your a Windows 10 or 11 users then you can use [Windows Terminal](https://apps.microsoft.com/detail/windows-terminal/9N0DX20HK701?hl=en-gb&gl=US) which is much nicer or if you want AI/LLM assistance [Warp Terminal](https://app.warp.dev/referral/WDW45K).
 
 4. With your Terminal open inside the `decode` folder enter `decode.exe` followed by a space with `vhs` / `ld` / `cvbs` / `hifi` to call the respective decoder you wish to use, you can run decode independently and with as many instances as you wish in separate tabs or windows.
 
 > [!TIP]  
-> To have Terminal always open as CMD go into `settings --> default profile --> command prompt` then you can now right click and `open in terminal` inside a folder directory or any outher directory you wish to use the commandline in. 
+> To have Terminal always open as CMD go into `settings --> default profile --> command prompt` then you can now right click and `open in terminal` inside a folder directory or any outer directory you wish to use the command line in. 
 
 
 # Usage
 
 
-- [The Readme For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
-- [The Full Commandlist](Command-List) breaks down every decoders full command options.
+- [The README For Basic Use](https://github.com/oyvindln/vhs-decode#readme)
+- [The Full Command list](Command-List) breaks down every decoders full command options.
 - [RF Capture Decoding Guide](RF-Capture-Decoding-Guide) breaks down basic full use of all the decoders. 
 
 To decode media you need to do 3 things 
@@ -73,10 +71,10 @@ To decode media you need to do 3 things
 
 Example Command:
 
-    decode.exe vhs --threads 6 --frequency 40 --system pal Munday_Demo_Tape_Video_RF_DdD_40msps_16-bit.ldf filename
+    decode.exe vhs --threads 4 --frequency 40 --system pal Munday_Demo_Tape_Video_RF_DdD_40msps_16-bit.ldf Decoded_Tape_Filename
 
 > [!TIP]
-> You change filename to whaever your tape name is. 
+> You change filename to whatever your tape name is. 
 
 You will have the following files from the decoder:
 
@@ -89,7 +87,9 @@ You will have the following files from the decoder:
 `filename.log`        - Timecode Indexed Action/Output Log
 
 
-To make a basic video file export simply run the export tool inside the folder via CMD or drag and drop.
+To make a basic video file export simply run export from the tab inside ld-anlayse. 
+
+Manually you can easily use tbc-video-export directly if you wanted. 
 
     tbc-video-export.exe filename.tbc Munday_Demo_Tape_Video_FFV1
 
