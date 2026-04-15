@@ -13,7 +13,12 @@ Next Page [Workflow Guide](Workflow-Guide)
 # Download & Usage
 
 
-Self-Contained `.app` builds are published on the releases page: [MacOS (Intel & Arm)](https://github.com/oyvindln/vhs-decode/releases)
+Self-Contained `.app` builds are available, but will require admin user permissions for first launch. 
+
+- [Decode for MacOS x86 Intel & Arm](https://github.com/oyvindln/vhs-decode/releases)
+- [TBC Tools for MacOS x86 Intel & Arm](https://github.com/harrypm/tbc-tools/releases)
+
+We target MacOS 15 for builds and support.
 
 
 ## Allow MacOS to install non-signed apps 
