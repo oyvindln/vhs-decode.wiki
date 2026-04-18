@@ -91,6 +91,7 @@ Windows
 
 ## HiFi-Decode GUI
 
+
 `--gui` added to any command config. 
 
 <img src="assets/images/vhs-decode-gui/hifi-decode-2025-main-window.png"  width="400" height="">
@@ -233,6 +234,12 @@ This uses the known frequency of the head switching (i.e. the field rate per sec
 In all cases this uses sinc resampling, and the options roughly map between libsamplerates sinc-fastest, sinc-medium, and sinc-best resampling methods.
 
 -----------
+
+`--expander_env_detection`
+
+`peak` [default] Use existing peak detection (JVC official standard, and IEC 60774-2)
+
+`rms` Use new RMS detection (Some Panasonic HiFi decoder chips, older VCRs, possibly retail duplication units)
 
 
 ## HiFi Decode Output Formats
