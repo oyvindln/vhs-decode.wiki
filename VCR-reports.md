@@ -94,6 +94,18 @@ For hifi audio RF, levels were 200-460mVpp for VHS, with some SVHS going to 2Vpp
 
 For tapping: video and hifi audio from the head amp. Video: P501 pin 3, ground at pins 10 or 13. Audio: P551 pin 6, ground pin 4. For powering the ADA4857 amplifyer: PP3006 pin 12, ground at 3, 7, or 14. (see attached pic, updated from previous version).
 
+## Samsung Consumer
+
+- Samsung DVD-V1000:
+
+Measurements for ADA4857 initial setup reference.
+
+    Hi-Fi:
+        Impedance: 2 kOhm (x 20 = 40 kOhm)
+        Voltage: 1.24 V
+    Video:
+        Impedance: 3 kOhm (x 20 = 60 kOhm)
+        Voltage: 608 mV
 
 
 ## Sony Consumer / Prosumer Models
