@@ -22,7 +22,7 @@ VHS-Decode is part of a family of software sharing the same tools & developers!
 Visit [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations) if you want to support the work!
 
 
-## Features of Decode
+## Features of Decodes
 
 
 - Full Signal Software Time Base Correction "TBC"
@@ -70,7 +70,7 @@ The decode family of tools brings you a state of the art archival toolchain to m
 
 - Simpler digitisation.
 
-Rather than a wide range of different video capture equipment with highly variable quality factors (visual results) the hardware for the actual "capture" side of things is much more generic in complexity being direct ADC capture, and generic PCM sample data, with most setups now capturing directly to lossless compressed FLAC.
+Rather than a wide range of different video capture equipment with highly variable quality factors (visual results) the hardware for the actual "capture" side of things is much more generic in complexity, due to being direct ADC's making generic PCM sample data, with most setups now capturing directly to lossless compressed FLAC, just like audio capture, but with some extra zeros of bandwith.
 
 - Near endless remastering potential. 
 
@@ -111,7 +111,7 @@ The more optimised workflow employs a high impedance amplifier between the Video
 
 RF Capture Hardware (CX Card, CX Cards Clockgen Mod, DdD, MIRSC, or any ADC platforms that can provide PCM sampling will work)
 
-- Real-Time FLAC compression --> 8-bit or 16-bit RF file --> Software Decoding (since Feb 2025 FLAC v1.5.0 update)
+- Real-Time FLAC compression --> 8/10/12/16-bit RF PCM style file --> Software Decoding (since Feb 2025 FLAC v1.5.0 update)
 
 -----
 
@@ -119,11 +119,11 @@ RF Capture Hardware (CX Card, CX Cards Clockgen Mod, DdD, MIRSC, or any ADC plat
 
 2. [FLAC Compressed RF Capture](RF-Compression-&-Decompression-Guide) --> [Optical Archive](Media-Archival-Guide) or [LTO Tape Archive](Media-Archival-Guide#lto-linear-tape-open).
 
-3.  HiFi FM File (RAW or FLAC) --> [HiFi Decode](HiFi-Decode) --> Demodulation & Noise Reduction --> FLAC 48kHz 24-bit audio file.
+3.  HiFi FM File (RAW or FLAC) --> [HiFi Decode](HiFi-Decode) --> Demodulation & Noise Reduction --> FLAC/PCM 48kHz 24-bit audio file.
 
 4.  Video FM File (RAW or FLAC) --> [VHS-Decode](RF-Capture-Decoding-Guide) -->  Demodulation & Time Base Correction --> Composite or S-Video [.TBC Files](File-&-Data-Formats) `video.tbc` & `video_chroma.tbc` --> [VBI Data Extraction](Identifying-vbi-data) via `ld-process-vbi` (Closed Captions / VITC etc) --> Updated JSON file.
 
-5.  `ld-analyse` Framing/Levels adjustment & inspection --> [TBC Video Export](TBC-to-Video-Export-Guide) (FFmpeg & Chroma-Decoder) --> Comb Filtering & YUV Encoding --> Final Interlaced FFV1 10-bit 4:2:2 Video File.
+5.  `ld-analyse` Framing/Levels adjustment & inspection --> [Video Export](TBC-to-Video-Export-Guide) (FFmpeg & Chroma-Decoder) --> Comb Filtering & YUV Encoding --> Final Interlaced FFV1 10-bit 4:2:2 Video File.
 
 6.  Interlaced Video Files --> [Deinterlacing](Deinterlacing) --> Use on modern devices.
 
@@ -155,7 +155,7 @@ This baseband signal file or file set can also be opened in GNUradio it also all
 # Post Inspection & Levels Adjustment
 
 
-Thanks to the ld-tools suite but critically [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) (TBC Inspection Tool), complete software control & adjustment over decoded 4fsc Composite/S-Video is visually possible in the baseband signal domain, before final YUV conversion replacing legacy scopes and hardware chroma decoding.
+Thanks to the ld-tools suite but critically [ld-analyse](https://github.com/oyvindln/vhs-decode/wiki/ld-analyse-User-Guide) (TBC Inspection Tool), complete software control & adjustment over decoded 4fsc Composite/S-Video is visually possible in the baseband signal domain, before final YUV conversion to video files, replacing legacy scopes and limitations of hardware chroma decoding.
 
 - Adjustable Black & White levels
 - Adjustable Active Picture Area Selection
@@ -163,7 +163,7 @@ Thanks to the ld-tools suite but critically [ld-analyse](https://github.com/oyvi
 - Line Scope Adjustment
 - Vectorscope Adjustment
 
-<img src="assets/ld-analyse-rev7/Rev-7-SVHS-Scopes.png" width="900" height="">
+<img src="assets/tbc-tools/v3.x.x/analyse-vhs-decode-svhs-&-scopes.png" width="900" height="">
 
 
 # Video File Output
@@ -174,7 +174,7 @@ After decoding and inspection/adjustment, the `.tbc` files can then run through 
 For viewing media we recommend players such as [Media Player Classic](https://www.codecguide.com/download_kl.htm) or [VLC](https://www.videolan.org/).
 
 
-| Standard `760x488 NTSC` & `928x576 PAL` | Standard + VBI `760x512 NTSC` & `928x608 PAL`|
+| Standard `720x486 NTSC` & `720x576 PAL` | Standard + VBI `720x512 NTSC` & `720x608 PAL`|
 |-----------------------------------------|----------------------------------------------|
 | <img src="assets/images/Post-Processing/TV-PC-Levels.png" width="400" height=""> | <img src="assets/images/Post-Processing/Jennings-With-VBI.png"  width="400" height=""> |
 
@@ -193,6 +193,8 @@ After initial interlaced video files are created, it can then be be de-interlace
 
 # Current State & Development Notes
 
+
+- Stable MacOS Support, GUI lanuncher, video export, audio alignment and adjustment carry over fully integrated into tbc-tools alongside the nnTrasfrom3D NTSC comb filter - April 2026
 
 - Real-time FLAC compressed FM RF Archival on most hardware due to FLAC v1.5.0 - Feb 2025
 
@@ -214,9 +216,9 @@ After initial interlaced video files are created, it can then be be de-interlace
 
 FM RF capture and post software decoding just cuts out the signal handling, not the physical handling.
 
-Your VCR needs to be mechanically stable and able to track the tape. This means decks that are dramatically out of spec will have to be serviced/adjusted.
+Your VCR needs to be mechanically functional and able to track the tape. This means decks that are dramatically out of spec will have to be serviced/adjusted.
 
-Standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies, as with any tape media playback as long as the heads read the signal RF capture will work on it. 
+Standard capture rules of thumb such as tracking adjustment per tape/segment with channel up/down buttons/sliders or knobs on pro decks and keeping the heads/guides clean still applies, as with any tape media playback as long as the heads read the signal RF capture will get the most direct capture of it.
 
 
 ## Future Ideas & Plans
