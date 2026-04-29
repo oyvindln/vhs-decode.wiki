@@ -30,12 +30,12 @@ This page has overview information, for more in-depth information on the driver 
 > [!NOTE]
 > It appears, vendors that had CX23881 in there listing are now shipping the newer and better current [White CX25800](https://github.com/happycube/cxadc-linux3/wiki/Types-Of-CX-Cards) type cards and have not updated there listing titles at all so assume you will get either or. 
 
-Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.com/e/_c4KEeAvz) / [Link 2](https://s.click.aliexpress.com/e/_DBBRKPR) / [Link 3](https://s.click.aliexpress.com/e/_Dkhwebf) (16~30 USD)
+Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.com/e/_c4KEeAvz) / [Link 2](https://s.click.aliexpress.com/e/_c4CPXZHJ) / [Link 3](https://s.click.aliexpress.com/e/_c3unHLtX) (16~30 USD)
 
 
 **Why PCIe 1x Cards and not any old PCI card?**
 
-Standardised hardware makes it easier to support the software/hardware interoperability for RF Capture. A standardised PCB layout, with predictable and dependably similar performance, allows for easy modification, standardised guides, and sample comparison.
+Standardized hardware makes it easier to support the software/hardware interoperability for RF Capture. A standardized PCB layout, with predictable and dependably similar performance, allows for easy modification, standardized guides, and sample comparison.
 
 
 ## Should I buy more than one card?
@@ -58,7 +58,7 @@ You will only need one card for Video/HiFi FM RF capture, but will benefit from 
 
 - For SMPTE-A/B/C to 2" Quaduplex 
 
-You only need one card for Video RF, but you will need a [clockgen mod](Clockgen-Mod) setup which has a standard audio ADC for capturing the baseband (linear), audio or timecode tracks which are line-level.
+You only need one card for Video RF, but you will need a [clockgen mod](Clockgen-Mod) setup which has a standard audio ADC for capturing the Linear (baseband) audio or timecode tracks which are line-level.
 
 
 ------------
@@ -106,7 +106,7 @@ The CX chips have an internal digital gain amplifier, which if used, can generat
 
 To mitigate this, you may use an external amplifier to increase the amplitude before it gets to the card, this can also compensate for longer cabling if unavoidable.
 
-An amplifier is an affordable way to negate the issue and is a soft mod (via SMA cables soldered internally or soldered directly to bulkheads mounted on your VCR) to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5~18V DC power connections.
+An [ADA4857 amplifier](Amplifier-Setup-Guide) is an affordable way to negate the issue and is a soft mod (via SMA cables soldered internally or soldered directly to bulkheads mounted on your VCR) to the capture chain in most setups for tape formats, and can even be powered by a VCRs internal 5~18V DC power connections.
 
 | The [ADA4857](Amplifier-Setup-Guide) Dual Channel Amplifier                                |
 | ------------------------------------------------------------------------------------------ |
@@ -142,7 +142,7 @@ Faster sampling data output = more heat = shorter hardware life and possible los
 File the heat sink's mounts down, so as not to touch board components. Secure the heat sink & fan unit onto the chip. Do NOT forget to use thermal paste and/or thermal pad on the heat sink, putting tape around the metal is also a good idea but be sure not to obstruct the chip.
 
 > [!TIP]  
-> Silicone sealant is recommended over hot glue for affixing heatsyncs to the cards, due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
+> Silicone sealant is recommended over hot glue for affixing heatsink's to the cards, due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
 
 Requirements: 
 
@@ -175,14 +175,16 @@ It's best to always remove either with a iron tap both sides then lightly pressu
 
 
 > [!TIP]  
-> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads & crystal pads to remove it in one peice easily with pliers/twezers. 
+> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads & crystal pads to remove it in one piece easily with pliers/tweezers. 
 
-> [!WARNING]  
+> [!TIP]  
 > Move C31 to pad C16 if using a cards 3rd connector pads, some cards may now have 3rd hole openings on the brackets and are suitable for this.
 
 Features:
 
 - Improved physical connection (Secure locking BNC)
+- Wider Range of higher quality cables
+- Keeps in-line with standard deck RF tapping.
 
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-BNC-Mod-Sony-ILCE-7RM3-2023.05.13-13.47.03.jpg"  width="400" height="">
 
@@ -198,13 +200,13 @@ Can I just use the un-populated pad? Yes! Just get a drill bit and make a new ho
 
 
 > [!TIP]  
-> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads & crystal pads to remove it in one peice easily with pliers/twezers. 
+> Use some low-melt solder such as ChipQuick or 70c casting solder, can be used to flow onto the RCA connector pads & crystal pads to remove it in one piece easily with pliers/tweezers. 
 
 Features:
 
 - Improved capture workflow (capture server)
 - Software Defined Crystal Rate 20/28/40/50MHz modes (40MHz is optimal)
-- Hardware Synchronised Multi-Card Capture (shared clock source)
+- Hardware Synchronized Multi-Card Capture (shared clock source)
 - Audio ADC for Synchronized Baseband (Linear or Decoded HiFi from device) Audio Capture
 
 - [Dedicated Wiki Page](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
@@ -216,7 +218,7 @@ The most advanced mod available today, using an external crystal timing source w
 
 This allows duel channel video formats such as Betacam to be captured, or Video FM + HiFi FM + Linear for many other formats like VHS or Betamax.
 
-External crystal timing via 2 additional PCB boards, a Jig with an SMA and mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside an extra input for synchronised Linear/Reference audio capture also has a extra input for head switching timing signals.
+External crystal timing via 2 additional PCB boards, a Jig with an SMA and mainboard has allowed for under 50USD multi card sync, using 2 or more CX Cards alongside an extra input for synchronized Linear/Reference audio capture also has a extra input for head switching timing signals.
 
 - [Raspberry Pi Pico](https://s.click.aliexpress.com/e/_DDZsAcj) as the interface and control board.
 - [Adafruit Si5351A](https://s.click.aliexpress.com/e/_DFP2LoB) for generating the shared clock source with 5 potential inputs.
@@ -241,7 +243,7 @@ Clock Speed rate (20/28.6/40/50 MHz modes) is controlled by alsamixer like an no
 # LaserDisc Users Mods
 
 
-For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and amplifier modding to optimise for LaserDisc only use. 
+For Laserdisc capture you may want to use the LPF mod (low pass filter) and more information can be read in greater details on Tony's wiki that covers mods and amplifier modding to optimize for LaserDisc only use. 
 
 - [Tony's CX Hardware mod wiki](https://github.com/tandersn/cxadc-hw-mod/wiki)
 
@@ -268,13 +270,13 @@ Features:
 <img src="https://github.com/happycube/cxadc-linux3/wiki/assets/images/CX-Cards/CX-White-Crystal-Sony-ILCE-7RM3-2023.05.13-13.23.26.jpg"  width="500" height="">
 
 
-This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54MHz crystal support in testing 40MHz is generally achievable by any card and matches the DomesDayDuplicator, this also improves the SNR of the CX Chips.
+This simple "cheep and dirty" modification is just replacing the stock crystal with a soldering iron, an instant drop-in upgrade to `40msps 8-bit capture` or `20msps 16-bit capture`, though the CX2388x-xx cards are made for upto 54MHz crystal support in testing 40MHz is generally achievable by any card, this also improves the SNR of the CX Chips and matches the target base rate of the decode projects.
 
 This mod makes the cards ideal for Video8/Hi8/SVHS/ED-Beta/SMPTE 1" & LaserDisc capture on a budget.
 
 
 > [!CAUTION]  
->  Adding a 40mm heat sync & an direct fan or pointed at fan for extra airlfow is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
+>  Adding a 40mm heat sync & an direct fan or pointed at fan for extra airflow is also recommended more data = more heat = shorter hardware life and possible loss of capture data.
 
 > [!NOTE]  
 > Not all crystals are perfect and some can be defective and dramatically out of spec, so It's recommended to order a few. 
