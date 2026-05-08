@@ -142,13 +142,16 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--sl`, `--sharpness` Sharpness Level 0-100 Value sets the level of visual sharpness, default 0, Higher values are better suited for plain, flat images i.e. cartoons and animated material, as strong ghosting can occur and or excessive noise (akin to cranking up the sharpness on any regular TV set.)
 
-`--ire0_adjust` Automatically adjust the black level on a per-field basis, using the back porch level. Unlike `--clamp` this is done after time base correction. Therefore it can fix the per-field variations caused by the slight carrier shift of VHS-HQ and S-VHS. ([more info](https://github.com/oyvindln/vhs-decode/pull/163))
+`--ire0_adjust`, `--ire0_adjust hsync` Automatically adjust the black level on a per-field basis.
+
+It will use the back porch level by default but with `hsync` it uses the ratio between the hsync pulse and the black level
+
+NOTE: Unlike `--clamp` this is done after time base correction. Therefore it can fix the per-field variations caused by the slight carrier shift of VHS-HQ and S-VHS. ([more info](https://github.com/oyvindln/vhs-decode/pull/163))
+
 
 `-L`,`--level_adjust` Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
-`--recheck_phase` Re-check chroma phase on every field, useful for multiple recordings on one single VHS tape for example. (No effect on U-matic)
-
-![--recheck_phase](https://github.com/oyvindln/vhs-decode/wiki/assets/images/Gifs/Phase-Recheck.gif)
+`--recheck_phase` Re-check chroma phase on every field, useful for multiple recordings on one single VHS tape for example. (No effect on U-matic) (depricated as of decode v0.3.9 this is now a default feature)
 
 `--drh`, `--disable_right_hsync` Horizontal Sync Check, Corrects warping in the horizontal lines and corrects the line start position of the video frame, this option Disables the use of the right side of hsync for lineloc detection (old behaviour)
 
@@ -172,7 +175,25 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--skip_chroma` Don't output chroma even for formats that may have it and possibly skip some of the chroma processing.
 
-`--export_raw_tbc` Export a raw TBC without deemphasis applied, intended for filter tuning.
+`--export_raw_tbc` Export a raw TBC without deemphasis applied, intended for use with  filter tuning `filter tune`. 
+
+`--wow_level_adjust_smoothing <value>` Smooth wow brightness correction.
+
+
+`--wow_interpolation_method` `linear`|`quadratic`|`cubic` Select wow interpolation spline.
+
+
+`--dctp`, `--detect_chroma_track_phase` Detect/correct chroma track phase change near head switching.
+
+
+`--dpc`, `--disable_phase_correction` Disable phase correction after up-heterodyning.
+
+`--dbh`, `--disable_burst_hsync` Disable burst-based hsync refinement.
+
+`--ck`, `--enable_color_killer` Burst-detect based color killer behavior.
+
+`--relaxed_line0` Relaxed fallback for difficult line0 detection (requires `--fallback_vsync`).
+
 
 
 ## Dropout Correction & Compensation (DOC)
@@ -202,9 +223,9 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--fallback_vsync` Enable vsync detect fallback. (Will be enabled by default after further testing)
 
-`--cafc`	Chroma Automatic Frequency Control (AFC) Enables, down-converted chroma carrier AFC, implies `--recheck_phase`
+`--cafc` Chroma Automatic Frequency Control (AFC) Enables, down-converted chroma carrier AFC, implies `--recheck_phase`.
 
-`-T`	If set to 0 or 1, force use of video track phase.
+`-T` If set to 0 or 1, force use of video track phase.
 
 `--high_boost`	Multiplier for boost to high RF frequencies	uses default if not specified, can improve if black streaks are appearing in decodes, at cost of sharpness. (May change)
 
@@ -220,6 +241,13 @@ Tape corrected with `--high_boost 5`
 `--notch` define the centre frequency for the optional built-in notch "bandpass" filter.
 
 `--notch_q` define Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
+
+
+## Extra Data Opts
+
+`--orc` Use decode-orc naming convention for output.
+
+`--write_db` Optional sqlite output.
 
 
 ## External Configuration
@@ -515,9 +543,8 @@ PAL
 
     ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 620 <tbc-name>
 
-NTSC
 
-    ld-chroma-decoder --ffll 2 --lfll 308 --ffrl 2 --lfrl 520 <tbc-name>
+# Usage
 
 
 #### Extract VITC from .TBC (Luma) to .TXT
@@ -561,7 +588,6 @@ NTSC
 
 
 # Usage
-
 
 Currently, this decoder will work just fine with <u>stable signals and live media</u>.
 
@@ -624,7 +650,13 @@ Example:
 
 `--notch_q` defines the Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
+## Advanced Frequency Controls
 
+`--wow_level_adjust_smoothing` <value>
+    Smooth wow brightness correction.
+
+`--wow_interpolation_method` `linear`|`quadratic`|`cubic`
+    Select wow interpolation spline.
 
 
 
@@ -636,7 +668,6 @@ Example:
 
 
 HiFi Audio Decoding - FM RF input and 44.1 to 192Khz 24-bit digital audio out.
-
 
 ## Usage
 
@@ -705,10 +736,71 @@ Windows
 |  `--audio_mode MODE`                 | Audio Mode (`s`: stereo, `mpx`: stereo with mpx, `l`: left channel, `r`: right channel, `sum`: mono sum) |
 
 
+## Advanced Expander/Deemphasis Controls
+
+
+`--doc <full|mute|off>`
+    Dropout compensation mode (full, mute, or off).
+
+
+`--expander_env_detection <peak|rms>`
+    Select expander envelope detection mode.
+
+
+`--expander_hold_tau`
+    Expander hold time constant.
+
+
+`--expander_weighting_low_tau`
+    Expander low-frequency weighting time constant.
+
+
+`--expander_weighting_high_tau`
+    Expander high-frequency weighting time constant.
+
+
+`--expander_weighting_low_pass`
+    Expander low-pass filter setting.
+
+
+`--expander_weighting_low_pass_transition`
+    Expander low-pass filter transition.
+
+
+`--nr_deemphasis_low_tau`
+    Noise reduction deemphasis low time constant.
+
+
+`--nr_deemphasis_high_tau`
+    Noise reduction deemphasis high time constant.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # LD-Decode
 
 
 `-h`, `--help`    show this help message and exit
+
+`--version`, `-v` Show version information.
+
+`--wow_level_adjust_smoothing <value>` Smooth wow brightness correction.
+
+`--wow_interpolation_method <linear|quadratic|cubic>` Select wow interpolation spline.
+
+`--write-test-ldf <output.ldf>` Export decoded source segment for bug reports.
 
 `--debug`         enable verbose logging
 
@@ -816,6 +908,36 @@ Example: mkfifo link.u8
 
 
 # ld-chroma-decoder Export Commands 
+
+
+# Benchmark/Performance Tools
+
+## scripts/bench_rf.py
+
+`--blocks` Set number of blocks for benchmarking.
+
+`--efm` Enable EFM mode.
+
+`--substeps` Set number of substeps.
+
+## tools/bench_rf.py
+
+`--blocks` Set number of blocks for benchmarking.
+
+`--efm` Enable EFM mode.
+
+`--substeps` Set number of substeps.
+
+`--blocklens` Set block lengths.
+
+# Build/Version Helper
+
+## scripts/generate_version.py
+
+`--format`, `-f` Output format.
+`--branch` Show branch name.
+`--commit` Show commit hash.
+`--dirty` Show dirty state.
 
 
 `ld-chroma-decoder` is used to render the TBC to a full-colour video file you can render to y4m or pipe to FFmpeg.
