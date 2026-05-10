@@ -13,6 +13,14 @@ There is a few ways to do this, as it is only a simple process of reading the po
 - [Simple Usage Automation Script](https://github.com/harrypm/RF-Scripts)
 
 
+## Inside tbc-tools 
+
+
+<img src="assets/tbc-tools/v3.x.x/auto_audio_align_gui.png" width="600" height="">
+                                                         
+As of tbc-tools v3.x.x it now has a GUI and auto loading for export.
+
+
 # Using Auto Audio Align
 
 
