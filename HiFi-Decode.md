@@ -241,6 +241,7 @@ In all cases this uses sinc resampling, and the options roughly map between libs
 
 `rms` Use new RMS detection (Some Panasonic HiFi decoder chips, older VCRs, possibly retail duplication units)
 
+Added in [#308](https://github.com/oyvindln/vhs-decode/pull/308)
 
 ## HiFi Decode Output Formats
 

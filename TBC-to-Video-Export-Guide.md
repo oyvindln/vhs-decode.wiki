@@ -2,13 +2,45 @@ Back Page [RF Capture Decoding Guide](https://github.com/oyvindln/vhs-decode/wik
 
 Forward Page [Post Processing](https://github.com/oyvindln/vhs-decode/wiki/Post-Processing-Guide)
 
-Sub-Page [Jitterbugs TBC-Video-Export Releases Page](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases)
-
 
 # Video Exporting
 
 
-<img src="assets/images/graphics/Main-Export-Diagram.png" width="600" height="">
+## Processing Pipeline Diagram
+
+<img src="assets/images/graphics/Main-Export-Diagram.png" width="500" height="">
+
+
+## Export via Analyse
+
+
+As of [tbc-tools](https://github.com/harrypm/tbc-tools) v3.0.1 (2026) video and aligned audio export has been fully integrated into analyse. 
+
+This allows for a cross plafrom GUI based way to export tbc files with all visual/decoder adjustments carried directly to video.
+
+<img src="assets/tbc-tools/v3.x.x/tbc-analyse-export-active-stock.png" width="800" height="">
+
+1. Run Auto Audio Align on Linear or HiFi-Decoded files. (this can then auto-load into your track 1 / track 2 export options)
+
+<img src="assets/tbc-tools/v3.x.x/auto_audio_align_gui.png" width="600" height="">
+
+2. Adjust your active export area, if doing standard or horizontal area only if doing a Active + VBI or IMX style export or letterbox crop, you can do this multiple times to correct for different segments, and the export will be auto-padded to to selected resolution. 
+
+<img src="assets/tbc-tools/v3.x.x/Framing-Adjustment.gif" width="600" height="">
+
+3. Set your in (green) / out (red) points for video start and end, you can also set named chapter markers (blue).
+
+<img src="assets/tbc-tools/v3.x.x/in-out-marker-setting.gif" width="600" height="">
+
+4. Select your level of dropout correction and metadata export then edit or archive ready codec, container and bit-depth of choose.
+
+You can also export a AVC/HEVC or AV1 proxy or use your own manually defined FFmpeg profiles.
+
+There is options for letterbox cropping, and anamorphic de-squeezing 4:3 footage back to 16:9.
+
+If you run VBI processing, VITC timecode and Closed Captions if detected will be extracted and embedded into your file on export.
+
+All adjustment values are also saved as FFmpeg custom fields so you may re-vist your export config at anytime even if the original working tbc metadata is lost. 
 
 
 ## Breakdown
@@ -31,7 +63,7 @@ CVBS formats `Composite, LaserDisc, SMPTE 1" Type C` are 1 single `.tbc` file.
 Always backup & keep your `.log` & `.json` files even if you delete your TBC files after you are happy with your export these still contain key metadata.
 
 
-# Adjusting for Export 
+# Manual Export 
 
 
 ## Step 1 - Offset Corrections
@@ -51,7 +83,8 @@ Ensure black/white levels are corrected, the image area around your active pictu
 
 `--ire0_adjust` for NTSC/PAL normally provides you a correct baseline starting point for black/white levels. 
 
-<img src="assets/ld-analyse-rev8/ld-analyse_video_parameters.png" width="" height="">
+<img src="assets/tbc-tools/v3.x.x/video-decoder-control-pal.png" width="300" height=""> <img src="assets/tbc-tools/v3.x.x/video-decoder-control-ntsc.png" width="300" height="">
+
 
 The `Reset` buttons return the black or white level to their standard values. For NTSC video, there are two black level reset buttons, one for standard NTSC and one for the Japanese NTSC-J standard; if you selected the wrong NTSC variant when decoding the video, you can use this to switch between NTSC and NTSC-J.
 
@@ -412,7 +445,7 @@ Monochrome: `mono`
 
 PAL: `pal2d`, `transform2d`, `transform3d`
 
-NTSC: `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`
+NTSC: `ntsc1d`, `ntsc2d`, `ntsc3d`, `ntsc3dnoadapt`, `nnTransfrom3D`
 
 
 ## Metadata 
