@@ -51,7 +51,6 @@ You will be prompted for a password, to run the command, this unlocks the "allow
 
 
 Open a terminal after moving the apps to your applications directory.
-
 Run `vhs-decode.app` with `vhs`, `ld`, `cvbs`, `hifi` at the start i.g `decode.app vhs` calls the decoder you desire, commands are universal.
 
 Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call tools via `tbc-tools.app ld-chroma-decoder` for example.
@@ -67,6 +66,9 @@ MacOS x86 & Arm is supported.
 
 > [!NOTE]
 > Brew is required to pull down the correct packages.
+
+> [!NOTE]
+> As one of the dependencies (numba) takes some time to support the latest major python release, once a new major release of python is out you will have to use a previous version until numba is updated to support the latest version. See the [numba github repository](https://github.com/numba/numba) for details on whether the latest version of python is supported or not. As of may 2026 that is python 3.14 which is supported.
 
 > [!TIP]
 > If your having installation problems or want automated installation assistance, use Agent mode with [Warp terminal](https://app.warp.dev/referral/WDW45K), If it manages to solve an installation issue please make an issue ticket, and post your entire start to finish process dialogue on the terminal so documentation can be updated.
@@ -90,7 +92,7 @@ Download vhs-decode repository
 Once cloned from git, run this to install the python part:
 
     pipx ensurepath
-    pipx install . --python python3.12
+    pipx install .
 
 Install TBC-Video-Export
 
