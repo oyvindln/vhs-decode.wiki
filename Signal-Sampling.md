@@ -11,7 +11,7 @@ Source Media Reading --> FM Waveform/Signals on test points --> PCM Sampling (co
 
 Software Decoding --> Baseband Composite (combined) or S-Video (Y/C separated) on file --> Chroma-Decoding (comb-filtering) --> YUV Sampling (digital video files)
 
-Unlike legacy sampling of baseband video at 4fsc (14.3Mhz NTSC & 17.9Mhz PAL) FM RF Archival is normally sampling at 20/40msps or `10~20MHz` bandwidth, but unlike the 28.6MSPS & 38.5MSPS rates of 4fsc, sampled signals can be filtered down to as low as 16MSPS for VHS/Betamax/EIAJ/Video8 at `6~8-bits` allowing for vastly smaller source signal archives.
+Unlike legacy sampling of baseband video at 4fsc (14.3MHz NTSC & 17.9MHz PAL) FM RF Archival is normally sampling at 20/40msps or `10~20MHz` bandwidth, but unlike the 28.6MSPS & 38.5MSPS rates of 4fsc, sampled signals can be filtered down to as low as 16MSPS for VHS/Betamax/EIAJ/Video8 at `6~8-bits` allowing for vastly smaller source signal archives.
 
 
 # Analog To Digital
@@ -49,14 +49,14 @@ With cutting it down to just 2 fields, inside the DAW you can decode a single fr
 # Nyquist Sampling
 
 
-1mhz = 2msps of minimum sampling so a 2:1 ratio
+1MHz = 2msps of minimum sampling so a 2:1 ratio
 
 Less is worse, more is better, too much is a fixable issue in post.
 
 The best layman's example of this is HiFi 20hz to 20khz (Witch is around the average human hearing range) CD audio is digital 44.1khz just over 2:1 sampling, so 48khz covers the entire range of human speech, ware as 192khz would cover a large array of multiple sound information points like a orchestra, detail and range are both relative to scale of information, such as different sound waves and different colours.
 
 * kHz is 1000hz
-* mHz is a million Hz
+* MHz is a million Hz
 * MSPS is a million samples per second
 
 
@@ -80,7 +80,7 @@ Four times the frequency of SC (sub-carrier)
 
 The digital sampling rate of a composite baseband video signal with respect to the sub-carrier frequency of an NTSC or PAL analogue video signal.
 
-The acquisition sampling rate (initial ADC stage) however varies normally 28.6MSPS to 54MSPS in range, so if you have ever wondered why there is 14.3Mhz/28.6MSPS & 17.7MHz/35.4MSPS rates on for key example the CX Cards, but it's due to this acquisition rate of the initial analog to digital side. 
+The acquisition sampling rate (initial ADC stage) however varies normally 28.6MSPS to 54MSPS in range, so if you have ever wondered why there is 14.3MHz/28.6MSPS & 17.7MHz/35.4MSPS rates on for key example the CX Cards, but it's due to this acquisition rate of the initial analog to digital side. 
 
 
 > [Note EBU Rec. 601](https://tech.ebu.ch/docs/techreview/trev_304-rec601_wood.pdf)
@@ -94,7 +94,7 @@ The acquisition sampling rate (initial ADC stage) however varies normally 28.6MS
 
 FPS: 29.97
 
-14.31818182 MHz (4x 3.579545455 Mhz)
+14.31818182 MHz (4x 3.579545455 MHz)
 
 Full Signal Frame: 910x525
 
@@ -111,7 +111,7 @@ IMX Style Resolution: 720x512 (VBI space preserved, in frame)
 
 FPS: 25
 
-17.734475 MHz (4x 4.43361875 Mhz)
+17.734475 MHz (4x 4.43361875 MHz)
 
 Full Signal Frame: 1135x625
 
@@ -139,7 +139,7 @@ NTSC: 910 × 525 (or 910 × 486 active).
 
 PAL: 1135 × 625 (or ~1135 × 576 active).
 
-Decode outputs: 760x488 and 928x576 effectively a power of 2/16 padding, as you can't have fractional pixels for the half-lines of sampling into the pixel domain square or non-square. 
+Decode's chroma-decoder nativly outputs 760x488 and 928x576 effectively a power of 2/16 padding, as you can't have fractional pixels for the half-lines of sampling into the pixel domain square or non-square. 
 
 Example for NTSC active horizontal scan time / total horizontal scan time * total TBC horizontal width = 52.8(5) / 63.(5) * 910 = 756.79(54), or 757 since you can't have fractional pixels. Add a pixel to make it a multiple of two and avoid those potential issues, add two more to have a single-pixel buffer on each end, and voila: 760. Similarly, for vertical resolution, take the 486 visual scanlines and add two to get the same one-pixel buffer: 488. 
 
@@ -151,20 +151,23 @@ NTSC has a whole number of 4fsc cycles per line, so NTSC decode .tbcs are precis
 
 928x576 avoids re-scaling the almost-4fsc sample rate that decode uses internally for PAL .tbc storage where each line is 1135 samples long (and 52us out of 64us is active - which would be 922 samples wide - 928 is a convenient, slightly wider than 4:3/16:9 line length)
 
-It's not 4fsc precisely in PAL because decode uses orthogonal sampling with a whole number of samples per line, whereas 4fsc sampling in PAL is 1135 + (4/625) samples per line. (The EBU PAL 4fsc format has 623 lines of 1135 samples per frame plus two lines of 1137 samples per line, one in each field)  NTSC has a whole number of 4fsc cycles per line, so NTSC `.tbcs` are precisely sampled at 4fsc (though I don't think they are phase locked to burst as per the 4fsc digital specs used in broadcast)
+It's not 4fsc precisely in PAL because decode uses orthogonal sampling with a whole number of samples per line, whereas 4fsc sampling in PAL is 1135 + (4/625) samples per line. 
+
+(The EBU PAL 4fsc format has 623 lines of 1135 samples per frame plus two lines of 1137 samples per line, one in each field)  NTSC has a whole number of 4fsc cycles per line, so NTSC `.tbcs` are precisely sampled at 4fsc (though I don't think they are phase locked to burst as per the 4fsc digital specs used in broadcast)
 
 Decode's implementation of 4fsc PAL is non-orthogonal, ld-decode was built around keeping things things orthogonal so all the samples align vertically, so went for not-quite-4fsc, without the 4/625 25Hz PAL offset.
-
 
 
 # Sub-Carrier
 
 
-A subcarrier is a sideband of a radio frequency carrier wave, which is modulated to send additional information.
+A subcarrier of a radio frequency carrier wave, which is modulated to send additional information.
 
 Examples include the provision of colour in a black and white television system or the provision of stereo in a monophonic radio broadcast. There is no physical difference between a carrier and a subcarrier; the "sub" implies that it has been derived from a carrier, which has been amplitude modulated by a steady signal and has a constant frequency relation to it.
 
-In simple terms, let's say you have a 5mhz signal, inside this you have audio at 1.2mhz for left and 1.8mhz for right 2.2mhz has a timecode signal and 4.5mhz has the video signal all these signals are modulated
+Of note a subcarrier can have sidebands or a sideband (like any outer carrier) this factor can change the real world sampling bandwidth required for capturing and or processing RF correctly.
+
+In simple terms, let's say you have a 5MHz signal, inside this you have audio at 1.2MHz for left and 1.8MHz for right 2.2MHz has a timecode signal and 4.5MHz has the video signal all these signals are modulated, you would sample this at 10 MSPS
 
 Some good real world examples are the HiFi carrier positions on common videotape formats. 
 
@@ -172,21 +175,21 @@ Some good real world examples are the HiFi carrier positions on common videotape
 ### VHS HiFi
 
 
-Left 1.3Mhz / Right 1.7mhz
+Left 1.3MHz / Right 1.7MHz
 
 
 ### Video8 & High8 HiFi
 
 
-Left 1.5Mhz / Right 1.7Mhz
+Left 1.5MHz / Right 1.7MHz
 
 
 ### Beta HiFi
 
 
-Left is 1.38Mhz A head & 1.53Mhz B head
+Left is 1.38MHz A head & 1.53MHz B head
 
-Right is 1.68Mhz A head & 1.83Mhz B head
+Right is 1.68MHz A head & 1.83MHz B head
 
 
 # Good Book Exurbs
@@ -206,11 +209,11 @@ Four times the frequency of subcarrier, this is normally based off the composite
 
 The 4fsc frequency sample rate is typically:
 
-14.3 MHz (28.6 MSPS) in NTSC.
+14.31818 MHz in NTSC. "14.3 MHz"
 
-17.7 MHz (35.4 MSPS) in PAL.
+17.734475 MHz in PAL.  "17.7 MHz" 
 
-In simple terms the same system used for D2/D3 tape.
+In simple terms the same sampling used for digitally storing composite on D2/D3 tape.
 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/docs/Book-Extracts/Poynton/Book-02/Page-171.png" width="600" height="">
@@ -226,7 +229,7 @@ In simple terms the same system used for D2/D3 tape.
 ## YUV 4:2:2 10-bit - The Industry Standard
 
 
-Stephen_Neal — 09/05/2025
+Stephen_Neal: (09/05/2025)
 
 A question asked a lot in the digital user meets analog world is why 4:4:4 10-bit is not used for analog video sampling, this section aims to clear this up in practical and conceptual terms.
 
@@ -240,24 +243,23 @@ Once you're past Nyquist for your signal, you're capturing it all.
 
 As long as you stay within the same sampling structure after this - you don't get loss from conversion. That's why the broadcast and post industry is standardised on 4:2:2 to avoid conversions between 4:2:0, 4:1:1, 4:4:4 etc. 
 
-@Marshalleq
+Marshalleq:
 
 I get what you're saying but I don't think that's how it works.  
 
 Chroma subsampling is not pre-defined holes that always know where to find themselves in subsequent conversions.  
 
-I did some testing and could clearly see loss over generations.  It' s particularly bad in low resolution as there's less detail to begin with. 
+I did [some testing](https://digital-archivist.com/index.php/2024/02/20/understanding-whether-you-should-use-a-444-or-422-chroma-subsampling-ratio-for-archiving-low-resolution-analog-sources/) and could clearly see loss over generations.  It' s particularly bad in low resolution as there's less detail to begin with. 
 
- https://digital-archivist.com/index.php/2024/02/20/understanding-whether-you-should-use-a-444-or-422-chroma-subsampling-ratio-for-archiving-low-resolution-analog-sources/
-
- 04:46 AM
+Stephen_Neal:
 
 Nyquist is Nyquist though - with 4:2:2 sampling of VHS chroma you are capturing a 0.3MHz bandwidth signal in a channel designed for 2.75MHz bandwidth signal. That's already massive overkill of the order of 10x more than you need.  You are oversampling to a ridiculous degree with 4:2:2 capture of VHS.  With 4:4:4 it's just pointless. You're just more accurately capturing noise. 
 
-
 You can fully capture a 2MHz luminance, 0.3MHz chrominance bandwidth VHS signal with 1.4:0.22:0.22 sampling... 2:0.5:0.5 (i.e.  2.875MHz luminance, 687.5kHz chroma bandwidth) would be overkill and accurately capture the source.
 
-VHS for example can be stored in 320x576 25i 4:1:1 YUV with FFV1 at under 20mbps lossless in terms of luma/chroma, but if this file was to be used in editing it would run into the conversion problems 
+VHS for example can be stored in 320x576 25i 4:1:1 YUV with FFV1 at under 20mbps lossless in terms of luma/chroma, but if this file was to be used in editing it would run into conversion problems.
+
+(This is why export today has a native 720x486 / 720x480 / 720x576 resolution selection for direct to timeline/player support)
 
 
 # Page End
