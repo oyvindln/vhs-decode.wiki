@@ -242,10 +242,25 @@ Tape corrected with `--high_boost 5`
 
 `--notch_q` define Q factor Intended primarily for reducing noise from interference however, the decoder logic already compensates based on tape type and TV System values.
 
+`--cti_mix` `0~1` Sets Chroma Transient Improvement amount (color-under only). This is wet/dry mix of the overall effect. Set to 0 to disable. Default is 1. Set to 0 to disable CTI.
+
+Chroma Transient Improvement helps to re-focus edges the up-converted color under. This increases how quickly color can change. [added in 341](https://github.com/oyvindln/vhs-decode/pull/341)
+                          
+`--cti_width` `1~2`
+
+Sets Chroma Transient Improvement width (color-under only). This controls how sharply to focus the chroma in units of subcarrier cycles. Default is 2.
+
+Since color under has lower bandwidth than the source, some of the hue detail is lost and sharper edges can be recovered with CTI
+
+* Larger width  -> more edge sharpness, less hue detail.
+
+* Smaller width -> more hue detail, less edge sharpness.
+
 
 ## Extra Data Opts
 
-`--orc` Use decode-orc naming convention for output.
+
+`--orc` Use decode-orc naming convention for output
 
 `--write_db` Optional sqlite output.
 
