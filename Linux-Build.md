@@ -34,6 +34,8 @@ To give the AppImage's permissions open terminal in the directory and use:
 ## Binary Usage 
 
 
+Decode launcher will open by default, if no CLI interaction is given. 
+
 Open a terminal and use the following commands :
 
 Workflow assumes you have the decoder/tools/export in the same folder and at least FFmpeg installed systemwide this normally should be under `User/Home/decode`.
@@ -149,27 +151,10 @@ Build and install vhs-decode via pipx, using **one** of the below scripts.
 
 ## Tools
 
-You may wish to use the updated [tbc-tools](https://github.com/harrypm/tbc-tools/releases) over the legacy ld-tools which have ceased upstream dev work in favor for [decode-orc](https://github.com/simoninns/decode-orc).
 
-There are binaries which is the preferred way going forward for post-decode tooling however [they can be manually built too](https://github.com/harrypm/tbc-tools?tab=readme-ov-file#linux-dependencies-and-installation-multi-distro).
+You may wish to use the updated [tbc-tools](https://github.com/harrypm/tbc-tools/releases) over the legacy ld-tools which have ceased upstream dev work in favor for [decode-orc](https://github.com/simoninns/decode-orc) as it is no longer under the main source repos.
 
-
-### Compile and Install legacy ld-tools suite: (Required)
-
-    mkdir build2
-    cd build2
-    CXXFLAGS="-march=native" CFLAGS="-march=native" cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=5
-    make -j4
-    sudo make install
-
-
-Go back to the main directory with 
-
-    cd .. 
-
-
-> [!NOTE]
-> Arch requires CXXFLAGS="-march=native" CFLAGS="-march=native" cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_QT_VERSION=6
+There are [binary releases](https://github.com/harrypm/tbc-tools/releases)) which is the preferred way going forward for post-decode tooling however [they can be manually built too](https://github.com/harrypm/tbc-tools?tab=readme-ov-file#linux-dependencies-and-installation-multi-distro).
 
 
 ## How to Update
