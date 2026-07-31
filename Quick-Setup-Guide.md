@@ -9,7 +9,7 @@ Sub-Page [FAQ - Frequently Asked Questions](FAQ)
 # System Hardware Requirements 
 
 
-RF Capture solutions should be selected based off the tape formats or format you wish to capture
+RF Capture solutions should be selected based off the tape formats or format you wish to capture.
 
 - [The Hardware Selection / Workflow Guide](Workflow-Guide).
 
@@ -22,8 +22,8 @@ Desktop/Laptop/Server Platform
 - CPU: Ryzen 5000/7000 | Apple Arm M series | Intel i7 6th gen or newer
 - Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding)
 - Operating System: Linux (Ubuntu 24.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
-- Storage Capture: 2-8TB   SSD or RAID Recommended
-- Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc)
+- Storage Capture: 2-8TB   SSD or RAID Recommended for ingest capture
+- Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc) for decoding
 
 
 ## Minimum:
@@ -77,17 +77,17 @@ Full format & device breakdown is on the [Workflow Guide](Workflow-Guide)!
 
 ### PCie 1x (1-2x slots) - Most Affordable
 
-- [CX Card](CX-Cards) 1x - Ideal for single channel formats Video8/Hi8 &  Betamax (HiFi only) NTSC.
+- [CX Card](CX-Cards) 1x - Ideal for single channel formats Video8/Hi8 or NTSC HiFi Betamax.
 
-- [Clockgen Mod](Clockgen-Mod) - Ideal for VHS, Betamax, U-matic as it combines two CX Cards and a Audio ADC all 3 devices use shared clock source allowing for practical Video & HiFi or Linear audio synchronised capture as there is no hardware "drift". 
+- [CX Card + Clockgen Mod](Clockgen-Mod) - Ideal for VHS, Betamax, U-Matic as it combines two CX Cards with an Audio ADC, so all 3 devices use shared clock source allowing for synchronised capture as there is no hardware "drift" this allows [auto audio align](Auto-Audio-Align) to work for easy Audio to Video alignment. 
 
 
 ### USB 3.0 - More Expensive
 
 
-- [DdD](https://github.com/simoninns/DomesdayDuplicator/) - DomesDay Duplicator (ideal for LaserDisc and Video8/Hi8 normal HiFi tapes)
+- [MISRC](https://github.com/Stefan-Olt/MISRC) - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel formats (i.g VHS/Betamax etc) V1.5 & V2.5 has integrated 4ch of audio capture. 
 
-- [MISRC]() - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel V1.5 & V2.5 has intergrated 4ch of audio capture. 
+- [DdD](https://github.com/harrypm/DomesdayDuplicator) - DomesDay Duplicator (ideal for LaserDisc and Video8/Hi8 HiFi tapes but is a single channel legacy device compared to the MISRC for tape use)
 
 
 ## Basic Command Line Interface "CLI" Guide
