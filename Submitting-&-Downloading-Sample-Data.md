@@ -75,14 +75,18 @@ DomesDay Duplicator (DdD) Gain Config states.
 
 CXADC Bit depth/Sample rate Designators:
 
-| Decoding Command  | Sample Rate             |
-|-------------------|-------------------------|
-| `--cxadc`         | 28.6 MHz/8-bit  (8fsc)  |
-| `--cxadc3`        | 35.8 MHz/8-bit  (10fsc) |
-| `--10cxadc`       | 14.3 MHz/16-bit (4fsc)  |
-| `--10cxadc3`      | 17.9 MHz/16-bit (5fsc)  | 
+> [!WARNING]
+> These are now depricated.
 
-*Note 35.8 MHz/8-bit is not recommended due to up-sampling, no benefits just wasted space.
+| Decoding Command  | Sample Rate             | Notes                                                  |
+|-------------------|-------------------------|--------------------------------------------------------|
+| `--cxadc`         | 28.6 MHz/8-bit  (8fsc)  | Stock Crystal Native 8xFsc 8bit Unsigned Sampling Mode |
+| `--cxadc3`        | 35.8 MHz/8-bit  (10fsc) | Stock Crystal Native 4xFsc 16bit                       |
+| `--10cxadc`       | 14.3 MHz/16-bit (4fsc)  | Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode  |
+| `--10cxadc3`      | 17.9 MHz/16-bit (5fsc)  | Stock Crystal 1.25x 4xFsc 16bit                        |
+
+> [!CAUTION]
+> 35.8 MHz/8-bit is not recommended due to up-sampling, no benefits just wasted space.
 
 Capture Formats
 
