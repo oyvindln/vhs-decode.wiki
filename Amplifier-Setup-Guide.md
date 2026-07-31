@@ -3,7 +3,7 @@
 
 Today all refined FM RF Archival setups are based around the [vhs-rf-amp-ada4857](https://gitlab.com/wolfre/vhs-rf-amp-ada4857) designed by Rene Wolf and is commonly called "ADA Amp" or just "ADA4857" amplifier in the community. 
 
-This amplifier unlike off-shelf boards from AliExpress based around 3-5v, is instead using internal 12v to 36v power (5~18v range is fine as long as it's playback/standby stable output) from your VCR or VTR videotape decks thus allowing for direct in-unit installation, with a simple multimeter to find suitable voltage and using any common grounding point.
+This amplifier unlike off-shelf boards from AliExpress based around 3-5v, is instead using internal 12v to 36v power (9~18v range is fine as long as it's playback/standby stable output) from your VCR or VTR videotape decks thus allowing for direct in-unit installation, with a simple multimeter to find suitable voltage and using any common grounding point.
 
 This is a fixed gain amplifier witch is ideal for FM RF applications and turn-key deployments.
 
@@ -16,20 +16,34 @@ You will also want to get a [0805 Resistor Assortment Book](https://s.click.alie
 > - [smdcalc](https://www.hobby-hour.com/electronics/smdcalc.php) / [kiloohm Info](https://kiloohm.info/smd4-resistor/3601)
 
 
+## Visually Installed Examples
+
+
+<img src="assets/images/Hardware-Guide/8MP_Small_JVC_ADA4857_Shielded_Sony_ILCE-7RM5_2026.06.22_20.21.14.jpg" width="400" height="">
+
+> Installed inside a JVC with power run from a test point on the right side, using SMA to BNC bulkheads. 
+
+
+<img src="assets/images/Hardware-Guide/8MP_Small_Panasonic_ADA4857_Exposed_Sony_ILCE-7RM5_2026.04.23_12.52.08.jpg" width="400" height="">
+
+> Exposed outside an Panasonic AG4700 for adjustment before insulating (cardboard + normal tape + copper tape + normal tape) and tucking inside for daily use. 
+
+
 ## Soldering Advice & Tools 
 
 
 As you will be dealing with an amplifier possibly mounted inside a VCR, soldering tweezers are a cheep but invaluable tool for removing and populating resistors without any damage. 
 
 - [0805 1% Resistor Parts Book](https://s.click.aliexpress.com/e/_omMnJkJ)
-- [SEQURE HT140 Portable (PD/DC) Tweezers](https://s.click.aliexpress.com/e/_opR28fP) / [Extra C210 Tips "TS" Type](https://s.click.aliexpress.com/e/_EjIlikQ)
-- [YIHUA 938D Benchtop (AC Only) Tweezers](https://s.click.aliexpress.com/e/_olmYYMx) / [Extra Tips](https://s.click.aliexpress.com/e/_okZ1A9B)
+- [SEQURE HT140 Portable (PD/DC) Tweezers](https://s.click.aliexpress.com/e/_opR28fP) / [Extra C210-IS Tips](https://s.click.aliexpress.com/e/_c4qzjhJ9)
+- [YIHUA 938D Benchtop (AC Only) Tweezers](https://s.click.aliexpress.com/e/_olmYYMx) / [Extra Tips](https://s.click.aliexpress.com/e/_c2IsjTUn)
 [M35 Clear Flux (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf)
 
-1. Pre-tin the pads with a light amount of fresh solder.
-2. Apply a large amount of tacky style flux on each set of pads.
+
+1. Apply a large amount of tacky style flux on each set of pads.
+2. Pre-tin the pads with a light amount of fresh solder.
 3. Ensure power is off and or amplifier is disconnected while soldering parts.
-4. Clean off with 99.9% IPA once finished, you can be optionally conformal coat the pads once you are 100% happy with the setup of the amplifier. 
+4. Clean off with 99.9% IPA once finished, you can be optionally conformal coat the pads once you are 100% happy with the setup of the amplifier or encase it.
 
 https://github.com/user-attachments/assets/157ea590-ca6b-4452-9839-b87a33814737
 
@@ -45,7 +59,7 @@ https://github.com/user-attachments/assets/157ea590-ca6b-4452-9839-b87a33814737
 
 There are three parts to this process:
 
-- `find DC 5~18v power`
+- `find DC 11~18v power`
 - `finding your input termination`
 - `finding your gain level`
 
@@ -53,7 +67,16 @@ There are three parts to this process:
 ## Find Power
 
 
-Almost all VCR/VRT systems will have a 3/5/12/36v DC power rail, normally these are all exposed on test points for easy checking and are clearly marked on the solder mask with lables, either around the power supply area or easy access points. 
+Almost all VCR/VRT systems will have a 3/5/12/36v DC power rails, normally these are all exposed on test points directly after the AC --> DC transformer stage so you will have test points at one end of the power supply 
+
+First get a multimeter a [basic unit](https://s.click.aliexpress.com/e/_c429fNqf) + decent [probes](https://s.click.aliexpress.com/e/_c30JF4mb) will do but a [more advanced](https://s.click.aliexpress.com/e/_DewP2ef) unit can do more if you want an AIO device like the OWON. 
+
+If you only have 5-8.4v such as on camcorder style systems like portable 8mm players you may wish to use a [buck boost module](https://s.click.aliexpress.com/e/_c4ltdtWL) to regulate to a flat 12v. 
+
+1. Set multi-meter to DC
+2. Place Black/negative probe on some shielding/conductive ground point.
+3. Go though your test points and note down the ones at 11~36v and pick a suitable one and mark it with a marker pen.
+4. Solder an red wire or JST wire lead to the test point you have selected. 
 
 If you have a linear power supply it will be fairly clean power, if you are worried about the power from a modern (90s onwards) switch mode power supply then use a hobbyist 12v 6ah lead acid battery with a switch, it will last days of capture with the mA power draw of the amplifiers.
 
@@ -61,29 +84,39 @@ If you have a linear power supply it will be fairly clean power, if you are worr
 ## Setting Input Resistors
 
 
-This is done via soldering 2x 0805 Size Resistors, can start with a value such as 30kOhm or 50KOhm on the high side or a value such as 10kOhm / 15kOhm depending on your devices initial resistor used on its RF output path, or based off tap list examples, however each VCR/VTR/Camcorder will have a expected sightly different variation of initial output level and final ideal imdpedence 5~10% relative to identical or similar models with common hardware internally.
+This is done via soldering 2x 0805 Size Resistors.
 
-Measuring output impedance with a variable resistor pot or potentiometer with an DSO oscilloscope is the most technically clinical way to do this, otherwise it's test look at the waveform of your test capture, adjust up adjust down values wise until the waveform stops changing and a few seconds of decoding no longer changes the pictures noise profile significantly to notice visually in Y channel mode on ld-analyse.
+R11 / R12 - Input Path A
+
+R21 / R22 - Input Path B
+
+These are two identical paths, so pick either or for video/hifi RF feeds and note down which. 
+
+Start with a value such as 30kOhm or 50KOhm on the high side or a value such as 10kOhm / 15kOhm depending on your devices initial resistor used on its RF-C/HiFi RF paths going to the test point, you can visually find this or find this in the service manual, it will be directly on the path of signal output from the head amplifier IC. 
+
+However each VCR/VTR/Camcorder will have a expected sightly different variation of initial output level and final ideal impedance will be 5~10% relative to identical or similar models with common hardware internally.
+
+Measuring output impedance with a variable resistor pot or potentiometer with an digital store (DSO) oscilloscope is the most technically clinical way to do this.
+
+Otherwise it's test look at the waveform of your test capture in OCEN audio, adjust up adjust down values wise until the waveform stops changing and a few seconds of decoding no longer changes the pictures noise profile significantly to notice visually in Y channel mode on ld-analyse.
 
 Use two of the same value on the input path set of pads, there is two channels one for video RF and one for HiFi RF, you only use one for 8mm formats, and both channels are used for video for formats like BetaCam with independent Y & C RF tracks/test points.
-
-R11 / R12 - Input Path 1
-
-R21 / R22 - Input Path 2
 
 
 ## Setting Gain Resistors
 
 
-This is done via soldering 2x 0805 resistors. Although R14/R24 in most common configurations we'll just be using the standard 560Ohm resistor, and then the following different resistor that changes the amplitude level according to the table below you will want to adjust one step up or one step down after verifying your waveform and/or VPP oscilloscope level, generally start with a middle value while adjusting your input impedance as the amplifier will not function without these pads populated.
+R14 / R13 - Gain Setting Path A
 
-R14 / R13 - Gain Setting 1 
+R24 / R23 - Gain Setting Path B
 
-R24 / R23 - Gain Setting 2 
+This is done via soldering 2x 0805 resistors. Although R14/R24 in most common configurations we'll just be using the standard 560Ohm resistor.
+
+The following different resistors changes the amplitude level according to the table below you will want to adjust one step up or one step down after verifying your waveform and/or VPP oscilloscope level, generally start with a middle value while adjusting your input impedance as the amplifier will not function without these pads populated.
 
 ---------
 
-The below table lists Rf and Rin values, the mapping is as follows:
+The simplfiyed below table lists Rf and Rin values, the mapping is as follows:
 
 - Path A
   - Rf = R14
@@ -93,20 +126,20 @@ The below table lists Rf and Rin values, the mapping is as follows:
   - Rf = R24
   - Rin = R23
 
-| Rf (Ohms) | Rin (Ohms) | Gain | Est. upper -3dB bandwidth (MHz) | Est. lower -3dB bandwidth (Hz) |
-| --------- | ---------- | ---- | ------------------------------- | ------------------------------ |
-| 560       | 1000       | 1.6  | 500                             | 22                             |
-| 560       | 560        | 2.0  | 350                             | 22                             |
-| 560       | 270        | 3.0  | 180                             | 22                             |
-| 560       | 180        | 4.1  | 120                             | 22                             |
-| 560       | 150        | 4.7  | 95                              | 22                             |
-| 560       | 120        | 5.6  | 75                              | 28                             |
-| 560       | 100        | 6.6  | 60                              | 33                             |
-| 560       | 82         | 7.8  | 55                              | 41                             |
-| 560       | 68         | 9.2  | 45                              | 50                             |
-| 560       | 56         | 11.0 | 35                              | 60                             |
-| 560       | 47         | 12.9 | 30                              | 72                             |
-| 560       | 39         | 15.4 | 25                              | 87                             |
+| Rf (Ohms) | Rin (Ohms) | Gain | 
+| --------- | ---------- | ---- | 
+| 560       | 1000       | 1.6  | 
+| 560       | 560        | 2.0  | 
+| 560       | 270        | 3.0  | 
+| 560       | 180        | 4.1  | 
+| 560       | 150        | 4.7  | 
+| 560       | 120        | 5.6  | 
+| 560       | 100        | 6.6  | 
+| 560       | 82         | 7.8  | 
+| 560       | 68         | 9.2  | 
+| 560       | 56         | 11.0 | 
+| 560       | 47         | 12.9 | 
+| 560       | 39         | 15.4 | 
 
 
 # High Impedance Amplifier Input
@@ -129,7 +162,7 @@ The benefits to a dedicated amplifier on a per-deck adjusted basis, is quite sim
 2. Take the value of the resistor in the path directly after the head amplifier IC or IC's for video RF and or HiFi RF. 
 3. Then 10x or 20x that value is the rough guidance i.g if its 1500 or 1.5kohm you want to use 15kohm or 30kohm.  
 
-15kohm for video & 20kohm for hifi is for example common on Panasonic decks.
+15kohm for video & 20kohm for hifi is for example common on Panasonic decks, but every deck can be slightly diffrent but within a 5% or less margin of eachouther if in the same condition (good heads etc).
 
 
 ## Measure Device Output Impedance
