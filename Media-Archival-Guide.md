@@ -66,15 +66,17 @@ Rinse and repeat every 3-5 years maintaining the 3-2-1 workflow if possible.
 `Files` --> `Folder` --> `data.iso` --> `Add EEC Data` --> `Burn & Verify` --> `Make Label's & Index` --> `Physical Archive`
 
 
-Discs: DataLifePlus, DM Archive, M-Disc discs use genuine airtight moulding and are actually archival grade.
+Discs: DataLifePlus (Verbatim), Archive Grade (Ritek), M-Disc (Verbatim & Ritek) discs use genuine airtight moulding and are actually archival grade due to using polycarbonate plastics over acrylic. 
 
-DVDisaster - ECC & Verification
+[DVDisaster](https://github.com/speed47/dvdisaster/releases) - ECC & Verification
 
 7Zip/p7zip GUI/WinRAR - Compression / Splitting
 
 - K3B (Linux)
-- ImgBurn/Nero (Windows)
-- Burn (MacOS)
+
+- [ImgBurn](https://www.imgburn.com/index.php?act=download)/[Nero](https://nero-burning-rom.en.softonic.com/) (Windows)
+
+- [Burn](https://sourceforge.net/projects/burn-osx/files/Burn/3.1.9/burn-3.1.9.zip/download) (MacOS)
 
 ISO File Creation / ISO File Burning
 
@@ -90,11 +92,11 @@ File System: UDF (Universal Disk Filesystem)
 > [!WARNING]  
 >  Always engage the lock tab after filling a tape, to prevent software from accidental overwrites.
 
-STFS/RAW
+[STFS](https://github.com/pojntfx/stfs)/RAW (TAR)
 
 `Files` --> `Folder` --> `Software Index` --> `data.tar` --> `Write & Verify` --> `Note Index Lable` --> `Vacuum Pack` --> `Physical Archive`
 
-LTFS
+[LTFS](https://github.com/harrypm/ltfs-gui)
 
 `Files` --> `Folder` -->  `Software Index` --> `Write & Verify` --> `Note Index Lable` --> `Vacuum Pack` --> `Physical Archive`
 
@@ -176,12 +178,13 @@ Unlike Laserdisc's today proper air/water tight moulding and forever adhesives w
 # Optical Disc Options
 
 
-- M-Disc
-- DM Archive
-- Standard BDXL (DataLifePlus or better grade)
+- DataLifePlus (Verbatim)
+- Archive Grade (Ritek)
+- M-Disc (Verbatim & Ritek)
+- DM Archive (Discontinued)
 - Glass Master Discs (Extreme Cost)
 
-(There is 2 types HTL or LTH, all known archival grade discs use HTL)
+(There is 2 types HTL or LTH, all known archival grade discs use HTL and polycarbonate plastics over the weaker arcrylic)
 
 
 ## Mobile Phone / Network Terminal Use 
