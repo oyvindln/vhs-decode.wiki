@@ -210,7 +210,7 @@ BD   = is 1-2 layer discs Blu-Ray only.
 
 BDXL = is 3-4 layer discs only.
 
-Sony BDXL 128GB is the largest consumer format disc you can buy, however ArchiveDisc (duel sided 4 layer) 259GB/side 500GB/disc is the largest 120mm 405nm standard based optical format, from the Sony ODS system. 
+Sony BDXL 128GB is the largest consumer format disc you can buy, however ArchiveDisc (dual sided 4 layer) 259GB/side 500GB/disc is the largest 120mm 405nm standard based optical format, from the Sony ODS system. 
 
 Size is: 120 mm
 | BD-R       | Single  | 1      | 25GB    | 23.3GiB  | Yes    | Yes        | Yes             |
@@ -227,12 +227,12 @@ Size is: 120 mm
 
 | Format       | Sides   | Layers | Size GB | Size GiB  | Sony ODA Cartridge |
 |--------------|---------|--------|---------|-----------|--------------------|
-| Archive Disc | Duel    | 8      | 500GB   | 465.66GiB | 5.5TB - 12 Discs   |
+| Archive Disc | Dual    | 8      | 500GB   | 465.66GiB | 5.5TB - 12 Discs   |
 
 
 - DVD-R Single layer 4.7GB (4.37GiB)
 
-- DVD-R Duel layer 8.5GB (7.96GiB)
+- DVD-R Dual layer 8.5GB (7.96GiB)
 
 - BD-R Single layer 25GB (23.3GiB)
 
@@ -245,7 +245,7 @@ Size is: 120 mm
 - BDXL-QL Quad Layer 128GB (119.2GiB)
 
 - SL - Single Layer 
-- DL - Duel Layer
+- DL - Dual Layer
 - TL - Triple Layer
 - QL - Quad Layer
 
@@ -343,7 +343,7 @@ The drives use the `SAS` interfaces natively or housed for `Fiber Channel` or `F
 
 (Note: some older LTO 1~4 hardware has `SCSI` interfaces only on there drive units, then the modern `SAS`)
 
-The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Duel 5.25" Bay Full Height`, `Fiber Channel Autoloader` & `Duel 5.25" Bay Full Height Mounted inside a Fiber Autoloader`
+The Types are `External Desktop`, `Single 5.25" Bay Half Height`, `Dual 5.25" Bay Full Height`, `Fiber Channel Autoloader` & `Dual 5.25" Bay Full Height Mounted inside a Fiber Autoloader`
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/archival-hardware/Types-of-LTO-reader-writer-units.png"  width="300" height="">
 
