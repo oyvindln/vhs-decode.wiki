@@ -25,7 +25,7 @@ Next Page [Hardware Installation Guide](Hardware-Installation-Guide)
 
 This doc is the official vhs-decode standardised workflow implementation of Rene Wolfs "cxadc-clock-generator-audio-adc" or just "clockgen mod" setup wiki which is flushed out with more theory.
 
-This doc focuses on the basics of what goes whare and getting setup to make captures, and use them with the decode workflow.
+This doc focuses on the basics of what goes where and getting setup to make captures, and use them with the decode workflow.
 
 
 > [!TIP]  
@@ -45,6 +45,9 @@ This doc focuses on the basics of what goes whare and getting setup to make capt
 > [!IMPORTANT]  
 > C31 Mod & BNC Mod is normally recommended and assumed deployed with this mod.
 
+> [!IMPORTANT]  
+> The Clockgen setup is mainly about the "mainboard" using 1 or 2 cards is a configurable user choice depending on format and requirements, but the stock workflow assumes the use of 2 cards allowing the most formats to be covered. 
+
 
 ## Preset your CX Card settings 
 
@@ -63,10 +66,29 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 # Capture Workflow
 
 
-`Clockgen Capture --> FM RF & Audio Files --> HiFi-Decode (if present) --> Auto Audio Align (Linear & or HiFi) --> vhs-decode`
+`Clockgen Capture --> FM RF & Audio Files --> HiFi-Decode (if present) --> vhs-decode --> (ld-analyse) Audio Audio Alignment --> Export Video with loaded and aligned audio tracks.`
 
 
-## Method 1: Namazso's Web Server (Recommended)
+## Method 01: MISRC GUI 
+
+
+Thanks to [MISRC GUI](https://github.com/harrypm/MISRC-GUI) shifting to a universal design supporting all oprating systems and hardware across the decode projects, CX Cards with the Clockgen mod now have a fully working GUI for RF/Audio to level 8 FLAC directly.
+
+- Realtime RF & CVBS Preview
+- Realtime audio monitoring
+- Realtime DC offset and amplitude feedback
+- Record timer controls. 
+
+<img src="assets/cxadc-clockgen-mod/MISRC_GUI_2026_Clockgen.png" width="600" height="">
+
+> [!NOTE]  
+> Ch3 is used as headswitch input, it can also be used as a sync/trigger source.
+
+> [!CAUTION]  
+> MISRC GUI requires that the CXADC driver has correct group permissions, if not set correctly cards will not be detected outside of running the GUI in SUDO mode.
+
+
+## Method 02: Namazso's Web Server (Recommended)
 
 
 - [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
@@ -136,7 +158,7 @@ This will output a 4 file set ready for use with the decode workflow.
 > Only stop/exit with pressing `q` if you do `CTRL + C` as you would for a normal script, it will break USB audio device access and will require restarting your system.
 
 
-## Method 2: Simple Bash Scripts
+## Method 03: Simple Bash Scripts
 
 
 - Direct capture creates 2 40msps files 
@@ -212,17 +234,29 @@ FFmpeg:
 
 After decoding your Video RF and or HiFi FM audio you will want to sync your decoded audio data with your video file or Baseband (normally Linear audio) captures made by audio ADC's running off the same clock source like the Clockgen Mod or MISRC.
 
-There is a few ways to do this, as it is only a simple process of reading the post decoded .JSON file for total duration and offsets from dropped fields/frames of information, but the standard workflow currently uses Rene Wolfs implementation for Windows, Linux and MacOS, however this may change to a more [universal python replacement](https://github.com/Stefan-Olt/audio-align-tool) later as Mono is considered an extra dependency. 
 
+There is a few ways to do this, as it is only a simple process of reading the post decoded .JSON file for total duration and offsets from dropped fields/frames of information, but the standard workflow currently uses Rene Wolfs implementation for Windows, Linux and MacOS.
+
+<img src="assets/tbc-tools/v3.x.x/AutoAudioAlign_GUI.png" width="500" height="">
+
+Inside of ld-analyse tools tab you can directly run auto audio align on any platform and it will automatically load tracks into your export page please do ensure this is run after decoding is finished for correct operation. 
+
+
+## Using Auto Audio Align Manually (Legacy) 
+
+
+</details>
+
+
+<details closed>
+<summary>Details</summary>
+<br>
 
 - [Download The Latest Binary (Windows Native)](https://gitlab.com/wolfre/vhs-decode-auto-audio-align/-/releases)
 
 - [Install Mono (For Linux / MacOS usage)](https://www.mono-project.com/download/stable/#download-lin)
 
 - [Simple Usage Automation Script](https://github.com/harrypm/RF-Scripts)
-
-
-## Using Auto Audio Align
 
 
 With a standard configuration you just need to alter the following:
