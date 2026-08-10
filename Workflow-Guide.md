@@ -28,7 +28,7 @@ Some Hi8 tapes can have PCM audio, this like it's RCTC data is only directly ext
 # Single Channel + Baseband 
 
 
-These have a single modulated FM channel which is video, but they only have Linear (baseband) audio, which is captured from the VCR as baseband or better known as line-level, unbalenced RCA output for consumer/prosumer and balanced XLR for broadcast grade decks. 
+These have a single modulated FM channel which is video, but they only have Linear (baseband) audio, which is captured from the VCR as baseband or better known as line-level, unbalanced RCA output for consumer/prosumer and balanced XLR for broadcast grade decks. 
 
 - VHS (Linear Audio Only - Mostly Pre 1990s)
 - Betamax (Linear Audio Only)
@@ -36,7 +36,7 @@ These have a single modulated FM channel which is video, but they only have Line
 - N1700
 - Video2000 
 - EIAJ
-- SMPTE A/B/C
+- 1" SMPTE A/B/C
 - 2" Quad (Quaduplex)
 - U-Matic
 
@@ -45,7 +45,7 @@ Formats such as older EIAJ, Betamax/VHS, 1970s to 1990s non-hifi camcorders and 
 
 Pro formats U-Matic / Betacam and 2" Quad to SMPTE 1" Type A/B/C only had Linear stereo/mono audio tracks for sound and timecode, however later formats like BetaCam SP implemented HiFi FM channels but was rarely used due to editing with Linear audio being more practical but upto 4ch recording was possible. 
 
-This also apply's to direct CVBS or Composite RAW captures from camaras, you will normally have a Mono or Stereo channels for microphone feeds. 
+This also apply's to direct CVBS or Composite RAW captures from cameras, you will normally have a Mono or Stereo channels for microphone feeds. 
 
 
 # Multi-Channel 
@@ -75,14 +75,14 @@ In the case of BetaCam SP with AFM or FM stereo audio tapes, a 3rd ADC is requir
 
 | Device                                                                    | Image                                                                                                                          | Interface    | Impedance | Type of Capture Ability            |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------ | ----------| ---------------------------------- |
-| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0      | 50Ohm     | Single Channel - LaserDisc Focused |
 | [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png" width="300" height="">     | PCIe 1x      | 75Ohm     | Single Channel - Tape Focused      |
 | [CX Card + Clockgen Mod](Clockgen-Mod)                                    | <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="400" height="">                             | 1~2x PCIe 1x | 75Ohm     | Multi Channel + Audio & Headswitch | 
-| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0      | 50Ohm     | Single Channel - HiFi FM Only      |
 | [MISRC V1.5/V1.5a](https://github.com/Stefan-Olt/MISRC)                   | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel                       |
-| [MISRC V2.5](https://github.com/Stefan-Olt/MISRC)                         | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel with 4ch Audio        |
-
+| [MISRC V2.5](https://github.com/Stefan-Olt/MISRC)                         | <img src="assets/images/Hardware/MISRC_V2.5_Front.PNG" width="400" height="">                                                  | USB 3.0      | 50/75Ohm  | Duel Channel with 4ch Audio        |
+| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0      | 50Ohm     | Single Channel - HiFi FM Only      |
+| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0      | 50Ohm     | Single Channel - LaserDisc Focused |
     
+
 > [!NOTE]
 > The termination or impedance values are for note of use with [ADA4867 amplifiers](Amplifier-Setup-Guide).
 > The MISRC has selective 50/75Ohm via DIP switches.

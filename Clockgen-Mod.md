@@ -72,7 +72,7 @@ Inside this folder using admin privileges made place a `cxadc.rules` file with y
 ## Method 01: MISRC GUI 
 
 
-Thanks to [MISRC GUI](https://github.com/harrypm/MISRC-GUI) shifting to a universal design supporting all oprating systems and hardware across the decode projects, CX Cards with the Clockgen mod now have a fully working GUI for RF/Audio to level 8 FLAC directly.
+Thanks to [MISRC GUI](https://github.com/harrypm/MISRC-GUI) shifting to a universal design supporting all operating systems and hardware across the decode projects, CX Cards with the Clockgen mod now have a fully working GUI for RF/Audio to level 8 FLAC directly.
 
 - Realtime RF & CVBS Preview
 - Realtime audio monitoring
@@ -638,6 +638,7 @@ Cut any exsess wire off with a pair of flush or flat cutters, but do not press t
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Mainboard_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.40.33.jpg" width="400" height="">
 
+<img src="assets/cxadc-clockgen-mod/Clockgen_Shielded_Case_Sony_ILCE-7RM5_2026.06.23_02.02.10.jpg" width="400" height="">
 
 There is 3 off shelf boards used for this:
 
@@ -770,6 +771,9 @@ You will need to run a wire to bridge the two together from the bottom right pin
 <img src="assets/cxadc-clockgen-mod/Clockgen_Complete_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.44.29.jpg" width="1000" height="">
 
 
+<img src="assets/cxadc-clockgen-mod/Clockgen_Laidout_Sony_ILCE-7RM5_2026.06.23_02.51.27.jpg" width="1000" height="">
+
+
 > RCA Left/Right Audio & Headswitch Input BNC connected to the Clockgen Mainboard.
 
 > [!TIP]  
@@ -782,8 +786,7 @@ You will need to run a wire to bridge the two together from the bottom right pin
 2. Find two available PCIe slots with 1x gen 2 or better bandwith.
 3. Find one USB 2.0 motherboard header use a [adapter cable](https://s.click.aliexpress.com/e/_ExUPcH0) to Connect your clockgen mainboard
 4. Connect your cards to the slots and connect your SMA clock lines
-5. Turn the power on and follow the software guide portion of this page for configuration. 
-
+5. Turn the power on and follow the software guide portion of this page for configuration.
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="1000" height="">
 
@@ -792,6 +795,12 @@ You will need to run a wire to bridge the two together from the bottom right pin
 
 
 <img src="assets/cxadc-clockgen-mod/Clockgen-with-80mm-fan-Sony_ILCE-7RM3_2024.05.15_21.51.35.jpg" width="1000" height="">
+
+> [!NOTE]  
+> Current setup with shielded case.
+
+<img src="assets/cxadc-clockgen-mod/Clockgen_In_PC_With_Case_Sony_ILCE-7RM5_2026.06.23_03.02.40.jpg" width="1000" height="">
+
 
 
 ## Notes
