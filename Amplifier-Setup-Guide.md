@@ -36,8 +36,10 @@ As you will be dealing with an amplifier possibly mounted inside a VCR, solderin
 
 - [0805 1% Resistor Parts Book](https://s.click.aliexpress.com/e/_omMnJkJ)
 - [SEQURE HT140 Portable (PD/DC) Tweezers](https://s.click.aliexpress.com/e/_opR28fP) / [Extra C210-IS Tips](https://s.click.aliexpress.com/e/_c4qzjhJ9)
-- [YIHUA 938D Benchtop (AC Only) Tweezers](https://s.click.aliexpress.com/e/_olmYYMx) / [Extra Tips](https://s.click.aliexpress.com/e/_c2IsjTUn)
+- [YIHUA 938D Benchtop (AC Only) Tweezers](https://s.click.aliexpress.com/e/_olmYYMx) / [Extra Tips](https://s.click.aliexpress.com/e/_c3f5YfTd)
 [M35 Clear Flux (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf)
+
+- 1-2x [SMA Male Type B to Pigtail pre-cut cable](https://s.click.aliexpress.com/e/_c38tshm3) (for direct test point to ADA4857 internally)
 
 
 1. Apply a large amount of tacky style flux on each set of pads.

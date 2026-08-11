@@ -293,7 +293,7 @@ The Example image here contains the following
 
 - 50-100cm of [RG316](https://s.click.aliexpress.com/e/_DFyyFmn) or [RG178](https://s.click.aliexpress.com/e/_oplhlYx) 50Ohm coaxial cable.
 
-- 1-4x SMA Male Type B to Pigtail [pre-cut cable](https://s.click.aliexpress.com/e/_c38tshm3) (for direc to ADA4857 internally)
+- 1-4x SMA Male Type B to Pigtail [pre-cut cable](https://s.click.aliexpress.com/e/_c38tshm3) (for direct to ADA4857 internally)
 
 - 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://s.click.aliexpress.com/e/_DEg06yf), or [solder able thread mounted](https://s.click.aliexpress.com/e/_c3Iamtzh).
 
@@ -888,7 +888,7 @@ This is very simple in practice.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.15_00.00.39.JPG" width="400" height="">
 
-- Lay your capacitor next to flat bar types or curl one leg around for floating/poll types.
+- Lay your capacitor or [pre-cut cable](https://s.click.aliexpress.com/e/_c38tshm3) (direct to ADA4857 internally) next to flat bar types or curl one leg around for floating/poll types.
 
 <img src="assets/images/Hardware-Guide/Sony_ILCE-7RM3_2023.08.14_23.57.12.JPG" width="300" height="">
 
