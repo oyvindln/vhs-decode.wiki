@@ -15,7 +15,7 @@ RF Capture in practice is very simple.
 
 You know what USB 3.0 is and or can twist a screwdriver and install an basic PCIe Card inside a standard desktop or server chassis.
 
-You have decided on a hardware option for your capture workflow, and have read up on it's direct pages. 
+You have decided on a correct hardware option for your capture workflow, and have read up on it's direct pages. 
 
 
 # Cleaning
@@ -47,12 +47,12 @@ Its recommended to first clean around the drum the whole cylinder, including its
 
 | Device                                                                    | Image                                                                                                                          | Interface    | Impedance | Type of Capture Ability            |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------ | --------- | ---------------------------------- |
-| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0      | 50Ohm     | Single Channel - LaserDisc Focused |
 | [CX Card](CX-Cards)                                                       | <img src="assets/images/Hardware/CX-White-Front-Sony-ILCE-7RM3-2023.05.14-01.01.12-Transparent.png" width="300" height="">     | PCIe 1x      | 75Ohm     | Single Channel - Tape Focused      |
 | [CX Card + Clockgen Mod](Clockgen-Mod)                                    | <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.05.02_01.54.38.jpg" width="400" height="">                             | 1~2x PCIe 1x | 75Ohm     | Multi Channel + Audio & Headswitch |
-| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0      | 50Ohm     | Single Channel - HiFi FM Only      |
 | [MISRC V1.5/V1.5a](https://github.com/Stefan-Olt/MISRC)                   | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel                       |
-| [MISRC V2.5](https://github.com/Stefan-Olt/MISRC)                         | <img src="assets/images/Hardware/MISRC_V1.5_Tang_Nano_20k_Sony_ILCE-7RM3_2024.10.21_03.14.08-Small.png" width="400" height=""> | USB 3.0      | 50/75Ohm  | Duel Channel with 4ch Audio        |
+| [MISRC V2.5](https://github.com/Stefan-Olt/MISRC)                         | <img src="assets/images/Hardware/MISRC_V2.5_Front.PNG" width="400" height="">                                                  | USB 3.0      | 50/75Ohm  | Duel Channel with 4ch Audio        |
+| [RTLSDR](RTLSDR)                                                          | <img src="assets/images/Hardware/RTLSDR-3rd-Party-Sony-ILCE-7RM3-2023.03.04-22.25.45.jpg" width="400" height="">               | USB 2.0      | 50Ohm     | Single Channel - HiFi FM Only      |
+| [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) | <img src="assets/images/Hardware/DdD-Transparent-Small.png" width="300" height="">                                             | USB 3.0      | 50Ohm     | Single Channel - LaserDisc Focused |
     
     
 > [!NOTE]
@@ -183,6 +183,29 @@ MSPS is the rate at which we sample high bandwidth analogue signals like video.
 For `SDI - V210 Digital YUV` Read the [Digital Tape Guide](Digital-Tape-Guide)
 
 DigiBeta = Digital Betacam
+
+
+# MISRC GUI 
+
+
+## Method 01: MISRC GUI 
+
+
+Thanks to [MISRC GUI](https://github.com/harrypm/MISRC-GUI) shifting to a universal design supporting all operating systems and hardware across the decode projects, MISRC, CXADC, Clockgen Mod, HSDAOH, DdD, FX3ADC all have a universal GUI option for RF & Audio to level 8 FLAC directly.
+
+- Realtime RF & CVBS Preview
+- Realtime audio monitoring
+- Realtime DC offset and amplitude feedback
+- Record timer controls. 
+- And more!
+
+<img src="assets/cxadc-clockgen-mod/MISRC_GUI_2026_Clockgen.png" width="800" height="">
+
+> [!NOTE]  
+> Ch3 is used as headswitch input, it can also be used as a sync/trigger source.
+
+> [!CAUTION]  
+> MISRC GUI requires that the CXADC driver has correct group permissions, if not set correctly cards will not be detected outside of running the GUI in SUDO mode.
 
 
 ## CX Cards & CXADC
@@ -319,17 +342,6 @@ Decode the first 10 sec to see if all is working correctly, re-wind and start fu
 If an RMS amplifier is employed set your gain level manually between `0~10` for best results and `sixdb off`. 
 
 
-
-## GUI Capture (Alpha)
-
-
-[Tony's CX Capture GUI](https://github.com/tandersn/cx_capture_app)
-
-[Harry's Docs Fork](https://github.com/harrypm/CX-Card-GUI-Capture-App)
-
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/Hardware/CXADC-GUI-Alpha-002.png"  width="300" height="">
-
-
 ## Fix Ownership
 
 
@@ -353,7 +365,7 @@ Today the GUI application has 1024 sample amplitude readout this tells you if an
 
 This is a 47 Second Rolling RMS Readout (During Capture Only)
 
-<img src="assets/images/Hardware/DdD-VHS-FM-RF-Messuerment.gif" width="400" height=""><img src="assets/images/Hardware/DdD-Capture-App-Harry-Mint-Cinimon-2023-01-10-09-51-36.png" width="440" height="">
+<img src="assets/images/Hardware/DdD-VHS-FM-RF-Messuerment.gif" width="300" height="">
 
 
 0 - Nothing (No movement)
@@ -459,7 +471,8 @@ Install SoX
 ## MacOS Usage
 
 
-- DdD has partical but not heavily maintained support.
+- MISRC GUI Maintains support for MISRC, HSDAOH, FX3ADC, and DdD capture support.
+- DdD has some but not heavily maintained support.
 - MISRC has native & active maintained support.
 
 The main diff between Linux and MacOS is permissions are a bit more annoying.
