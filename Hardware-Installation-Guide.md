@@ -180,21 +180,21 @@ You will need the following items
 ## Essentials
 
 
-- [JIS & Flathead](https://s.click.aliexpress.com/e/_DenYmFD) Standard screwdrivers (JIS are more ideal than Phillips due to head-stripping issues)
+- [JIS & Flathead](https://s.click.aliexpress.com/e/_c4MhoR5v) Standard screwdrivers (JIS are more ideal than Phillips due to head-stripping issues)
 
-- [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_DejFcZd) (Camcorders/Anything Japanese OEM)
+- [JIS Precision Screwdrivers](https://s.click.aliexpress.com/e/_c4VhZrrd) (Camcorders/Anything Japanese OEM)
 
 - [U-Bit Set](https://s.click.aliexpress.com/e/_c4mWUQ2F) for VHS/Beta etc Head Posts.
 
-- [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) or [Flush Cutters](https://s.click.aliexpress.com/e/_c3luutOb) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_DDPkn8P)
+- [Side Cutters](https://s.click.aliexpress.com/e/_DBq028L) or [Flush Cutters](https://s.click.aliexpress.com/e/_c3luutOb) / Sharp Scissors / [Automatic Wire Strippers](https://s.click.aliexpress.com/e/_c3Hlkn1p)
 
-- Soldering Iron (portable DC/USB PD powered) like the modern, such as [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [Square S99](https://s.click.aliexpress.com/e/_c2JAMir5) / [FNIRSI HS-02](https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) (Portable irons are using C245/C210 tips now much quicker heating then TS100 style)
+- Soldering Iron (portable DC/USB PD powered) like the modern, such as [PINECIL](https://s.click.aliexpress.com/e/_DErI1KT) / [Square S99](https://s.click.aliexpress.com/e/_c40BCw0b) / [FNIRSI HS-02](https://s.click.aliexpress.com/e/_oBxZe25) & [YIHUA 928D-IV C235](https://s.click.aliexpress.com/e/_op3hRCN) (Portable irons are using C245/C210 tips now much quicker heating then TS100 style)
 
 - Soldering Iron (station) such as the JBC tip taking [GMV H3](https://s.click.aliexpress.com/e/_c4qXSM75) or [GEEBOON TC22](https://www.aliexpress.com/item/1005006397758007.html) (C245 for standard use, C210 and C115 for micro soldering)
 
-- USB Type-C PD 65~140w [Power Hubs](https://s.click.aliexpress.com/e/_onoVj45) (with 3 pin earthing to ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_DFUwXPh).
+- USB Type-C PD 65~140w [Power Hubs](https://s.click.aliexpress.com/e/_c4qRQI2X) (with 3 pin earthing to ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_c2yvkHfH).
 
-- [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://www.aliexpress.com/item/32989692608.html?) / [Silicone Sealant (Clear/Translucent)](https://s.click.aliexpress.com/e/_c4qywq91) (For insulating cables and connections)
+- [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://s.click.aliexpress.com/e/_c31ewgin) / [Silicone Sealant (Clear/Translucent)](https://s.click.aliexpress.com/e/_c4qywq91) (For insulating cables and connections)
 
 - [A Basic True RMS Digital Multi Meter](https://s.click.aliexpress.com/e/_c429fNqf) (DMM) (or look at the OWON combi units mentioned below as they are very good DMM units)
 
@@ -210,7 +210,7 @@ Worth it for anything related to electronic's work, and can make life a lot easi
 
 (These make life much less painful when removing or populating SMD parts such as on the [ADA4857 amplifier](Amplifier-Setup-Guide))
 
-- LCR readers [Dedicated](https://s.click.aliexpress.com/e/_DEeW5Zb) / [Tweezer](https://s.click.aliexpress.com/e/_oliewJx)
+- LCR readers [Dedicated](https://s.click.aliexpress.com/e/_c3o5LhCf) / [Tweezer](https://s.click.aliexpress.com/e/_oliewJx)
 
 - Analog Benchtop Oscilloscope (20-40mhz)
 
@@ -220,17 +220,17 @@ The [Rigol DHO804](https://s.click.aliexpress.com/e/_c3DLRROB) is recommended as
 
 Modern Combo DMMs (True RMS Digital Multimeter + Oscilloscope + Signal Generator) save a lot of space and have great multi-use value, but are a "jack of all trades" device.
 
-The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_c3Uac1BZ) / [Screen Protector](https://www.ebay.com/itm/363616997950) / [8000mAh Battery Upgrade](https://s.click.aliexpress.com/e/_olgOldN) is an all-in-one unit recommendation as the entire line-up has almost everything feature-wise needed at a reasonable price point but has one key feature over most others in the market, a bright and daylight usable display. Of course, the lower end models are also cheaper, but the 100/200mhz versions are the most useful. 
+The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_oscilloscope) / [Link 1](https://s.click.aliexpress.com/e/_DewP2ef) / [Link 2](https://s.click.aliexpress.com/e/_c3VPiYk3) / [Screen Protector](https://www.ebay.com/itm/363616997950) / [8000mAh Battery Upgrade](https://s.click.aliexpress.com/e/_olgOldN) is an all-in-one unit recommendation as the entire line-up has almost everything feature-wise needed at a reasonable price point but has one key feature over most others in the market, a bright and daylight usable display. Of course, the lower end models are also cheaper, but the 100/200mhz versions are the most useful. 
 
 
 ## Building a Soldering Kit
 
 
-- Sn 63/37 Pb leaded (0.8 mm) - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c4lfQenz) or [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_oozJx6h) (Good quality and better melting point than 60/40)
+- Sn 63/37 Pb leaded (0.8 mm) - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c3w86AYb) or [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_c4cH618f) (Good quality and better melting point than 60/40)
 
 - [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf) / [Amaoe M50/M53](https://s.click.aliexpress.com/e/_c3rGNJmJ)
 
-- [Brass Wire ball cleaner](https://s.click.aliexpress.com/e/_DDkeQXt) / [Brass Wire Puck](https://s.click.aliexpress.com/e/_c2ucRwYn)
+- [Brass Wire ball cleaner](https://s.click.aliexpress.com/e/_c3MFF8WP) / [Brass Wire Puck](https://s.click.aliexpress.com/e/_c4Fy4anh)
 
 - [Hakko-FH300 Iron Holder](https://www.google.com/search?q=hakko+FH+300)
 
@@ -238,7 +238,7 @@ The [OWON HDS2202S](https://www.owon.com.hk/products_owon_hds200_series_digital_
 > - A clean & tinned soldering tip, is a happy long-lasting tip.
 > - Sponge cleaners will thermally damage tips, stick to using brass wire ball style cleaners as much as possible.
 
-- [Solder Wicking](https://s.click.aliexpress.com/e/_DFOmsTD) - Generic or SuperWick/GootWick
+- [Solder Wicking](https://s.click.aliexpress.com/e/_c2wvEn5v) - Generic or SuperWick/GootWick
 
 - Chisel and Bevel Type Tips for your iron.
 
@@ -258,12 +258,12 @@ Here's the PINECIL with a built-up kit.
 
 - [3rd Arm Holder](https://s.click.aliexpress.com/e/_De9pRzp)
 - [Extractor](https://s.click.aliexpress.com/e/_Depbvlv) / [Extra Filters](https://s.click.aliexpress.com/e/_De2KoDN)
-- [Hot Air Station](https://s.click.aliexpress.com/e/_DEwgSIR)
+- [Hot Air Station](https://s.click.aliexpress.com/e/_c44O4JNZ)
 
 A fancy but immensely lifespan-saving item is a desoldering vacuum station. If you ever plan to remove THT/through-hole components, this will save your parts and your solder pads from damage, and is a lot less wrist strain compared to a spring-loaded solder sucker (which is only practical if low-melt/low-temperature solder is added to the joint first). 
 
 
-- [KATSU / ProsKit Desoldering Station](https://s.click.aliexpress.com/e/_De48dcf) / [Video Demo](https://www.youtube.com/watch?app=desktop&v=tfuXHNDy3zU)
+- [KATSU / ProsKit Desoldering Station](https://s.click.aliexpress.com/e/_c4rLklej) / [Video Demo](https://www.youtube.com/watch?app=desktop&v=tfuXHNDy3zU)
 
 
 <img src="assets/images/Hardware-Guide/KATSU-Desoldering-Rework-Station-140W.jpg" width="600" height="">
@@ -274,13 +274,13 @@ A fancy but immensely lifespan-saving item is a desoldering vacuum station. If y
 
 - [More TS100 Type Tips](https://s.click.aliexpress.com/e/_DBeLZPV) - For PINCEL/TS100/TS101 (Hotswap self heating tips)
 
+- [More C210/C245/C470 Type Tips](https://s.click.aliexpress.com/e/_oET6PcN) - For JBC/Generic Modern USB/Station irons (C245/C210 is now becoming mainstream)
+
 - [More 900M Type Tips](https://s.click.aliexpress.com/e/_DevJegT) - For Hakko/Generic 900M Type Irons
 
 - [More T18 Type Tips](https://s.click.aliexpress.com/e/_DlJ9Crt) - For Hakko/Generic T18 Type Irons
 
 - [More T12 Type Tips](https://s.click.aliexpress.com/e/_DBYpW59) - For Hakko/Generic T12 Type Irons (Hotswap self heating tips)
-
-- [More C210/C245/C470 Type Tips](https://s.click.aliexpress.com/e/_oET6PcN) - For JBC/Generic Modern USB/Station irons (C245/C210 is now becoming mainstream)
 
 
 ## Basic Parts for making an RF Tap
@@ -293,7 +293,9 @@ The Example image here contains the following
 
 - 50-100cm of [RG316](https://s.click.aliexpress.com/e/_DFyyFmn) or [RG178](https://s.click.aliexpress.com/e/_oplhlYx) 50Ohm coaxial cable.
 
-- 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://s.click.aliexpress.com/e/_DEg06yf), or [solder able thread mounted](https://s.click.aliexpress.com/e/_DDyaS27).
+- 1-4x SMA Male Type B to Pigtail [pre-cut cable](https://s.click.aliexpress.com/e/_c38tshm3) (for direc to ADA4857 internally)
+
+- 2-4x 50ohm BNC connector, normally a [premade bulkhead](https://s.click.aliexpress.com/e/_DEg06yf), or [solder able thread mounted](https://s.click.aliexpress.com/e/_c3Iamtzh).
 
 
 
@@ -309,9 +311,7 @@ The Example image here contains the following
 ## Connection Cables
 
 
-- [Direct BNC to BNC](https://s.click.aliexpress.com/e/_DElVRiR)
-
-- [50Ohm BNC to BNC Cable](https://s.click.aliexpress.com/e/_DlPgX4L)
+- [Direct BNC to BNC](https://s.click.aliexpress.com/e/_c3Yiouux)
 
 - [S-Video to BNC](https://s.click.aliexpress.com/e/_DmR3gZv)
 
@@ -329,11 +329,11 @@ The Example image here contains the following
 ## FPC Jigs (Sony Camcorders)
 
 
-- [20pin Flex Cable](https://s.click.aliexpress.com/e/_DlANCwL)
+- [0.5mm Flex Cable](https://s.click.aliexpress.com/e/_DlANCwL)
 
-- [20pin Jig (Unpopulated)](https://s.click.aliexpress.com/e/_DDO1CgX)
+- [FPC Jig (Unpopulated)](https://s.click.aliexpress.com/e/_c3BgWbaj)
 
-- [20pin Jig (With 2.54mm pins)](https://s.click.aliexpress.com/e/_DdmbTMT)
+- [FPC Jig (With 2.54mm pins)](https://s.click.aliexpress.com/e/_c3ZxNKFh)
 
 
 ## Decode Projects Hardware 
@@ -374,7 +374,7 @@ For initial board cleaning and removal of dust and other surface contaminants al
 
 - WD40 Electronics Cleaner (Aerosol Liquid Version of WD40 basically)
 
-- [Assortment of Brushes](https://s.click.aliexpress.com/e/_DBe0bzD)
+- [Assortment of Brushes](https://s.click.aliexpress.com/e/_c4VrOLW7)
 
 
 ## Maintenance Supplies
@@ -415,7 +415,7 @@ These can be marked and then poked through and slowly reamed into a round hole v
 ### Metal Units 
 
 
-These may require a 1/2-inch, or [stepping drill bit](https://s.click.aliexpress.com/e/_oDYg5Lt) ideal for bigger premade bulkhead cables. This is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
+These may require a 1/2-inch, or [stepping drill bit](https://s.click.aliexpress.com/e/_c41RUYdV) ideal for bigger premade bulkhead cables. This is useful on decks like the MD/AG/BR lines of SVHS decks which normally have blank or user-replaceable add-in module panels for external deck control boards.
 
 
 ## Camcorders
