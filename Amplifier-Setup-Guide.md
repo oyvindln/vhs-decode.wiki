@@ -256,7 +256,7 @@ https://github.com/user-attachments/assets/7bc5affb-0f41-4076-9edd-3666a61c982a
 1. Channel 1 --> Connect BNC (directly to test point)
 2. Set Coupling to AC mode
 3. Measurement Button --> Vpp
-4. Set controls to 10.00ns via Vertical Dile / 500mV/ via Horizontal Dile
+4. Set controls to 10.00ns via Vertical dial / 500mV/ via Horizontal dial
 
 This should provide a clear view of an FM VHS video signal, if not simply adjust until you see a stable waveform populating the screen.
 
