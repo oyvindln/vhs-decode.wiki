@@ -11,6 +11,10 @@ You can order them via the [KoFi Store](https://ko-fi.com/s/757bc4adbd) which ca
 
 You will also want to get a [0805 Resistor Assortment Book](https://s.click.aliexpress.com/e/_Ddn4Yan).
 
+> [!WARNING]
+> You need to populate the input and gain resistors for your amplifyer to work properly! 
+
+
 > [!TIP]
 > 1% / 5% / 10% / 20% - Tolerances of parts will use different codes, always have a 3/4 digit calculator website or app handy to double-check if your confused by values in a picture, and probe them with your multi-meter while non-soldered to be sure of there value.
 > - [smdcalc](https://www.hobby-hour.com/electronics/smdcalc.php) / [kiloohm Info](https://kiloohm.info/smd4-resistor/3601)
@@ -273,15 +277,21 @@ https://github.com/user-attachments/assets/ddebe766-dfd5-4f51-bac0-7e90e47b2912
 
 Choose a value that is around 10x higher than the values you observe (e.g. 1.5k is around the signal path, go for a 15k Ohms resistor), but to be safe don't go below 1k Ohms.
 
-If you don't have the service manual you can just start with 1k to 20k Ohms (higher the safer).
+You will need a good SP tape and a LP tape for sanity checking levels here any media will do but static picture i.g colour bars is ideal.
 
-- Start with 10kOhm on the inputs and slowly work your way upto 40kOhm
+If you don't have the service manual you can just start high and dial down lower.
 
-- Stop at the point ware the waveform no longer changes size in an audio DAW such as `ocen audio` or `adobe audition` the waveform should be centred but not filling the entire visualised space and or have flat top or bottom parts. 
+- Start with 20-40kOhm on the inputs (work down to 10kOhh if need be)
 
-Your SNR value should also have a levelling off point visually speaking in ld-analyse, however if your heads are weak you will hit a ceiling SNR wise which may be lower than the potential of your media. 
+- Set your gain to 560/100Ohm or 6.6 and go up or down to make sure its in that 1.8vpp for CX Cards or 1.2vpp range for MISRC / HSDAOH devices.
 
-It's best to have a good commercial or freshly recorded SP tape to figure out if there is a ceiling you're hitting.
+- Start to decrease your input resistors in 1-5kohm steps.
+
+- Stop at the point ware the waveform no longer changes size in [MISRC GUI](http://github.com/harrypm/MISRC-GUI) or in a audio DAW such as `ocen audio` or `adobe audition` the waveform should be centred but not filling the entire visualised space and or have flat top or bottom parts. 
+
+Your decoded SNR value should also have a levelling off point visually speaking in ld-analyse, however if your heads are weak you will hit a ceiling SNR wise which may be lower than the potential of your media. 
+
+It's best to have a good commercial or freshly recorded SP tape to figure out if there is a SNR ceiling you're hitting.
 
 
 ## Voltage Levels
