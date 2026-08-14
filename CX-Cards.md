@@ -35,7 +35,7 @@ Current CX White CX25800 Card Order Links [Link 1](https://s.click.aliexpress.co
 
 **Why PCIe 1x Cards and not any old PCI card?**
 
-Standardized hardware makes it easier to support the software/hardware interoperability for RF Capture. A standardized PCB layout, with predictable and dependably similar performance, allows for easy modification, standardized guides, and sample comparison.
+Standardised hardware makes it easier to support the software/hardware interoperability for RF Capture. A standardised PCB layout, with predictable and dependably similar performance, allows for easy modification, standardised guides, and sample comparison.
 
 
 ## Should I buy more than one card?
@@ -157,7 +157,7 @@ Features:
 Adding a 40x40mm heatsync is recommended, you may mount a fan or place a external fan to provide airflow, please check spacing in your PC case to not break the height limit of a single slot or you may have issues with 2 cards next to each other. 
 
 
-To secure the heatsink's onto the chips, after cleaning the cards and applying an thermal pad to them or blobs of thermal paste to chips, use 4/6 blob's of silicone on each corrner. 
+To secure the heatsink's onto the chips, after cleaning the cards and applying an thermal pad to them or blobs of thermal paste to chips, use 4/6 blob's of silicone on each corner. 
 
 > [!CAUTION]  
 > Putting tape around the outside areas of chips is recommended if not using a 40x85mm thermal pad and or conformal coating on the cards. This prevents shorting anything with metal heatsyncs. 
