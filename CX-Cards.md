@@ -83,10 +83,28 @@ On the white card without physical modification, it's recommended to use the **S
 - [S-Video to BNC Y/C Male](https://s.click.aliexpress.com/e/_DkPPsFH)
 - [S-Video to BNC Y/C Female](https://s.click.aliexpress.com/e/_Dei2zIP)
 - [S-Video to BNC Male](https://s.click.aliexpress.com/e/_DBnzBM7)
-- [RCA to BNC](https://s.click.aliexpress.com/e/_DneXjbZ)
+- [RCA to BNC](https://s.click.aliexpress.com/e/_c4r7rvIJ)
 
 
 # How to Improve CX Cards
+
+
+## GUI Capture
+
+Thanks to [MISRC GUI](https://github.com/harrypm/MISRC-GUI) shifting to a universal design supporting all operating systems and hardware across the decode projects, CX Cards with the Clockgen mod now have a fully working GUI for RF/Audio to level 8 FLAC directly.
+
+- Realtime RF & CVBS Preview
+- Realtime audio monitoring
+- Realtime DC offset and amplitude feedback
+- Record timer controls. 
+
+<img src="assets/cxadc-clockgen-mod/MISRC_GUI_2026_Clockgen.png" width="600" height="">
+
+> [!NOTE]  
+> Ch3 is used as headswitch input, it can also be used as a sync/trigger source.
+
+> [!CAUTION]  
+> MISRC GUI requires that the CXADC driver has correct group permissions, if not set correctly cards will not be detected outside of running the GUI in SUDO mode.
 
 
 ## YouTube Modification Video
@@ -134,12 +152,15 @@ Features:
 
 <img src="assets/images/Hardware/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="345" height="">
 
+> Faster sampling data output = more heat = shorter hardware life and possible loss of capture data due to overheating dropping captured samples.
 
-Adding a 40x40mm heatsink is recommended, you may mount a fan or place a external fan to provide airflow, please check spacing in your PC case.
+Adding a 40x40mm heatsync is recommended, you may mount a fan or place a external fan to provide airflow, please check spacing in your PC case to not break the height limit of a single slot or you may have issues with 2 cards next to each other. 
 
-Faster sampling data output = more heat = shorter hardware life and possible loss of capture data due to overheating.
 
-File the heat sink's mounts down, so as not to touch board components. Secure the heat sink & fan unit onto the chip. Do NOT forget to use thermal paste and/or thermal pad on the heat sink, putting tape around the metal is also a good idea but be sure not to obstruct the chip.
+To secure the heatsink's onto the chips, after cleaning the cards and applying an thermal pad to them or blobs of thermal paste to chips, use 4/6 blob's of silicone on each corrner. 
+
+> [!CAUTION]  
+> Putting tape around the outside areas of chips is recommended if not using a 40x85mm thermal pad and or conformal coating on the cards. This prevents shorting anything with metal heatsyncs. 
 
 > [!TIP]  
 > Silicone sealant is recommended over hot glue for affixing heatsink's to the cards, due to the risk of melting, and ease of removal without damaging parts unlike epoxy. 
@@ -147,8 +168,8 @@ File the heat sink's mounts down, so as not to touch board components. Secure th
 Requirements: 
 
 - [Soldering Iron with Bevel/Chisel Tip, Flux, 60/40 Solder](Hardware-Installation-Guide#helpful-videos-for-absolute-beginners)
-- [40x40mm heat sync & fan](https://s.click.aliexpress.com/e/_Dl2d1Aj) 
-- [Thermal Pad](https://s.click.aliexpress.com/e/_DkM0oAn) / [Thermal Paste](https://s.click.aliexpress.com/e/_DFBt7GX)
+- [40x40mm heat sync & fan](https://s.click.aliexpress.com/e/_c3qGk0Yr) 
+- [Thermal Pad 85x45](https://s.click.aliexpress.com/e/_DkM0oAn) / [Thermal Paste](https://s.click.aliexpress.com/e/_c4Ft66lv)
 - [Silicone Glue](https://s.click.aliexpress.com/e/_DeHcwj1)
 
 
