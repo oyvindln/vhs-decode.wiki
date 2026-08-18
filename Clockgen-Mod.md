@@ -508,11 +508,11 @@ Tools:
 It's worth reading the [Hardware Installation Guide](Hardware-Installation-Guide) as this fully covers what tools are recommended to build boards and do RF Tappping! 
 
 - [3rd Arm Clip Holder or Vice Clamp](https://s.click.aliexpress.com/e/_c3k6RnCf)
-- Soldering Iron / Bevel Type Tip
-- 63/37 0.8mm - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c4lfQenz) or better (i.g Siliverline or Kestral 60/40)
-- Side Cutters
+- [Square S99 Soldering Iron](https://s.click.aliexpress.com/e/_c40BCw0b)
+- Sn 63/37 Pb leaded (0.8 mm) - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c3w86AYb) or [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_c4cH618f) (Good quality and better melting point than 60/40)
+- [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf)
+- Flush/Side Cutters
 - 99.9% IPA
-- [Desoldering Gun](https://s.click.aliexpress.com/e/_c3uIZUWX) or [ENGINEER SS-02 Solder Sucker](https://s.click.aliexpress.com/e/_c3NF9Y6n)
 - [Desoldering braid](https://s.click.aliexpress.com/e/_c42ykHZ1)
 
 Parts:
@@ -567,10 +567,7 @@ L 40mm X W 40mm X H 11mm heatsinks are readily available.
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="442" height="">
 
-AliExpress [Black](https://www.aliexpress.com/item/32624104352.html?) / [Silver](https://www.aliexpress.com/item/4000516293020.html?) 
-
-Amazon UK [Silver](https://www.amazon.co.uk/dp/B0BFVNVDC7?) / [Black](https://www.amazon.co.uk/Tuloka-Heatsink-heat-conducting-40-pack/dp/B07JD2NQFC/)
-
+AliExpress [Silver](https://www.aliexpress.com/item/4000516293020.html?) / [Black](https://s.click.aliexpress.com/e/_c4S5zILV)
 
 > [!TIP]  
 > Conformal coating can also protect the surface from dust, oils and debris, also allowing for safe mounting of conductive heatsyncs.
@@ -627,14 +624,14 @@ Cut any exsess wire off with a pair of flush or flat cutters, but do not press t
 
 
 > [!TIP]  
-> You can order pre-assembled mainboards or bare PCBs [here!](https://ko-fi.com/s/ef0ed6126c)
+> You can order pre-assembled mainboards, bare PCBs and cases  [here!](https://ko-fi.com/harrypm/shop)
 
-> [!WARNING]  
+> [!WARNING]
 > Always check via line indicator on SMD ports the polarity of diodes are in-line with indicator on PCB!
 
 <img src="assets/cxadc-clockgen-mod/Sony_ILCE-7RM3_2024.09.27_20.42.39.jpg" width="400" height="">
 
-> Gen 2 PCB using SMA for Headswitch/Sync input and the 2 clock output pads for CX Card 1 & 2, compatible with the original [3D printed case](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
+> Gen 2 PCB using SMA for Headswitch/Sync input and the 2 clock output pads for CX Card 1 & 2, compatible with [3D printed cases](https://gitlab.com/wolfre/cxadc-clock-generator-audio-adc/-/tree/main/mechanical?ref_type=heads). 
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_Mainboard_Gen_2_Sony_ILCE-7RM3_2025.01.18_22.40.33.jpg" width="400" height="">
 
