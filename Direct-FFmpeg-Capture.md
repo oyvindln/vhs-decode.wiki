@@ -32,7 +32,7 @@ The capture card I am using in this example is the Magewell USB HDMI is the call
 List Options Avalible For said device (this is a short list example)
 
 `ffmpeg -f dshow -list_options true -i video="USB Capture HDMI"`
-
+		
 ``````
 [dshow @ 000001f4928caf00]   pixel_format=yuyv422  min s=720x480 fps=25 max s=720x480 fps=120
 
@@ -58,6 +58,12 @@ Options:
 
 
 ffmpeg -y -f dshow -video_size 1920x1080 -pixel_format  uyvy422 -rtbufsize 702000 -framerate 59.94 -i video="Decklink Video Capture" -codec:v libx264 -pix_fmt yuv420p -preset ultrafast -an -crf 0 output.mkv
+
+
+ffmpeg -y -f dshow -video_size 720x486 -pixel_format uyvy422 -rtbufsize 702000 -framerate 59.94 -i video="Decklink Video Capture" -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -vf setfield=tff -flags +ilme+ildct -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -color_range tv -pix_fmt yuv422p10le -vf setdar=4/3,setfield=tff OUTPUT.mkv
+
+-f s16le -acodec pcm_s16le -ar 48000 
+
 
 
 # MacOS

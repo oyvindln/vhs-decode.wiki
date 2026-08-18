@@ -187,10 +187,6 @@ DigiBeta = Digital Betacam
 
 # MISRC GUI 
 
-
-## Method 01: MISRC GUI 
-
-
 Thanks to [MISRC GUI](https://github.com/harrypm/MISRC-GUI) shifting to a universal design supporting all operating systems and hardware across the decode projects, MISRC, CXADC, Clockgen Mod, HSDAOH, DdD, FX3ADC all have a universal GUI option for RF & Audio to level 8 FLAC directly.
 
 - Realtime RF & CVBS Preview
