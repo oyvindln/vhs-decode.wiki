@@ -75,7 +75,11 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 
 Full format & device breakdown is on the [Workflow Guide](Workflow-Guide)!
 
+
 ### PCie 1x (1-2x slots) - Most Affordable
+
+
+This workflow lands in the 100-250USD range (or higher if buying more tools / new VCR etc)
 
 - [CX Card](CX-Cards) 1x - Ideal for single channel formats Video8/Hi8 or NTSC HiFi Betamax.
 
@@ -85,15 +89,13 @@ Full format & device breakdown is on the [Workflow Guide](Workflow-Guide)!
 ### USB 3.0 - More Expensive
 
 
-- [MISRC](https://github.com/Stefan-Olt/MISRC) - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel formats (i.g VHS/Betamax etc) V1.5 & V2.5 has integrated 4ch of audio capture. 
-
-- [DdD](https://github.com/harrypm/DomesdayDuplicator) - DomesDay Duplicator (ideal for LaserDisc and Video8/Hi8 HiFi tapes but is a single channel legacy device compared to the MISRC for tape use)
+- [MISRC](www.misrc.org) - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel formats (i.g VHS/Betamax etc) V1.5 & V2.5 has integrated 4ch of audio capture. 
 
 
 ## Basic Command Line Interface "CLI" Guide
 
 
-[Universal Command List](https://github.com/oyvindln/vhs-decode/wiki/Command-List)
+[Universal Command List](Command-List)
 
 A "directory" is simply a folder in the system, avoid spaces on files and folders otherwise you will have to `"wrap/the/folder/path"` like so with `"` for the applications to find the files this is done automatically on drag and drop for most Command Prompts or Terminals. 
 
@@ -107,7 +109,7 @@ A "directory" is simply a folder in the system, avoid spaces on files and folder
 
 `sudo su` Admin permissions access or run/delete anything.
 
-This is universal for Windows / MacOS / Liunx - The tools are CLI easyer to maintain then a GUI, easy to use remotely and very little changes to worry about once learned, please read the builds doc for your respective OS your going to operate decode on as formatting can slightly differ.
+This is universal for Windows / MacOS / Liunx - The tools are CLI easier to maintain then a GUI, easy to use remotely and very little changes to worry about once learned, please read the builds doc for your respective OS your going to operate decode on as formatting can slightly differ.
 
 > [!TIP]  
 > You can write out and or modify example commands and note them down in a txt or md file then simply copy, edit, paste when needed. 
@@ -134,21 +136,15 @@ Fabricate --> Flash DE0 & FX3 boards --> Install USB Driver --> Open App & Captu
 
 If you have an DomesDayDuplicator you don't need to care about Linux past live install and having an exFat formatted HDD drive to move the data cross operating systems. 
 
-Decode workflow is 3-4 commands commands for the most part, for a plug and play setup today using a DdD + RTLSDR is fairly standard, but CX Cards with the Clockgen mod is more affordable and automatable.
-
-GUI is simple for the DdD it tells you how long it runs just to make sure it's in 10-bit packed mode making an `.lds` raw file you then compress it to a `.ldf` 16-bit FLAC file.
+Using a DdD + RTLSDR is a fairly standard legacy way, but CX Cards + Clockgen mod is more affordable and the [MISRC V1.5a or MISRC V2.5](https://github.com/harrypm/MISRC) offer a more practical USB platform.
 
 Capture runtime limiting and capture time with storage space available is shown in the GUI application.
 
-<img src="https://github.com/happycube/ld-decode/wiki/assets/hardware/Domes-Day-Duplicator-Capture-App-Live-Capture.gif" width="400" height=""> 
+For GUI with tape use [MISRC GUI](https://github.com/harrypm/MISRC-GUI) is standard.
 
 
 ### Software Control Options:
 
-
-40 MHz 16-bit Signed Scaled  Output is `.raw` **(Recommended Mode To Use For HiFI Currently)**
-
-40 MHz 10-bit Packed Unsigned Output is `.lds` **(Recommended Mode To Use)**
 
 > [!CAUTION]  
 > 10 Mhz 10-bit Packed Unsigned (4:1) is `.cds` not supported by toolchain do **not** use this option.
@@ -180,7 +176,7 @@ Driver install and use of CXADX is 100% covered in the readme for it.
 
 `./leveladj` sets the gain level best to start the tape a few seconds in to set the gain then rewind and begin full capture, this can be ignored if amplifiers are employed in the capture chain as you can set gain to 0 and pretty much ignore it.
 
-There is a [GUI Alpha App](https://github.com/tandersn/cx_capture_app) that can make life easier.
+It now has a [Universal GUI with MISRC GUI](https://github.com/harrypm/MISRC-GUI) for visual monitoring and direct to level 8 FLAC. 
 
 Rule of thumb always sample higher then required if using a stock card 28msps 8-bit mode is the go to.
 
@@ -268,9 +264,9 @@ There is a ["shucking"](https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+
 
 [Media Archive Guide](https://github.com/oyvindln/vhs-decode/wiki/Media-Archival-Guide) & [LTO Tape Guide](https://github.com/oyvindln/vhs-decode/wiki/LTO-Linear-Open-Tape-Guide)
 
-Currently, we only have M-Disk & DataLifePlus as a solid archive format widely on the market using the standard Blu-Ray format
+Currently, we only have DataLifePlus & Archive Grade (Verbatim & Ritek) and M-Disc produced by both manufactures, as a solid archive format widely on the market using the standard Blu-Ray format
 
-`25GB SL`, `50GB DL`, `100GB TL` & `128GB Sony` 
+`25GB SL`, `50GB DL`, `100GB TL`, `128GB Sony` & `200GB TL Duel Sided Ritek` 
 
 These discs are not affected by humidity/thermal shifts/radiation and magnetic forces if stored in a crush-proof environment these disks will last better then factory stamped non-dye disks decades if not up-to "1000" years when the polycarbonate plastics start de-bond.
 
