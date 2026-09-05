@@ -1,13 +1,17 @@
 # The Tap List 
 
 
-This list contains a large library of images and details on "RF Taps" community members have done to get signals out of there VCRs, VTRs, Camcorders & Open-Reel systems for FM RF capture, varying from probes to more permanent BNC installs.
+This list contains a large library of images and details on "RF Taps" community members have done to get signals out of there VCRs, VTRs, Camcorders & Open-Reel systems for FM RF capture.
+
+Varying from probes to more permanent BNC installs the current recommended setup is:
+
+`Test Point` --> `ADA4857 Amp` --> `BNC Bulkhead` --> `Capture Device`
 
 
 ## You can help expand this list!
 
 
-Via posting your VCR setup in the [DD86 Discord](https://discord.com/invite/pVVrrxd), [Sub-Reddit](https://www.reddit.com/r/vhsdecode/) or via emailing harry@opcomedia.com directly.
+Via posting your VCR setup in the, [r/vhsdecode](https://www.reddit.com/r/vhsdecode/) subreddit or via emailing harry@opcomedia.com directly it will be collected and added to the list. 
 
 
 ## Notes 
@@ -133,12 +137,15 @@ The pin tap method wedges the capacitor negative leg between the ribbon cable an
 1. TP1 ENV - Video RF
 2. Pin 4 of P4812 or Pin 16 of P4806 - HiFi RF 
 
+> [!WARNING]  
+> Due to the RF levels on this VCR, an [ADA4857 amplifier](Amplifier-Setup-Guide) is considered mandatory for archival grade results. 
+
 <img src="assets/images/vhs/Panasonic-AG-1980P/Panasonic-AG1980P_main_board_tap_points.jpg" width="450" height="">
 
 <img src="assets/images/vhs/Panasonic-AG-1980P/Panasonic-AG1980P_PXL_20230303_012149085.jpg" width="400" height="">
 
 
-The AG1980P also has a dedicated head amplifier module that can be RF tapped directly for external amplifier use. 
+The AG1980P also has a dedicated head amplifier module that can be RF tapped directly, like most "AG" line prosumer Panasonic decks such as NV-HS1000 and AG-4700
 
 
 <img src="assets/images/vhs/Panasonic-AG-1980P/head_amp_tap_points_marked..jpg" width="500" height="">
@@ -556,7 +563,8 @@ There is enough space for 2 BNC bulkheads next to the right side of the TV Modul
 ## JVC BR-S800U
 
 
-**Note** we have [data & dumped EPROM chips](https://drive.google.com/open?id=1rzTsGS0e33lAOFoW04JKMUVgPuzAiZGZ&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
+> [!NOTE]  
+> We have [data & dumped EPROM chips](https://drive.google.com/open?id=1rzTsGS0e33lAOFoW04JKMUVgPuzAiZGZ&authuser=harry%40opcomedia.com&usp=drive_fs) for this VCR.
 
 For hifi .01uf polymer capacitor.
 
@@ -1251,9 +1259,25 @@ Sony generally used the generic 2.54mm "DuPont" header pins on their VCR units a
 
 <img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Front-Sony-ILCE-6000-2023.03.19-13.25.04.jpg"  width="400" height="">
 
+ADA4857 Amp Config:
+
+Single Channel + Mono
+
+Impedence: 
+60kOhm
+
+Gain: 
+560Ohm / 120Ohm 
+
+Power: 11-12v Regulated is labled the back of power supply PCB.
+
 DuPont & Bulkhead 
 
-Alignment Test Point (3x 2.54mm header pins) 3rd one right back orientation 3rd one left front orientation, had to sand the de-modulation boards shield as its prone to oxidation, 3ml of flux and lead-free solder for the grounding shield, and used a 100uf 16v electrolytic, and one trimmed and stripped 50cm BNC to SMA generic full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio board potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
+Alignment Test Point (3x 2.54mm header pins) 3rd one right back orientation 3rd one left front orientation.
+
+Ground can be used via the head amplifyer sheilding. 
+
+Full-size bulkhead, 1/2 inch drill for the plastic with guide hole melted via soldering iron tip, do pay attention to the audio potentiometer pots when drilling and placing your bulkhead as they are delicate but easily replaceable.
 
 <img src="assets/images/Beta/Sanyo-VTC5000/Sanyo-VTC5000-Top-Mech-Sony-ILCE-6000-2023.03.19-13.30.51.jpg"  width="800" height="">
 
@@ -1417,7 +1441,7 @@ Both work with standard 2.54mm DuPont connectors.
 
 [Dedicated Sony 8mm Wiki Page](Sony-8mm-Formats)
 
-8mm camcorders can be finnicky and not all units deal with having a load connected to the RF test point very well, so do not expect smooth sailing here [without reading the hardware guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide#step-03-installing-a-capacitor-on-your-rf-tap) as a decoupling cap (10uf) can be required.
+8mm camcorders can be finnicky and not all units deal with having a load connected to the RF test point very well, so do not expect smooth sailing here [without reading the hardware guide](https://github.com/oyvindln/vhs-decode/wiki/Hardware-Installation-Guide) as a decoupling cap (10uf) can be required but it is recommended to use an [ADA4857 amplifier](Amplifier-Setup-Guide).
 
 If you have no experience with soldering/electronics attempting to do RF capture of 8mm may therefore prove challenging. VCRs tend to be easier to work with but those tend to be very expensive and also usually require a fair bit of service as many of the models often have issues with both electronics and mechanical faults. 
 
