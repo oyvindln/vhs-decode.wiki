@@ -12,7 +12,7 @@ You can order them via the [KoFi Store](https://ko-fi.com/s/757bc4adbd) which ca
 You will also want to get a [0805 Resistor Assortment Book](https://s.click.aliexpress.com/e/_Ddn4Yan).
 
 > [!WARNING]
-> You need to populate the input and gain resistors for your amplifyer to work properly! 
+> You need to populate the input and gain resistors for your amplifier to work properly! 
 
 
 > [!TIP]
@@ -123,6 +123,8 @@ The following different resistors changes the amplitude level according to the t
 ---------
 
 The simplfiyed below table lists Rf and Rin values, the mapping is as follows:
+
+R14 & R24 normally are set to 560Ohm
 
 - Path A
   - Rf = R14

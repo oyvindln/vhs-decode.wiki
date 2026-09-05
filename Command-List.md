@@ -1,11 +1,11 @@
 # Command List
 
 
-This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decode`/`ld-decode` and secondary items such as key scripts and the ld-tools suite.
-
+This command list has every command under `vhs-decode`/`cvbs-decode`/`hifi-decode`/`ld-decode` and secondary items such as key scripts and the tbc-tools suite.
 
 
 # Universal Things 
+
 
 These must be set for any decoder to work period. 
 
@@ -14,6 +14,7 @@ These must be set for any decoder to work period.
 - Tape Format (VHS or Video8 etc)
 - TV System (Defines tape speed & colour system)
 - Input & Output (Input files & Output names either local folder or full path)
+
 
 # Table of Contents 
 
@@ -28,7 +29,6 @@ These must be set for any decoder to work period.
   - [Dropout Correction \& Compensation (DOC)](#dropout-correction--compensation-doc)
   - [Advanced Frequency Controls](#advanced-frequency-controls)
   - [TV Colour System Setting](#tv-colour-system-setting)
-  - [CXADC Sample Rates (Stock)](#cxadc-sample-rates-stock)
 
 -----------
 
@@ -59,17 +59,11 @@ These must be set for any decoder to work period.
 
 ------------
 
-- [TBC-Video-Export](#tbc-video-exort-tool)
-  - [Legacy Gen Chroma Script](#legacy-gen-chroma-script--chroma-decoder-combined-command-list)
+- [TBC-Video-Export](#tbc-video-export-tool)
   - [Basic Operation](#basic-operation)
   - [Image Colour Control](#image-colour-control)
   - [Image Colour Format & Frame Size Output Control](#image-colour-format--frame-size-output-control)
   - [Vertical Framing Adjustment](#vertical-framing-adjustment)
-
-- [Useful Data Handling Commands](#useful-data-handling-commands)
-
-- [ld-chroma-decoder Export Commands](#ld-chroma-decoder-export-commands)
-
 
 
 # VHS Decode Command List
@@ -81,7 +75,8 @@ Example Command
 ## Data Input & Processing Speed
 
 
-`-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc the default is 40msps 16-bit the rate orignally set by ld-decode for DdD users. 
+`-f`, `frequency` Manual setting of Input Frequency in integers of hz, mhz, ghz or 4fsc/5fsc/8fsc/10fsc the default base rate is 40msps "-f 40" carryed over from the orignal ld-decode.
+
 
 > [!NOTE]
 > The decoders are 8-bit/12-bit/16-bit agnostic & 10-bit packed .lds is also directly supported.
@@ -122,7 +117,7 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 `--dp demodblock` Displays Raw Demodulated Frequency Spectrum Graphs, makes a pop-up window per each thread so -t 32 would give you 32 GUI windows etc
 
-![--dp demodblock](https://github.com/oyvindln/vhs-decode/wiki/assets/images/graphics/dp-demodblock-matplotlib-figure.png)
+<img src="assets/images/graphics/dp-demodblock-matplotlib-figure.png" width="600" height="">
 
 
 ## Time & File Location Control
@@ -146,10 +141,11 @@ Currently, 1-6 value, 1 every sample, 2 every other sample and so on, Changes vs
 
 It will use the back porch level by default but with `hsync` it uses the ratio between the hsync pulse and the black level
 
-NOTE: Unlike `--clamp` this is done after time base correction. Therefore it can fix the per-field variations caused by the slight carrier shift of VHS-HQ and S-VHS. ([more info](https://github.com/oyvindln/vhs-decode/pull/163))
+> [!NOTE]  
+> Unlike `--clamp` this is done after time base correction. Therefore it can fix the per-field variations caused by the slight carrier shift of VHS-HQ and S-VHS. ([more info](https://github.com/oyvindln/vhs-decode/pull/163))
 
 
-`-L`,`--level_adjust` Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
+`-L`, `--level_adjust` Multiply top/bottom IRE in JSON by 1 +/- this value controls Black/White video levels, adjustment can be used to avoid clipping on RGB conversion in chroma decode.
 
 `--recheck_phase` Re-check chroma phase on every field, useful for multiple recordings on one single VHS tape for example. (No effect on U-matic) (depricated as of decode v0.3.9 this is now a default feature)
 
@@ -252,15 +248,15 @@ Sets Chroma Transient Improvement width (color-under only). This controls how sh
 
 Since color under has lower bandwidth than the source, some of the hue detail is lost and sharper edges can be recovered with CTI
 
-* Larger width  -> more edge sharpness, less hue detail.
+- Larger width  -> more edge sharpness, less hue detail.
 
-* Smaller width -> more hue detail, less edge sharpness.
+- Smaller width -> more hue detail, less edge sharpness.
 
 
 ## Extra Data Opts
 
 
-`--orc` Use decode-orc naming convention for output
+`--orc` Use decode-orc naming convention for output.
 
 `--write_db` Optional sqlite output.
 
@@ -274,7 +270,7 @@ Example:
 
 Create a new text file, use this template and then save it as a `custom-params.json` file.
 
-Note these values vary by tape format & TV System please read [Advanced Parameter Adjustment](https://github.com/oyvindln/vhs-decode/wiki/Advanced-Parameter-Adjustment/) for examples.
+Note these values vary by tape format & TV System please read [Advanced Parameter Adjustment](Advanced-Parameter-Adjustment) for examples.
 
 ````````
 {
@@ -291,7 +287,7 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 ## TV Colour System Setting
 
 
-`--system` = `pal`, `pal-m`, `ntsc`, `ntsc-j`, `--mesecam`
+`--system` = `pal`, `pal-m`, `ntsc`, `ntsc-j`, `secam`, `mesecam`
 
 `-n` = NTSC Fully Supported.
 
@@ -301,44 +297,29 @@ Note these values vary by tape format & TV System please read [Advanced Paramete
 
 `--NTSCJ` = NTSC-J Fully Supported.
 
-`--MESECAM` = MESECAM Support Added.
+`--MESECAM` = MESECAM Basic Added.
 
+`--SECAM` = SECAM Basic Support.
 
 
 # TBC Video Export Tool
 
 
-Full real-world usage is in  its own independent [tbc-video-export doc](https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide)
+Full real-world exporting today please read the [video export guide](TBC-to-Video-Export-Guide) as this is now mainly a fully visually adjusted process inside of analyse's export tab.
 
 It has its own docs and wiki, as its primary intended to automate the majority of long-hand manual command arguments metadata and audio muxing its real-world use is on its own export guide doc.
-
-Installed via pipx on Linux/MacOS:
-
-    pipx install tbc-video-export
-
 
 You can also download [self contained binary's](https://github.com/JuniorIsAJitterbug/tbc-video-export/releases) for all platform's and is the defacto for Windows use and bundled with the decode suite releases. 
 
 This tool is an more advanced evolution of the `gen_chroma_vid.sh`, using python and bringing with it cross-platform and a full suite of automation features.
 
-- Automatically can run ld-process-vbi, ld-dropout-correct, ld-efm-decoder 
+- Automatically can run ld-process-vbi, ld-dropout-correct, ld-efm-decoder
 - Supports both CVBS & S-Video TBC Sets
 - Supports auto audio muxing & ld-decode output
 - Supports VITC timecode 
 - Clear readout dialog of encode process
 - Correctly flagged interlaced and progressive video files
 - FFmpeg Based Encoding Profiles
-
-# Legacy Gen Chroma Script / Chroma Decoder Combined Command-List
-
-
-This script allows for chroma TBC data to be decoded by ld-chroma-decoder and combined to make standard colour video files.
-
-**Simple Use Example:** `gen_chroma_vid.sh input-tbc-name`
-
-Outputs an FFV1 10-bit 4:2:2 .mkv video file to the same directory as the TBC file.
-
-**Note!** inputs and outputs can be drag and drop added in Ubuntu/Mint GUI environments.
 
 
 ## Basic Operation
@@ -602,13 +583,13 @@ NTSC
 # CVBS Composite Decode
 
 
-# Usage
+## Usage
 
 Currently, this decoder will work just fine with <u>stable signals and live media</u>.
 
 Example Usage Command:
 
-    cvbs-decode --debug --pal -A -f 28.6 composite-test.u8 composite-test
+    cvbs-decode --debug --pal -A -f 28.6 composite-test.flac composite-test
 
 To stop the decode press <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
@@ -618,7 +599,7 @@ Extract VBI Data to .JSON:
 
 Export to Video 
 
-You can use tbc-video-export or [ld-chroma-decoder](#ld-chroma-decoder-export-commands) manually.
+You can export from the export tab inside analyse or export with tbc-video-export see [the export guide](TBC-to-Video-Export-Guide) for best practice details.
 
 
 ## Set Input Frequency
@@ -684,6 +665,16 @@ Example:
 
 HiFi Audio Decoding - FM RF input and 44.1 to 192Khz 24-bit digital audio out.
 
+### GUI Compact 
+
+<img src="assets/images/vhs-decode-gui/hifi-decode-gui-current-compact.png" width="400" height="">
+
+
+### GUI Fully Expanded
+
+<img src="assets/images/vhs-decode-gui/hifi-decode-gui-current-full.png" width="400" height="">
+
+
 ## Usage
 
 
@@ -695,19 +686,11 @@ Out-file **Audio Data** must have an `.wav` or `.flac` extension added manually 
 
 Example:
 
-Linux/MacOS
-
-    hifi-decode -p -f 28.6 HiFI-Audio-PAL-28.6msps-8-bit.u8 hifi-decode-output.flac
-
-Windows 
+Windows/Linux/MacOS
 
     decode.exe hifi --pal ---f 28.6 HiFI-Audio-PAL-DdD.s16 hifi-decode-output.flac
 
-
-## GUI
-
-
-<img src="assets/images/vhs-decode-gui/hifi-decode-gui-2024-windows-main-window.png"  width="400" height="">
+Just replace .exe with `decode.app` for MacOS or `./decode.appimage` for Linux CLI use. 
 
 
 ## TV System
@@ -724,7 +707,7 @@ Windows
 
 `-f`, `--frequency` Manual Input Hz, MHz, GHz.
 
-`-f 40` - DomesDay Duplicator (DdD)
+`-f 40` - MISRC, HSDAOH, DdD
 
 `-f 8`  - RTLSDR
 
@@ -922,10 +905,8 @@ Example: mkfifo link.u8
 `flac -d u8capture.flac --force-raw-format --endian=little --sign=unsigned -o link.u8 -f |vhs-decode link.u8 out/u8capture`
 
 
-# ld-chroma-decoder Export Commands 
-
-
 # Benchmark/Performance Tools
+
 
 ## scripts/bench_rf.py
 
@@ -945,7 +926,9 @@ Example: mkfifo link.u8
 
 `--blocklens` Set block lengths.
 
+
 # Build/Version Helper
+
 
 ## scripts/generate_version.py
 

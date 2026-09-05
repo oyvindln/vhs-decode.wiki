@@ -1,7 +1,15 @@
+# Decoding SECAM 
+
+
+Inside of [tbc-tools](https://github.com/harrypm/tbc-tools/releases) v3.2.6 and newer we now have a full studio composite SECAM decoder.
+
+
+
 # Decoding [MESECAM](https://en.wikipedia.org/wiki/SECAM#MESECAM_(home_recording))
 
 
 This doc covers the motions of decoding MESECAM colour from tapes decoded via a GNURadio based graph to generate colour video files.
+
 
 Combination with original mkv file possible to benefit from dropout correction.
 
@@ -14,13 +22,14 @@ Download the Graph & Script here:
 
 ## Quick usage guide
 
+
 - Decode tapes with MESECAM tv-system flag.
 
 - Load both tbc files into the graph, set output file.
   
 - Run graph, adjust `fieldstart` parameter (value 0 or 2) if necessary.
   
-- Use bash script to combine with dropout corrected video file by tbc-video-export tool or gen_chroma_vid script.
+- Use bash script to combine with dropout corrected video file by tbc-video-export tool.
 
 
 
@@ -67,7 +76,7 @@ Cropping can be omnited if needed.
 ffmpeg -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt470bg" -color_trc "bt709" -colorspace "bt470bg" -video_size 1185x624 -r 25 -i YUV.bin -filter:v "crop=928:576:183:46, setdar=1856/1383" -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 output.mkv
 ```
 
-If you're not able to use the bash script take this one-liner to directly merge the YUV file from Gnuradio with the gen_chroma_vid generated file.
+If you're not able to use the bash script take this one-liner to directly merge the YUV file from Gnuradio with the tbc-video-export generated file.
 
 ```
 ffmpeg -y -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt470bg" -color_trc "bt709" -colorspace "bt470bg" -video_size 1185x624 -r 25 -i "videofromgnuradio" -ss 0.00 -i "videofromgenvidscript" -filter_complex "[0:v]format=yuv444p, crop=928:576:183:46, setdar=1856/1383[chroma]; [1:v]format=yuv422p10le, setdar=1856/1383[luma]; [chroma][luma]mergeplanes=0x100102:yuv422p10le[v]" -map 1:a? -c:a copy -map '[v]' -c:v ffv1 -coder 1 -context 1 -g 25 -level 3 -slices 16 -slicecrc 1 -top 1 "video_merged.mkv"
@@ -76,7 +85,7 @@ ffmpeg -y -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt
 
 **In both cases the -ss option is important to align both files. Set it from 0.00 to 0.04 if your startfield is 2!**
 
-0.04 means 1/25th of a second, representing skipping one frame at the beginning from the gen_chroma_vid generated file.
+0.04 means 1/25th of a second, representing skipping one frame at the beginning from the tbc-video-export generated file.
 
 
 ## Limitations
@@ -85,11 +94,11 @@ ffmpeg -y -f rawvideo -pixel_format yuv444p -color_range tv -color_primaries "bt
 This is an experimental solution to decode SECAM video from the vhs / ld-decode project. A flaw where the right border is pink has been fixed with a workaround.
 
 Depending on the input file also the whole video window can get overpainted by this. The cause and a solution is yet unknown.
-The demodulation and filtering of color is very basic. 
+The demodulation and filtering of colour is very basic. 
 
-There can be a lot of sparks in the color (secam fire), depending on how good or bad the SNR of the decoded input is.
+There can be a lot of sparks in the colour (secam fire), depending on how good or bad the SNR of the decoded input is.
 
-No dropout compensation is present, as this is something usually done by the ld-decode components. But it can be added for the luma (Y) component, see the merge color section.
+No dropout compensation is present, as this is something usually done by the ld-decode components. But it can be added for the luma (Y) component, see the merge colour section.
 
 Flaws present can be, to a certain degree, alleviated in post.
 
@@ -107,3 +116,5 @@ To shift the offset by one frame we have to take account, that one field in this
 
 The startfield is a variable that should be toggled between 0 and 2. Theoretically it can be anything between zero and the last field of the video. So use this to find a start frame where both fields are not pink. (As said usually only 0 and 2 make sense)
 
+
+# Page End
