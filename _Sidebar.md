@@ -24,8 +24,7 @@
 - [MISRC](https://github.com/Stefan-Olt/MISRC)
 - [CX Cards & CXADC](https://github.com/oyvindln/vhs-decode/wiki/CX-Cards)
 - [CX Cards - Clockgen Mod](https://github.com/oyvindln/vhs-decode/wiki/Clockgen-Mod)
-- [DdD - Domesday Duplicator](https://github.com/harrypm/DomesdayDuplicator/wiki/Getting-Started) 
-- [RTL-SDR](RTLSDR)
+- [HSDAOH](hsdaoh)
 
 ## Hardware Installation
 
@@ -40,11 +39,9 @@
 
 - [RF Capture Guide](RF-Capture-Guide)
    - [Capture Naming Guide](Capture-Naming-Guide)
-   - [RF Compression Guide](RF-Compression-&-Decompression-Guide)
    - [RF Analysis Guide](Advanced-RF-Analysis)
 - [RF Decoding Guide](RF-Capture-Decoding-Guide)
-   - [ld-analyse Guide](ld-analyse-User-Guide)
-   - [ld-tools Suite](ld-decode-tools)
+   - [Analyse Guide](ld-analyse-User-Guide)
    - [Audio & HiFi Decoding](003-Audio)
 - [Exporting to Video Files](TBC-to-Video-Export-Guide)
 - [TBC to CVBS/S-Video Playback](TBC-To-Analogue)
@@ -63,12 +60,11 @@
 ## Tools & Scripts
 
 - [Auto Audio Align](Auto-Audio-Align)
+- [FLAC Chop](https://github.com/harrypm/FLAC-Chop)
 - [Vapoursynth TBC Median Stacking Guide](TBC-median-stacking-guide)
 - [Ruxpin-Decode & TV Teddy Tapes](Ruxpin-Decode-TV-Teddy)
 - [Tony's GNU Radio For Dummies Guide](https://github.com/tandersn/GNRC-Flowgraphs/wiki)
 - [Tony's GNU Radio Scripts](https://github.com/tandersn/GNRC-Flowgraphs)
-- [DomesDay Duplicator Utilities](DomesDayDuplicator-Utils)
-- [ld-decode Utilities](ld-decode-utilities)
 
 ## Guides
 
@@ -89,14 +85,17 @@
 
 ## Other Decoders
 
+- [Tape Decode (Rust)](https://github.com/harrypm/tape-decode-rust-gui)
 - [Composite (CVBS) Decode](CVBS-Composite-Decode)
 - [HiFi Decode](hifi-decode)
-- [LaserDisc Decode](https://github.com/happycube/ld-decode)
 - [CD Decode](https://github.com/happycube/cd-decode)
 - [MUSE Decode](https://bitbucket.org/staffanulfberg/ldaudio/src/master/musecpp/)
+- [LaserDisc Decode](https://github.com/happycube/ld-decode)
+
 
 ## Support & Community
 
 - [Donations](https://github.com/oyvindln/vhs-decode/wiki/Donations)
 - [Discord](https://discord.gg/pVVrrxd)
-- [Reddit](https://www.reddit.com/r/vhsdecode/) 
+- [Reddit](https://www.reddit.com/r/vhsdecode/)
+- [Telegram](https://t.me/+Kvu7H5yMAsE5OWU8)
