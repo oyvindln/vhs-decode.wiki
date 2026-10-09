@@ -10,6 +10,10 @@ Next Page [Workflow Guide](Workflow-Guide)
 
 > Decode Launcher Universal GUI - 2026
 
+<img src="assets/tbc-tools/v3.x.x/Diamler_Chrysler_NTSC_SP_tbc-analyse_current_linux.png" width="600" height="">
+
+> TBC-Tools tbc-analyse 2026 with Diamler Chrysler NTSC SP demo tape.
+
 ## Downloads
 
 
@@ -17,6 +21,11 @@ Self Contained `.AppImage` binaries
 
 - [Decode Linux x86 & ARM64](https://github.com/oyvindln/vhs-decode/releases/)
 - [TBC-Tools Linux x86 & ARM64](https://github.com/harrypm/tbc-tools/releases/)
+
+There is also alternative decoders with Rust and Dotnet ports which lag behind in features but are vastly faster on modern hardware.
+
+- [Tape Decode Rust](https://github.com/harrypm/tape-decode-rust)
+- [Decode Dot Net](https://github.com/JunliangRen/vhs-decode-dotnet)
 
 > [!NOTE]
 > AppImage files need read/write and self execution permissions.
@@ -29,6 +38,7 @@ To give the AppImage's permissions open terminal in the directory and use:
 > If the files are not named the above just rename them before running the command, all 3 binary packages should be in the same decode folder. 
 
 [Linux Compatibility Doc - May be outdated](https://docs.google.com/document/d/132ycIMMNvdKvrNZSzbckXVEPQVLTnH_YX0Oh3lqtkkQ)
+
 
 
 ## Binary Usage 
@@ -44,12 +54,30 @@ Run `./decode.AppImage` with `vhs`, `ld`, `cvbs`, `hifi` at the start.
 
 Example: `./decode.AppImage vhs` calls vhs-decode, commands are universal.
 
-Run `./tbc-tools.AppImage` like any normal GUI app to open ld-analyse, the `ld-xxxx` tools are used just like Linux via CLI but within the decode folder.
-
-Run `./tbc-video-export.AppImage --tbc-tools-appimage tbc-tools.AppImage` for 100% self-contained use (requires FFmpeg installed system-wide)
+Run `./tbc-tools.AppImage` like any normal GUI app to open tbc-analyse, the `ld-xxxx` tools are used just like Linux via CLI but within the decode folder.
 
 
-# Manual Building 
+## Compressing FM RF Captures
+
+
+Today all post capture compression and resampling has moved to the cross-platform [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases)
+
+If you encounter uncompressed data or legacy 10-bit packed `.lds` or wish to "chop" parts or start/ends of captures then this is the AIO tool for that task all modern captures should be made via [MISRC GUI](https://github.com/harrypm/MISRC-GUI) directly to FLAC and appropriate sample rates for the format being ingested. 
+
+<img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
+
+
+
+## Manual Building (legacy)
+
+
+<details closed>
+
+<summary>Manual Install Docs</summary>
+<br>
+
+
+To build for contribution or testing builds should run though an GitHub actions workflow file, this replicates a real-world release, there is a nightly release profile for making easy quick test releases on your forks for sharing and development. 
 
 
 This is the workflow to manually build the decoders and toolchain.
@@ -148,14 +176,12 @@ Build and install vhs-decode via pipx, using **one** of the below scripts.
     pipx install .[intel,hifi_gui_qt6] --force
 
 
-
 ## Tools
 
 
-You may wish to use the updated [tbc-tools](https://github.com/harrypm/tbc-tools/releases) over the legacy ld-tools which have ceased upstream dev work in favor for [decode-orc](https://github.com/simoninns/decode-orc) as it is no longer under the main source repos.
+You may wish to use the updated [tbc-tools](https://github.com/harrypm/tbc-tools/) over the legacy ld-tools which have ceased upstream dev work in favor for [decode-orc](https://github.com/simoninns/decode-orc) as it is no longer under the main source repos.
 
-There are [binary releases](https://github.com/harrypm/tbc-tools/releases)) which is the preferred way going forward for post-decode tooling however [they can be manually built too](https://github.com/harrypm/tbc-tools?tab=readme-ov-file#linux-dependencies-and-installation-multi-distro).
-
+There are [binary releases](https://github.com/harrypm/tbc-tools/releases) which is the preferred way going forward for post-decode tooling.
 
 ## How to Update
 
@@ -230,6 +256,9 @@ Create binary for hifi-decode by using pyinstaller
 (or if you want it in one file: `pyinstaller --onefile hifi-decode`)
 
 Pyinstaller is platform dependent. So compiling on a Windows machine will only give Windows executables. Compiling on Linux only give Linux x86 executable, same applies to Apple X86 and Apple ARM.
+
+
+</details>
 
 
 # Page End

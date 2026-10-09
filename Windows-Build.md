@@ -1,10 +1,19 @@
 # Windows Native Builds 
 
 
+Previous Page [Home](home)
+
+Next Page [Workflow Guide](Workflow-Guide)
+
+
 <img src="assets/images/vhs-decode-gui/Decode_Launcher_Windows_2026_03_13.png" width="600" height="">
 
+> Decode Launcher Universal GUI - 2026
 
-<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/vhs-decode-gui/VHS-Decode-Windows-Overview-2023.png" width="800" height="">
+
+<img src="assets/tbc-tools/v3.x.x/Diamler_Chrysler_NTSC_SP_tbc-analyse_current_windows.png" width="600" height="">
+
+> TBC-Tools tbc-analyse 2026 with Diamler Chrysler NTSC SP demo tape.
 
 
 ## YouTube Video
@@ -31,6 +40,11 @@ The RF Decoders & TBC-Tools suite use self-contained portable binary releases.
 - [VHS-Decode Releases](https://github.com/oyvindln/vhs-decode/releases/)
 - [TBC-Tools Releases](https://github.com/harrypm/tbc-tools/releases)
 
+There is also alternative decoders with Rust and Dotnet ports which lag behind in features but are vastly faster on modern hardware.
+
+- [Tape Decode Rust](https://github.com/harrypm/tape-decode-rust)
+- [Decode Dot Net](https://github.com/JunliangRen/vhs-decode-dotnet)
+
 
 ## Dependencies
 
@@ -40,10 +54,10 @@ The RF Decoders & TBC-Tools suite use self-contained portable binary releases.
 - [GNU Radio Companion](https://wiki.gnuradio.org/index.php/InstallingGR)
 
 
-# Setup & CLI Use
+# CLI Use
 
 
-1. Download the `decode_suite_full` `.zip` package for your OS, extract all files to a folder called `decode`. 
+1. Download the `decode_v0.4.0_windows.zip` & `tbc-tools_v3.x.x_windows.zip` (x86 or arm64) package for your OS, extract all files to a folder called `decode`. 
 
 2. Place this on your desktop or a drive that your working with your FM RF files on as all the tools and scripts inside are self contained so they can be placed in and run from any location as long as they are all together in one folder.
 
@@ -87,7 +101,7 @@ You will have the following files from the decoder:
 `filename.log`        - Timecode Indexed Action/Output Log
 
 
-To make a basic video file export simply run export from the tab inside ld-anlayse. 
+To make a basic video file export simply use the export tab inside tbc-analyse after adjusting your framing with the RED border lines.
 
 Manually you can easily use tbc-video-export directly if you wanted. 
 
@@ -103,7 +117,54 @@ Please read the [Video Export Guide](TBC-to-Video-Export-Guide) for full usage o
 
 <details closed>
 
-<summary>How to Install FFmpeg/SoX/FLAC Globally for Windows</summary>
+<summary>TBC-Analyse Always Open TBC</summary>
+<br>
+
+On a `.tbc` file simply `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `tbc-analyse.exe` in your decode folder `always use this app to open .tbc files` and your done!
+
+</details>
+
+
+## Compressing FM RF Captures
+
+
+Today all post capture compression and resampling has moved to the cross-platform [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases)
+
+If you encounter uncompressed data or legacy 10-bit packed `.lds` or wish to "chop" parts or start/ends of captures then this is the AIO tool for that task all modern captures should be made via [MISRC GUI](https://github.com/harrypm/MISRC-GUI) directly to FLAC and appropriate sample rates for the format being ingested. 
+
+<img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
+
+
+## Issues & Level of Support
+
+
+Windows builds are fully working for ld-decode, vhs-decode, cvbs-decode, hifi-decode. Alongside tbc-tools.
+
+The workflow is the same as the native Linux experience with standard RAW or FLAC compressed RF data files, tbc file reading viewing and metadata exporting, and encoding and export to video files is a fluid "copy-paste" experience today for basic use.
+
+Analogue playback (CVBS/S-Video) for TBC files is also somewhat supported via [FL2K USB 3.0 adapters](TBC-to-Analogue) as the software also is built for Windows.
+
+CVBS & S-Video RAW capture can be provided via the [MISRC](https://www.misrc.org).
+
+> [!WARNING]  
+> The DomesDay Duplicator older app versions, can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however, please ensure your using the latest build.
+
+> [!NOTE]  
+> The DomesDayDuplicator (Rev 3) does not work for CVBS capture.
+
+> [!NOTE]  
+> The use of Linux via Live USB or dedicated secondary installation on a SSD is recommended for capture however decoding/compressing/export can be done all windows side without issue today.
+
+
+# Manually Building on Windows (legacy)
+
+
+To build for contribution or testing builds should run though an GitHub actions workflow file, this replicates a real-world release, there is a nightly release profile for making easy quick test releases on your forks for sharing and development. 
+
+
+<details closed>
+
+<summary>How to Install FFmpeg/SoX/FLAC Globally for Windows (legacy) </summary>
 <br>
 
 If you don't already have these installed globally the commands will install these in `PATH` so the tools are available system-wide.
@@ -126,69 +187,8 @@ Install FLAC
 
 Install [SoX 14.4.2](https://sourceforge.net/projects/sox/files/sox/14.4.2/) manually. 
 
-</details>
-
-<details closed>
-
-<summary>LD-Analyse Always Open TBC</summary>
-<br>
-
-On a `.tbc` file simply `right click --> open with` then at the bottom `look for anouther app on this PC` then after browsing to `ld-analyse.exe` in your decode folder `always use this app to open .tbc files` and your done!
 
 </details>
-
-<details closed>
-
-<summary>LD-Analyse Darkmode</summary>
-<br>
-
-Dark mode for ld-analyse can be run with `ld-analyse -style fusion` via CMD, or you can modify a shortcut for it.
-
-</details>
-
-## Compressing FM RF Captures
-
-
-There is a few scripts included in the windwos bundle to make life easyer. 
-
-- `ld-compress.bat`
-- `ld-compress-nvidia-gpu.bat`
-- `s16-to-flac.bat`
-
-The first 2 scripts do `.lds` to `.ldf` so are intended for DomesDay Duplicator 40msps 10-bit packed captures to 16-bit FLAC compressed files from 2.8GB to 625MB per min +- a few MB.
-
-> [!NOTE]  
-> These scripts only work with your `.lds` files inside the decode folder unless ld-lds-converter/FFmpeg path is fully defined, making it no longer portable.
-
-> [!NOTE]  
-> There is also [Compression Scripts for CX Card captures](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
-
-
-## Issues & Level of Support
-
-
-Windows builds are fully working for ld-decode, vhs-decode, cvbs-decode, hifi-decode. Alongside ld-tools and tbc-video-export.
-
-The workflow is the same as the native Linux experience with standard RAW or FLAC compressed RF data files, tbc file reading viewing and metadata exporting, and encoding and export to video files is a fluid "copy-paste" experience today for basic use.
-
-Analogue playback (CVBS/S-Video) for TBC files is also somewhat supported via [FL2K USB 3.0 adapters](TBC-to-Analogue) as the software also is built for Windows.
-
-[RTLSDR Decode](RTLSDR) is also fully supported as GNU-Radio has universal platform support.
-
-CVBS & S-Video RAW capture can be provided via the [MISRC](MISRC-Multi-Input-Simultaneous-RF-Capture).
-
-> [!WARNING]  
-> The DomesDay Duplicator older app versions, can have sample drop issues on Windows, this has not been observed on MacOS or Linux builds however, please ensure your using the latest build.
-
-> [!NOTE]  
-> The DomesDayDuplicator (Rev 3) does not work for CVBS capture.
-
-> [!NOTE]  
-> The use of Linux via Live USB or dedicated secondary installation on a SSD is recommended for capture however decoding/compressing/export can be done all windows side without issue today.
-
-
-# Manually Building on Windows (WIP)
-
 
 <details closed>
 
@@ -237,6 +237,7 @@ https://vcpkg.io/en/
 
 
 #### Downloading source and building
+
 
 Launch the git gui, chose ```https://github.com/oyvindln/vhs-decode.git``` as source and your preferred location to store the source code on your system as destination (note the source will be stored in the root of this folder) and click clone.
 

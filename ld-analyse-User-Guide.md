@@ -2,14 +2,16 @@
 
 2023 Icon with a raster of a composite signal like seen on a analogue CRT based oscilloscope. 
 
+
 # Introduction
 
 
-ld-analyse is a graphical application originally designed to assist with the analysis of LaserDisc images decoded by ld-decode but now supports a wider range of uses including analysis of video tapes and decoded raw composite sources.  
+
+tbc-analyse is a graphical application designed to assist with the analysis and export of 4fsc decoded .tbc files.  
 
 The primary file-type is TBC (time-base corrected) video files containing the raw NTSC or PAL fields.  
 
-TBC files are usually identified by the `.tbc` & `_chroma.tbc` file-extensions.  
+TBC files are usually identified by the `.tbc` & `_chroma.tbc` file-extensions for S-Video pairs but a single `.tbc` for Composite sources.
 
 The application also presents source and tool-chain metadata (supplied by `.json` files) that provide additional details about the TBC file's contents such as VBI data and TV System.
 
@@ -21,7 +23,7 @@ Note: The input file name is optional (you can either specify it from the comman
 
 Syntax:
 
-ld-analyse \<options> \<input TBC file name>
+tbc-analyse \<options> \<input TBC file name>
 
 ```
 Options:
@@ -44,10 +46,10 @@ To open a TBC file for analysis, click on the File menu and select open
 
 This will display a list of available files filtered by the .tbc extension.  Simply double click on the required TBC file to open it.
 
-If you decoded a videotape using vhs-decode, then you will have two TBC files, one for luma and one for chroma - you can select either of them and ld-analyse will open both automatically.
+If you decoded a videotape using vhs-decode, then you will have two TBC files, one for luma and one for chroma - you can select either of them and tbc-analyse will open both automatically.
 
 
-# The ld-analyse main window
+# The tbc-analyse main window
 
 
 Once a TBC file is opened the main window provides a view of the currently selected video frame as well as information about the current frame.  There are two primary frame views selected by the 'Source' button which changes to 'Chroma' when clicked to indicate the currently selected viewing mode.
@@ -134,7 +136,7 @@ The decoded frame is made up of several distinct areas.  The following diagram s
 ## VITC - Timecode Readout
 
 
-`ld-process-vbi` can scan for common [SMPTE VITC Timecode](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) and add that to the .JSON files if the data is detected you will see the `HH:MM:SS:FF` readout automatically, this is the exact hour/min/sec/frame information the for current frame displayed at the bottom, typically this is runtime on commercial media or time of day information on prosumer/broadcast tapes.
+`tbc-process-vbi` can scan for common [SMPTE VITC Timecode](https://github.com/oyvindln/vhs-decode/wiki/VITC-SMPTE-Timecode) and add that to the .JSON files if the data is detected you will see the `HH:MM:SS:FF` readout automatically, this is the exact hour/min/sec/frame information the for current frame displayed at the bottom, typically this is runtime on commercial media or time of day information on prosumer/broadcast tapes.
 
 <img src="assets/ld-analyse-rev7/ld-analyse_VITC_readout.png" width="" height="">
 
@@ -193,12 +195,12 @@ If you opened a TBC file produced by vhs-decode, where luma and chroma are store
 ## Normal/Reverse field order
 
 
-Some sources are mastered with the expected field order reversed.  This causes ld-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames.  Clicking on the 'Normal Field-order' button reverses the displayed field order:
+Some sources are mastered with the expected field order reversed.  This causes tbc-analyse to combine the wrong fields and the resulting frame is a mix of two adjacent frames.  Clicking on the 'Normal Field-order' button reverses the displayed field order:
 
 <img src="assets/ld-analyse-rev7/ld-analyse_Reverse_field_order.png" width="600" height="">
 
 
-Clicking again on the same button will revert back to normal field order.  Note that switching the field order will cause ld-analyse to return to the first frame of the TBC file.
+Clicking again on the same button will revert back to normal field order.  Note that switching the field order will cause tbc-analyse to return to the first frame of the TBC file.
 
 
 # The File menu
@@ -234,7 +236,7 @@ This option saves the currently selected frame as a PNG image.  The image saved 
 ## Exit
 
 
-This option quits ld-analyse and closes all windows.
+This option quits tbc-analyse and closes all windows.
 
 
 # The View Menu
@@ -604,7 +606,7 @@ The "Transform" decoders use the BBC's high-quality Transform PAL algorithm: Tra
 
 The `Transform threshold` slider controls how Transform PAL identifies chroma information. The default value of 0.4 is usually appropriate, but you can adjust the threshold to make it treat more or less information as chroma, which may be useful on extremely noisy video. 
 
-(The command-line tool has an additional mode that lets you specify per-frequency thresholds; this isn't supported in ld-analyse yet.)
+(The command-line tool has an additional mode that lets you specify per-frequency thresholds; this isn't supported in tbc-analyse yet.)
 
 `Overlay FFT visualisation` draws a visualisation of the Transform PAL frequency bins on top of the video. If you know a bit about how the Transform PAL algorithm works, you can use this to see how much chroma information it's detecting (brighter colours mean more chroma) and where the symmetries are.
 

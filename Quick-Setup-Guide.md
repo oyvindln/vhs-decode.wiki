@@ -89,7 +89,7 @@ This workflow lands in the 100-250USD range (or higher if buying more tools / ne
 ### USB 3.0 - More Expensive
 
 
-- [MISRC](www.misrc.org) - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel formats (i.g VHS/Betamax etc) V1.5 & V2.5 has integrated 4ch of audio capture. 
+- [MISRC](https://www.misrc.org) - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel formats (i.g VHS/Betamax etc) V1.5 & V2.5 has integrated 4ch of audio capture. 
 
 
 ## Basic Command Line Interface "CLI" Guide
@@ -153,11 +153,7 @@ For GUI with tape use [MISRC GUI](https://github.com/harrypm/MISRC-GUI) is stand
 ### Compress Capture Down
 
 
-(replace <capturename> with the name you wish to use with your media capture)
-
-Run `ld-compress capture-name.lds` in Linux/MacOS with your `.lds` file in the vhs-decode scripts directory or anyware if installed on path.
-
-For Windows there is compression scrips with `.bat` files drag en drop to compress DdD or CX Card files.
+For Legacy captures or low end system captures you may encounter handling of `.lds` `.u8`, `.s16` uncompressed files, these should be converted with [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases) to a level 8 FLAC file if not dropped to 8-bit and or resampled to 20/24/28msps depending on format and if its a refrernce or an standard capture.
 
 
 ## CXADC (Stock 28mhz Card)
@@ -187,10 +183,7 @@ Rule of thumb always sample higher then required if using a stock card 28msps 8-
 ### Compress Capture Down
 
 
-## [FLAC Compression Command List](https://github.com/happycube/cxadc-linux3/wiki/FLAC-Compression-Guide)
-
-
-In technicality, you can down sample to 6-bits before any real world information loss occurs, but the ideal clock and sampling rate for CX Cards is 40mhz or 40msps 8-bit to make the most of the 10-bit ADC chip for initial captures, however for space-saving down sampling to 20msps 8-bit is a treading standard but has risks of causing issues for out of spec captures and SoX on windows can generate invalid data.
+In technicality, you can down sample to 6-bits before any real world information loss occurs, but the ideal clock and sampling rate for CX Cards is 40mhz or 40msps 8-bit to make the most of the 10-bit ADC chip for initial captures, however for space-saving down sampling to 20msps 8-bit is a treading standard, and is quite reliable in MISRC GUI or in post via FLAC-Chop.
 
 
 ## Fine Adjustments

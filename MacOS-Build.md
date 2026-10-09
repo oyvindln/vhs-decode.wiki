@@ -9,6 +9,9 @@ Next Page [Workflow Guide](Workflow-Guide)
 
 > Decode Launcher Universal GUI - 2026
 
+<img src="assets/tbc-tools/v3.x.x/Diamler_Chrysler_NTSC_SP_tbc-analyse_current_macos.png" width="600" height="">
+
+> TBC-Tools tbc-analyse 2026 with Diamler Chrysler NTSC SP demo tape.
 
 # Download & Usage
 
@@ -19,6 +22,11 @@ Self-Contained `.app` builds are available, but will require admin user permissi
 - [TBC Tools for MacOS x86 Intel & Arm](https://github.com/harrypm/tbc-tools/releases)
 
 We target MacOS 15 for builds and support.
+
+There is also alternative decoders with Rust and Dotnet ports which lag behind in features but are vastly faster on modern hardware.
+
+- [Tape Decode Rust](https://github.com/harrypm/tape-decode-rust)
+- [Decode Dot Net](https://github.com/JunliangRen/vhs-decode-dotnet)
 
 
 ## Allow MacOS to install non-signed apps 
@@ -56,8 +64,25 @@ Run `vhs-decode.app` with `vhs`, `ld`, `cvbs`, `hifi` at the start i.g `decode.a
 Run `tbc-tools.app` opening it will call ld-analyse, otherwise manually call tools via `tbc-tools.app ld-chroma-decoder` for example.
 
 
-# Manually Building
+## Compressing FM RF Captures
 
+
+Today all post capture compression and resampling has moved to the cross-platform [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases)
+
+If you encounter uncompressed data or legacy 10-bit packed `.lds` or wish to "chop" parts or start/ends of captures then this is the AIO tool for that task all modern captures should be made via [MISRC GUI](https://github.com/harrypm/MISRC-GUI) directly to FLAC and appropriate sample rates for the format being ingested. 
+
+<img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
+
+
+## Manually Building (legacy)
+
+
+To build for contribution or testing builds should run though an GitHub actions workflow file, this replicates a real-world release, there is a nightly release profile for making easy quick test releases on your forks for sharing and development. 
+
+<details closed>
+
+<summary>Manual Install Docs</summary>
+<br>
 
 MacOS x86 & Arm is supported.
 
@@ -108,21 +133,7 @@ Then build ld-tools suite:
 
 This should install the binaries in your bin folder, otherwise you can run them from the vhs-decode folder.
 
-
-
-## Notes  
-
-
-[DD86 Discord](https://discord.com/channels/665557267189334046/676084498097766451/1126341637962997892)
-
-### DomesDay Duplicator (DdD)
-
-
-<img src="assets/images/Hardware/DdD_MacOS_2023-07-15_at_9.09.46_PM.png" width="400" height="">
-
-
-Builds for MacOS (Arm) can be found [here](https://github.com/harrypm/DomesdayDuplicator/wiki/Software-Setup-User-Guide#installing-the-software).
-
+</details closed>
 
 
 # Page End 

@@ -192,7 +192,7 @@ You will need the following items
 
 - Soldering Iron (station) such as the JBC tip taking [GMV H3](https://s.click.aliexpress.com/e/_c4qXSM75) or [GEEBOON TC22](https://www.aliexpress.com/item/1005006397758007.html) (C245 for standard use, C210 and C115 for micro soldering)
 
-- USB Type-C PD 65~140w [Power Hubs](https://s.click.aliexpress.com/e/_c4qRQI2X) (with 3 pin earthing to ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_c2yvkHfH).
+- USB Type-C PD Power Bricks [Ugreen 200w](https://s.click.aliexpress.com/e/_c4qRQI2X) / [Ugreen 500w](https://s.click.aliexpress.com/e/_c4kFfq8v) (with 3 pin earthing to ground) or PD [65w](https://s.click.aliexpress.com/e/_DmCxXZl) / [100w](https://s.click.aliexpress.com/e/_DClD5Jh) / [140w](https://s.click.aliexpress.com/e/_DlkSIYl) Power Banks / [12~24v Car Adapters](https://s.click.aliexpress.com/e/_c2yvkHfH).
 
 - [Heat Shrink](https://s.click.aliexpress.com/e/_DebWKMn) / [Electrical Tape](https://s.click.aliexpress.com/e/_DlpLeLV) / [Hot-Glue](https://s.click.aliexpress.com/e/_c31ewgin) / [Silicone Sealant (Clear/Translucent)](https://s.click.aliexpress.com/e/_c4qywq91) (For insulating cables and connections)
 
