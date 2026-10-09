@@ -1,5 +1,6 @@
 # Data Repositories
 
+
 [Sample Dump Telegram Channel](https://t.me/decodeteam)
 
 [Google Shared Drive Public Samples Folder](https://drive.google.com/drive/u/1/folders/1lzQWdFFfVclEQUDbuwngro0MCusOgPM6)
@@ -145,17 +146,15 @@ CXADC Sample Rates:
 
 16msps 8-bit - Requires `-f 16`
 
-FLAC Compression & Resampling Scripts
 
-For DomesDayDuplicator captures (might need ./ in start of command)
+## Compressing FM RF Captures
 
-Command: ld-compress your-capture-name
 
-For CXADC captures there is a wiki doc with a list of pre-made commands 
+Today all post capture compression and resampling has moved to the cross-platform [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases)
 
-Please visit Tony’s GNRC flowgraph wiki for re-sampling/conversion scripts
+If you encounter uncompressed data or legacy 10-bit packed `.lds` or wish to "chop" parts or start/ends of captures then this is the AIO tool for that task all modern captures should be made via [MISRC GUI](https://github.com/harrypm/MISRC-GUI) directly to FLAC and appropriate sample rates for the format being ingested. 
 
-OGG is no longer critically needed for archives due to flac being updated. - September 2022
+<img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
 
 
 ## Mass Archive Submissions
