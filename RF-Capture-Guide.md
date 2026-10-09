@@ -350,18 +350,11 @@ Use chmod command on your installation directory's and or the driver files under
     sudo chmod -R 777 home/cxadc
 
 
-## DomesDayDuplicator
+## Domesday Duplicator (legacy)
 
-
-- [Linux Install](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
 The Domesday Duplicator or DdD is limited to just 1 RF device per system but is entirely USB 3.0 based allowing for universal support with modern systems of all formats and sizes.
 
-Today the GUI application has 1024 sample amplitude readout this tells you if an input signal is too strong or too weak.
-
-This is a 47 Second Rolling RMS Readout (During Capture Only)
-
-<img src="assets/images/Hardware/DdD-VHS-FM-RF-Messuerment.gif" width="300" height="">
 
 
 0 - Nothing (No movement)
@@ -412,56 +405,11 @@ We use 10-bit packed as its the most space effective before FLAC compression, de
 
 Straight Forward GUI capture
 
-
-## FLAC Compression of RF Captures - DomesDayDuplicator
-
-
-To compress your 10-bit packed captures on Linux & MacOS use this command
-
-`ld-compress input.lds`
-
-There is two ld-compress scripts `ld-compress.bat` &  `ld-compress-nvidia-gpu.bat` with the windows download bundle.
-
-
 # Windows 7~11 Usage - DomesDayDuplicator
 
-- [Install Windows Terminal](https://apps.microsoft.com/detail/9n0dx20hk701)
-- [Download Decode Suite For Windows](https://github.com/oyvindln/vhs-decode/releases)
-- [DdD Capture App For Windows](https://github.com/happycube/ld-decode/wiki/Domesday-Duplicator)
 
-
-Rename the extracted folder decode and place it inside your C drives main directory or some ware you wont be moving it around, inside then pin ld-analyse to your task bar as its the only dedicated GUI app, but to use dark mode `ld-analyse.exe -style fusion` has to be run via Terminal or CMD.
-
-
-Put the decode for windows build files into your capture directory, and open as CMD terminal
-
-If this is a secondary drive it will be `cd /d J:\vhs-decode` for example.
-
-
-### System Wide Tools In Windows
-
-
-**If you ran though the WSL2 setup guide you already should have this installed**
-
-Open PowerShell as an administrator. 
-
-Install Choco Via (chocolatey package manager)
-
-    Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-
-Then you can install these system wide without any hassle.
-
-Install FFmpeg
-
-    choco install ffmpeg
-
-Install FLAC
-
-    choco install flac
-
-Install SoX
-
-    choco install sox.portable
+- [Download Decode Suite](https://github.com/oyvindln/vhs-decode/releases)
+- [MISRC GUI - Capture App](https://github.com/harrypm/MISRC-GUI)
 
 
 ## MacOS Usage
