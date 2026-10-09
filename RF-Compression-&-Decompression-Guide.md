@@ -32,11 +32,11 @@ FM RF captures commonly called samples or sampled data, is just like standard co
 
 In terms of software support 8-bit and 16-bit singed/unsigned are what's common and universally used by most tools, including the decode suit, these data files are equivocal to audio files but with MHz of information instead of KHz.
 
-But lets say our ADC captures 10-bit / 14-bit etc then normally you get scaled 16-bit data, then you have the DdD which uses the 10-bit packed format (which ld-lds-reader enables reading of in real-time to the decoders).
+But lets say our ADC captures 10-bit / 14-bit etc then normally you get scaled 16-bit data, then you have the MISRC which uses the 12-bit format.
 
-FLAC compression essentially drops those extra 6 values to 0 in the case of 16-bit files alongside its standard compression methods.
+FLAC compression essentially drops those extra 4 values to 0 in the case of 16-bit files alongside its standard compression methods.
 
-Now in the real world 8-bit is more then enough for tape formats initial sampling, it's the msps or a million samples per second rate that actually matters and as low as 6-bit is enough to store VHS and Video8.
+Now in the real world 8-bit is more then enough for tape formats initial sampling, it's the MSPS or a million samples per second rate that actually matters and as low as 6-bit is enough to store VHS and Video8 at 20MSPS.
 
 
 ## How does it work?
@@ -140,7 +140,7 @@ A modern full 20msps 8-bit Video / 5-10msps HiFi - VHS RF + Audio set will be to
 <img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
 
 
-The Qt6 GUI (Windows / macOS / Linux) runs the exact same probe -> cut pipeline with three tabs:
+The Qt6 GUI (Windows / macOS / Linux) runs the exact same probe -> cut pipeline with simple tabs:
 
 1. **Chop tab** — Browse or drag-and-drop a capture, the probe runs in the background and shows the real HH:MM:SS duration (never the 1000x-wrong header value), set the IN (green) / OUT (red) markers with the time box + **Set IN** / **Set OUT** buttons or the dual-handle slider, then **Process** writes `<input>-cut.flac` sample-exact next to the source.
 
@@ -156,29 +156,8 @@ The Qt6 GUI (Windows / macOS / Linux) runs the exact same probe -> cut pipeline 
 > [!NOTE]
 > Every output gets its RF Vorbis tags (`RF_SAMPLE_RATE`, `RF_TOTAL_SAMPLES`) rewritten in place to the new rate/length, so down-sampled files stay readable by the decode tools & MISRC-GUI with no extra steps.
 
-
-### FLAC-Chop CLI (all platforms)
-
-
-[FLAC-Chop](https://github.com/harrypm/FLAC-Chop) replaces the now depricated ld-compress & ld-lds-converter script workflow, one command probes the capture, unpacks packed 10-bit `.lds` on the fly (only the processed window of the file is ever read), applies the sinc low-pass profile and writes a native `.flac`.
-
-    flac-chop <in> <out.flac|folder> <start> <len>
-              [--units samples|seconds] [--rate 10000|16000|20000|24000|28600]
-              [--bits 8|12|6] [--no-filter]
-
-    flac-chop --probe <in> [--json]
-
-    flac-chop --gui [<file>] [--in <pos>] [--out <pos>] [--units samples|seconds]
-
-- `<in>` accepts DdD packed 10-bit `.lds`, native `.flac`, Ogg-wrapped `.ldf`/`.oga`, PCM `.wav` and headerless raw `.u8`/`.s16` etc, raw files must keep the rate in the name i.e `capture_8-bit_40msps.u8`.
-- `<out>` is a full `.flac` path or a folder (`.` = the current folder), folder outputs are auto-named in the MISRC convention i.e `tape_8-bit_20msps` converted to 16msps 6-bit becomes `tape_6-bit_16msps-cut.flac`.
-- `<start>`/`<len>` are real seconds by default, an oversized length is clamped to the real end of the file so `0 999999` simply means the whole capture, `--units samples` takes exact real RF sample counts (the same units as vhs-decode metadata `fileLoc`).
-- `--probe` prints the sniffed format, real rate, real duration and where those numbers came from (`--json` makes it scriptable), `--gui` opens the window with the file pre-loaded.
-- Exit codes: `0` = ok, `1` = pipeline error (reason on stderr), `2` = usage error.
-
-So compressing a whole DdD capture down to 20msps 8-bit is just:
-
-    flac-chop DdD-capture.lds . 0 999999 --rate 20000 --bits 8
+> [!NOTE]
+> There is also full CLI support for automation and cross tool interaction.
 
 
 ## `s16` 16-bit Signed to FLAC 
@@ -302,6 +281,7 @@ Optionally but very useful
 - Playback Hardware Used
 
 You can also rename the `.flac` to your media format name using [standard designators & standard naming guide](https://github.com/oyvindln/vhs-decode/wiki/Capture-Naming-Guide) that can be very useful for mass .xxx extension lookup for archives, if you want to keep things simple ignore this and ensure format is in file name.
+
 
 # Page End
 
