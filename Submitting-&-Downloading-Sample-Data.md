@@ -7,15 +7,11 @@
 
 [Decode Team - The Internet Archive](https://archive.org/details/@decode_team_fm_rf_archives)
 
-[DomesDay86 Media - The Internet Archive](https://archive.org/details/@sinns86) / [GitHub Index](https://github.com/happycube/ld-decode/wiki/Disc-images-to-download)
-
 
 # Sample Data Doc
 
 
-There are no limits on length type or content type.
-
-FLAC compressed captures are preferred due to ease of upload and download for those of less fortunate network abilities.
+If uploading a sample to the community shared drive, FLAC compressed captures are mandatory due to ease of upload and download for those of less fortunate network abilities, small 1-10 frame cut out samples should be used for bug reports.
 
 If possible include VCR/Player/Camera used and or original source of generation if known, feel free to create relevant documents separately in a txt file or md format for this purpose one per each media article, or spreadsheet format for larger file collections.
 
@@ -25,6 +21,15 @@ If possible include VCR/Player/Camera used and or original source of generation 
 
 Please include your notes in a plain text `.txt` or markdown formatted `.md` file, google docs are also allowed but standard text data is preferred, due to ease of traslation & migration doing both or all 3 is fine.
 
+
+## Compressing FM RF Captures
+
+
+Today all post capture compression and resampling has moved to the cross-platform [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases).
+
+If you encounter uncompressed data or legacy 10-bit packed `.lds` or wish to "chop" parts or start/ends of captures then this is the AIO tool for that task all modern captures should be made via [MISRC GUI](https://github.com/harrypm/MISRC-GUI) directly to FLAC and appropriate sample rates for the format being ingested. 
+
+<img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
 
 ## Naming Rules
 
@@ -53,31 +58,12 @@ Files with just `.flac`/`.oga` and so on should always have descriptive names.
 ## Help
 
 
-DomesDay Duplicator (DdD) Gain Config states.
-
-|**Configuration**|**Switch Position**|**Gain**|
-|-----------------|-------------------|--------|
-| 15              | 1111              | 2.02   |
-| 7               | 0111              | 2.17   |
-| 11              | 1011              | 2.27   |
-| 13              | 1101              | 2.45   |
-| 3               | 0011              | 2.54   |
-| 14              | 1110              | 2.59   |
-| 5               | 0101              | 2.79   |
-| 6               | 0110              | 3.02   |
-| 9               | 1001              | 3.04   |
-| 10              | 1010              | 3.34   |
-| 1               | 0001              | 3.8    |
-| 12              | 1100              | 4      |
-| 2               | 0010              | 4.4    |
-| 4               | 0100              | 6      |
-| 8               | 1000              | 8.5    |
-
-
 CXADC Bit depth/Sample rate Designators:
+
 
 > [!WARNING]
 > These are now depricated.
+
 
 | Decoding Command  | Sample Rate             | Notes                                                  |
 |-------------------|-------------------------|--------------------------------------------------------|
@@ -86,8 +72,10 @@ CXADC Bit depth/Sample rate Designators:
 | `--10cxadc`       | 14.3 MHz/16-bit (4fsc)  | Stock Crystal 1.25x 8xFsc 8bit Unsigned Sampling Mode  |
 | `--10cxadc3`      | 17.9 MHz/16-bit (5fsc)  | Stock Crystal 1.25x 4xFsc 16bit                        |
 
+
 > [!CAUTION]
 > 35.8 MHz/8-bit is not recommended due to up-sampling, no benefits just wasted space.
+
 
 Capture Formats
 
@@ -101,6 +89,10 @@ Capture Formats
 
 
 List of flac compressed naming designators:
+
+
+> [!WARNING]
+> These are now depricated for in-file naming and embedded vorbis metadata so .flac should be used.
 
 
 | Format                | Compressed Extension | Compression Type | Channels |
@@ -147,22 +139,12 @@ CXADC Sample Rates:
 16msps 8-bit - Requires `-f 16`
 
 
-## Compressing FM RF Captures
-
-
-Today all post capture compression and resampling has moved to the cross-platform [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases)
-
-If you encounter uncompressed data or legacy 10-bit packed `.lds` or wish to "chop" parts or start/ends of captures then this is the AIO tool for that task all modern captures should be made via [MISRC GUI](https://github.com/harrypm/MISRC-GUI) directly to FLAC and appropriate sample rates for the format being ingested. 
-
-<img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
-
-
 ## Mass Archive Submissions
 
 
 We all love large datasets for testing a good example of this is Itewreed’s RF Archive witch has 5.7 Terabytes (TB) of German off-air TV recordings.
 
-Sadly however to changes in Google Workspace as of July 2023 we no longer can accept mass submissions to the google shared drive, we do accept physical submissions in LTO5/SSD/HDD/Optical with index files on the shared drive however, sadly due to the 5TB cap the public shared drive will be limited to 1-2TB of active data at any given time for the foreseeable future.
+Sadly however to changes in Google Workspace as of July 2023 we no longer can accept mass submissions to the google shared drive, we do accept physical submissions in LTO5/SSD/HDD/Optical with index files on the shared drive however, sadly due to the 5TB cap the public shared drive will be limited to 1-2TB of active currated data at any given time for the foreseeable future.
 
 
 ## Checksums
@@ -177,3 +159,6 @@ Example of a Sha3-512 checksum: `b984fa07139ddaf2a1c4b8c6b2a05ca5c4c0e1119616ce3
 Easy to use GUI checksum tools RapidCRC (Windows) GTKHash (Windows & Linux) 
 
 If making optical archives or using the `.ISO` format then look at [Dvdisaster](https://github.com/speed47/dvdisaster#readme) for embedding/creating ECC data and verifying discs.
+
+
+# Page End 
