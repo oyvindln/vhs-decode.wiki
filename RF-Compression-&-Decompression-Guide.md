@@ -42,10 +42,10 @@ Now in the real world 8-bit is more then enough for tape formats initial samplin
 ## How does it work?
 
 
-`RF Data at 40msps in 10-bit packed` --> `ld-lds-converter` --> `16-bit singed unpacked data` --> `Down Sampling via SoX or GNURadio with lowpass filtering` --> `16msps 8-bit unsinged FLAC output`
+`RF Data at 40msps in RAW or Bit-Packed` --> `FLAC-Chop (unpacks, cuts, down-samples & bit-crushes)` --> `16msps 8-bit FLAC output`
 
 
-**D**own-**S**ampling is a method of cutting file size down with controlled loss of data more accurately removing background noise or dead space for example a 10-bit ADC only has 10-bits of information but can only be saved in a 16-bit format FLAC will remove those 6 extra bits of essentially 0 value information, alongside filtering cut off removing anything else recorded outside the real-world usable signal range for said particular audio or video format, simmer to how a XLR microphone will have a cut-off for 75hz to remove buzzing sounds from lights or power transformers.
+**D**own-**S**ampling is a method of cutting file size down with controlled loss of data more accurately removing background noise or dead space for example a `10~16bit` ADC only has `10~16-bits` of information but can only be saved in a 16-bit format FLAC will remove those 6 extra bits of essentially 0 value information or lower it to 8-bits or crush it to 6-bits, alongside filtering cut off removing anything else recorded outside the real-world usable signal range for said particular audio or video format, simmer to how a XLR microphone will have a cut-off for 75hz to remove buzzing sounds from lights or power transformers.
 
 This process can be done for low bandwidth formats like HiFi FM signals with little worry but with video formats its more a stricter practice and the bandwidth also changes between PAL/NTSC and tape formats.
 
@@ -56,6 +56,7 @@ This process can be done for low bandwidth formats like HiFi FM signals with lit
 
 ## Compression Rate Tables
 
+A modern full 20msps 8-bit Video / 5-10msps HiFi - VHS RF + Audio set will be today under 40-50GB/h pre-compressed with Level 8 FLAC. 
 
 <details closed>
 <summary>40msps 10-bit Packed (DdD) (16-bit) (2.81GB/min) **VHS PAL SP**
@@ -133,46 +134,51 @@ This process can be done for low bandwidth formats like HiFi FM signals with lit
 > Video8/Hi8 is a single modulated signal, video & hifi are just on different carriers so you use 1 file for both video/hifi decoding like LaserDiscs, down sampling is not recommended for the formats at this time.
 
 
-# DomesDay Duplicator (DdD)
+## FLAC-Chop
 
-    ld-compress DdD-capture.lds
 
-Will just compress your capture to a lossless 40msps 16-bit FLAC file in `.ldf` this is the standard Linux command.
+<img src="assets/images/graphics/FLAC-Chop-Current.png" width="500" height="">
 
-The DdD samples data at 40msps 10-bit 
 
-You have 2 working capture modes
+The Qt6 GUI (Windows / macOS / Linux) runs the exact same probe -> cut pipeline with three tabs:
 
-16-bit Scaled Signed (uncompressed)
+1. **Chop tab** — Browse or drag-and-drop a capture, the probe runs in the background and shows the real HH:MM:SS duration (never the 1000x-wrong header value), set the IN (green) / OUT (red) markers with the time box + **Set IN** / **Set OUT** buttons or the dual-handle slider, then **Process** writes `<input>-cut.flac` sample-exact next to the source.
 
-10-bit packed (compressed)
+
+2. **Batch Task tab** — add many files (or drop them anywhere on the window) to re-compress / down-sample them whole-file with the same output settings, in parallel (one worker per CPU thread) into an optional output folder, with per-file status, **Stop** and skip-existing / overwrite control, a file that fails individually (rate below the selected output mode for example) is reported and the rest of the batch continues.
+
+3. **Sync Edit** - Allows for chopping of full-set captures such as those made via [MISRC GUI](https://github.com/harrypm/MISRC-GUI) from Clockgen and or MISRC hardware workflows. 
+
+
+4. **Metadata Editor tab** — view & edit the Vorbis tags on FLAC files (Ogg `.ldf` inputs are read-only here, cut outputs are native FLAC and fully editable).
+
 
 > [!NOTE]
-> - 10-bit packed initial capture is ideal due to space savings.
-> - FLAC compression (16-bit) lowers size and makes the data highly compatible with audio tools.
-
-> [!TIP]
-> To use this a external folder from the RF data, (such as a network share or external storage drive) open a terminal inside said folder/directory enter ld-compress and then drag and drop the path to the RF file you wish to compress then hit enter, it will then write the compressed file to that location. 
+> Every output gets its RF Vorbis tags (`RF_SAMPLE_RATE`, `RF_TOTAL_SAMPLES`) rewritten in place to the new rate/length, so down-sampled files stay readable by the decode tools & MISRC-GUI with no extra steps.
 
 
-## Linux Scripts
+### FLAC-Chop CLI (all platforms)
 
 
-Copy the scripts below into a text document, save and then add `.sh` extension to the end of the file, you can use these in any directory witch the script file is put inside of, you can name the scripts however you like but the below example is clear enough.
+[FLAC-Chop](https://github.com/harrypm/FLAC-Chop) replaces the now depricated ld-compress & ld-lds-converter script workflow, one command probes the capture, unpacks packed 10-bit `.lds` on the fly (only the processed window of the file is ever read), applies the sinc low-pass profile and writes a native `.flac`.
 
-`./40msps-DdD-16msps-8bit.sh DdD-capture.lds`
+    flac-chop <in> <out.flac|folder> <start> <len>
+              [--units samples|seconds] [--rate 10000|16000|20000|24000|28600]
+              [--bits 8|12|6] [--no-filter]
 
-Will make `DdD-capture_NTSC_16msps_8-bit.flac`
+    flac-chop --probe <in> [--json]
 
-The scripts below automatically append the sample rate/bit-depth/TV System accordingly.
+    flac-chop --gui [<file>] [--in <pos>] [--out <pos>] [--units samples|seconds]
 
+- `<in>` accepts DdD packed 10-bit `.lds`, native `.flac`, Ogg-wrapped `.ldf`/`.oga`, PCM `.wav` and headerless raw `.u8`/`.s16` etc, raw files must keep the rate in the name i.e `capture_8-bit_40msps.u8`.
+- `<out>` is a full `.flac` path or a folder (`.` = the current folder), folder outputs are auto-named in the MISRC convention i.e `tape_8-bit_20msps` converted to 16msps 6-bit becomes `tape_6-bit_16msps-cut.flac`.
+- `<start>`/`<len>` are real seconds by default, an oversized length is clamped to the real end of the file so `0 999999` simply means the whole capture, `--units samples` takes exact real RF sample counts (the same units as vhs-decode metadata `fileLoc`).
+- `--probe` prints the sniffed format, real rate, real duration and where those numbers came from (`--json` makes it scriptable), `--gui` opens the window with the file pre-loaded.
+- Exit codes: `0` = ok, `1` = pipeline error (reason on stderr), `2` = usage error.
 
-## `.lds` 10-bit Packed to FLAC
+So compressing a whole DdD capture down to 20msps 8-bit is just:
 
-
-There is two drag and drop ld-compress scripts `ld-compress.bat` & `ld-compress-nvidia-gpu`.
-
-Simply drag and drop your RF capture on the script and it will automatically run the compression commands on your file.
+    flac-chop DdD-capture.lds . 0 999999 --rate 20000 --bits 8
 
 
 ## `s16` 16-bit Signed to FLAC 
@@ -188,8 +194,11 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
     title Compressing : %~n1
     ffmpeg -i "%~1" -f s16le -ar 40k -ac 1 -acodec flac -compression_level 11 -f ogg "%~dp1%~n1.ldf"
 
+> [!NOTE]
+> FLAC-Chop reads these raw `.s16` files directly too (keep the rate in the file name, i.e `capture_16-bit_40msps.s16`) and compresses them whole-file via the FLAC-Chop Batch Task tab or CLI, no FFmpeg needed.
 
-## Linux Down-Sampling Scripts
+
+## Down-Sampling With FLAC-Chop (Linux / Windows / macOS)
 
 
 > [!NOTE]
@@ -197,89 +206,36 @@ Drag and Drop Script `16-bit-singed-to-flac.bat`
 > - Only stable media that is within spec of the format is recommended to ever be down sampled.
 
 
-<details closed>
-<summary>40msps 16-bit scaled to 8-bit down-sampled
-</summary>
-<br>
+FLAC-Chop replaces the old `ld-lds-converter | SoX` pipe scripts, one command unpacks the 10-bit `.lds`, applies the wiki-aligned `sinc -n 2500 0-<cutoff>` low-pass profile for the target rate and writes the FLAC, with no intermediate raw files.
+
+    # 40msps .lds -> 24msps 8-bit FLAC - NTSC/PAL (SVHS/Video8 class)
+    flac-chop DdD-capture.lds . 0 999999 --rate 24000 --bits 8
+
+    # 40msps .lds -> 20msps 8-bit FLAC - VHS (PAL/NTSC safe minimum)
+    flac-chop DdD-capture.lds . 0 999999 --rate 20000 --bits 8
+
+    # 40msps .lds -> 10msps 8-bit FLAC - VHS & SVHS HiFi FM
+    flac-chop DdD-capture.lds . 0 999999 --rate 10000 --bits 8
+
+Raw 8-bit `.u8` captures down-sample the same way, the file name must carry the rate (i.e `capture_8-bit_40msps.u8`) as headerless raw has no header to read it from.
+
+The built-in rate presets & their sinc profiles:
+
+| Output Rate | Sinc Cutoff | Use Case                    |
+|-------------|-------------|-----------------------------|
+| 5  msps     | 0-3050      | HiFi FM audio               |
+| 10 msps     | 0-3050      | HiFi FM audio               |
+| 16 msps     | 0-7650      | VHS NTSC (experimental)     |
+| 20 msps     | 0-9650      | VHS (PAL/NTSC safe minimum) |
+| 24 msps     | 0-9400      | SVHS/Video8 class           |
+| 28.6 msps   | 0-9400      | 8fsc fallback profile       |
+
+Omitting `--rate` keeps the source rate, `--no-filter` skips the sinc profile, `--bits 12` writes true 12-bit FLAC (for 12-bit MISRC captures) and `--bits 6` writes the 6-bit crush in an 8-bit container.
+
+The **Batch Task tab** does all of this whole-file through the GUI, pick the output mode / bit-depth / sinc filter, add the files, go.
 
 
-### 40msps to 24msps 8-bit - NTSC/PAL 
-
-    #!/bin/bash
-
-    echo "Conversion of 10-bit 40msps .lds to 8-bit 24msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 24000 -c 1 -t flac $1_24msps_8-bit.flac sinc -n 2500 0-9400
- 
-
-### 40msps to 20msps 8-bit - NTSC/PAL VHS 
-
-    #!/bin/bash
-
-    echo "Conversion of 10-bit 40msps .lds to 8-bit 20msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 20000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
-
-
-### 40msps to 10msps 8-bit VHS & SVHS HiFi
-
-    #!/bin/bash
-
-    echo "Conversion of 10-bit 40msps .lds to 8-bit 10msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 16 -c 1 -e signed -t raw - -b 8 -r 10000 -c 1 -t flac $1_VHS_HiFi_10msps_8-bit.flac sinc -n 2500 0-3050
-
-
-40msps 8-bit scaled to 8-bit down-sampled
-
-
-</details>
-
-
-<details closed>
-<summary>40msps 8-bit to 8-bit down-sampled
-</summary>
-<br>
-
-
-### 40msps to 24msps 8-bit - NTSC/PAL 
-
-    #!/bin/bash
-
-    echo "Conversion of 8-bit 40msps .lds to 8-bit 24msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 24000 -c 1 -t flac $1_24msps_8-bit.flac sinc -n 2500 0-9400
- 
-
-### 40msps to 20msps 8-bit - NTSC/PAL VHS 
-
-    #!/bin/bash
-
-    echo "Conversion of 8-bit 40msps .lds to 8-bit 20msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 20000 -c 1 -t flac $1_20msps_8-bit.flac sinc -n 2500 0-9650
-
-
-### 40msps to 10msps 8-bit (S)VHS-HiFi
-
-    #!/bin/bash
-
-    echo "Conversion of 8-bit 40msps .lds to 8-bit 10msps PAL .flac has 
-    started"
-
-    ld-lds-converter -i $1 | sox -r 40000 -b 8 -c 1 -e signed -t raw - -b 8 -r 10000 -c 1 -t flac $1_VHS_HiFi_10msps_8-bit.flac sinc -n 2500 0-3050
-
-
-</details>
-
-
-
-# SoX Commands
+# Manual SoX Commands
 
 
 Initial application call command
@@ -311,26 +267,7 @@ SoX can export a handy spectrogram chart of RF & Audio waveform data.
     sox -r 40000 -b 16 -c 1 -e signed -t raw infile.s16 -b 8 -r 10000 -c 1 -t flac outfile_10msps_8-bit.flac sinc -n 2500 0-8670
 
 
-## RF Compression & Resampling Commands - Windows Users
-
-
-Download Windows scripts for CXADC Captures can be found [here!](https://github.com/happycube/cxadc-linux3/tree/master/CXADC-Compression-Scripts/Windows)
-
-Manual Downloads [SoX](https://www.videohelp.com/download/sox-14.4.2-win32.zip) / [FLAC](https://ftp.osuosl.org/pub/xiph/releases/flac/flac-1.4.2-win.zip) / [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z)
-
-
-# Windows Scripts 
-
-
-Included with windows build bundle is the following scripts:
-
-- lds-compress.bat
-- lds-compress-nvidia-gpu.bat
-- lds-unpack.bat
-- s16-to-flac.bat
-
-
-# Bit Crushing 
+# Bit Crushing (Manual)
 
 
 The minimum you can down sample data to is 7-6 bit before visual degradation in a video signal this is a extreme compression method 
@@ -343,6 +280,9 @@ Applies to VHS/Beta/Video8/EIAJ level formats and has not been tested on Hi8/SVH
 2. if you're using a CX card and the number is less than -9.12, or you're using a DdD and the number is less than -21.2 then stop, you have less data than this'd keep, so it would only increase size.
 
 3. Run `ffmpeg -i input.flac -af "volume=precision=fixed:volume=<your level without the minus here>dB*0.7071*0.5,aformat=sample_fmts=u8" -compression_level 12 small.flac` (you can skip `-compression_level 12` for much faster compression and very slightly bigger filesize)
+
+> [!TIP]
+> FLAC-Chop has the crush built in, `--bits 6` writes 6-bit crushed output (pure requantization, no dither, stored in an 8-bit FLAC container) and `--bits 12` writes true 12-bit FLAC for 12-bit MISRC captures.
 
 
 # Naming & Formatting Your Files
