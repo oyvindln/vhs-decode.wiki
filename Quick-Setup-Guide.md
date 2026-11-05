@@ -70,6 +70,16 @@ There is 2 ways to use the decode software suite, self-contained or built locall
 - [Demo Media to Test](https://github.com/oyvindln/vhs-decode/wiki/Submitting-&-Downloading-Sample-Data)
 
 
+## RF Capture Software
+
+
+<img src="assets/images/graphics/misrc_gui_v1.2.7_decoders.gif" width="800" height="">
+
+
+Everything is now unified around [MISRC GUI](https://github.com/harrypm/MISRC-GUI) enabling direct resampling, FLAC compression and remote monitoring and control.
+
+
+
 # Pick your capture hardware
 
 
@@ -121,26 +131,15 @@ This is universal for Windows / MacOS / Liunx - The tools are CLI easier to main
 > [!TIP]  
 > Its recommend using the [standardised naming guide](Capture-Naming-Guide) so you and others know what your files are without guess work. 
 
-RF Capture--> FLAC Compress --> Archive 
+RF Capture--> Resampling --> FLAC (real-time) --> Archive 
 
 RF Capture --> Decode --> Inspect --> Export 
 
-
-## DomesDayDuplicator "DdD" Setup
-
-
-Fabricate --> Flash DE0 & FX3 boards --> Install USB Driver --> Open App & Capture
-
-> [!NOTE]  
-> Has sample drop issues on Windows for 99% reliability use MacOS or Linux install for initial captures.
-
-If you have an DomesDayDuplicator you don't need to care about Linux past live install and having an exFat formatted HDD drive to move the data cross operating systems. 
 
 Using a DdD + RTLSDR is a fairly standard legacy way, but CX Cards + Clockgen mod is more affordable and the [MISRC V1.5a or MISRC V2.5](https://github.com/harrypm/MISRC) offer a more practical USB platform.
 
 Capture runtime limiting and capture time with storage space available is shown in the GUI application.
 
-For GUI with tape use [MISRC GUI](https://github.com/harrypm/MISRC-GUI) is standard.
 
 
 ### Software Control Options:
@@ -172,8 +171,6 @@ Driver install and use of CXADX is 100% covered in the readme for it.
 
 `./leveladj` sets the gain level best to start the tape a few seconds in to set the gain then rewind and begin full capture, this can be ignored if amplifiers are employed in the capture chain as you can set gain to 0 and pretty much ignore it.
 
-It now has a [Universal GUI with MISRC GUI](https://github.com/harrypm/MISRC-GUI) for visual monitoring and direct to level 8 FLAC. 
-
 Rule of thumb always sample higher then required if using a stock card 28msps 8-bit mode is the go to.
 
 > [!CAUTION]  
@@ -191,7 +188,7 @@ In technicality, you can down sample to 6-bits before any real world information
 
 With VCRs assuming no major issues you have 2 main controls physical tape guides and digital tracking IC control, now tracking is normally manipulable via a knob on a pro deck and channel up/down on consumer to prosumer deck front panels, or via remote if you have the remote, however, if its physical guides not aligned you will need to adjust them until the tape plays within spec.
 
-A CRT TV or video monitor is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with under scan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and under scan modes are preferable, but any old later Sony Trinitron, for example will work fine for most peoples needs.
+A CRT TV or video monitor is generally recommended as you can view tapes directly without any need for any digital processing/stabilisation however this is a manual observation method and consumer CRTs with under scan modes are a recommended minimum as most consumer units have cropped edges/bottom head switch area of the video so Sony/JVC PVM/BVM style monitors with there horizontal/vertical shift and under s can modes are preferable, but any old later Sony Trinitron, for example will work fine for most peoples needs.
 
 <img src="assets/images/Hardware/HV-Shift-WSS-16.9-Sony-ILCE-7RM3-2023.02.01-12.33.43.jpg" width="400" height="">
 
