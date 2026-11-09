@@ -23,7 +23,8 @@ Desktop/Laptop/Server Platform
 - Graphics Card: Nvidia GPU 980ti or newer (For faster Teletext decoding)
 - Operating System: Linux (Ubuntu 24.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage Capture: 2-8TB   SSD or RAID Recommended for ingest capture
-- Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc) for decoding
+- Storage Working: 8-20TB+ Recommended (WD/Seagate/HGST etc) for decoding*
+
 
 
 ## Minimum:
@@ -34,9 +35,7 @@ Desktop/Laptop/Server Platform
 - Operating System: Linux (Mint/Ubuntu 22.04 or newer), Microsoft Windows 10 2009 (or Newer), Apple MacOS (MacOS 11 "Big Sur" or Newer)
 - Storage 500GB-2TB 7200 RPM HDD
 
-Office PC with an Intel i7 or i5 quad-core CPU from 2008-Current day is more then enough powerful enough to capture, and will in most 2012 and newer chips will also be able to do real-time FLAC compression during capture thanks to multi-threading support as long as you have FLAC v1.5.0 or newer installed.
-
-But decoding should not be expected to be faster than 2-3fps on very old hardware, 5fps and faster on higher end 2017 and newer hardware.
+Office PC with an Intel i7 or i5 quad-core CPU from 2008-Current day is more then enough powerful enough to capture, and will in most 2012 and newer chips will also be able to do real-time FLAC compression during capture thanks to multi-threading support added in FLAC v1.5.0. 
 
 Higher Sample Rate = More Data = Slower Decoding
 
@@ -50,9 +49,6 @@ A 40msps file will take longer then a 20msps file or a 10msps HiFi file will do 
 For non-Linux and just people who are new to CLI or Command Line Interfaces users we recommend [Linux Mint Cinnamon](https://www.linuxmint.com/download.php) over Ubuntu if your entirely unfamiliar with Linux with a [simple setup guide](https://www.wikihow.com/Install-Linux-Mint).
 
 The most flexible and cost-effective capture and decode setup will be with Linux on desktop hardware but initial capture can always be done though a in-expensive USB boot using the Linux Live Boot workflow with CX Cards. 
-
-MacOS is limited to the DdD/MISRC platform for capturing, Windows has its own driver/clockgen mod implementation. 
-
 
 ## Decode Software Suite
 
@@ -99,11 +95,23 @@ This workflow lands in the 100-250USD range (or higher if buying more tools / ne
 ### USB 3.0 - More Expensive
 
 
-- [MISRC](https://www.misrc.org) - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel formats (i.g VHS/Betamax etc) V1.5 & V2.5 has integrated 4ch of audio capture. 
+- [MISRC](https://www.misrc.org) - Multi Input Simultaneous Raw RF Capture, ideal for most multi-channel formats (i.g VHS/Betamax etc) V1.5 covers 2ch and the V2.5 integrated 4ch of audio capture. 
+
+
+## Compatibility 
+
+
+MISRC is universally supported Linux/macOS/Windows & Android
+
+MacOS is limited to the MISRC platform for native workflow capturing, but there is a WIP MacOS driver.
+
+Windows has its own driver/clockgen mod implementation, Linux is advised for this workflow.
 
 
 ## Basic Command Line Interface "CLI" Guide
 
+
+You can drag & drop use the GUI's for 99% of the decode suite now, but knowing and applying the correct CLI words known as "args" or allows for more advanced control. 
 
 [Universal Command List](Command-List)
 
@@ -135,21 +143,9 @@ RF Capture--> Resampling --> FLAC (real-time) --> Archive
 
 RF Capture --> Decode --> Inspect --> Export 
 
-
-Using a DdD + RTLSDR is a fairly standard legacy way, but CX Cards + Clockgen mod is more affordable and the [MISRC V1.5a or MISRC V2.5](https://github.com/harrypm/MISRC) offer a more practical USB platform.
+CX Cards + Clockgen mod is the most affordable and the [MISRC V1.5a or MISRC V2.5](https://www.misrc.org) offer a more practical USB platform.
 
 Capture runtime limiting and capture time with storage space available is shown in the GUI application.
-
-
-
-### Software Control Options:
-
-
-> [!CAUTION]  
-> 10 Mhz 10-bit Packed Unsigned (4:1) is `.cds` not supported by toolchain do **not** use this option.
-
-
-### Compress Capture Down
 
 
 For Legacy captures or low end system captures you may encounter handling of `.lds` `.u8`, `.s16` uncompressed files, these should be converted with [FLAC-Chop](https://github.com/harrypm/FLAC-Chop/releases) to a level 8 FLAC file if not dropped to 8-bit and or resampled to 20/24/28msps depending on format and if its a refrernce or an standard capture.
