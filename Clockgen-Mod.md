@@ -88,8 +88,11 @@ Thanks to [MISRC GUI](https://github.com/harrypm/MISRC-GUI) shifting to a univer
 > MISRC GUI requires that the CXADC driver has correct group permissions, if not set correctly cards will not be detected outside of running the GUI in SUDO mode.
 
 
-## Method 02: Namazso's Web Server (Recommended)
+## Method 02: Namazso's Web Server (Legacy)
 
+<details>
+<summary>Capture Server Workflow</summary>
+<br>
 
 - [Namazso's CXADC Web Server](https://github.com/namazso/cxadc_vhs_server)
 - [Current "local" capture server script](https://github.com/harrypm/RF-Scripts/blob/main/clockgen%20scripts/local-capture.sh)
@@ -157,9 +160,15 @@ This will output a 4 file set ready for use with the decode workflow.
 > [!CAUTION]  
 > Only stop/exit with pressing `q` if you do `CTRL + C` as you would for a normal script, it will break USB audio device access and will require restarting your system.
 
+</details>
+
 
 ## Method 03: Simple Bash Scripts
 
+
+<details>
+<summary>How do I dropdown?</summary>
+<br>
 
 - Direct capture creates 2 40msps files 
 - Resampling uses SoX on the HiFi RF to make a 10msps 8-bit file
@@ -205,8 +214,15 @@ You will want to map this to 2 separate audio tracks for muxing into a final vid
 The file set is automatically date stamped `yyyy.hh.dd-hh.mm.ss`
 
 
+</details>
+
+
 # Handling Audio 
 
+
+<details>
+<summary>Audio Handling </summary>
+<br>
 
 > [!IMPORTANT]
 > Read this segment if you are confused by multiple standard audio files from long duration captures with basic scripts.
@@ -229,6 +245,9 @@ FFmpeg:
     ffmpeg -i input1.wav -i input2.wav -i input3.wav -i input4.wav -filter_complex '[0:0][1:0][2:0][3:0] concat=n=4:v=0:a=1[out]' -map '[out]' output.wav
 
 
+</details>
+
+
 # Auto Audio Align
 
 
@@ -239,7 +258,7 @@ There is a few ways to do this, as it is only a simple process of reading the po
 
 <img src="assets/tbc-tools/v3.x.x/AutoAudioAlign_GUI.png" width="500" height="">
 
-Inside of ld-analyse tools tab you can directly run auto audio align on any platform and it will automatically load tracks into your export page please do ensure this is run after decoding is finished for correct operation. 
+Inside of [tbc-analyse](https://github.com/harrypm/tbc-tools/releases) "tools" tab you can directly run auto audio align on any platform and it will automatically load tracks into your export page please do ensure this is run after decoding is finished for correct operation. 
 
 
 ## Using Auto Audio Align Manually (Legacy) 
@@ -379,12 +398,26 @@ Press `Space` to enable audio control.
 That is about it, you only play with these settings when doing manual overrides for stock settings.
 
 
-## Fix Capture Script Permissions
+## Fix Permissions
 
 
-Fix Capture Script Permissions 
+### Fix Capture Script Permissions 
 
 `chmod +x cxadc-sync-capture.sh`
+
+## Fix MISRC GUI Permissions 
+
+For CXADC DC up/down controls to work without root, the sysfs parameter files must be writable by the video group.
+
+One-time fix for the current boot:
+
+`sudo chgrp video /sys/class/cxadc/cxadc*/device/parameters/*`
+
+Verify:
+
+`ls -l /sys/class/cxadc/cxadc*/device/parameters/center_offset`
+
+Expected group is video (e.g. root video).
 
 
 # Building the Clockgen
@@ -509,6 +542,7 @@ It's worth reading the [Hardware Installation Guide](Hardware-Installation-Guide
 
 - [3rd Arm Clip Holder or Vice Clamp](https://s.click.aliexpress.com/e/_c3k6RnCf)
 - [Square S99 Soldering Iron](https://s.click.aliexpress.com/e/_c40BCw0b)
+- [Soldering Tweezers DNZ210](https://s.click.aliexpress.com/e/_c3xNNmFF)
 - Sn 63/37 Pb leaded (0.8 mm) - [Mechanic SX-862](https://s.click.aliexpress.com/e/_c3w86AYb) or [MECHANIC HX-T100](https://s.click.aliexpress.com/e/_c4cH618f) (Good quality and better melting point than 60/40)
 - [M35 Clear Flux Paste (Mechanic)](https://s.click.aliexpress.com/e/_oC65Tpf)
 - Flush/Side Cutters
@@ -567,7 +601,7 @@ L 40mm X W 40mm X H 11mm heatsinks are readily available.
 
 <img src="assets/cxadc-clockgen-mod/Clockgen_CX_Card_Heatsync_Sony_ILCE-6000_2024.12.01_02.24.45.jpg" width="442" height="">
 
-AliExpress [Silver](https://www.aliexpress.com/item/4000516293020.html?) / [Black](https://s.click.aliexpress.com/e/_c4S5zILV)
+AliExpress [Silver](https://s.click.aliexpress.com/e/_c39QJtXr) / [Black](https://s.click.aliexpress.com/e/_c4S5zILV)
 
 > [!TIP]  
 > Conformal coating can also protect the surface from dust, oils and debris, also allowing for safe mounting of conductive heatsyncs.
