@@ -17,7 +17,7 @@ This doc is mostly related to the improvement of the CX Cards SNR or signal-to-n
 
 Order Links: [ADA4857 KoFi](https://ko-fi.com/s/757bc4adbd) / [ADA4857 PCBway](https://www.pcbway.com/project/shareproject/ADA4857_Amplifyer_08b179d9.html)
 
-<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="400" height="">
+<img src="assets/images/Hardware/ADA4857-Amplifier-Breakdown-v1.png" width="400" height="">
 
 Developed by Rene Wolf as a second generation, "adjust per unit" impedence matched amplifier board based around using two ADA4857 aplifyer ICs with 0805 pads for gain/input termination so requires an assortment resistor book and a entry to mid range benchtop type digital store oscilloscope.
 

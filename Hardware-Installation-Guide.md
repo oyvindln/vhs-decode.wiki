@@ -1046,7 +1046,7 @@ Example Used: `Panasonic AG7150` & `Panasonic NV-HS950B`
 ## [The AD4857 Amplifier Install Guide](Amplifier-Setup-Guide)
 
 
-<img src="assets/images/Hardware/AD8367-Amplifyer-Breakdown-v1.png" width="600" height="">
+<img src="assets/images/Hardware/ADA4857-Amplifier-Breakdown-v1.png" width="600" height="">
 
 > [!NOTE]
 > The Input impedance resistors are 2 for each path with each path using 2 resistors of the same value. 
